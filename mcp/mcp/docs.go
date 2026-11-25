@@ -9,9 +9,20 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
+	"unicode/utf8"
 )
 
-// DocPage represents an indexed documentation document.
+// IndexReadiness represents the operational readiness status of the documentation indexer.
+type IndexReadiness string
+
+const (
+	IndexReady    IndexReadiness = "ready"
+	IndexEmpty    IndexReadiness = "empty"
+	IndexDegraded IndexReadiness = "degraded"
+)
+
+// DocPage represents a fully parsed documentation chapter.
 type DocPage struct {
 	Path        string   `json:"path"`       // e.g. "02-getting-started/01-quickstart"
 	CleanPath   string   `json:"clean_path"` // e.g. "getting-started/quickstart"
@@ -23,22 +34,46 @@ type DocPage struct {
 	URL         string   `json:"url"` // e.g. "https://krewire.com/docs/getting-started/quickstart"
 }
 
-// SearchResult contains a search match with scoring.
+// DocSummary represents documentation chapter metadata without the full markdown body.
+type DocSummary struct {
+	Path        string   `json:"path"`
+	CleanPath   string   `json:"clean_path"`
+	Locale      string   `json:"locale"`
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	Tags        []string `json:"tags,omitempty"`
+	URL         string   `json:"url"`
+}
+
+// SearchResult contains a search match with scoring and bounded excerpt (never the full document body).
 type SearchResult struct {
-	Page    DocPage `json:"page"`
-	Score   int     `json:"score"`
-	Excerpt string  `json:"excerpt"`
+	Path        string   `json:"path"`
+	CleanPath   string   `json:"clean_path"`
+	Locale      string   `json:"locale"`
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	Tags        []string `json:"tags,omitempty"`
+	URL         string   `json:"url"`
+	Score       int      `json:"score"`
+	Excerpt     string   `json:"excerpt"`
 }
 
 // DocIndexer provides in-memory indexing and full-text search over Krewire documentation.
 type DocIndexer struct {
-	mu    sync.RWMutex
-	pages []DocPage
+	mu        sync.RWMutex
+	pages     []DocPage
+	status    IndexReadiness
+	err       error
+	indexedAt time.Time
 }
 
 // NewDocIndexer parses and indexes markdown documents from the provided filesystem.
+// It is guaranteed to return a non-nil *DocIndexer even if indexing fails or is empty.
 func NewDocIndexer(contentFS fs.FS) (*DocIndexer, error) {
-	idx := &DocIndexer{}
+	idx := &DocIndexer{
+		status:    IndexEmpty,
+		indexedAt: time.Now(),
+	}
 	if contentFS == nil {
 		return idx, nil
 	}
@@ -62,21 +97,56 @@ func NewDocIndexer(contentFS fs.FS) (*DocIndexer, error) {
 	})
 
 	if err != nil {
-		return nil, fmt.Errorf("indexing docs: %w", err)
+		idx.status = IndexDegraded
+		idx.err = err
+		return idx, fmt.Errorf("indexing docs: %w", err)
+	}
+
+	if len(idx.pages) > 0 {
+		idx.status = IndexReady
+	} else {
+		idx.status = IndexEmpty
 	}
 
 	return idx, nil
 }
 
+// Status returns the current operational readiness of the indexer.
+func (idx *DocIndexer) Status() IndexReadiness {
+	if idx == nil {
+		return IndexDegraded
+	}
+	idx.mu.RLock()
+	defer idx.mu.RUnlock()
+	return idx.status
+}
+
+// Error returns the underlying indexing error if degraded.
+func (idx *DocIndexer) Error() error {
+	if idx == nil {
+		return fmt.Errorf("indexer is nil")
+	}
+	idx.mu.RLock()
+	defer idx.mu.RUnlock()
+	return idx.err
+}
+
 // Count returns the total number of indexed documentation pages.
 func (idx *DocIndexer) Count() int {
+	if idx == nil {
+		return 0
+	}
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 	return len(idx.pages)
 }
 
 // Search finds documentation pages matching the given query string.
+// Results are token-bounded: only metadata and a bounded excerpt are returned, never full markdown content.
 func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchResult {
+	if idx == nil {
+		return nil
+	}
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 
@@ -89,12 +159,15 @@ func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchRe
 		locale = strings.ToLower(strings.TrimSpace(locale))
 	}
 
-	tokens := strings.Fields(strings.ToLower(query))
+	rawQuery := strings.TrimSpace(query)
+	tokens := strings.Fields(strings.ToLower(rawQuery))
 	if len(tokens) == 0 {
 		return nil
 	}
 
 	var results []SearchResult
+	queryLower := strings.ToLower(rawQuery)
+
 	for _, page := range idx.pages {
 		if page.Locale != locale && locale != "all" {
 			continue
@@ -106,35 +179,50 @@ func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchRe
 		pathLower := strings.ToLower(page.Path)
 		contentLower := strings.ToLower(page.Content)
 
+		// Exact phrase match boosts
+		if strings.Contains(titleLower, queryLower) {
+			score += 100
+		} else if strings.Contains(descLower, queryLower) {
+			score += 50
+		} else if strings.Contains(contentLower, queryLower) {
+			score += 30
+		}
+
 		for _, token := range tokens {
 			if strings.Contains(titleLower, token) {
-				score += 15
+				score += 25
 			}
 			if strings.Contains(descLower, token) {
-				score += 8
+				score += 15
 			}
 			if strings.Contains(pathLower, token) {
-				score += 6
+				score += 10
 			}
 			for _, tag := range page.Tags {
 				if strings.Contains(strings.ToLower(tag), token) {
-					score += 10
+					score += 20
 				}
 			}
-			if count := strings.Count(contentLower, token); count > 0 {
-				score += count * 2
-				if score > 100 {
-					score = 100
-				}
+			// Frequency damped body match (max 3 occurrences counted)
+			count := strings.Count(contentLower, token)
+			if count > 3 {
+				count = 3
 			}
+			score += count * 4
 		}
 
 		if score > 0 {
-			excerpt := generateExcerpt(page.Content, tokens)
+			excerpt := generateBoundedExcerpt(page.Content, tokens, 200)
 			results = append(results, SearchResult{
-				Page:    page,
-				Score:   score,
-				Excerpt: excerpt,
+				Path:        page.Path,
+				CleanPath:   page.CleanPath,
+				Locale:      page.Locale,
+				Title:       page.Title,
+				Description: page.Description,
+				Tags:        page.Tags,
+				URL:         page.URL,
+				Score:       score,
+				Excerpt:     excerpt,
 			})
 		}
 	}
@@ -150,9 +238,11 @@ func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchRe
 	return results
 }
 
-// Get retrieves a single documentation page by path and locale.
-// Supports full paths, clean paths, .md/.html extensions, URLs, and directory names.
+// Get retrieves a single documentation page by path and locale, returning full content.
 func (idx *DocIndexer) Get(rawPath string, locale string) (*DocPage, error) {
+	if idx == nil {
+		return nil, fmt.Errorf("documentation indexer is not available")
+	}
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 
@@ -199,7 +289,7 @@ func (idx *DocIndexer) Get(rawPath string, locale string) (*DocPage, error) {
 		}
 	}
 
-	// Phase 3: Directory index aliases (e.g. "getting-started" -> "02-getting-started/00-index")
+	// Phase 3: Directory index aliases
 	for _, page := range idx.pages {
 		if page.Locale != locale && locale != "all" {
 			continue
@@ -212,7 +302,7 @@ func (idx *DocIndexer) Get(rawPath string, locale string) (*DocPage, error) {
 		}
 	}
 
-	// Phase 4: Suffix segment matches (e.g. "08-mcp-server" -> "02-getting-started/08-mcp-server")
+	// Phase 4: Suffix segment matches
 	if normPath != "" {
 		for _, page := range idx.pages {
 			if page.Locale != locale && locale != "all" {
@@ -228,8 +318,11 @@ func (idx *DocIndexer) Get(rawPath string, locale string) (*DocPage, error) {
 	return nil, fmt.Errorf("documentation page not found: %q (locale: %q). Available paths can be discovered using list_docs", rawPath, locale)
 }
 
-// List returns all documentation pages for a given locale.
-func (idx *DocIndexer) List(locale string) []DocPage {
+// List returns documentation chapter metadata (without markdown bodies) for a given locale.
+func (idx *DocIndexer) List(locale string) []DocSummary {
+	if idx == nil {
+		return nil
+	}
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 
@@ -239,13 +332,18 @@ func (idx *DocIndexer) List(locale string) []DocPage {
 		locale = strings.ToLower(strings.TrimSpace(locale))
 	}
 
-	var out []DocPage
+	var out []DocSummary
 	for _, page := range idx.pages {
 		if page.Locale == locale || locale == "all" {
-			// Return a shallow copy with empty content for compact listing
-			p := page
-			p.Content = ""
-			out = append(out, p)
+			out = append(out, DocSummary{
+				Path:        page.Path,
+				CleanPath:   page.CleanPath,
+				Locale:      page.Locale,
+				Title:       page.Title,
+				Description: page.Description,
+				Tags:        page.Tags,
+				URL:         page.URL,
+			})
 		}
 	}
 
@@ -333,36 +431,26 @@ func parseDocPage(fullPath, raw string) DocPage {
 	}
 }
 
-func stripNumericPrefixes(path string) string {
-	segments := strings.Split(path, "/")
-	var clean []string
-	for _, s := range segments {
-		s = stripSinglePrefix(s)
-		if s != "" && s != "index" && s != "00-index" {
-			clean = append(clean, s)
-		}
-	}
-	if len(clean) == 0 {
-		return "index"
-	}
-	return strings.Join(clean, "/")
-}
-
-func stripSinglePrefix(s string) string {
-	parts := strings.SplitN(s, "-", 2)
-	if len(parts) == 2 {
-		isNumeric := true
-		for _, c := range parts[0] {
-			if c < '0' || c > '9' {
-				isNumeric = false
-				break
+func stripNumericPrefixes(p string) string {
+	parts := strings.Split(p, "/")
+	var cleaned []string
+	for _, part := range parts {
+		if idx := strings.Index(part, "-"); idx != -1 {
+			prefix := part[:idx]
+			allDigits := len(prefix) > 0
+			for _, r := range prefix {
+				if r < '0' || r > '9' {
+					allDigits = false
+					break
+				}
+			}
+			if allDigits {
+				part = part[idx+1:]
 			}
 		}
-		if isNumeric {
-			return parts[1]
-		}
+		cleaned = append(cleaned, part)
 	}
-	return s
+	return strings.Join(cleaned, "/")
 }
 
 func cleanTitleFromPath(parts []string) string {
@@ -370,9 +458,16 @@ func cleanTitleFromPath(parts []string) string {
 		return "Documentation"
 	}
 	last := parts[len(parts)-1]
-	last = stripSinglePrefix(last)
-	last = strings.ReplaceAll(last, "-", " ")
-	return strings.Title(last)
+	if idx := strings.Index(last, "-"); idx != -1 {
+		last = last[idx+1:]
+	}
+	words := strings.Split(last, "-")
+	for i, w := range words {
+		if len(w) > 0 {
+			words[i] = strings.ToUpper(w[:1]) + w[1:]
+		}
+	}
+	return strings.Join(words, " ")
 }
 
 func cleanYAMLString(s string) string {
@@ -384,14 +479,12 @@ func cleanYAMLString(s string) string {
 func normalizeDocInputPath(p string) (normPath string, detectedLocale string) {
 	p = strings.TrimSpace(p)
 
-	// If URL, parse out the path
 	if strings.Contains(p, "://") {
 		if u, err := url.Parse(p); err == nil {
 			p = u.Path
 		}
 	}
 
-	// Remove query and fragment if present
 	if idx := strings.IndexAny(p, "?#"); idx != -1 {
 		p = p[:idx]
 	}
@@ -399,11 +492,9 @@ func normalizeDocInputPath(p string) (normPath string, detectedLocale string) {
 	p = filepath.ToSlash(p)
 	p = strings.Trim(p, "/")
 
-	// Strip common container and repo root prefixes
 	p = strings.TrimPrefix(p, "usr/share/nginx/html/")
 	p = strings.TrimPrefix(p, "content/")
 
-	// Detect and extract locale if encoded in path
 	if strings.HasPrefix(p, "id/docs/") {
 		detectedLocale = "id"
 		p = strings.TrimPrefix(p, "id/docs/")
@@ -431,8 +522,9 @@ func fallbackDescription(body string) string {
 	for _, l := range lines {
 		l = strings.TrimSpace(l)
 		if len(l) > 20 && !strings.HasPrefix(l, "#") && !strings.HasPrefix(l, "---") && !strings.HasPrefix(l, "```") {
-			if len(l) > 160 {
-				return l[:157] + "..."
+			runes := []rune(l)
+			if len(runes) > 160 {
+				return string(runes[:157]) + "..."
 			}
 			return l
 		}
@@ -440,32 +532,61 @@ func fallbackDescription(body string) string {
 	return "Documentation manuscript"
 }
 
-func generateExcerpt(content string, tokens []string) string {
+// generateBoundedExcerpt generates a rune-safe, context-bounded excerpt around matched tokens.
+func generateBoundedExcerpt(content string, tokens []string, maxRunes int) string {
+	if maxRunes <= 0 {
+		maxRunes = 200
+	}
+
 	lines := strings.Split(content, "\n")
+	var candidate string
+
 	for _, line := range lines {
-		lineClean := strings.TrimSpace(line)
-		if len(lineClean) < 20 || strings.HasPrefix(lineClean, "#") || strings.HasPrefix(lineClean, "---") {
+		clean := strings.TrimSpace(line)
+		if len(clean) < 20 || strings.HasPrefix(clean, "#") || strings.HasPrefix(clean, "---") || strings.HasPrefix(clean, "```") {
 			continue
 		}
-		lineLower := strings.ToLower(lineClean)
+		cleanLower := strings.ToLower(clean)
 		for _, token := range tokens {
-			if strings.Contains(lineLower, token) {
-				if len(lineClean) > 200 {
-					return lineClean[:200] + "..."
-				}
-				return lineClean
+			if strings.Contains(cleanLower, token) {
+				candidate = clean
+				break
+			}
+		}
+		if candidate != "" {
+			break
+		}
+	}
+
+	if candidate == "" {
+		for _, line := range lines {
+			clean := strings.TrimSpace(line)
+			if len(clean) >= 20 && !strings.HasPrefix(clean, "#") && !strings.HasPrefix(clean, "---") && !strings.HasPrefix(clean, "```") {
+				candidate = clean
+				break
 			}
 		}
 	}
 
-	for _, line := range lines {
-		lineClean := strings.TrimSpace(line)
-		if len(lineClean) > 30 && !strings.HasPrefix(lineClean, "#") {
-			if len(lineClean) > 200 {
-				return lineClean[:200] + "..."
-			}
-			return lineClean
-		}
+	if candidate == "" {
+		candidate = content
 	}
-	return ""
+
+	// Safe rune-aware truncation
+	runes := []rune(candidate)
+	if len(runes) <= maxRunes {
+		return candidate
+	}
+
+	truncated := string(runes[:maxRunes-3])
+	// Try to truncate at word boundary
+	if lastSpace := strings.LastIndex(truncated, " "); lastSpace > maxRunes/2 {
+		truncated = truncated[:lastSpace]
+	}
+
+	if !utf8.ValidString(truncated) {
+		truncated = strings.ToValidUTF8(truncated, "")
+	}
+
+	return truncated + "..."
 }

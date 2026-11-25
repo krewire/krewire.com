@@ -11,10 +11,10 @@ tags:
 
 # Model Context Protocol (MCP) Server
 
-Krewire provides native, first-class support for Anthropic's **Model Context Protocol (MCP)** across two complementary tiers:
+Krewire provides native, first-class support for Anthropic's **Model Context Protocol (MCP)** across two distinct, complementary environments:
 
-1. **Local Developer MCP Server (`krew mcp`)**: Built directly into the `krew` developer toolchain. Inspects your local project routes, runs test suites, monitors RAM/goroutine metrics, and invokes scaffolding generators over `stdio` or local HTTP/SSE.
-2. **Official Remote MCP Server (`https://krewire.com/mcp/sse`)**: Hosted globally on Krewire's official portal. Provides AI assistants (Cursor, Claude Desktop, Antigravity, Windsurf) with real-time semantic search over 70+ chapters of documentation, Pop-Brutalist `.kiw` component specifications, and 6-Layer Pyramid Architecture rules.
+1. **Local Developer MCP Server (`krew mcp`)**: Built directly into the `krew` unified CLI driver. It inspects your active workspace, runs quality gates, produces evidence records (`TaskVerificationRecord`), benchmarks performance, and scaffolds modules locally over `stdio` or local HTTP/SSE.
+2. **Official Remote MCP Server (`https://krewire.com/mcp/sse`)**: Hosted globally on Krewire's official portal. It equips AI assistants (Cursor, Claude Desktop, Antigravity, Windsurf) with token-bounded lexical retrieval over official documentation, the complete 66-component Pop-Brutalist `.kiw` catalog, and the authoritative 12-repository 6-Layer Pyramid manifest.
 
 ---
 
@@ -34,7 +34,7 @@ To connect Cursor to the live Krewire remote documentation server, add the follo
 }
 ```
 
-Or for offline local project inspection using `krew`:
+Or for offline local workspace inspection using `krew`:
 
 ```json
 {
@@ -67,17 +67,21 @@ Add Krewire to your Claude Desktop configuration file:
 
 ---
 
-## 2. Available MCP Tools
+## 2. Available Remote MCP Tools
 
-When your AI assistant connects to `https://krewire.com/mcp/sse`, it gains access to the following high-confidence tools:
+When your AI assistant connects to `https://krewire.com/mcp/sse`, it gains access to the following 10 high-precision tools. All tools return concise human-readable text in `content` and strongly typed objects in `structuredContent`:
 
-- `search_docs(query, locale, limit)`: Scored full-text search across all documentation guides.
-- `get_doc(path, locale)`: Fetches complete markdown text of any documentation chapter.
-- `list_docs(locale)`: Returns the hierarchical table of contents.
-- `list_components(category)`: Lists Pop-Brutalist `.kiw` UI components with descriptions and variants.
-- `get_component(name)`: Returns property tables, variants, and copy-paste code snippets for a component.
-- `get_ecosystem()`: Returns the 10-repository matrix and layer definitions (Layer 0 through Layer 5).
-- `get_architecture_rules()`: Supplies the 6-Layer Pyramid rules, Three Pillars (S1-S3), and pure-Go invariants.
+- `search_docs(query, locale, limit)`: Scored lexical full-text search across documentation guides with TF-IDF field weighting. Returns token-bounded excerpts (max 200 runes) without full markdown bodies to conserve LLM context.
+- `get_doc(path, locale)`: Fetches the complete markdown text and metadata of any official documentation chapter.
+- `list_docs(locale)`: Returns the hierarchical table of contents and chapter metadata without markdown bodies.
+- `list_components(category)`: Lists all 66 Pop-Brutalist `.kiw` UI components with categories, descriptions, and variants.
+- `get_component(name)`: Returns property specifications, defaults, dependencies, previews, and raw `.kiw` template markup.
+- `get_ecosystem()`: Returns the authoritative 12-repository breakdown, layer classification (Layer 0–5), package layout, and versioned manifest metadata.
+- `get_architecture_rules()`: Supplies the immutable 6-Layer Pyramid rules, Three Pillars (S1-S3), SafePath guards, and pure-Go invariants.
+- `check_layering_rule(from, to)`: Evaluates whether a proposed import or peer connection satisfies the 6-Layer Pyramid Architecture rules.
+- `generate_migration(table_name, migration_name)`: Scaffolds a Go code-first Laravel-style database migration template for `orm/migrate`.
+- `scaffold_project_config(template, name)`: Generates a canonical `krewire.yaml` declarative configuration for any supported workload.
+- `get_cli_commands()`: Returns the canonical developer CLI command dictionary and usage options for `krew`.
 
 ---
 
@@ -85,11 +89,11 @@ When your AI assistant connects to `https://krewire.com/mcp/sse`, it gains acces
 
 ### Resources
 - `krewire://docs/toc`: Complete table of contents of the documentation manuscript.
-- `krewire://ecosystem`: Authoritative repository mapping and ownership scopes.
-- `krewire://components`: Comprehensive Pop-Brutalist `.kiw` component specifications.
-- `krewire://rules`: Strict architectural filters and constraints.
+- `krewire://ecosystem`: Authoritative 12-repository manifest, ownership scopes, and provenance.
+- `krewire://components`: Comprehensive Pop-Brutalist `.kiw` 66-component specifications and markup.
+- `krewire://architecture-rules` (alias `krewire://rules`): Strict architectural filters, SafePath guards, and pure-Go invariants.
 
 ### Prompts
 - `krewire-architect`: Guides agents on architecting applications within Krewire's 6-Layer Pyramid.
 - `kiw-component-builder`: Directs agents on writing accessible, brutalist `.kiw` components.
-- `krewire-migrator`: Explains how to construct Laravel-style Go database migrations with `schema.Builder`.
+- `krewire-migrator`: Explains how to construct Laravel-style Go database migrations with `schema.Table`.

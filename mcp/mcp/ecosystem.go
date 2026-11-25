@@ -1,12 +1,35 @@
 package mcp
 
+import (
+	_ "embed"
+	"encoding/json"
+	"fmt"
+)
+
+//go:embed ecosystem.json
+var ecosystemData []byte
+
+// EcosystemManifest represents the authoritative source of truth for the Krewire SDLC ecosystem.
+type EcosystemManifest struct {
+	ManifestVersion        string             `json:"manifest_version"`
+	LastVerified           string             `json:"last_verified"`
+	SourceRevision         string             `json:"source_revision"`
+	ArchitectureLayerCount int                `json:"architecture_layer_count"`
+	Repositories           []RepoInfo         `json:"repositories"`
+	ArchitectureRules      []ArchitectureRule `json:"architecture_rules"`
+}
+
 // RepoInfo documents a repository in the Krewire digital SDLC ecosystem.
 type RepoInfo struct {
-	Name        string   `json:"name"`
-	Layer       int      `json:"layer"` // 0 to 5
-	Role        string   `json:"role"`
-	Description string   `json:"description"`
-	Packages    []string `json:"packages,omitempty"`
+	Name         string   `json:"name"`
+	Layer        int      `json:"layer"` // 0 to 5
+	Role         string   `json:"role"`
+	Description  string   `json:"description"`
+	CanonicalURL string   `json:"canonical_url"`
+	Visibility   string   `json:"visibility"` // "public" or "private"
+	Status       string   `json:"status"`     // "active", "experimental", "archived", "retired"
+	Modules      []string `json:"modules,omitempty"`
+	Invariants   []string `json:"invariants,omitempty"`
 }
 
 // ArchitectureRule represents a core engineering invariant.
@@ -18,125 +41,29 @@ type ArchitectureRule struct {
 	Enforcement string `json:"enforcement"`
 }
 
-// GetEcosystem returns the authoritative breakdown of the 10 Krewire repositories.
-func GetEcosystem() []RepoInfo {
-	return []RepoInfo{
-		{
-			Name:        "krewire",
-			Layer:       2,
-			Role:        "Foundational Go Monorepo & AI Engine",
-			Description: "Core domain packages (web, ui, kiw, orm, cache, resilience, sec, storage) and autonomous ReAct agent engine (pkg/ai).",
-			Packages:    []string{"pkg/model", "pkg/lifecycle", "pkg/errs", "pkg/version", "pkg/web", "pkg/kiw", "pkg/orm", "pkg/cache", "pkg/sec", "pkg/ai"},
-		},
-		{
-			Name:        "krew",
-			Layer:       3,
-			Role:        "Universal Developer Toolchain & CLI Driver",
-			Description: "Single CLI driver (cmd/krew) for project lifecycle, live reload, builds, scaffolding, database migrations, and MCP devtools.",
-			Packages:    []string{"cmd/krew", "internal/cli", "internal/commands", "internal/scaffold", "internal/mcp"},
-		},
-		{
-			Name:        "tui",
-			Layer:       2,
-			Role:        "Pure-Go Terminal User Interface Primitives",
-			Description: "Lightweight, zero-external-dependency TUI framework for terminal applications, widgets, and live command outputs.",
-			Packages:    []string{"term", "widgets"},
-		},
-		{
-			Name:        "ui",
-			Layer:       2,
-			Role:        "Pop-Brutalist Design System (.kiw)",
-			Description: "Pop-Brutalist .kiw web component catalog (shadcn/ui distribution model, pure Go and Tailwind CSS).",
-			Packages:    []string{"components", "styles"},
-		},
-		{
-			Name:        "cloud",
-			Layer:       4,
-			Role:        "Enterprise Hybrid PaaS & Control Plane",
-			Description: "Production PaaS runner, supervisor, process pools, edge gateway, and multi-tenant control plane.",
-			Packages:    []string{"cmd/krewire-cloud-server", "pkg/gateway", "pkg/supervisor"},
-		},
-		{
-			Name:        "auth",
-			Layer:       4,
-			Role:        "Enterprise Identity & Access Management (IAM)",
-			Description: "Identity store, PBKDF2/TOTP, OpenID Connect (OIDC/PKCE), SAML 2.0, and hierarchical RBAC platform.",
-			Packages:    []string{"cmd/krewire-auth-server", "pkg/oidc", "pkg/saml", "pkg/rbac"},
-		},
-		{
-			Name:        "dash",
-			Layer:       5,
-			Role:        "AI-Native Virtual Workspace & Sandboxes",
-			Description: "Isolated execution sandboxes, PTY terminal streaming, and collaborative dev presence.",
-			Packages:    []string{"cmd/krewire-dash-server", "pkg/sandbox", "pkg/terminal"},
-		},
-		{
-			Name:        "internal",
-			Layer:       5,
-			Role:        "Architecture Hub & Governance",
-			Description: "Private documentation hub containing Architectural Decision Records (ADRs), roadmaps, and contributor guides.",
-		},
-		{
-			Name:        "krewire.com",
-			Layer:       5,
-			Role:        "Official Portal, Docs & Public MCP Server",
-			Description: "Official website, documentation portal, and public Model Context Protocol server (https://krewire.com).",
-		},
-		{
-			Name:        "krewire.github.io",
-			Layer:       5,
-			Role:        "Open-Source Community & Sponsorship Portal",
-			Description: "Public open-source sponsorship and community engagement portal (open.krewire.com).",
-		},
+var manifest = loadManifest()
+
+func loadManifest() EcosystemManifest {
+	var m EcosystemManifest
+	if err := json.Unmarshal(ecosystemData, &m); err != nil {
+		panic(fmt.Sprintf("corrupt ecosystem.json: %v", err))
 	}
+	return m
 }
 
-// GetArchitectureRules returns the immutable 6-Layer Pyramid rules and 3S filters.
+// GetEcosystemManifest returns the full versioned ecosystem manifest with provenance metadata.
+func GetEcosystemManifest() EcosystemManifest {
+	return manifest
+}
+
+// GetEcosystem returns the authoritative breakdown of the 12 Krewire repositories.
+func GetEcosystem() []RepoInfo {
+	return manifest.Repositories
+}
+
+// GetArchitectureRules returns the immutable 6-Layer Pyramid rules and Three Pillars (3S) filters.
 func GetArchitectureRules() []ArchitectureRule {
-	return []ArchitectureRule{
-		{
-			ID:          "RULE-PYRAMID-DOWNWARD",
-			Pillar:      "S3: Scalable",
-			Title:       "Strict Downward-Only Dependencies",
-			Description: "Dependencies flow only downward (Layer N -> Layer < N). Higher layers must never be imported by lower layers.",
-			Enforcement: "Enforced by compile checks and layering guards.",
-		},
-		{
-			ID:          "RULE-PURE-GO",
-			Pillar:      "S2: Sustainable",
-			Title:       "Pure-Go Invariant (CGO_ENABLED=0)",
-			Description: "All Go code must compile cleanly without CGO or external C dependencies for lean, single static binary deployment.",
-			Enforcement: "CGO_ENABLED=0 go build ./... in all CI/CD pipelines.",
-		},
-		{
-			ID:          "RULE-ZERO-PEER-COUPLING",
-			Pillar:      "S3: Scalable",
-			Title:       "Zero Peer Coupling (Lateral Independence)",
-			Description: "Sibling platforms at Layer 4 (cloud, auth) and Layer 5 (dash) must never import each other directly. Use API gateways or token federation.",
-			Enforcement: "Strict repository boundaries and go.work separation.",
-		},
-		{
-			ID:          "RULE-SAFE-PATH",
-			Pillar:      "S1: Secure",
-			Title:       "SafePath Traversal Prevention",
-			Description: "All filesystem operations reading or writing user/workspace input must be sanitized and bounded via sec.SafePath.",
-			Enforcement: "Mandatory sec.SafePath call before any os.WriteFile or os.ReadFile.",
-		},
-		{
-			ID:          "RULE-STDLIB-FIRST",
-			Pillar:      "S1: Secure",
-			Title:       "Stdlib-First Boundary",
-			Description: "Always prefer standard library packages (net/http, crypto, os, sync) over third-party dependencies.",
-			Enforcement: "Zero third-party runtime dependencies in core framework.",
-		},
-		{
-			ID:          "RULE-REUSABLE-PROMOTION",
-			Pillar:      "S2: Sustainable",
-			Title:       "Reusable Module Placement Rule",
-			Description: "Any reusable package or common domain logic needed by more than one platform MUST be placed in krewire/pkg/*.",
-			Enforcement: "Downstream platforms (auth, cloud, dash) never duplicate common infrastructure.",
-		},
-	}
+	return manifest.ArchitectureRules
 }
 
 // LayeringEvaluation represents the result of validating a proposed import or peer connection.
@@ -153,17 +80,22 @@ type LayeringEvaluation struct {
 var repoLayerMap = map[string]int{
 	"stdlib":            0,
 	"pkg/model":         1,
+	"model":             1,
 	"pkg/lifecycle":     1,
+	"lifecycle":         1,
 	"pkg/errs":          1,
+	"errs":              1,
 	"pkg/version":       1,
+	"version":           1,
 	"krewire":           2,
+	"hub":               2,
+	"tui":               2,
+	"ui":                2,
 	"pkg/web":           2,
 	"pkg/orm":           2,
 	"pkg/cache":         2,
 	"pkg/sec":           2,
-	"pkg/ai":            2,
-	"tui":               2,
-	"ui":                2,
+	"agent":             3,
 	"krew":              3,
 	"cloud":             4,
 	"auth":              4,
@@ -203,7 +135,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 			FromLayer:   fromLayer,
 			ToRepo:      to,
 			ToLayer:     toLayer,
-			Explanation: "Upward dependency violation: Layer " + string(rune('0'+fromLayer)) + " (" + from + ") cannot import higher Layer " + string(rune('0'+toLayer)) + " (" + to + ").",
+			Explanation: fmt.Sprintf("Upward dependency violation: Layer %d (%s) cannot import higher Layer %d (%s).", fromLayer, from, toLayer, to),
 			Rule:        "RULE-PYRAMID-DOWNWARD",
 		}
 	}
@@ -215,7 +147,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 			FromLayer:   fromLayer,
 			ToRepo:      to,
 			ToLayer:     toLayer,
-			Explanation: "Zero peer coupling violation: Sibling platforms at Layer " + string(rune('0'+fromLayer)) + " (" + from + " and " + to + ") must not import each other. Use API Gateways or token federation.",
+			Explanation: fmt.Sprintf("Zero peer coupling violation: Sibling platforms at Layer %d (%s and %s) must not import each other. Use API Gateways or token federation.", fromLayer, from, to),
 			Rule:        "RULE-ZERO-PEER-COUPLING",
 		}
 	}
@@ -226,7 +158,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 		FromLayer:   fromLayer,
 		ToRepo:      to,
 		ToLayer:     toLayer,
-		Explanation: "Valid downward dependency: Layer " + string(rune('0'+fromLayer)) + " imports Layer " + string(rune('0'+toLayer)) + ".",
+		Explanation: fmt.Sprintf("Valid downward dependency: Layer %d imports Layer %d.", fromLayer, toLayer),
 		Rule:        "RULE-PYRAMID-DOWNWARD",
 	}
 }
@@ -239,82 +171,79 @@ type CLICommandInfo struct {
 	Layer       int    `json:"layer"`
 }
 
-// GetCLICommands returns the canonical krew CLI developer driver commands.
+// GetCLICommands returns the canonical developer CLI command dictionary for krew.
 func GetCLICommands() []CLICommandInfo {
 	return []CLICommandInfo{
-		{Command: "krew init", Description: "Scaffold a new Krewire project with prewired batteries for site, book, app, cli, worker, or service.", Usage: "krew init [name] [--site|--book|--app|--cli]", Layer: 3},
-		{Command: "krew dev", Description: "Start live-reload development server with hot module replacement.", Usage: "krew dev [--port 8080]", Layer: 3},
-		{Command: "krew build", Description: "Compile single static pure-Go binary with embedded assets (CGO_ENABLED=0).", Usage: "krew build [--release]", Layer: 3},
-		{Command: "krew make migration", Description: "Generate a new Laravel-style code-first database migration under database/migrations/.", Usage: "krew make migration <name>", Layer: 3},
-		{Command: "krew migrate", Description: "Execute pending database migrations with distributed advisory locking.", Usage: "krew migrate [--rollback|--status]", Layer: 3},
-		{Command: "krew make component", Description: "Generate a Pop-Brutalist .kiw component in the components catalog.", Usage: "krew make component <Name>", Layer: 3},
-		{Command: "krew deploy", Description: "Deploy project to Krewire Cloud PaaS or self-hosted runner.", Usage: "krew deploy [--cloud|--prod]", Layer: 3},
-		{Command: "krew compat", Description: "Audit cross-repository version compatibility constraints across the workspace.", Usage: "krew compat", Layer: 3},
-		{Command: "krew vet", Description: "Run formatting, static analysis, layering invariant checks, and security audit.", Usage: "krew vet [--sec]", Layer: 3},
-		{Command: "krew ai", Description: "Launch autonomous developer assistant or ReAct agent in terminal.", Usage: "krew ai [prompt]", Layer: 3},
+		{Command: "krew chat", Description: "Start an interactive AI coding session in the terminal", Usage: "krew chat", Layer: 3},
+		{Command: "krew agent", Description: "Execute an autonomous coding or SDLC task headless to completion", Usage: "krew agent \"<task>\"", Layer: 3},
+		{Command: "krew new", Description: "Scaffold a new project in a new directory (app, site, book, cli, worker, service)", Usage: "krew new <name> [--site|--book|--cli]", Layer: 3},
+		{Command: "krew dev", Description: "Start live development server with hot-reload and asset pipelines", Usage: "krew dev [--port 8080]", Layer: 3},
+		{Command: "krew build", Description: "Build project into single standalone CGO-free binary or static SSG bundle", Usage: "krew build [--minify] [--output .krewire/build]", Layer: 3},
+		{Command: "krew run", Description: "Execute a runnable target or run an arbitrary Go file with framework runtime support", Usage: "krew run [task|file.go]", Layer: 3},
+		{Command: "krew test", Description: "Run tests across all modules in current workspace with quality gates", Usage: "krew test [-v]", Layer: 3},
+		{Command: "krew verify", Description: "Execute reproducible quality gates and produce evidence-backed verification record", Usage: "krew verify [--json]", Layer: 3},
+		{Command: "krew add", Description: "Add a plugin, driver, or Pop-Brutalist UI component into project", Usage: "krew add ui/Button", Layer: 3},
+		{Command: "krew dash", Description: "Launch local developer dashboard, services, logs, and sandbox", Usage: "krew dash", Layer: 3},
+		{Command: "krew make", Description: "Generate a component, page, model, migration, seeder, or service", Usage: "krew make component <Name>", Layer: 3},
+		{Command: "krew pkg", Description: "Manage standalone .kiw component packages: init, pack, add, list, export", Usage: "krew pkg pack [dir]", Layer: 3},
+		{Command: "krew auth", Description: "Manage developer authentication: login, logout, token status", Usage: "krew auth login --token <token>", Layer: 3},
 	}
 }
 
-// GenerateMigrationTemplate returns a Laravel-style Go code-first migration file for pkg/orm/migrate.
+// GenerateMigrationTemplate returns a Laravel-style Go code-first database migration template.
 func GenerateMigrationTemplate(tableName, migrationName string) string {
 	if migrationName == "" {
 		migrationName = "create_" + tableName + "_table"
 	}
-	return `package migrations
+	return fmt.Sprintf(`package migrations
 
 import (
 	"context"
-
 	"github.com/krewire/krewire/orm/migrate"
 	"github.com/krewire/krewire/orm/schema"
 )
 
 func init() {
-	migrate.Register(&migrate.GoMigration{
-		Version: "20261123000000",
-		Name:    "` + migrationName + `",
+	migrate.Register("%s", migrate.Migration{
 		Up: func(ctx context.Context, s *schema.Builder) error {
-			return s.Create("` + tableName + `", func(t *schema.Blueprint) {
+			return s.CreateTable("%s", func(t *schema.Table) {
 				t.ID()
-				t.String("name", 255)
-				t.Bool("is_active").Default(true)
+				t.String("name", 255).NotNull()
 				t.Timestamps()
 			})
 		},
 		Down: func(ctx context.Context, s *schema.Builder) error {
-			return s.DropIfExists("` + tableName + `")
+			return s.DropTableIfExists("%s")
 		},
 	})
 }
-`
+`, migrationName, tableName, tableName)
 }
 
-// ScaffoldKrewireYAML generates a valid krewire.yaml declarative configuration.
-func ScaffoldKrewireYAML(template, name string) string {
-	if template == "" {
-		template = "app"
+// ScaffoldKrewireYAML generates a canonical krewire.yaml declarative configuration.
+func ScaffoldKrewireYAML(workload, projectName string) string {
+	if projectName == "" {
+		projectName = "my-krewire-project"
 	}
-	if name == "" {
-		name = "my-" + template
+	if workload == "" {
+		workload = "app"
 	}
-	return `version: "1.0"
-name: "` + name + `"
-stability: "stable"
 
-build:
-  target: "bin/` + name + `"
-  cgo: false
-  flags: ["-s", "-w"]
+	return fmt.Sprintf(`project:
+  name: %q
+  version: "0.1.0"
+  workload: %q
 
-server:
-  host: "0.0.0.0"
+app:
   port: 8080
-  read_header_timeout: "5s"
-  max_body_bytes: "2MB"
+  host: "127.0.0.1"
 
-security:
-  csp: "default-src 'self'"
-  hsts: true
-  csrf: true
-`
+database:
+  driver: "sqlite"
+  dsn: "file:data.db?cache=shared&mode=rwc"
+
+auto_assets:
+  bundle: true
+  minify: true
+`, projectName, workload)
 }

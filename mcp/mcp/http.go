@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -11,18 +12,30 @@ import (
 	"time"
 )
 
+// Default transport capacity limits
+const (
+	DefaultMaxConcurrentSessions = 100
+	DefaultSessionBuffer         = 64
+	MaxRequestBodySize           = 1 << 20 // 1 MB
+	EnqueueTimeout               = 2 * time.Second
+)
+
 // HTTPTransport coordinates SSE and HTTP message endpoints for the public MCP server.
 type HTTPTransport struct {
-	srv      *Server
-	mu       sync.RWMutex
-	sessions map[string]chan *Response
+	srv                   *Server
+	mu                    sync.RWMutex
+	sessions              map[string]chan *Response
+	maxConcurrentSessions int
+	sessionBuffer         int
 }
 
 // NewHTTPTransport creates an HTTP transport handler for the MCP Server.
 func NewHTTPTransport(srv *Server) *HTTPTransport {
 	return &HTTPTransport{
-		srv:      srv,
-		sessions: make(map[string]chan *Response),
+		srv:                   srv,
+		sessions:              make(map[string]chan *Response),
+		maxConcurrentSessions: DefaultMaxConcurrentSessions,
+		sessionBuffer:         DefaultSessionBuffer,
 	}
 }
 
@@ -48,12 +61,17 @@ func stringsTrimSlash(s string) string {
 	return s
 }
 
-func (h *HTTPTransport) registerSession(id string) chan *Response {
-	ch := make(chan *Response, 32)
+func (h *HTTPTransport) registerSession(id string) (chan *Response, error) {
 	h.mu.Lock()
+	defer h.mu.Unlock()
+
+	if len(h.sessions) >= h.maxConcurrentSessions {
+		return nil, fmt.Errorf("server overloaded: maximum concurrent sessions reached (%d)", h.maxConcurrentSessions)
+	}
+
+	ch := make(chan *Response, h.sessionBuffer)
 	h.sessions[id] = ch
-	h.mu.Unlock()
-	return ch
+	return ch, nil
 }
 
 func (h *HTTPTransport) unregisterSession(id string) {
@@ -72,6 +90,13 @@ func (h *HTTPTransport) getSession(id string) (chan *Response, bool) {
 	return ch, ok
 }
 
+// ActiveSessions returns the current count of active SSE sessions.
+func (h *HTTPTransport) ActiveSessions() int {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return len(h.sessions)
+}
+
 func (h *HTTPTransport) handleSSE(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
@@ -82,6 +107,11 @@ func (h *HTTPTransport) handleSSE(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed: SSE requires GET", http.StatusMethodNotAllowed)
+		return
+	}
+
 	flusher, ok := w.(http.Flusher)
 	if !ok {
 		http.Error(w, "streaming unsupported", http.StatusInternalServerError)
@@ -89,7 +119,11 @@ func (h *HTTPTransport) handleSSE(w http.ResponseWriter, r *http.Request) {
 	}
 
 	sessionID := generateSessionID()
-	respCh := h.registerSession(sessionID)
+	respCh, err := h.registerSession(sessionID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusServiceUnavailable)
+		return
+	}
 	defer h.unregisterSession(sessionID)
 
 	w.Header().Set("Content-Type", "text/event-stream")
@@ -139,13 +173,20 @@ func (h *HTTPTransport) handleMessage(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if r.Method != http.MethodPost {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		http.Error(w, "method not allowed: message endpoint requires POST", http.StatusMethodNotAllowed)
 		return
 	}
 
-	body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20)) // 1MB limit
+	// Bounded request body reader with HTTP 413 rejection
+	r.Body = http.MaxBytesReader(w, r.Body, MaxRequestBodySize)
+	body, err := io.ReadAll(r.Body)
 	if err != nil {
-		http.Error(w, "read error", http.StatusBadRequest)
+		var maxErr *http.MaxBytesError
+		if errors.As(err, &maxErr) {
+			http.Error(w, "payload too large: request body exceeds 1 MB limit", http.StatusRequestEntityTooLarge)
+			return
+		}
+		http.Error(w, "bad request: failed to read payload", http.StatusBadRequest)
 		return
 	}
 
@@ -163,13 +204,20 @@ func (h *HTTPTransport) handleMessage(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	resp := h.srv.HandleRequest(ctx, req)
 
-	// If session channel exists, dispatch asynchronously through SSE
+	// If session channel exists, dispatch through SSE with reliable backpressure
 	if sessionID != "" {
 		if ch, ok := h.getSession(sessionID); ok {
 			if resp != nil {
 				select {
 				case ch <- resp:
-				default:
+					w.WriteHeader(http.StatusAccepted)
+					return
+				case <-time.After(EnqueueTimeout):
+					http.Error(w, "server overloaded: response queue saturated", http.StatusTooManyRequests)
+					return
+				case <-ctx.Done():
+					http.Error(w, "request cancelled by client", http.StatusRequestTimeout)
+					return
 				}
 			}
 			w.WriteHeader(http.StatusAccepted)
@@ -190,60 +238,52 @@ func (h *HTTPTransport) handleHealth(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Content-Type", "application/json")
 
-	uptime := time.Since(h.srv.startTime).Round(time.Second)
-	status := map[string]any{
-		"status":       "ok",
-		"server":       "krewire",
-		"version":      "0.2.4",
-		"uptime":       uptime.String(),
-		"docs_indexed": h.srv.docs.Count(),
-		"transport":    "sse+http",
-		"endpoints": map[string]string{
-			"sse":     "/mcp/sse",
-			"message": "/mcp/message",
-			"portal":  "/mcp",
-		},
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
 	}
+
+	status := h.srv.Status()
 	_ = json.NewEncoder(w).Encode(status)
 }
 
 func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/mcp" && r.URL.Path != "/mcp/" {
-		http.NotFound(w, r)
-		return
-	}
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+
 	if r.Method == http.MethodOptions {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
 		w.WriteHeader(http.StatusOK)
 		return
 	}
+
 	if r.Method == http.MethodPost {
 		h.handleMessage(w, r)
 		return
 	}
-	w.Header().Set("Access-Control-Allow-Origin", "*")
+
 	w.Header().Set("Content-Type", "application/json")
-	meta := map[string]any{
-		"name":        "krewire",
-		"description": "Unified Model Context Protocol (MCP) server for the Krewire digital SDLC ecosystem",
-		"version":     "0.2.4",
-		"protocol":    ProtocolVersion,
-		"docs_url":    "https://krewire.com/mcp",
+
+	info := map[string]any{
+		"server":           "krewire",
+		"description":      "Krewire Model Context Protocol (MCP) Server",
+		"protocol_version": ProtocolVersion,
+		"version":          "0.2.4",
 		"endpoints": map[string]string{
-			"sse":     "https://krewire.com/mcp/sse",
-			"message": "https://krewire.com/mcp/message",
-			"health":  "https://krewire.com/mcp/health",
+			"sse":     "/mcp/sse",
+			"message": "/mcp/message",
+			"health":  "/mcp/health",
 		},
+		"documentation": "https://krewire.com/docs/getting-started/mcp-server",
+		"repository":    "https://github.com/krewire/krewire.com",
 	}
-	_ = json.NewEncoder(w).Encode(meta)
+	_ = json.NewEncoder(w).Encode(info)
 }
 
-func writeJSON(w http.ResponseWriter, code int, v any) {
+func writeJSON(w http.ResponseWriter, status int, data any) {
 	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(code)
-	_ = json.NewEncoder(w).Encode(v)
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(data)
 }
 
 func generateSessionID() string {

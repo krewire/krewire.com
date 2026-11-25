@@ -38,11 +38,11 @@ func main() {
 	if docsDir != "" {
 		idx, err := mcp.NewDocIndexer(os.DirFS(docsDir))
 		if err != nil {
-			log.Printf("warning: indexing docs from %s: %v", docsDir, err)
+			log.Printf("warning: indexing docs from %s: %v (running in degraded mode)", docsDir, err)
 		} else {
-			docsIndexer = idx
-			log.Printf("indexed %d documentation documents from %s", docsIndexer.Count(), docsDir)
+			log.Printf("indexed %d documentation documents from %s", idx.Count(), docsDir)
 		}
+		docsIndexer = idx
 	} else {
 		log.Printf("warning: content directory not found, starting with empty doc index")
 		docsIndexer, _ = mcp.NewDocIndexer(nil)
@@ -89,33 +89,38 @@ func main() {
 	log.Printf("Krewire MCP Server v%s listening on http://%s", version, addr)
 	log.Printf("  SSE endpoint:    http://%s/mcp/sse", addr)
 	log.Printf("  Message endpoint: http://%s/mcp/message", addr)
-	log.Printf("  Health endpoint:  http://%s/mcp/health", addr)
+	log.Printf("  Health endpoint: http://%s/mcp/health", addr)
 
 	if err := httpServer.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-		log.Fatalf("http server failed: %v", err)
+		log.Fatalf("http server error: %v", err)
 	}
 }
 
-func resolveDocsDir(custom string) string {
-	if custom != "" {
-		if fi, err := os.Stat(custom); err == nil && fi.IsDir() {
-			return custom
+func resolveDocsDir(explicit string) string {
+	if explicit != "" {
+		if st, err := os.Stat(explicit); err == nil && st.IsDir() {
+			return explicit
 		}
+		return ""
 	}
 
-	// Probe common locations relative to current working directory or binary
+	// Try candidate locations in order
 	candidates := []string{
 		"content",
-		filepath.Join("krewire.com", "content"),
-		filepath.Join("..", "content"),
-		"/usr/share/krewire/content",
+		"../content",
+		"../../content",
 		"/usr/share/nginx/html/content",
+		"/app/content",
 	}
 
 	for _, cand := range candidates {
-		if fi, err := os.Stat(cand); err == nil && fi.IsDir() {
-			return cand
+		abs, err := filepath.Abs(cand)
+		if err == nil {
+			if st, err := os.Stat(abs); err == nil && st.IsDir() {
+				return abs
+			}
 		}
 	}
+
 	return ""
 }

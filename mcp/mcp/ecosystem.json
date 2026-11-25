@@ -1,0 +1,244 @@
+{
+  "manifest_version": "1.0.0",
+  "last_verified": "2026-11-26T00:00:00Z",
+  "source_revision": "v0.2.0",
+  "architecture_layer_count": 6,
+  "repositories": [
+    {
+      "name": "agent",
+      "layer": 3,
+      "role": "Autonomous AI Agent Engine & SDLC Governance Runtime",
+      "description": "Public autonomous AI agent engine with multi-provider LLM integrations (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance runtime.",
+      "canonical_url": "https://github.com/krewire/agent",
+      "visibility": "public",
+      "status": "active",
+      "modules": ["core", "conformance", "version"],
+      "invariants": [
+        "Pure Go stdlib runtime with zero CGO dependencies",
+        "Provides foundational agent engine consumed by krew CLI"
+      ]
+    },
+    {
+      "name": "krewire",
+      "layer": 2,
+      "role": "Foundational Go Monorepo & Domain Libraries",
+      "description": "Core domain modules (35 modules without root go.mod): web, orm, cache, sec, runtime, storage, lifecycle, model, errs, version.",
+      "canonical_url": "https://github.com/krewire/krewire",
+      "visibility": "public",
+      "status": "active",
+      "modules": [
+        "apicontract", "app", "assets", "auth", "book", "cache", "cloud", "collab", "commerce",
+        "config", "conformance", "env", "errs", "file", "fs", "functional", "i18n", "lifecycle",
+        "log", "mail", "markdown", "model", "observe", "orm", "resilience", "router", "runtime",
+        "sec", "storage", "testing", "toolchain", "validation", "version", "web", "workgraph"
+      ],
+      "invariants": [
+        "100% Go Standard Library, CGO-free, zero third-party drivers",
+        "Pure multi-module monorepo using go.work",
+        "Must never import krew CLI"
+      ]
+    },
+    {
+      "name": "hub",
+      "layer": 2,
+      "role": "Port & Adapter Repository for Third-Party Integrations",
+      "description": "Public integration hub isolating external database drivers (sqlite, postgres, mysql, redis) and frontend compilers (svelte, tailwind, vue).",
+      "canonical_url": "https://github.com/krewire/hub",
+      "visibility": "public",
+      "status": "active",
+      "modules": ["sqlite", "postgres", "mysql", "redis", "svelte", "tailwind", "vue", "plugin", "resolver"],
+      "invariants": [
+        "Sole boundary where third-party drivers and npm/framework bridges enter the ecosystem",
+        "Core monorepo krewire remains untouched by third-party imports"
+      ]
+    },
+    {
+      "name": "krew",
+      "layer": 3,
+      "role": "Universal Developer Toolchain & CLI Driver",
+      "description": "Unified CLI driver (cli, core, conformance, version) for project lifecycles, live reload, builds, scaffolding, quality gates, and local MCP devtools.",
+      "canonical_url": "https://github.com/krewire/krew",
+      "visibility": "public",
+      "status": "active",
+      "modules": ["cli", "core", "conformance", "version"],
+      "invariants": [
+        "CLI driver driven declaratively by krewire.yaml",
+        "May import domain modules, but domain modules never import krew"
+      ]
+    },
+    {
+      "name": "tui",
+      "layer": 2,
+      "role": "Pure-Go Terminal User Interface Primitives",
+      "description": "Lightweight, pure-Go TUI framework and terminal design primitives with zero external dependencies.",
+      "canonical_url": "https://github.com/krewire/tui",
+      "visibility": "public",
+      "status": "active",
+      "modules": ["core", "term"],
+      "invariants": [
+        "Zero third-party terminal dependencies",
+        "100% Go Standard Library"
+      ]
+    },
+    {
+      "name": "ui",
+      "layer": 2,
+      "role": "Pop-Brutalist .kiw Design System & Component Catalog",
+      "description": "Pop-Brutalist .kiw component catalog (66 components, Model C package distribution via Go modules, pure Go & Tailwind CSS tokens).",
+      "canonical_url": "https://github.com/krewire/ui",
+      "visibility": "public",
+      "status": "active",
+      "modules": ["components", "core", "dsl", "editors", "form", "kiw", "node", "panel", "styles", "widget"],
+      "invariants": [
+        "Distributed as standard importable Go packages (github.com/krewire/ui/components)",
+        "Compiled natively via .kiw engine without mandatory Node.js runtime"
+      ]
+    },
+    {
+      "name": "cloud",
+      "layer": 4,
+      "role": "Enterprise Hybrid PaaS & Multi-Tenant Control Plane",
+      "description": "Production PaaS runner, supervisor, process pools, edge gateway, mTLS security, and multi-tenant control plane.",
+      "canonical_url": "https://github.com/krewire/cloud",
+      "visibility": "private",
+      "status": "active",
+      "modules": ["agentruntime", "api", "billing", "compliance", "conformance", "controlplane", "gateway", "mtls", "runner", "secrets", "server", "supervisor", "version"],
+      "invariants": [
+        "Lateral peer to auth and dash; zero direct source code coupling",
+        "Communicates exclusively via Edge API Gateway or token federation"
+      ]
+    },
+    {
+      "name": "auth",
+      "layer": 4,
+      "role": "Enterprise Identity & Access Management (IAM)",
+      "description": "Centralized multi-tenant identity store, SSO (OIDC/SAML2), MFA (TOTP), session federation, and hierarchical RBAC platform.",
+      "canonical_url": "https://github.com/krewire/auth",
+      "visibility": "private",
+      "status": "active",
+      "modules": ["audit", "conformance", "delegation", "identity", "middleware", "rbac", "server", "sso", "state", "version", "web", "webauth"],
+      "invariants": [
+        "Lateral peer to cloud and dash; zero direct source code coupling",
+        "Federation via OpenID Connect discovery and public JWKS verification"
+      ]
+    },
+    {
+      "name": "dash",
+      "layer": 5,
+      "role": "AI-Native Virtual Workspace & Execution Sandboxes",
+      "description": "Web-based virtual workspace, sandboxed runtimes, PTY terminal streaming, and real-time collaboration engine.",
+      "canonical_url": "https://github.com/krewire/dash",
+      "visibility": "private",
+      "status": "active",
+      "modules": ["api", "audit", "authn", "authz", "conformance", "egress", "fs", "metrics", "sandbox", "server", "session", "terminal", "version"],
+      "invariants": [
+        "Apex portal workspace integrating Layer 0-4 platforms via decoupled APIs"
+      ]
+    },
+    {
+      "name": "internal",
+      "layer": 5,
+      "role": "Architecture Hub & Ecosystem Governance",
+      "description": "Private documentation hub containing Architectural Decision Records (ADRs), roadmaps, and contributor guides.",
+      "canonical_url": "https://github.com/krewire/internal",
+      "visibility": "private",
+      "status": "active",
+      "modules": [],
+      "invariants": [
+        "Single source of truth for architectural invariants, ADRs, and technical research"
+      ]
+    },
+    {
+      "name": "krewire.com",
+      "layer": 5,
+      "role": "Official Website, Docs Portal & Remote MCP Server",
+      "description": "Official documentation portal, workload showcases, and remote MCP server providing documentation retrieval and ecosystem metadata.",
+      "canonical_url": "https://github.com/krewire/krewire.com",
+      "visibility": "public",
+      "status": "active",
+      "modules": ["mcp"],
+      "invariants": [
+        "SSG site workload compiled via krew build",
+        "Hosts public remote MCP interface on /mcp"
+      ]
+    },
+    {
+      "name": "krewire.github.io",
+      "layer": 5,
+      "role": "Community Front Door & Contributor Portal",
+      "description": "Community portal providing onboarding pathways, contributor guidance, quality gates documentation, and sponsorship transparent information.",
+      "canonical_url": "https://github.com/krewire/krewire.github.io",
+      "visibility": "public",
+      "status": "active",
+      "modules": [],
+      "invariants": [
+        "100% site workload with bilingual support (EN/ID) and verifiable quality gates"
+      ]
+    }
+  ],
+  "architecture_rules": [
+    {
+      "id": "INV-001",
+      "pillar": "S1: Secure",
+      "title": "Strict Downward-Only Layering",
+      "description": "Dependencies may flow only downward (Layer N → Layer < N). Higher layers must never be imported by lower layers. model (Layer 1) depends only on stdlib and errs.",
+      "enforcement": "Enforced by conformance layering tests (layering_test.go) across all repositories."
+    },
+    {
+      "id": "INV-002",
+      "pillar": "S1: Secure",
+      "title": "Zero Peer Coupling (Lateral Independence)",
+      "description": "Sibling platforms at Layer 4 (cloud, auth) and Layer 5 (dash) are lateral peers and must never import source code of peer platforms directly.",
+      "enforcement": "Enforced by AST import scanners and decoupled gateway/OIDC token federation."
+    },
+    {
+      "id": "INV-003",
+      "pillar": "S1: Secure",
+      "title": "SafePath Traversal Guard",
+      "description": "Any filesystem operation receiving user or workspace input must be sanitized and bounded via SafePath path-traversal guards.",
+      "enforcement": "Reject raw unvalidated filepath operations across all I/O boundaries."
+    },
+    {
+      "id": "INV-004",
+      "pillar": "S1: Secure",
+      "title": "Zero Committed Secrets",
+      "description": "Never hardcode API keys, tokens, certificates, or passwords. All sensitive values must be referenced dynamically via environment variables.",
+      "enforcement": "Automated git pre-commit scanning and CI secret detectors."
+    },
+    {
+      "id": "INV-005",
+      "pillar": "S2: Sustainable",
+      "title": "Pure-Go & CGO-Free Invariant",
+      "description": "All Go code must compile cleanly with CGO_ENABLED=0. Never introduce C dependencies or native shared library linkages.",
+      "enforcement": "Enforced by CI compilation gate: CGO_ENABLED=0 go build ./..."
+    },
+    {
+      "id": "INV-006",
+      "pillar": "S2: Sustainable",
+      "title": "Third-Party Isolation Guard (Port & Adapter)",
+      "description": "Foundational Go monorepo (krewire) must remain 100% Go Standard Library. All third-party database drivers and frontend compilers enter exclusively via github.com/krewire/hub/*.",
+      "enforcement": "Enforced by import scanner in conformance tests."
+    },
+    {
+      "id": "INV-007",
+      "pillar": "S2: Sustainable",
+      "title": "Pure Multi-Module Monorepo Rule",
+      "description": "No go.mod at repository root. Every module lives in <repo>/<module>/go.mod and root contains only go.work registering constituent modules.",
+      "enforcement": "Verified by CI workspace structure gates."
+    },
+    {
+      "id": "INV-008",
+      "pillar": "S3: Scalable",
+      "title": "The Progressive Pipeline",
+      "description": "Respect the 7-stage progressive pipeline: [P0] Static -> [P1] Islands -> [P2] Monolith -> [P3] Modular Monolith -> [P4] Headless Split -> [P5] Services -> [P6] Mesh. Additive growth without destructive rewrites.",
+      "enforcement": "Architectural review filter against premature microservice decomposition."
+    },
+    {
+      "id": "INV-009",
+      "pillar": "S3: Scalable",
+      "title": "Reversible Provider Swapping",
+      "description": "Decouple storage, cache, and database infrastructure behind clean Go interfaces (storage.Provider, cache.Driver, orm.DB).",
+      "enforcement": "Enforced by driver contract tests in hub and krewire/storage."
+    }
+  ]
+}
