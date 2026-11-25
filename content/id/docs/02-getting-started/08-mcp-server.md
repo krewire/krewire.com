@@ -14,7 +14,7 @@ tags:
 Krewire menyediakan dukungan bawaan untuk **Model Context Protocol (MCP)** dari Anthropic melalui dua lingkungan berbeda yang saling melengkapi:
 
 1. **Server MCP Pengembang Lokal (`krew mcp`)**: Terintegrasi langsung dalam driver CLI terpadu `krew`. Menginspeksi ruang kerja aktif, menjalankan gerbang mutu (quality gates), menghasilkan rekaman bukti verifikasi (`TaskVerificationRecord`), mengukur tolok ukur kinerja, dan memanggil pembuat scaffolding secara lokal melalui `stdio` atau HTTP/SSE lokal.
-2. **Server MCP Publik Jarak Jauh (`https://krewire.com/mcp/sse`)**: Dihosting secara global di portal resmi Krewire. Membekali asisten AI (Cursor, Claude Desktop, Antigravity, Windsurf) dengan kemampuan temu kembali leksikal berbatas-token atas dokumentasi resmi, katalog lengkap 66 komponen Pop-Brutalist `.kiw`, dan manifes Arsitektur Piramida 6 Lapisan dari 12 repositori resmi.
+2. **Server MCP Publik Jarak Jauh (`https://krewire.com/mcp/sse`)**: Dihosting secara global di portal resmi Krewire. Membekali asisten AI (Cursor, Claude Desktop, Antigravity, Windsurf) dengan kemampuan temu kembali leksikal berbatas-token atas dokumentasi resmi, katalog lengkap 66 komponen clean, modern `.kiw`, dan manifes Arsitektur Piramida 6 Lapisan dari 12 repositori resmi.
 
 ---
 
@@ -74,7 +74,7 @@ Saat asisten AI terhubung ke `https://krewire.com/mcp/sse`, agen memperoleh akse
 - `search_docs(query, locale, limit)`: Pencarian teks lengkap leksikal berbobot TF-IDF di seluruh panduan dokumentasi Krewire. Mengembalikan kutipan berbatas-token (maksimal 200 rune) tanpa menyertakan seluruh badan markdown untuk menghemat konteks LLM.
 - `get_doc(path, locale)`: Mengambil konten markdown lengkap beserta metadata dari bab dokumentasi resmi mana pun.
 - `list_docs(locale)`: Menampilkan daftar hierarkis daftar isi dokumentasi dan metadata bab tanpa menyertakan seluruh badan markdown.
-- `list_components(category)`: Menampilkan katalog lengkap 66 komponen UI Pop-Brutalist `.kiw` beserta kategori, deskripsi, dan varian gayanya.
+- `list_components(category)`: Menampilkan katalog lengkap 66 komponen UI clean, modern `.kiw` beserta kategori, deskripsi, dan varian gayanya.
 - `get_component(name)`: Menampilkan spesifikasi properti lengkap, nilai asali, dependensi, pratinjau, dan templat markup `.kiw` mentah.
 - `get_ecosystem()`: Menampilkan rincian resmi 12 repositori ekosistem, klasifikasi layer (Layer 0 hingga Layer 5), tata letak paket, dan metadata manifes berversi.
 - `get_architecture_rules()`: Menyediakan aturan Arsitektur Piramida 6 Lapisan yang tidak dapat diubah, Tiga Pilar (3S), pengaman SafePath, dan invarian pure-Go.
@@ -90,7 +90,7 @@ Saat asisten AI terhubung ke `https://krewire.com/mcp/sse`, agen memperoleh akse
 ### Resources
 - `krewire://docs/toc`: Daftar isi lengkap naskah dokumentasi.
 - `krewire://ecosystem`: Manifes 12 repositori resmi, batasan kepemilikan arsitektur, dan metadata provenansi.
-- `krewire://components`: Spesifikasi komprehensif dan markup 66 komponen Pop-Brutalist `.kiw`.
+- `krewire://components`: Spesifikasi komprehensif dan markup 66 komponen clean, modern `.kiw`.
 - `krewire://architecture-rules` (alias `krewire://rules`): Filter arsitektur ketat, pengaman SafePath, dan batasan invarian pure-Go.
 
 ### Prompts

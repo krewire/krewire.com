@@ -83,8 +83,8 @@
     {
       "name": "ui",
       "layer": 2,
-      "role": "Pop-Brutalist .kiw Design System & Component Catalog",
-      "description": "Pop-Brutalist .kiw component catalog (66 components, Model C package distribution via Go modules, pure Go & Tailwind CSS tokens).",
+      "role": "Clean, Modern .kiw Design System & Component Catalog",
+      "description": "clean, modern .kiw component catalog (66 components, Model C package distribution via Go modules, pure Go & Tailwind CSS tokens).",
       "canonical_url": "https://github.com/krewire/ui",
       "visibility": "public",
       "status": "active",

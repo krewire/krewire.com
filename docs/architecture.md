@@ -91,7 +91,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Exposes structured tools:
   - `docs_search`: Multilingual keyword and topic search across English and Indonesian documentation manuscripts.
   - `docs_get`: Retrieves complete markdown content for a given document chapter or path.
-  - `components_list`: Catalogs all 66 Pop-Brutalist `.kiw` design system components and starter packs.
+  - `components_list`: Catalogs all 66 clean, modern `.kiw` design system components and starter packs.
   - `components_get`: Retrieves component source templates and prop definitions.
   - `ecosystem_info`: Inspects cross-repository architecture, licensing, and package layers.
 

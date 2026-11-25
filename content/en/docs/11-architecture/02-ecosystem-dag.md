@@ -24,7 +24,7 @@ Krewire is not one repository. The core libraries and CLI, the UI catalog, the a
 All components, platforms, and workloads advance along a progressive architectural battery, driven entirely by the `krew` devtool CLI and declarative `krewire.yaml` schema:
 
 ```text
-Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krewire Krew ──► Krewire Cloud ──► Krewire Dash
+Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krewire Agent ──► Krewire Cloud ──► Krewire Dash
                                                                                                   (Unified Workspace)
 ```
 

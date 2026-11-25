@@ -2,7 +2,7 @@
 
 ## Purpose & Workspace Role
 
-The `mcp` module implements Krewire's public **Model Context Protocol (MCP)** server (`ProtocolVersion = "2024-11-05"`), powering both the hosted endpoints at `https://krewire.com/mcp/*` and local IDE integrations (Cursor, Claude, Antigravity) via `--stdio`. It gives AI coding assistants live, structured access to Krewire's bilingual documentation (`en` and `id`), Pop-Brutalist `.kiw` component catalog, 6-Layer Pyramid architecture rules, layering validator, and project/migration generators.
+The `mcp` module implements Krewire's public **Model Context Protocol (MCP)** server (`ProtocolVersion = "2024-11-05"`), powering both the hosted endpoints at `https://krewire.com/mcp/*` and local IDE integrations (Cursor, Claude, Antigravity) via `--stdio`. It gives AI coding assistants live, structured access to Krewire's bilingual documentation (`en` and `id`), clean, modern `.kiw` component catalog, 6-Layer Pyramid architecture rules, layering validator, and project/migration generators.
 
 ---
 
@@ -25,7 +25,7 @@ The `mcp` module implements Krewire's public **Model Context Protocol (MCP)** se
 - **Resources**:
   - `krewire://docs/toc` — Documentation table of contents (`en`).
   - `krewire://ecosystem` — Authoritative repository & layer breakdown (`GetEcosystem`).
-  - `krewire://components` — Pop-Brutalist `.kiw` component catalog.
+  - `krewire://components` — clean, modern `.kiw` component catalog.
   - `krewire://rules` — 6-Layer Pyramid and Three Pillars invariants (`GetArchitectureRules`).
 - **Prompts**: `krewire-architect`, `kiw-component-builder`, `krewire-migrator`.
 - **Tools (11 total)**: `search_docs`, `get_doc`, `list_docs`, `list_components`, `get_component`, `get_ecosystem`, `get_architecture_rules`, `check_layering_rule`, `generate_migration`, `scaffold_project_config`, `get_cli_commands`.

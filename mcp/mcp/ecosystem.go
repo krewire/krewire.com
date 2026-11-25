@@ -182,7 +182,7 @@ func GetCLICommands() []CLICommandInfo {
 		{Command: "krew run", Description: "Execute a runnable target or run an arbitrary Go file with framework runtime support", Usage: "krew run [task|file.go]", Layer: 3},
 		{Command: "krew test", Description: "Run tests across all modules in current workspace with quality gates", Usage: "krew test [-v]", Layer: 3},
 		{Command: "krew verify", Description: "Execute reproducible quality gates and produce evidence-backed verification record", Usage: "krew verify [--json]", Layer: 3},
-		{Command: "krew add", Description: "Add a plugin, driver, or Pop-Brutalist UI component into project", Usage: "krew add ui/Button", Layer: 3},
+		{Command: "krew add", Description: "Add a plugin, driver, or clean, modern UI component into project", Usage: "krew add ui/Button", Layer: 3},
 		{Command: "krew dash", Description: "Launch local developer dashboard, services, logs, and sandbox", Usage: "krew dash", Layer: 3},
 		{Command: "krew make", Description: "Generate a component, page, model, migration, seeder, or service", Usage: "krew make component <Name>", Layer: 3},
 		{Command: "krew pkg", Description: "Manage standalone .kiw component packages: init, pack, add, list, export", Usage: "krew pkg pack [dir]", Layer: 3},

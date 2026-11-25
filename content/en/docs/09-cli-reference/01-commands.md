@@ -232,7 +232,7 @@ krew seed --class UserSeeder    # Execute a specific seeder class
 
 ### `krew ui <subcommand>`
 
-Manage Pop-Brutalist `.kiw` design system components and templates:
+Manage clean, modern `.kiw` design system components and templates:
 
 ```bash
 krew ui list               # List all available components in Krewire UI

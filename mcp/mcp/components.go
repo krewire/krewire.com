@@ -9,7 +9,7 @@ import (
 	"github.com/krewire/ui/components"
 )
 
-// ComponentDetail represents a complete Pop-Brutalist .kiw UI component definition from the authoritative catalog.
+// ComponentDetail represents a complete clean, modern .kiw UI component definition from the authoritative catalog.
 type ComponentDetail struct {
 	Name         string            `json:"name"`
 	Category     string            `json:"category"`

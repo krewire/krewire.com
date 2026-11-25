@@ -140,7 +140,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				"name":    "krewire",
 				"version": "0.2.4",
 			},
-			"instructions": "Authoritative remote Model Context Protocol (MCP) server for the Krewire digital SDLC ecosystem. Provides token-bounded documentation search, full chapter retrieval, 66-component Pop-Brutalist UI catalog, 12-repository architectural matrix, 6-Layer Pyramid validation, and Go migration scaffolding.",
+			"instructions": "Authoritative remote Model Context Protocol (MCP) server for the Krewire digital SDLC ecosystem. Provides token-bounded documentation search, full chapter retrieval, 66-component clean, modern UI catalog, 12-repository architectural matrix, 6-Layer Pyramid validation, and Go migration scaffolding.",
 		}, nil
 
 	case "ping":
@@ -163,7 +163,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				},
 				{
 					"uri":         "krewire://components",
-					"name":        "Pop-Brutalist Component Catalog",
+					"name":        "Clean, Modern Component Catalog",
 					"description": "Authoritative 66-component .kiw UI catalog, props, variants, and markup examples",
 					"mimeType":    "application/json",
 				},
@@ -212,7 +212,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				},
 				{
 					"name":        "kiw-component-builder",
-					"description": "Guidance on building accessible Pop-Brutalist .kiw web components.",
+					"description": "Guidance on building accessible clean, modern .kiw web components.",
 				},
 				{
 					"name":        "krewire-migrator",
@@ -288,7 +288,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				},
 				{
 					"name":        "list_components",
-					"description": "List all 66 Pop-Brutalist .kiw UI components available in the Krewire design system.",
+					"description": "List all 66 clean, modern .kiw UI components available in the Krewire design system.",
 					"inputSchema": map[string]any{
 						"type": "object",
 						"properties": map[string]any{
@@ -466,13 +466,13 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 
 	case "kiw-component-builder":
 		return map[string]any{
-			"description": "Guidance on authoring Pop-Brutalist .kiw components",
+			"description": "Guidance on authoring clean, modern .kiw components",
 			"messages": []map[string]any{
 				{
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "Write a Pop-Brutalist .kiw component using Krewire UI standards. Components use Go template syntax with high-contrast borders (border-2 border-border), hard drop shadows, and scoped CSS styles. Props are read lower-camel casing. No external npm dependencies.",
+						"text": "Write a clean, modern .kiw component using Krewire UI standards. Components use Go template syntax with high-contrast borders (border-2 border-border), hard drop shadows, and scoped CSS styles. Props are read lower-camel casing. No external npm dependencies.",
 					},
 				},
 			},

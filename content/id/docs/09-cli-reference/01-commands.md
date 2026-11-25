@@ -232,7 +232,7 @@ krew seed --class UserSeeder    # Menjalankan kelas seeder spesifik
 
 ### `krew ui <subcommand>`
 
-Mengelola komponen dan templat design system Pop-Brutalist `.kiw`:
+Mengelola komponen dan templat design system clean, modern `.kiw`:
 
 ```bash
 krew ui list               # Menampilkan seluruh komponen yang tersedia di Krewire UI
