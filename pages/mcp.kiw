@@ -22,7 +22,7 @@ layout: Landing
 
       <!-- Lead -->
       <p class="text-base sm:text-lg text-muted dark:text-muted-dark leading-relaxed max-w-3xl mb-8">
-        Connect your AI coding assistants (<b class="text-fg dark:text-fg-dark">Claude Desktop, Cursor, Antigravity, Windsurf, OpenCode</b>) directly to Krewire's official knowledge engine. Retrieve authoritative documentation, inspect the 6-Layer Pyramid Architecture rules, search 60+ Pop-Brutalist <code class="code-inline">.kiw</code> components, and enforce Three Pillars (3S) standards in real-time.
+        Connect your AI coding assistants (<b class="text-fg dark:text-fg-dark">Claude Desktop, Cursor, Antigravity, Windsurf, OpenCode</b>) directly to Krewire's official knowledge engine. Retrieve authoritative documentation, inspect the 6-Layer Pyramid Architecture rules, search 60+ clean, modern <code class="code-inline">.kiw</code> components, and enforce Three Pillars (3S) standards in real-time.
       </p>
 
       <!-- Connection Box -->
@@ -144,7 +144,7 @@ layout: Landing
             <span class="font-mono font-bold text-primary">list_components(category)</span>
             <span class="text-xs font-bold uppercase text-muted dark:text-muted-dark">UI Catalog</span>
           </div>
-          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark">Lists all Pop-Brutalist .kiw components (Button, Card, Modal, Input, Badge, etc.) with their categories and descriptions.</p>
+          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark">Lists all clean, modern .kiw components (Button, Card, Modal, Input, Badge, etc.) with their categories and descriptions.</p>
         </div>
 
         <div class="p-4 bg-card dark:bg-card-dark border-2 border-border shadow-[2px_2px_0_theme(colors.border)]">
