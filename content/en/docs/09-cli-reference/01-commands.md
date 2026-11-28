@@ -160,7 +160,7 @@ Supports colon syntax (e.g. `krew make:component Card` or `krew make component:C
 Manage standalone, independently distributable `.kiw` component packages and UI kits (ADR-K7P9L):
 
 ```bash
-krew pkg init @acme/ui              # Scaffolds standalone package with kiw.pkg.json
+krew pkg init @acme/ui              # Scaffolds standalone package with components.json
 krew pkg pack ./my-kit              # Packs package into a distributable .kpkg archive
 krew pkg add ./dist/ui-1.0.0.kpkg   # Installs package archive into ./.krewire/
 krew pkg add ./local-kit            # Installs from local directory into ./.krewire/

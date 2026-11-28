@@ -160,7 +160,7 @@ Mendukung sintaks titik dua (misal: `krew make:component Card`) dan flag eksplis
 Mengelola paket komponen `.kiw` dan UI kit yang dapat didistribusikan secara independen (ADR-K7P9L):
 
 ```bash
-krew pkg init @acme/ui              # Membuat perancah paket mandiri dengan kiw.pkg.json
+krew pkg init @acme/ui              # Membuat perancah paket mandiri dengan components.json
 krew pkg pack ./my-kit              # Membungkus paket ke dalam arsip .kpkg yang dapat didistribusikan
 krew pkg add ./dist/ui-1.0.0.kpkg   # Memasang arsip paket ke dalam ./.krewire/
 krew pkg add ./local-kit            # Memasang dari direktori lokal ke dalam ./.krewire/

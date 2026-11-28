@@ -276,18 +276,18 @@ Components can declare imports in `<script>` blocks or frontmatter:
 
 Reusable component libraries can be distributed and installed as standalone packages with standard Go dependencies:
 
-- **Manifest (`kiw.pkg.json`)**: Declares package metadata, exported component paths, and stylesheets.
+- **Manifest (`components.json`)**: Declares package metadata, exported component paths, and stylesheets.
 - **Archive Format (`.kpkg`)**: Gzipped tarball with SHA-256 integrity verification.
 - **Install Directory (`./.krewire/`)**: Local project packages repository.
 
 ```bash
-krew pkg init @acme/ui              # Scaffolds package directory with kiw.pkg.json
+krew pkg init @acme/ui              # Scaffolds package directory with components.json
 krew pkg pack ./acme-ui             # Packs into acme-ui-0.1.0.kpkg archive
 krew pkg add ./acme-ui-0.1.0.kpkg   # Installs into ./.krewire/acme-ui
 krew pkg list                       # Lists installed packages and exported components
 ```
 
-Stylesheets declared in `kiw.pkg.json` (`styles: "./styles/theme.css"`) are automatically compiled and injected into the site asset pipeline.
+Stylesheets declared in `components.json` (`styles: "./styles/theme.css"`) are automatically compiled and injected into the site asset pipeline.
 
 ### Example: Component with Scoped Props
 
