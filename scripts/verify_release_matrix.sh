@@ -166,6 +166,21 @@ for wf in deploy.yaml release.yaml nightly.yaml hotfix.yaml ci.yaml; do
   TOTAL_TESTS=$((TOTAL_TESTS + 1))
 done
 
+# 4. Canonical Krew CLI provisions agent
+echo "Checking agent provisioning in workflows..."
+for wf in deploy.yaml release.yaml nightly.yaml hotfix.yaml; do
+  if grep -qE "Install.*[Kk]rew CLI" "${REPO_DIR}/.github/workflows/${wf}"; then
+    if ! grep -q "agent" "${REPO_DIR}/.github/workflows/${wf}"; then
+      echo "✗ FAILED: ${wf} does not provision agent repository for Krew CLI build."
+      FAILED_TESTS=$((FAILED_TESTS + 1))
+    else
+      echo "✓ ${wf} provisions agent repository."
+      PASSED_TESTS=$((PASSED_TESTS + 1))
+    fi
+    TOTAL_TESTS=$((TOTAL_TESTS + 1))
+  fi
+done
+
 echo ""
 echo "=== Summary: ${PASSED_TESTS}/${TOTAL_TESTS} tests passed ==="
 if [ "${FAILED_TESTS}" -gt 0 ]; then

@@ -61,7 +61,7 @@ jobs:
       - name: Install canonical Krew CLI
         run: |
           mkdir -p "${RUNNER_TEMP}/bin"
-          for repo in krewire hub tui ui krew; do
+          for repo in krewire hub tui ui agent krew; do
             if [ ! -d "${RUNNER_TEMP}/${repo}" ]; then
               git clone --depth 1 --branch main "https://github.com/krewire/${repo}.git" "${RUNNER_TEMP}/${repo}"
             fi
