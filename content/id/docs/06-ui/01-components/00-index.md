@@ -1,6 +1,6 @@
 ---
 title: "Katalog Komponen UI"
-description: "Katalog referensi komprehensif untuk seluruh 66 Single-File Component (.kiw) pop-brutalist Krewire UI."
+description: "Katalog referensi komprehensif untuk seluruh 66 Single-File Component (.kiw) Code Garden / Modern Krewire UI."
 date: "2026-11-09"
 ---
 
@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Selamat datang di **Katalog Komponen Krewire UI (`kui`)**.
 
-Krewire UI menyediakan **66 komponen pop-brutalist aksesibel tanpa dependensi** yang dibangun secara native untuk ekosistem Krewire. Komponen dapat diimpor langsung sebagai modul domain terversi (`@krewire/ui`), digunakan sebagai widget Go bertipe, atau di-eject secara lokal bila diperlukan kustomisasi kode sumber penuh.
+Krewire UI menyediakan **66 komponen Code Garden / Modern aksesibel tanpa dependensi** yang dibangun secara native untuk ekosistem Krewire. Komponen dapat diimpor langsung sebagai modul domain terversi (`@krewire/ui`), digunakan sebagai widget Go bertipe, atau di-eject secara lokal bila diperlukan kustomisasi kode sumber penuh.
 
 ---
 
@@ -86,20 +86,20 @@ Tujuh komponen inti memiliki pratinjau interaktif: [`Button`](/id/docs/ui/compon
 - [**`<SearchInput />`**](/id/docs/ui/components/search-input) — Kolom input pencarian khusus dengan ikon cari dan tombol hapus instan.
 - [**`<Select />`**](/id/docs/ui/components/select) — Kolom pilihan dropdown select bergaya native.
 - [**`<Textarea />`**](/id/docs/ui/components/textarea) — Kolom input teks multi-baris dengan dukungan penyesuaian ukuran otomatis.
-- [**`<Checkbox />`**](/id/docs/ui/components/checkbox) — Kotak centang aksesibel berkontras tinggi dengan gaya pop-border kaku.
-- [**`<Radio />`**](/id/docs/ui/components/radio) — Tombol radio pilihan tunggal dengan bulatan bergaya pop-brutalist.
+- [**`<Checkbox />`**](/id/docs/ui/components/checkbox) — Kotak centang aksesibel berkontras tinggi dengan border halus modern.
+- [**`<Radio />`**](/id/docs/ui/components/radio) — Tombol radio pilihan tunggal dengan bulatan bergaya modern.
 - [**`<Slider />`**](/id/docs/ui/components/slider) — Input bilah geser rentang angka dengan gelembung nilai dinamis.
 
 ### Lapisan Mengambang & Dialog
 
-- [**`<Modal />`**](/id/docs/ui/components/modal) — Dialog modal aksesibel yang dibangun di atas elemen native dialog HTML.
+- [**`<Modal />`**](/id/docs/ui/components/modal) — Dialog modal aksesibel yang dibangun di atas elemen native dialog HTML dengan efek glassmorph.
 - [**`<Popover />`**](/id/docs/ui/components/popover) — Kontainer popover kontekstual mengambang yang terhubung ke elemen target.
 - [**`<Tooltip />`**](/id/docs/ui/components/tooltip) — Petunjuk tooltip informasi yang muncul saat disorot atau difokuskan.
 
 ### Tata Letak Primitif
 
 - [**`<Container />`**](/id/docs/ui/components/container) — Kontainer halaman terpusat responsif dengan batas lebar maksimal standar.
-- [**`<Box />`**](/id/docs/ui/components/box) — Kotak tata letak serbaguna dengan dukungan border, padding, dan bayangan pop-brutalist.
+- [**`<Box />`**](/id/docs/ui/components/box) — Kotak tata letak serbaguna dengan dukungan border modern, padding, dan bayangan elevasi halus.
 - [**`<Flex />`**](/id/docs/ui/components/flex) — Kontainer tata letak fleksibel dengan konfigurasi arah, align, dan justify.
 - [**`<Grid />`**](/id/docs/ui/components/grid) — Kontainer CSS Grid dengan pengaturan jumlah kolom dan token jarak.
 - [**`<HStack />`**](/id/docs/ui/components/h-stack) — Kontainer flex horizontal dengan jarak seragam antar elemen anak.

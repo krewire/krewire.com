@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Category: **Actions & Buttons**
 
-The `<Button />` component is the fundamental interactive element of the Krewire UI design system. It renders either an HTML `<button>` or an accessible `<a>` link styled with pop-brutalist solid borders, hard offset shadows, and active click translations.
+The `<Button />` component is the fundamental interactive element of the Krewire UI design system. It renders either an HTML `<button>` or an accessible `<a>` link styled with Code Garden modern subtle borders, soft elevation shadows, and responsive tactile transitions.
 
 ---
 

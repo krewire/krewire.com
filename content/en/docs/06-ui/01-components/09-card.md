@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Category: **Data Display & Content**
 
-The `<Card />` component provides an elevated surface container with signature pop-brutalist borders (`2.5px solid var(--border)`), hard offset box-shadows, and slots for headers, media, body content, and action footers.
+The `<Card />` component provides an elevated modern surface container with translucent glassmorphic styling (`backdrop-filter: blur(12px)`), crisp 1px borders, soft layered elevation shadows, and slots for headers, media, body content, and action footers.
 
 ---
 

@@ -95,5 +95,5 @@ Saat asisten AI terhubung ke `https://krewire.com/mcp/sse`, agen memperoleh akse
 
 ### Prompts
 - `krewire-architect`: Memandu agen dalam merancang aplikasi di dalam Piramida 6 Lapisan Krewire.
-- `kiw-component-builder`: Mengarahkan agen dalam menulis komponen brutalist `.kiw` yang aksesibel.
+- `kiw-component-builder`: Mengarahkan agen dalam menulis komponen `.kiw` modern yang aksesibel.
 - `krewire-migrator`: Menjelaskan cara menulis migrasi basis data Go bergaya Laravel menggunakan `schema.Table`.

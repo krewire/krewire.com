@@ -1,12 +1,12 @@
 ---
 title: "Krewire UI & Design System"
-description: "Design system pop-brutalist tanpa dependensi eksternal dan arsitektur komponen untuk ekosistem Krewire."
+description: "Design system Code Garden / Modern tanpa dependensi eksternal dan arsitektur komponen untuk ekosistem Krewire."
 date: "2026-11-09"
 ---
 
 # Krewire UI
 
-**Krewire UI (`kui`)** adalah design system neo-brutalist ("pop-brutalist") tanpa dependensi eksternal dan pustaka komponen yang dibangun secara native untuk ekosistem Krewire.
+**Krewire UI (`kui`)** adalah design system Code Garden / Modern tanpa dependensi eksternal dan pustaka komponen yang dibangun secara native untuk ekosistem Krewire.
 
 Komponen dapat digunakan langsung melalui dua authoring surface:
 

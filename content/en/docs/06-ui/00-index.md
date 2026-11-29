@@ -1,12 +1,12 @@
 ---
 title: "Krewire UI & Design System"
-description: "Zero-dependency pop-brutalist design system and component architecture for the Krewire ecosystem."
+description: "Zero-dependency Code Garden / Modern design system and component architecture for the Krewire ecosystem."
 date: "2026-11-09"
 ---
 
 # Krewire UI
 
-**Krewire UI (`kui`)** is a zero-dependency, neo-brutalist ("pop-brutalist") design system and component library built natively for the Krewire ecosystem.
+**Krewire UI (`kui`)** is a zero-dependency, Code Garden / Modern design system and component library built natively for the Krewire ecosystem.
 
 Components can be used directly across both authoring surfaces:
 

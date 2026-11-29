@@ -1,6 +1,6 @@
 ---
 title: "Box"
-description: "Kotak tata letak serbaguna dengan dukungan border, padding, dan bayangan pop-brutalist."
+description: "Kotak tata letak serbaguna dengan dukungan border modern, padding, dan bayangan elevasi halus."
 date: "2026-11-09"
 ---
 
@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Kategori: **Tata Letak Primitif**
 
-Kotak tata letak serbaguna dengan dukungan border, padding, dan bayangan pop-brutalist.
+Kotak tata letak serbaguna dengan dukungan border modern, padding, dan bayangan elevasi halus.
 
 ---
 

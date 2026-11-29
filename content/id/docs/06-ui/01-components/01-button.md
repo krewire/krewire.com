@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Kategori: **Aksi & Tombol**
 
-Komponen `<Button />` adalah elemen interaktif fundamental dari design system Krewire UI. Komponen ini me-render elemen HTML `<button>` atau tautan `<a>` dengan styling pop-brutalist (border solid tegas, bayangan kotak kaku, dan animasi klik kaku).
+Komponen `<Button />` adalah elemen interaktif fundamental dari design system Krewire UI. Komponen ini me-render elemen HTML `<button>` atau tautan `<a>` dengan styling Code Garden modern (border halus, bayangan elevasi bertingkat, dan transisi klik taktil yang responsif).
 
 ---
 

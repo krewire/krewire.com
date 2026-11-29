@@ -1,6 +1,6 @@
 ---
 title: "Box"
-description: "Versatile layout box supporting border, padding, and pop-brutalist shadows."
+description: "Versatile layout box supporting modern border, padding, and soft elevation shadows."
 date: "2026-11-09"
 ---
 
@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Category: **Layout Primitives**
 
-Versatile layout box supporting border, padding, and pop-brutalist shadows.
+Versatile layout box supporting modern border, padding, and soft elevation shadows.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Radio"
-description: "Single-choice radio button with pop-brutalist circle styling."
+description: "Single-choice radio button with modern circular styling."
 date: "2026-11-09"
 ---
 
@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Category: **Forms & Inputs**
 
-Single-choice radio button with pop-brutalist circle styling.
+Single-choice radio button with modern circular styling.
 
 ---
 

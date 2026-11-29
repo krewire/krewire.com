@@ -95,5 +95,5 @@ When your AI assistant connects to `https://krewire.com/mcp/sse`, it gains acces
 
 ### Prompts
 - `krewire-architect`: Guides agents on architecting applications within Krewire's 6-Layer Pyramid.
-- `kiw-component-builder`: Directs agents on writing accessible, brutalist `.kiw` components.
+- `kiw-component-builder`: Directs agents on writing accessible, modern `.kiw` components.
 - `krewire-migrator`: Explains how to construct Laravel-style Go database migrations with `schema.Table`.

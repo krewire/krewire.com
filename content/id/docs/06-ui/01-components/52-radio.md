@@ -1,6 +1,6 @@
 ---
 title: "Radio"
-description: "Tombol radio pilihan tunggal dengan bulatan bergaya pop-brutalist."
+description: "Tombol radio pilihan tunggal dengan bulatan bergaya modern."
 date: "2026-11-09"
 ---
 
@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Kategori: **Formulir & Masukan**
 
-Tombol radio pilihan tunggal dengan bulatan bergaya pop-brutalist.
+Tombol radio pilihan tunggal dengan bulatan bergaya modern.
 
 ---
 

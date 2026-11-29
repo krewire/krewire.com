@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Kategori: **Tampilan Data & Konten**
 
-Komponen `<Card />` menyediakan permukaan kontainer terangkat dengan pop-border khas (`2.5px solid var(--border)`), bayangan kotak kaku, serta slot fleksibel untuk header, media gambar, isi kartu, dan footer tombol aksi.
+Komponen `<Card />` menyediakan permukaan kontainer modern terangkat dengan estetika glassmorph transparan (`backdrop-filter: blur(12px)`), border halus 1px, bayangan elevasi bertingkat, serta slot fleksibel untuk header, media gambar, isi kartu, dan footer tombol aksi.
 
 ---
 

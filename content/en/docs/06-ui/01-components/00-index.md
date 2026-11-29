@@ -1,6 +1,6 @@
 ---
 title: "UI Components Catalog"
-description: "Comprehensive reference catalog for all 66 Krewire UI pop-brutalist Single-File Components (.kiw)."
+description: "Comprehensive reference catalog for all 66 Krewire UI Code Garden / Modern Single-File Components (.kiw)."
 date: "2026-11-09"
 ---
 
@@ -8,7 +8,7 @@ date: "2026-11-09"
 
 Welcome to the **Krewire UI (`kui`) Components Catalog**.
 
-Krewire UI provides **66 accessible, zero-dependency, pop-brutalist components** built natively for the Krewire ecosystem. Components can be imported as versioned packages (`@krewire/ui`), used as typed Go widgets, or ejected locally if full source customization is required.
+Krewire UI provides **66 accessible, zero-dependency, Code Garden / Modern components** built natively for the Krewire ecosystem. Components can be imported as versioned packages (`@krewire/ui`), used as typed Go widgets, or ejected locally if full source customization is required.
 
 ---
 
@@ -86,20 +86,20 @@ Seven core components have an interactive preview: [`Button`](/docs/ui/component
 - [**`<SearchInput />`**](/docs/ui/components/search-input) — Search box with search icon and instant clear button.
 - [**`<Select />`**](/docs/ui/components/select) — Native styled dropdown select input.
 - [**`<Textarea />`**](/docs/ui/components/textarea) — Multi-line text input field with auto-resizing support.
-- [**`<Checkbox />`**](/docs/ui/components/checkbox) — High-contrast accessible checkbox input with custom pop-border styling.
-- [**`<Radio />`**](/docs/ui/components/radio) — Single-choice radio button with pop-brutalist circle styling.
+- [**`<Checkbox />`**](/docs/ui/components/checkbox) — High-contrast accessible checkbox input with modern subtle border styling.
+- [**`<Radio />`**](/docs/ui/components/radio) — Single-choice radio button with modern circular styling.
 - [**`<Slider />`**](/docs/ui/components/slider) — Range slider input with numeric bubble value display.
 
 ### Overlays & Dialogs
 
-- [**`<Modal />`**](/docs/ui/components/modal) — Accessible modal dialog built on the native HTML dialog element.
+- [**`<Modal />`**](/docs/ui/components/modal) — Accessible modal dialog built on the native HTML dialog element with glassmorphism support.
 - [**`<Popover />`**](/docs/ui/components/popover) — Floating contextual popover container anchored to target elements.
 - [**`<Tooltip />`**](/docs/ui/components/tooltip) — Accessible hover and focus informative tooltip.
 
 ### Layout Primitives
 
 - [**`<Container />`**](/docs/ui/components/container) — Centered responsive page container maintaining standard max-width boundaries.
-- [**`<Box />`**](/docs/ui/components/box) — Versatile layout box supporting border, padding, and pop-brutalist shadows.
+- [**`<Box />`**](/docs/ui/components/box) — Versatile layout box supporting modern border, padding, and soft elevation shadows.
 - [**`<Flex />`**](/docs/ui/components/flex) — Flexible layout container with configurable direction, align, and justify.
 - [**`<Grid />`**](/docs/ui/components/grid) — CSS Grid container with configurable columns and gap tokens.
 - [**`<HStack />`**](/docs/ui/components/h-stack) — Horizontal flex container with uniform spacing between children.
