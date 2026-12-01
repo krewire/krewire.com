@@ -1,5 +1,5 @@
 // Package config defines the typed application configuration
-// krewire.yaml: metadata and project-level config (metadata only)
+// using zero-config defaults and environment overrides.
 package config
 
 import (
@@ -10,25 +10,25 @@ import (
 	validation "github.com/krewire/krewire/validation"
 )
 
-// Metadata mirrors krewire.yaml.
+// Metadata holds zero-config application metadata.
 type Metadata struct {
 	Project Project `yaml:"project"`
 	Dev     Dev     `yaml:"dev"`
 }
 
-// Project holds the project section of krewire.yaml.
+// Project holds the project metadata section.
 type Project struct {
 	Name    string `yaml:"name" validate:"required"`
 	Kind    string `yaml:"kind" validate:"required"`
 	Version string `yaml:"version"`
 }
 
-// Dev holds the dev section of krewire.yaml.
+// Dev holds the dev server configuration section.
 type Dev struct {
 	Port int `yaml:"port"`
 }
 
-// Addr returns the listen address derived from env or krewire.yaml dev.port.
+// Addr returns the listen address derived from env or dev.port.
 func (m *Metadata) Addr() string {
 	if addr := os.Getenv("APP_ADDR"); addr != "" {
 		return addr
@@ -47,12 +47,16 @@ func Env(key, fallback string) string {
 	return fallback
 }
 
-// LoadMetadata reads krewire.yaml from path, overlays the environment, and returns a
-// validated Metadata.
-func LoadMetadata(path string) (*Metadata, error) {
-	cfg := &Metadata{}
-	if err := rconfig.Load(path, cfg); err != nil {
-		return nil, err
+// LoadMetadata returns zero-config metadata overlaid with environment variables and
+// validated.
+func LoadMetadata() (*Metadata, error) {
+	cfg := &Metadata{
+		Project: Project{
+			Name:    "todo-app",
+			Kind:    "app",
+			Version: "0.1.0",
+		},
+		Dev: Dev{Port: 8080},
 	}
 	if err := rconfig.Override(cfg, os.LookupEnv); err != nil {
 		return nil, err

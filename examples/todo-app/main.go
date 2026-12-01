@@ -13,7 +13,7 @@ import (
 var Signature = "build with krewire"
 
 func main() {
-	meta, err := config.LoadMetadata("krewire.yaml")
+	meta, err := config.LoadMetadata()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)

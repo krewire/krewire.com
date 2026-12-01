@@ -7,10 +7,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-VERSION="${1:-$(grep 'version:' "${ROOT_DIR}/krewire.yaml" | head -n 1 | awk '{print $2}' | tr -d '"' | tr -d "'")}"
+VERSION="${1:-}"
 
 if [[ -z "${VERSION}" ]]; then
-  echo "Error: Version could not be determined from krewire.yaml or arguments." >&2
+  echo "Error: Version argument is required (usage: $0 <version>)." >&2
   exit 1
 fi
 

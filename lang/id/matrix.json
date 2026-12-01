@@ -16,7 +16,7 @@
   "row3_krewire": "✓ Satu binary CLI: krew (kiw)",
   "row4_dim": "Konfigurasi",
   "row4_trad": "Tersebar (.air.toml, vite.config, tsconfig, Dockerfile)",
-  "row4_krewire": "Satu krewire.yaml terpadu",
+  "row4_krewire": "Konvensi zero-config + go.work",
   "row5_dim": "Styling Komponen",
   "row5_trad": "Pipeline bundler Tailwind CLI / PostCSS",
   "row5_krewire": "Komponen .kiw terisolasi native",

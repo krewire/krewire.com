@@ -16,7 +16,7 @@
   "row3_krewire": "✓ One binary CLI: krew (kiw)",
   "row4_dim": "Configuration",
   "row4_trad": "Scattered (.air.toml, vite.config, tsconfig, Dockerfile)",
-  "row4_krewire": "Single unified krewire.yaml",
+  "row4_krewire": "Zero-config conventions + go.work",
   "row5_dim": "Component Styling",
   "row5_trad": "Tailwind CLI / PostCSS bundler pipeline",
   "row5_krewire": "Native scoped .kiw components",
