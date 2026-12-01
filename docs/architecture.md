@@ -72,7 +72,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 
 ### 5. UI Component Previews & Playground
 - Contains 66 single-file `.kiw` components in the Krewire UI design system.
-- Interactive live previews for core components (`Button`, `Badge`, `Input`, `Card`, `Modal`, `Tabs`, `Alert`) are statically generated via `scripts/gen-ui-previews.py`.
+- Interactive live previews for core components (`Button`, `Badge`, `Input`, `Card`, `Modal`, `Tabs`, `Alert`) are statically generated via `scripts/py/gen-ui-previews.py`.
 - Previews feature live light/dark theme toggles and one-click copyable `.kiw` component and usage snippets.
 - Accessible at `/ui/playground` and embedded directly in component documentation pages.
 
@@ -82,8 +82,8 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
   - `content/{locale}/docs/`: Long-form markdown manuscripts compiled by `book`.
   - `lang/{locale}/site.json`: UI and shell localized strings for the client translation engine.
 - Strict 1:1 bilingual documentation parity is enforced:
-  - `python3 scripts/check-i18n-parity.py` validates that all 134 manuscripts in English have identical Indonesian counterparts.
-  - `python3 scripts/sync-i18n.py --check` ensures all translation keys match across dictionaries.
+  - `python3 scripts/py/check-i18n-parity.py` validates that all 134 manuscripts in English have identical Indonesian counterparts.
+  - `python3 scripts/py/sync-i18n.py --check` ensures all translation keys match across dictionaries.
 
 ### 7. Model Context Protocol (MCP) Subsystem (`internal/mcp`)
 - Implements the Model Context Protocol (MCP) specification to bridge external AI coding agents directly with portal knowledge.

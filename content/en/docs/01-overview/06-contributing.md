@@ -13,7 +13,7 @@ Contributions to the **Krewire Ecosystem** (`https://github.com/krewire`) are go
 ## 1. Language & Documentation Standards
 
 - **Repository Artifacts in English:** All code, comments, docstrings, commit messages, ADRs, test cases, and specifications must be written in **English**.
-- **Bilingual Documentation Parity (`krewire.com`):** Updates to the documentation portal in `krewire.com` must maintain 1:1 parity between English (`content/en/docs/`) and Indonesian (`content/id/docs/`), verified by `scripts/check-i18n-parity.py`.
+- **Bilingual Documentation Parity (`krewire.com`):** Updates to the documentation portal in `krewire.com` must maintain 1:1 parity between English (`content/en/docs/`) and Indonesian (`content/id/docs/`), verified by `scripts/py/check-i18n-parity.py`.
 
 ---
 
@@ -61,7 +61,7 @@ CGO_ENABLED=0 go build ./...   # Pure-Go compilation must succeed
 When contributing documentation to `krewire.com`, also verify bilingual parity:
 
 ```bash
-python3 scripts/check-i18n-parity.py
+python3 scripts/py/check-i18n-parity.py
 ```
 
 ---

@@ -26,8 +26,8 @@ jobs:
 
       - name: Run Release Matrix & Deploy Gate Verification
         run: |
-          chmod +x scripts/verify_release_matrix.sh
-          ./scripts/verify_release_matrix.sh
+          chmod +x scripts/sh/verify_release_matrix.sh
+          ./scripts/sh/verify_release_matrix.sh
 
       - name: Build and Test Portal
         run: |

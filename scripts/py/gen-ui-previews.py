@@ -26,7 +26,7 @@ import os
 import shutil
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PAGES = os.path.join(ROOT, "pages", "ui", "preview")
 SOURCES = os.path.join(ROOT, "public", "ui", "source")
 

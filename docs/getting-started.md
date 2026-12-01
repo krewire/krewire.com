@@ -112,7 +112,7 @@ When adding or updating docs:
 2. **Preserve Frontmatter**: Maintain frontmatter metadata (`title`, `description`).
 3. **Verify Parity**:
    ```bash
-   python3 scripts/check-i18n-parity.py
+   python3 scripts/py/check-i18n-parity.py
    ```
 4. **Rebuild & Verify**:
    ```bash
@@ -125,10 +125,10 @@ When adding or updating docs:
 
 Krewire UI components have live interactive previews in `ui/playground` and inside documentation pages:
 
-- Previews are statically generated using `scripts/gen-ui-previews.py`.
+- Previews are statically generated using `scripts/py/gen-ui-previews.py`.
 - If you update core UI components in `components/` or add new preview variants, re-run:
   ```bash
-  python3 scripts/gen-ui-previews.py
+  python3 scripts/py/gen-ui-previews.py
   ```
 
 ---

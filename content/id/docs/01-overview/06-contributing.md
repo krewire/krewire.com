@@ -13,7 +13,7 @@ Kontribusi ke **Ekosistem Krewire** (`https://github.com/krewire`) diatur oleh i
 ## 1. Standar Bahasa & Dokumentasi
 
 - **Artefak Repositori dalam Bahasa Inggris:** Seluruh kode, komentar, docstring, pesan commit, ADR, kasus uji, dan spesifikasi harus ditulis dalam **Bahasa Inggris**.
-- **Paritas Dokumentasi Dwibahasa (`krewire.com`):** Pembaruan dokumentasi di `krewire.com` wajib menjaga paritas 1:1 antara Bahasa Inggris (`content/en/docs/`) dan Bahasa Indonesia (`content/id/docs/`), yang diverifikasi oleh `scripts/check-i18n-parity.py`.
+- **Paritas Dokumentasi Dwibahasa (`krewire.com`):** Pembaruan dokumentasi di `krewire.com` wajib menjaga paritas 1:1 antara Bahasa Inggris (`content/en/docs/`) dan Bahasa Indonesia (`content/id/docs/`), yang diverifikasi oleh `scripts/py/check-i18n-parity.py`.
 
 ---
 
@@ -61,7 +61,7 @@ CGO_ENABLED=0 go build ./...   # Kompilasi Pure-Go harus berhasil
 Saat berkontribusi dokumentasi di `krewire.com`, verifikasi juga paritas dwibahasa:
 
 ```bash
-python3 scripts/check-i18n-parity.py
+python3 scripts/py/check-i18n-parity.py
 ```
 
 ---

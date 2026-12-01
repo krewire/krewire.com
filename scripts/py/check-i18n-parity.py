@@ -23,7 +23,7 @@ def parse_frontmatter(text):
     return data
 
 def main():
-    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     en_dir = os.path.join(repo_root, "content", "en", "docs")
     id_dir = os.path.join(repo_root, "content", "id", "docs")
 
