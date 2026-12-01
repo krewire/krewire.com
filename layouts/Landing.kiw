@@ -30,14 +30,68 @@
 </head>
 <body class="w-full min-w-0 flex flex-col min-h-screen">
 
-  <!-- NAVBAR -->
-  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" version={version} showEcosystemMenu=true />
+  <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
+  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" version={version}>
+    <template slot="body">
+      <a href="/docs/getting-started" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-colors">Get Started</a>
+      <a href="/#ecosystem" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-colors">Ecosystem</a>
+      <a href="/#pillars" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-colors">Pillars</a>
+      <a href="/mcp" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-colors">MCP</a>
+      <a href="/ui/playground" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-colors">UI</a>
+      <a href="/docs" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-colors">Docs</a>
+    </template>
+    <template slot="drawerBody">
+      <div class="flex flex-col gap-2">
+        <a href="/docs/getting-started" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-2 rounded-md hover:bg-bg-2">Get Started</a>
+        <a href="/#ecosystem" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-2 rounded-md hover:bg-bg-2">Ecosystem</a>
+        <a href="/#pillars" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-2 rounded-md hover:bg-bg-2">Three Pillars</a>
+        <a href="/mcp" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-2 rounded-md hover:bg-bg-2">MCP Server</a>
+        <a href="/ui/playground" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-2 rounded-md hover:bg-bg-2">UI Playground</a>
+        <a href="/docs" class="text-sm font-semibold text-fg dark:text-fg-dark px-3 py-2 rounded-md hover:bg-bg-2">Docs</a>
+      </div>
+    </template>
+  </Navbar>
 
   <!-- PAGE CONTENT -->
   <main id="main" class="w-full min-w-0 flex-1 max-w-none">{content}</main>
 
-  <!-- FOOTER -->
-  <Footer variant="full" version={version} showEcosystemFooter=true />
+  <!-- FOOTER (Krewire UI component with site-specific slot content) -->
+  <Footer>
+    <template slot="body">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8" style="border-bottom:1px solid var(--border-subtle)">
+        <div>
+          <div class="flex items-center gap-2 font-black text-lg text-fg dark:text-fg-dark mb-2">
+            <span>◈</span><span>Krewire</span>
+          </div>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0">The Sovereign, Pure-Go Digital SDLC Ecosystem. Secure, sustainable, and scalable.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg dark:text-fg-dark mb-1">Platform</strong>
+          <a href="https://dash.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Krewire Dash</a>
+          <a href="https://cloud.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Krewire Cloud</a>
+          <a href="https://auth.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Krewire Auth</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg dark:text-fg-dark mb-1">Open Source</strong>
+          <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Core Monorepo</a>
+          <a href="https://github.com/krewire/hub" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Hub Adapters</a>
+          <a href="https://github.com/krewire/ui" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Krewire UI</a>
+          <a href="https://github.com/krewire/agent" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Agent Engine</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg dark:text-fg-dark mb-1">Resources</strong>
+          <a href="/docs" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Documentation</a>
+          <a href="/mcp" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Public MCP</a>
+          <a href="/ui/playground" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">UI Playground</a>
+          <a href="https://open.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted dark:text-muted-dark hover:text-primary transition-colors">Community Portal</a>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted dark:text-muted-dark">
+        <span>© 2026 Krewire Contributors · MIT License</span>
+        <span>Built with Pure Go &amp; Krewire UI</span>
+      </div>
+    </template>
+  </Footer>
 </body>
 </html>
 
