@@ -7,7 +7,7 @@ layout: Landing
 <!-- =====================================================================
      HERO
      ===================================================================== -->
-<section class="w-full bg-bg dark:bg-bg-dark py-16 sm:py-20 md:py-24 lg:py-28 border-b border-border">
+<section class="w-full bg-bg section-py-lg border-b border-border">
   <div class="container-site">
     <div class="flex flex-col md:grid md:grid-cols-2 md:items-center gap-10 lg:gap-16">
 
@@ -19,16 +19,16 @@ layout: Landing
           </Badge>
         </div>
 
-        <h1 class="font-black tracking-tighter leading-tight text-fg dark:text-fg-dark break-words mb-5"
+        <h1 class="font-black tracking-tighter leading-tight text-fg break-words mb-5"
             style="font-size:clamp(30px,6vw,54px); letter-spacing:-0.04em"
             data-i18n-html="hero.title_html">
           The Pure-Go Software Engineering Ecosystem.<br class="hidden sm:inline">
           <span class="text-primary">One Ecosystem. Every Workload.</span>
         </h1>
 
-        <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed max-w-xl mb-7"
+        <p class="text-sm sm:text-base md:text-lg text-muted leading-relaxed max-w-xl mb-7"
            data-i18n-html="hero.lead_html">
-          Krewire is an end-to-end <b class="text-fg dark:text-fg-dark">digital SDLC platform and application ecosystem</b> in Pure Go — spanning modular stdlib libraries, <code class="code-inline">.kiw</code> UI components, autonomous AI agents, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class="code-inline">krew</code>. Built on three pillars: <b class="text-fg dark:text-fg-dark">secure</b>, <b class="text-fg dark:text-fg-dark">sustainable</b>, and <b class="text-fg dark:text-fg-dark">scalable</b>.
+          Krewire is an end-to-end <b class="text-fg">digital SDLC platform and application ecosystem</b> in Pure Go — spanning modular stdlib libraries, <code class="code-inline">.kiw</code> UI components, autonomous AI agents, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class="code-inline">krew</code>. Built on three pillars: <b class="text-fg">secure</b>, <b class="text-fg">sustainable</b>, and <b class="text-fg">scalable</b>.
         </p>
 
         <div class="w-full max-w-xl flex flex-col gap-3 mb-8">
@@ -42,7 +42,7 @@ layout: Landing
           <Button Variant="ghost" Size="lg" Href="/ui/playground"><span>UI Playground</span></Button>
         </div>
 
-        <p class="text-xs font-semibold text-muted dark:text-muted-dark" data-i18n="hero.meta">Go 1.27.3+ · CGO_ENABLED=0 · 6-Layer Pyramid · Scoped .kiw UI · Progressive by design</p>
+        <p class="text-xs font-semibold text-muted" data-i18n="hero.meta">Go 1.27.3+ · CGO_ENABLED=0 · 6-Layer Pyramid · Scoped .kiw UI · Progressive by design</p>
       </div>
 
       <!-- Hero Code Showcase -->
@@ -86,18 +86,18 @@ layout: Landing
 <!-- =====================================================================
      TRUST BAR
      ===================================================================== -->
-<section class="w-full bg-bg-2 dark:bg-bg-dark-2 py-7 border-b border-border">
+<section class="w-full bg-subtle py-7 border-b border-border">
   <div class="container-site">
     <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-4">
       <Badge Variant="primary" Class="shrink-0"><span data-i18n="trust.label">Unified Go Toolchain</span></Badge>
-      <div class="flex flex-wrap items-center text-xs sm:text-sm font-semibold text-muted dark:text-muted-dark gap-y-2 gap-x-4">
-        <span><b class="text-fg dark:text-fg-dark">Pure Go</b> CGO-Free</span>
+      <div class="flex flex-wrap items-center text-xs sm:text-sm font-semibold text-muted gap-y-2 gap-x-4">
+        <span><b class="text-fg">Pure Go</b> CGO-Free</span>
         <span class="hidden sm:inline opacity-40">·</span>
-        <span><b class="text-fg dark:text-fg-dark">1</b> CLI · <code class="code-inline">krew</code></span>
+        <span><b class="text-fg">1</b> CLI · <code class="code-inline">krew</code></span>
         <span class="hidden sm:inline opacity-40">·</span>
-        <span><b class="text-fg dark:text-fg-dark">6-Layer</b> Pyramid</span>
+        <span><b class="text-fg">6-Layer</b> Pyramid</span>
         <span class="hidden sm:inline opacity-40">·</span>
-        <a href="/docs/guides/open-core-and-licensing" class="font-bold text-fg dark:text-fg-dark hover:text-primary underline decoration-dotted underline-offset-4" data-i18n="trust.opensource">Open Source · MIT · Self-Hostable</a>
+        <a href="/docs/guides/open-core-and-licensing" class="font-bold text-fg hover:text-primary underline decoration-dotted underline-offset-4" data-i18n="trust.opensource">Open Source · MIT · Self-Hostable</a>
       </div>
     </div>
   </div>
@@ -106,23 +106,23 @@ layout: Landing
 <!-- =====================================================================
      MISSION
      ===================================================================== -->
-<section id="mission" class="w-full bg-bg dark:bg-bg-dark py-20 sm:py-24 border-b border-border">
+<section id="mission" class="w-full bg-bg section-py border-b border-border">
   <div class="container-site">
     <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
       <Badge Variant="primary" Class="mb-4"><span data-i18n="mission.badge">Our Mission</span></Badge>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 text-fg dark:text-fg-dark" data-i18n="mission.title">Impact First. Sustainable by Design.</h2>
-      <p class="text-base sm:text-lg text-muted dark:text-muted-dark leading-relaxed font-medium" data-i18n="mission.statement">Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 text-fg" data-i18n="mission.title">Impact First. Sustainable by Design.</h2>
+      <p class="text-base sm:text-lg text-muted leading-relaxed font-medium" data-i18n="mission.statement">Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <Card title="Who it serves" subtitle="Builders &amp; teams">
-        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0" data-i18n="mission.who_desc">Independent developers and small engineering teams first. Learners and educators, open-source maintainers, and organizations benefit from the same open foundation.</p>
+        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.who_desc">Independent developers and small engineering teams first. Learners and educators, open-source maintainers, and organizations benefit from the same open foundation.</p>
       </Card>
       <Card title="Impact is the measure" subtitle="Permanent MIT core">
-        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0" data-i18n="mission.impact_desc">Success is long-term impact on how software is built, not revenue. The open-source core needs no account, license key, or Krewire-hosted service.</p>
+        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.impact_desc">Success is long-term impact on how software is built, not revenue. The open-source core needs no account, license key, or Krewire-hosted service.</p>
       </Card>
       <Card title="Sustainability serves the mission" subtitle="Zero paywalls on core">
-        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0" data-i18n="mission.sustain_desc">Optional platform services may be offered commercially in the future to fund maintenance. Not every service must be free — but the core tooling is never paywalled.</p>
+        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.sustain_desc">Optional platform services may be offered commercially in the future to fund maintenance. Not every service must be free — but the core tooling is never paywalled.</p>
       </Card>
     </div>
 
@@ -135,23 +135,23 @@ layout: Landing
 <!-- =====================================================================
      THREE PILLARS (3S)
      ===================================================================== -->
-<section id="pillars" class="w-full bg-bg-2 dark:bg-bg-dark-2 py-20 sm:py-24 border-b border-border">
+<section id="pillars" class="w-full bg-subtle section-py border-b border-border">
   <div class="container-site">
     <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
       <Badge Variant="primary" Class="mb-4">The Three Pillars (3S)</Badge>
-      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg dark:text-fg-dark">Secure. Sustainable. Scalable.</h2>
-      <p class="text-base text-muted dark:text-muted-dark leading-relaxed">Every module, CLI command, and runtime in Krewire is verified against the 3S operational filter.</p>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg">Secure. Sustainable. Scalable.</h2>
+      <p class="text-base text-muted leading-relaxed">Every module, CLI command, and runtime in Krewire is verified against the 3S operational filter.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <Card title="S1 · Secure by Default" badge="Safety">
-        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0">Stdlib-first supply chain, SafePath traversal guards, PBKDF2 hashing, SafeHTTPClient SSRF defense, contextual auto-escaping, and zero committed secrets.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Stdlib-first supply chain, SafePath traversal guards, PBKDF2 hashing, SafeHTTPClient SSRF defense, contextual auto-escaping, and zero committed secrets.</p>
       </Card>
       <Card title="S2 · Sustainable Footprint" badge="Efficiency">
-        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0">Lean 10–30 MB RAM targets, single static CGO-free binaries with embedded assets, and modular packages where you pay only for what you import.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Lean 10–30 MB RAM targets, single static CGO-free binaries with embedded assets, and modular packages where you pay only for what you import.</p>
       </Card>
       <Card title="S3 · Scalable Without Rewrite" badge="Additive">
-        <p class="text-sm text-muted dark:text-muted-dark leading-relaxed m-0">Grow from static sites to modular monoliths and distributed meshes via reversible driver swaps (hub/*), API gateways, and zero lateral peer coupling.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Grow from static sites to modular monoliths and distributed meshes via reversible driver swaps (hub/*), API gateways, and zero lateral peer coupling.</p>
       </Card>
     </div>
   </div>
@@ -160,32 +160,32 @@ layout: Landing
 <!-- =====================================================================
      12-REPOSITORY ECOSYSTEM & 6-LAYER PYRAMID
      ===================================================================== -->
-<section id="ecosystem" class="w-full bg-bg dark:bg-bg-dark py-20 sm:py-24 border-b border-border">
+<section id="ecosystem" class="w-full bg-bg section-py border-b border-border">
   <div class="container-site">
     <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
       <Badge Variant="primary" Class="mb-4">6-Layer Pyramid · 12 Repositories</Badge>
-      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg dark:text-fg-dark">Strict Downward-Only Architecture</h2>
-      <p class="text-base text-muted dark:text-muted-dark leading-relaxed">Pure multi-module monorepos coordinated via <code class="code-inline">go.work</code> with zero root <code class="code-inline">go.mod</code> files.</p>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg">Strict Downward-Only Architecture</h2>
+      <p class="text-base text-muted leading-relaxed">Pure multi-module monorepos coordinated via <code class="code-inline">go.work</code> with zero root <code class="code-inline">go.mod</code> files.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <Card title="krewire" badge="Layer 1–2" subtitle="35 stdlib modules">
-        <p class="text-sm text-muted dark:text-muted-dark m-0">Foundational kernel (model, errs, lifecycle, version) and domain libraries (web, orm, cache, sec, router, workgraph).</p>
+        <p class="text-sm text-muted m-0">Foundational kernel (model, errs, lifecycle, version) and domain libraries (web, orm, cache, sec, router, workgraph).</p>
       </Card>
       <Card title="hub" badge="Layer 2" subtitle="9 integration adapters">
-        <p class="text-sm text-muted dark:text-muted-dark m-0">Port &amp; Adapter boundary for third-party drivers (sqlite, postgres, mysql, redis) and frontend compilers (tailwind, svelte, vue).</p>
+        <p class="text-sm text-muted m-0">Port &amp; Adapter boundary for third-party drivers (sqlite, postgres, mysql, redis) and frontend compilers (tailwind, svelte, vue).</p>
       </Card>
       <Card title="ui &amp; tui" badge="Layer 2" subtitle="10 UI + 2 TUI modules">
-        <p class="text-sm text-muted dark:text-muted-dark m-0">66 composable .kiw components, KrewireCSS design tokens, and zero-dependency ANSI terminal primitives.</p>
+        <p class="text-sm text-muted m-0">66 composable .kiw components, KrewireCSS design tokens, and zero-dependency ANSI terminal primitives.</p>
       </Card>
       <Card title="agent" badge="Layer 2" subtitle="3 AI runtime modules">
-        <p class="text-sm text-muted dark:text-muted-dark m-0">Autonomous ReAct agent engine, multi-provider LLM drivers (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance.</p>
+        <p class="text-sm text-muted m-0">Autonomous ReAct agent engine, multi-provider LLM drivers (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance.</p>
       </Card>
       <Card title="krew" badge="Layer 3" subtitle="Unified developer CLI">
-        <p class="text-sm text-muted dark:text-muted-dark m-0">Scaffolding, live reload, hermetic builds, multi-repo orchestration (krew ws), verification ledger, and native MCP server.</p>
+        <p class="text-sm text-muted m-0">Scaffolding, live reload, hermetic builds, multi-repo orchestration (krew ws), verification ledger, and native MCP server.</p>
       </Card>
       <Card title="auth · cloud · dash" badge="Layer 4–5" subtitle="IAM · PaaS · Workspace">
-        <p class="text-sm text-muted dark:text-muted-dark m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, and bubblewrap-sandboxed web workspaces with zero peer coupling.</p>
+        <p class="text-sm text-muted m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, and bubblewrap-sandboxed web workspaces with zero peer coupling.</p>
       </Card>
     </div>
   </div>
@@ -194,12 +194,12 @@ layout: Landing
 <!-- =====================================================================
      PROGRESSIVE PIPELINE & WORKLOADS
      ===================================================================== -->
-<section id="workloads" class="w-full bg-bg-2 dark:bg-bg-dark-2 py-20 sm:py-24 border-b border-border">
+<section id="workloads" class="w-full bg-subtle section-py border-b border-border">
   <div class="container-site">
     <div class="max-w-3xl mx-auto text-center mb-12">
       <Badge Variant="primary" Class="mb-4">8 Progressive Workloads</Badge>
-      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg dark:text-fg-dark">One CLI. Every Workload Kind.</h2>
-      <p class="text-base text-muted dark:text-muted-dark leading-relaxed">Scaffold, develop, verify, and compile any workload from a single <code class="code-inline">krewire.yaml</code> manifest.</p>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg">One CLI. Every Workload Kind.</h2>
+      <p class="text-base text-muted leading-relaxed">Scaffold, develop, verify, and compile any workload from a single <code class="code-inline">krewire.yaml</code> manifest.</p>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
@@ -222,10 +222,10 @@ layout: Landing
 <!-- =====================================================================
      FINAL CTA
      ===================================================================== -->
-<section class="w-full bg-bg dark:bg-bg-dark py-20 sm:py-24">
+<section class="w-full bg-bg section-py">
   <div class="container-site text-center max-w-2xl mx-auto">
-    <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg dark:text-fg-dark">Build Software That Lasts a Decade.</h2>
-    <p class="text-base text-muted dark:text-muted-dark mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
+    <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 text-fg">Build Software That Lasts a Decade.</h2>
+    <p class="text-base text-muted mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
     <div class="flex flex-wrap items-center justify-center gap-4">
       <Button Variant="primary" Size="lg" Href="/docs/getting-started">Read the Docs →</Button>
       <Button Variant="outline" Size="lg" Href="/mcp">Explore MCP Server</Button>
