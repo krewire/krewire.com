@@ -57,8 +57,8 @@
   <Footer>
     <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-8 kui-pb-8" style="border-bottom:1px solid var(--border-subtle)">
       <div>
-        <div class="kui-flex kui-items-center kui-gap-2 kui-font-black kui-text-lg kui-text-fg kui-mb-2">
-          <span>◈</span><span>Krewire</span>
+        <div class="kui-mb-2.5">
+          <Brand name="Krewire" href="/" hide-badge=true />
         </div>
         <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">The Sovereign, Pure-Go Digital SDLC Ecosystem. Secure, sustainable, and scalable.</p>
       </div>
