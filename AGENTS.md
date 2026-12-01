@@ -4,7 +4,11 @@ Agent guide for AI agents working inside the `krewire.com` repository.
 
 `krewire.com` is the official public website and documentation portal for Krewire.
 It is 100% dogfooded using the ecosystem itself: `project.kind: site`, `.kiw` DSL,
-`pages/`, `components/`, `layouts/`, and built with `krew build`.
+`pages/`, `components/`, `layouts/`, bilingual `content/{en,id}/docs/` (1:1 parity), and built with `krew build`.
+
+## Deployment Invariant
+
+- Production runs via Docker container `krewire-app` (`127.0.0.1:8090:80`) behind host Nginx (port 80 only) and Cloudflare Edge Proxy. Never install origin SSL/ACME certificates.
 
 ## Multi-Module Layout
 
