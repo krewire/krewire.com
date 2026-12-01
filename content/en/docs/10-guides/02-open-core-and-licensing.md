@@ -14,8 +14,8 @@ Krewire is an open-source ecosystem with an **open-core** design: the public cor
 
 | Layer | Repositories | License |
 | :--- | :--- | :--- |
-| Open-source core | `krewire`, `krew`, `tui`, `ui`, `krewire.com`, `krewire.github.io` | MIT (public) |
-| Enterprise & platform services | `dash`, `cloud`, `auth`, `internal` | Platform & enterprise repositories with dedicated access/portals. |
+| Open-source core | `krewire`, `hub`, `ui`, `tui`, `agent`, `krew`, `krewire.com`, `krewire.github.io` | MIT License (public) |
+| Enterprise & internal platforms | `auth`, `cloud`, `dash`, `internal` | Proprietary License (all rights reserved; not open source or free to use/redistribute without permission) |
 
 See the repository LICENSE files.
 

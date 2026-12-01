@@ -20,14 +20,14 @@ Berdasarkan berkas `LICENSE` yang terdapat pada masing-masing repositori:
 | `hub` | Layer 2 | MIT License | 9 modul port & adapter (driver database & bridge kompiler frontend) |
 | `ui` | Layer 2 | MIT License | 11 modul UI (komponen `.kiw`, KrewireCSS, KrewireJS) |
 | `tui` | Layer 2 | MIT License | 2 modul UI terminal (`core`, `term`) |
-| `agent` (`agent/core`) | Layer 2 | MIT License | Engine agen AI otonom dan runtime tata kelola SDLC |
-| `krew` | Layer 3 | Proprietary License | Toolchain CLI terpadu (`krew/LICENSE`; batas open-core dijelaskan di [Open Core & Licensing](/guides/open-core-and-licensing)) |
-| `auth` | Layer 4 | MIT License | Platform IAM enterprise (repositori platform privat) |
-| `cloud` | Layer 4 | MIT License | PaaS hybrid & control plane multi-tenant (repositori platform privat) |
-| `dash` | Layer 5 | MIT License | Workspace pengembangan virtual & control plane (repositori platform privat) |
-| `internal` | Layer 5 | MIT License | Pusat pengetahuan rekayasa & ADR privat |
+| `agent` | Layer 2 | MIT License | Engine agen AI otonom dan runtime tata kelola SDLC |
+| `krew` | Layer 3 | MIT License | Toolchain CLI terpadu (`cli`, `core`, `conformance`, `version`) |
 | `krewire.com` | Layer 5 | MIT License | Situs resmi, portal dokumentasi, dan server `mcp` |
 | `krewire.github.io` | Layer 5 | MIT License | Portal komunitas dan sponsorship open-source |
+| `auth` | Layer 4 | Proprietary License | Platform IAM enterprise privat (`Copyright (c) 2026 Krewire. All rights reserved.`) |
+| `cloud` | Layer 4 | Proprietary License | PaaS hybrid enterprise & control plane multi-tenant privat |
+| `dash` | Layer 5 | Proprietary License | Workspace pengembangan virtual & control plane privat |
+| `internal` | Layer 5 | Proprietary License | Pusat pengetahuan rekayasa & ADR privat |
 
 ---
 

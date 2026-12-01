@@ -20,14 +20,14 @@ Based on the `LICENSE` files present in each repository:
 | `hub` | Layer 2 | MIT License | 9 port & adapter modules (database drivers & frontend compiler bridges) |
 | `ui` | Layer 2 | MIT License | 11 UI modules (`.kiw` components, KrewireCSS, KrewireJS) |
 | `tui` | Layer 2 | MIT License | 2 terminal UI modules (`core`, `term`) |
-| `agent` (`agent/core`) | Layer 2 | MIT License | Autonomous AI agent engine and SDLC governance runtime |
-| `krew` | Layer 3 | Proprietary License | Unified CLI toolchain (`krew/LICENSE`; open-core boundary documented in [Open Core & Licensing](/guides/open-core-and-licensing)) |
-| `auth` | Layer 4 | MIT License | Enterprise IAM platform (private platform repository) |
-| `cloud` | Layer 4 | MIT License | Hybrid PaaS & multi-tenant control plane (private platform repository) |
-| `dash` | Layer 5 | MIT License | Virtual development workspace & control plane (private platform repository) |
-| `internal` | Layer 5 | MIT License | Private engineering knowledge & ADR hub |
+| `agent` | Layer 2 | MIT License | Autonomous AI agent engine and SDLC governance runtime |
+| `krew` | Layer 3 | MIT License | Unified CLI toolchain (`cli`, `core`, `conformance`, `version`) |
 | `krewire.com` | Layer 5 | MIT License | Official website, documentation portal, and `mcp` server |
 | `krewire.github.io` | Layer 5 | MIT License | Community and open-source sponsorship portal |
+| `auth` | Layer 4 | Proprietary License | Private enterprise IAM platform (`Copyright (c) 2026 Krewire. All rights reserved.`) |
+| `cloud` | Layer 4 | Proprietary License | Private enterprise hybrid PaaS & multi-tenant control plane |
+| `dash` | Layer 5 | Proprietary License | Private enterprise virtual development workspace & control plane |
+| `internal` | Layer 5 | Proprietary License | Private engineering knowledge & ADR hub |
 
 ---
 
