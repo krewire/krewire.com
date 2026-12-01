@@ -42,54 +42,7 @@
 </html>
 
 <style>
-/* Krewire UI modern semantic tokens with soft elevation & glass surfaces */
-:root {
-  --primary: #39D353;
-  --primary-content: #0B1F3B;
-  --secondary: #00D1C1;
-  --secondary-content: #0B1F3B;
-  --accent: #FF3B2E;
-  --accent-content: #ffffff;
-  --bg: #FAF8F4;
-  --bg-2: #F2EDE4;
-  --fg: #0B1F3B;
-  --muted: #57677d;
-  --border: rgba(11, 31, 59, 0.14);
-  --border-subtle: rgba(11, 31, 59, 0.08);
-  --border-glass: rgba(11, 31, 59, 0.14);
-  --surface-glass: rgba(255, 255, 255, 0.82);
-  --dot-color: rgba(11, 31, 59, 0.07);
-  --radius: 12px;
-  --radius-lg: 14px;
-  --shadow: 0 4px 20px -2px rgba(11, 31, 59, 0.06), 0 2px 6px -1px rgba(11, 31, 59, 0.04);
-  --shadow-lg: 0 12px 32px -4px rgba(11, 31, 59, 0.10), 0 4px 12px -2px rgba(11, 31, 59, 0.05);
-  --success: #39D353;
-  --warning: #ffb703;
-  --error: #FF3B2E;
-  --info: #00D1C1;
-  --show-sun: inline;
-  --show-moon: none;
-}
-:root[data-theme="dark"], html[data-theme="dark"], .dark {
-  --primary: #39D353 !important;
-  --primary-content: #0B1F3B !important;
-  --secondary: #112646 !important;
-  --secondary-content: #FAF8F4 !important;
-  --bg: #0B1F3B;
-  --bg-2: #112646;
-  --fg: #FAF8F4;
-  --muted: #9ab0ce;
-  --border: rgba(250, 248, 244, 0.16);
-  --border-subtle: rgba(250, 248, 244, 0.09);
-  --border-glass: rgba(250, 248, 244, 0.16);
-  --surface-glass: rgba(17, 38, 70, 0.78);
-  --dot-color: rgba(250, 248, 244, 0.07);
-  --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 14px 36px -4px rgba(0, 0, 0, 0.36);
-  --show-sun: none;
-  --show-moon: inline;
-}
-
+/* Rely on ui/styles/krewire.css Code Garden tokens; only layout-specific rules here. */
 #main {
   width: 100% !important;
   max-width: 100% !important;

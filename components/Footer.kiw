@@ -1,8 +1,8 @@
-<footer class="bg-bg-2 dark:bg-bg-dark-2 w-full footer-site {class}" style="border-top:var(--pop-border)" data-kiw-component="Footer">
+<footer class="bg-bg-2 dark:bg-bg-dark-2 w-full footer-site {class}" style="border-top:1px solid var(--border)" data-kiw-component="Footer">
   <div class="container-site pt-12 pb-10 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
     
     <!-- Top Section: Brand Identity & Social Connect (Full Width) -->
-    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-10 sm:pb-12" style="border-bottom:var(--pop-border-thin)">
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-10 sm:pb-12" style="border-bottom:1px solid var(--border-subtle)">
       
       <!-- Brand & Value Propositions -->
       <div class="flex flex-col items-start max-w-xl">
@@ -49,7 +49,7 @@
     </div>
 
     <!-- Navigation Columns Grid: 4 spacious columns (25% width each on lg) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 py-10 sm:py-12" style="border-bottom:var(--pop-border-thin)">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 py-10 sm:py-12" style="border-bottom:1px solid var(--border-subtle)">
       
       <!-- Col 1: 8 Workloads -->
       <div class="flex flex-col gap-3">

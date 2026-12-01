@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-50 bg-bg dark:bg-bg-dark w-full navbar relative" style="border: none !important; border-top: none !important; border-left: none !important; border-right: none !important; border-bottom: var(--pop-border, 2.5px solid var(--border)) !important;">
+<header class="sticky top-0 z-50 bg-bg dark:bg-bg-dark w-full navbar relative" style="border: none !important; border-bottom: 1px solid var(--border, #e2ded4) !important;">
   <div class="container-site flex items-center justify-between gap-3 py-3.5">
     <div class="flex items-center gap-3 min-w-0">
       {#if showSidebarToggle}
@@ -194,13 +194,13 @@ header.navbar {
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
-  border-bottom: var(--pop-border, 2.5px solid var(--border, #0B1F3B)) !important;
+  border-bottom: 1px solid var(--border, #e2ded4) !important;
 }
 
 :root[data-theme="dark"] .navbar,
 html[data-theme="dark"] .navbar,
 .dark .navbar {
-  border-bottom: var(--pop-border, 2.5px solid var(--border, #FAF8F4)) !important;
+  border-bottom: 1px solid var(--border, rgba(250, 248, 244, 0.14)) !important;
 }
 
 .navbar .container-site {

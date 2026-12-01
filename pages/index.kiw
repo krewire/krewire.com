@@ -7,7 +7,7 @@ layout: Landing
 <!-- =====================================================================
      HERO
      ===================================================================== -->
-<section class="w-full bg-bg dark:bg-bg-dark bg-dots py-16 sm:py-20 md:py-24 lg:py-28 border-b border-border">
+<section class="w-full bg-bg dark:bg-bg-dark py-16 sm:py-20 md:py-24 lg:py-28 border-b border-border">
   <div class="container-site">
     <div class="flex flex-col md:grid md:grid-cols-2 md:items-center gap-10 lg:gap-16">
 
@@ -135,7 +135,7 @@ layout: Landing
 <!-- =====================================================================
      THREE PILLARS (3S)
      ===================================================================== -->
-<section id="pillars" class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-20 sm:py-24 border-b border-border">
+<section id="pillars" class="w-full bg-bg-2 dark:bg-bg-dark-2 py-20 sm:py-24 border-b border-border">
   <div class="container-site">
     <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
       <Badge Variant="primary" Class="mb-4">The Three Pillars (3S)</Badge>
@@ -194,7 +194,7 @@ layout: Landing
 <!-- =====================================================================
      PROGRESSIVE PIPELINE & WORKLOADS
      ===================================================================== -->
-<section id="workloads" class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-20 sm:py-24 border-b border-border">
+<section id="workloads" class="w-full bg-bg-2 dark:bg-bg-dark-2 py-20 sm:py-24 border-b border-border">
   <div class="container-site">
     <div class="max-w-3xl mx-auto text-center mb-12">
       <Badge Variant="primary" Class="mb-4">8 Progressive Workloads</Badge>
