@@ -48,7 +48,7 @@ curl -fsSL https://krewire.com/install.sh | sh
 
 #### How the Installer Works:
 1. **Platform Detection:** Inspects your kernel (`Linux`/`Darwin`) and CPU architecture (`x86_64`/`arm64`).
-2. **Release Resolution:** Queries GitHub Releases for precompiled binary archives. If pre-built binaries are not available for your platform, it automatically falls back to `go install github.com/krewire/krew/cmd/krew@latest`.
+2. **Release Resolution:** Queries GitHub Releases for precompiled binary archives. If pre-built binaries are not available for your platform, it automatically falls back to `go install github.com/krewire/krew/cli@latest`.
 3. **Checksum Verification:** Downloads the official `krew_checksums.txt` manifest and cryptographically validates the SHA256 hash before extraction.
 4. **Atomic Placement:** Places `krew` into `/usr/local/bin` using `install -m 755` (or falls back to `~/.local/bin` if running without root permissions). It also automatically creates a `kiw` alias symlink.
 5. **Secure Cleanup:** Traps exit signals to ensure temporary directories are immediately erased.
@@ -84,13 +84,13 @@ irm https://krewire.com/install.ps1 | iex
 If you already have Go installed and `$GOPATH/bin` in your system `PATH`, install `krew` directly from source:
 
 ```bash
-go install github.com/krewire/krew/cmd/krew@latest
+go install github.com/krewire/krew/cli@latest
 ```
 
 To pin a specific version (e.g. `v0.2.3`):
 
 ```bash
-go install github.com/krewire/krew/cmd/krew@v0.2.3
+go install github.com/krewire/krew/cli@v0.2.3
 ```
 
 #### Configuring Your PATH:

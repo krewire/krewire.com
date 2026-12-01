@@ -32,7 +32,7 @@ curl -fsSL https://krewire.com/scripts/install.sh | sh
 Di platform apa pun dengan Go 1.27.1+ (termasuk Windows):
 
 ```bash
-go install github.com/krewire/krew/cmd/krew@latest
+go install github.com/krewire/krew/cli@latest
 ```
 
 Pastikan shell dapat menemukannya:

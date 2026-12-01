@@ -1,7 +1,6 @@
 ---
 title: "Server Model Context Protocol (MCP)"
 description: "Hubungkan asisten coding AI langsung ke dokumentasi, aturan arsitektur, dan spesifikasi komponen Krewire melalui protokol MCP."
-order: 8
 tags:
   - mcp
   - ai

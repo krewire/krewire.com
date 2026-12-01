@@ -48,7 +48,7 @@ curl -fsSL https://krewire.com/install.sh | sh
 
 #### Cara Kerja Penginstal:
 1. **Deteksi Platform:** Memeriksa kernel Anda (`Linux`/`Darwin`) dan arsitektur CPU (`x86_64`/`arm64`).
-2. **Resolusi Rilis:** Memeriksa ketersediaan arsip binary pre-built di GitHub Releases. Jika binary siap pakai belum tersedia untuk platform Anda, installer secara otomatis beralih ke `go install github.com/krewire/krew/cmd/krew@latest`.
+2. **Resolusi Rilis:** Memeriksa ketersediaan arsip binary pre-built di GitHub Releases. Jika binary siap pakai belum tersedia untuk platform Anda, installer secara otomatis beralih ke `go install github.com/krewire/krew/cli@latest`.
 3. **Verifikasi Checksum:** Mengunduh manifes resmi `krew_checksums.txt` dan memvalidasi hash SHA256 sebelum ekstraksi.
 4. **Penempatan Atomik:** Menempatkan binary `krew` ke `/usr/local/bin` menggunakan `install -m 755` (atau `~/.local/bin` jika tanpa akses root). Skrip juga secara otomatis membuat symlink alias `kiw`.
 5. **Pembersihan Aman:** Menangkap sinyal keluar untuk memastikan direktori sementara segera dihapus.
@@ -84,13 +84,13 @@ irm https://krewire.com/install.ps1 | iex
 Jika Anda sudah menginstal Go dan mengonfigurasi `$GOPATH/bin` dalam `PATH` sistem Anda, instal `krew` langsung dari source code:
 
 ```bash
-go install github.com/krewire/krew/cmd/krew@latest
+go install github.com/krewire/krew/cli@latest
 ```
 
 Untuk mengunci versi tertentu (misalnya `v0.2.3`):
 
 ```bash
-go install github.com/krewire/krew/cmd/krew@v0.2.3
+go install github.com/krewire/krew/cli@v0.2.3
 ```
 
 #### Mengonfigurasi PATH Anda:

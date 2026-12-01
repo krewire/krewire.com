@@ -1,24 +1,27 @@
 ---
 title: "Configuration"
-description: "Detailed specification and guide for krewire.yaml — the unified declarative devtool configuration."
-date: "2026-09-29"
+description: "Zero-configuration defaults in krew and the optional krewire.yaml override schema."
+date: "2026-12-02"
 ---
 
 # Configuration
 
-Every Krewire project is driven by a single, declarative configuration file: **`krewire.yaml`**.
+Krewire is **zero-configuration by default**. Standard projects (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) build, run, and deploy without any `krewire.yaml` file.
 
-`krewire.yaml` acts as the **Single Source of Truth (SSOT)** for project metadata, compiler pipeline settings, local development servers, and custom automation scripts.
+When you need custom overrides (such as a non-default port, output path, or `gateway` route table), you can provide an optional **`krewire.yaml`**.
 
 ---
 
-## 1. Architectural Philosophy
+## 1. Zero-Configuration Defaults
 
-Krewire maintains a strict separation of concerns between devtool configuration and application runtime logic:
+When `krewire.yaml` is absent, `krew` automatically infers your configuration from your repository layout:
 
-1. **Devtool Controls (`krewire.yaml`):** Instructs the `krew` CLI on how to build, run, test, and package the project.
-2. **Application Settings:** Web titles, layouts, meta tags, and component styling belong inside pages, templates, and Go code—never duplicated in YAML.
-3. **Decoupled Toolchain:** Projects compile cleanly with standard `go build` even if `krewire.yaml` is absent, falling back to sensible Go conventions.
+1. **Project Name & Title:** Inferred from your `go.mod` module basename or workspace directory name.
+2. **Build Output & Base URL:** Defaults to `.krewire/build` and `/` (override anytime with `--output` or `--base`).
+3. **Hybrid Site + Docs Mounting:** When both `pages/` and `content/` exist, `krew` automatically mounts the book at `/docs` with `book.toc: true`, while `pages/` owns `/`.
+4. **Multilingual i18n Discovery:** Localized directories under `content/<locale>/docs` (e.g. `content/en/docs`, `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
+5. **Scoped Asset Prefix:** KrewireCSS and KrewireJS default to the `kui-` prefix.
+6. **Decoupled Toolchain:** Go workloads compile cleanly with standard `go build` without needing `krewire.yaml`.
 
 ---
 

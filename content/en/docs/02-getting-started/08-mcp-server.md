@@ -1,7 +1,6 @@
 ---
 title: "Model Context Protocol (MCP) Server"
 description: "Connect AI coding agents directly to Krewire's documentation, architecture invariants, and component specifications via MCP."
-order: 8
 tags:
   - mcp
   - ai

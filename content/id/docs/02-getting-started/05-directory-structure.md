@@ -16,7 +16,7 @@ Berikut adalah tata letak berkas standar terpadu dari proyek Krewire yang kompre
 
 ```text
 my-project/
-├── krewire.yaml          # Konfigurasi devtool & pipeline build
+├── krewire.yaml          # Override devtool opsional (dihilangkan pada zero-config)
 ├── go.mod                # Definisi modul Go
 ├── go.sum                # Checksum dependensi
 │

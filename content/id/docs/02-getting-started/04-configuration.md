@@ -1,24 +1,27 @@
 ---
 title: "Konfigurasi"
-description: "Spesifikasi dan panduan mendalam untuk krewire.yaml — konfigurasi devtool deklaratif terpadu."
-date: "2026-09-29"
+description: "Default zero-configuration di krew serta skema override opsional krewire.yaml."
+date: "2026-12-02"
 ---
 
 # Konfigurasi
 
-Setiap proyek Krewire dikendalikan oleh satu berkas konfigurasi deklaratif: **`krewire.yaml`**.
+Krewire beroperasi secara **zero-configuration secara default**. Proyek standar (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) dapat di-build, dijalankan, dan di-deploy tanpa berkas `krewire.yaml`.
 
-`krewire.yaml` bertindak sebagai **Single Source of Truth (SSOT)** untuk metadata proyek, pengaturan pipeline kompilasi, server pengembangan lokal, dan skrip otomatisasi kustom.
+Saat Anda membutuhkan penyesuaian khusus (seperti port non-default, direktori output, atau tabel rute `gateway`), Anda dapat menambahkan berkas opsional **`krewire.yaml`**.
 
 ---
 
-## 1. Filosofi Arsitektur
+## 1. Default Zero-Configuration
 
-Krewire mempertahankan pemisahan tanggung jawab (Separation of Concerns) yang ketat antara konfigurasi devtool dan logika runtime aplikasi:
+Ketika `krewire.yaml` tidak ada, `krew` menyimpulkan konfigurasi secara otomatis dari tata letak repositori Anda:
 
-1. **Kontrol Devtool (`krewire.yaml`):** Menginstruksikan CLI `krew` tentang cara membangun, menjalankan, menguji, dan memaketkan proyek.
-2. **Pengaturan Aplikasi:** Judul halaman web, layout, tag meta, dan styling komponen berada di dalam halaman, template, dan kode Go—tidak pernah diduplikasi di dalam YAML.
-3. **Toolchain Terpisah (Decoupled):** Proyek dapat dikompilasi secara bersih menggunakan perintah standar `go build` bahkan jika `krewire.yaml` tidak ada, dengan kembali ke konvensi standar Go.
+1. **Nama & Judul Proyek:** Disimpulkan dari nama dasar modul `go.mod` atau nama direktori workspace.
+2. **Output Build & Base URL:** Default ke `.krewire/build` dan `/` (dapat di-override kapan saja lewat `--output` atau `--base`).
+3. **Mounting Hybrid Site + Docs:** Jika `pages/` dan `content/` sama-sama ada, `krew` otomatis memasang buku dokumentasi di `/docs` dengan `book.toc: true`, sementara `pages/` memegang `/`.
+4. **Penemuan i18n Multibahasa:** Direktori terlokalisasi di bawah `content/<locale>/docs` (mis. `content/en/docs`, `content/id/docs`) ditemukan otomatis, dengan `en` sebagai lokal default/fallback.
+5. **Prefiks Aset Ter-scope:** KrewireCSS dan KrewireJS menggunakan prefiks default `kui-`.
+6. **Toolchain Terpisah (Decoupled):** Workload Go terkompilasi bersih dengan `go build` standar tanpa memerlukan `krewire.yaml`.
 
 ---
 

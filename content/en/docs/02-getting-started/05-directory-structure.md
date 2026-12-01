@@ -16,7 +16,7 @@ Below is the standard, unified file layout of a comprehensive Krewire project:
 
 ```text
 my-project/
-├── krewire.yaml          # Devtool & build pipeline configuration
+├── krewire.yaml          # Optional devtool override (omitted in zero-config)
 ├── go.mod                # Go module definition
 ├── go.sum                # Dependency checksums
 │
