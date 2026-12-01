@@ -32,7 +32,6 @@ Tata letak direktori:
 
 ```text
 auth-service/
-├── krewire.yaml          # Konfigurasi proyek
 ├── go.mod
 ├── cmd/
 │   └── service/
@@ -90,7 +89,7 @@ func main() {
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
 ```yaml
 project:

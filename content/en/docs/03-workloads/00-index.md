@@ -6,7 +6,7 @@ date: "2026-10-08"
 
 # Workloads
 
-Krewire provides a unified developer experience across eight first-class workload kinds. Rather than stitching together disjointed libraries and runtimes, every workload is defined in a single configuration file (**`krewire.yaml`**) and orchestrated through one developer tool (**`krew`**).
+Krewire provides a unified developer experience across eight first-class workload kinds. Rather than stitching together disjointed libraries and runtimes, every workload is defined in a single configuration file (**zero-configuration conventions**) and orchestrated through one developer tool (**`krew`**).
 
 Workload kind selection informs the compiler, dev server, and deployment pipeline while preserving standard Go ergonomics and strict downward-only package dependencies.
 
@@ -133,9 +133,9 @@ This chapter provides comprehensive architectural documentation, configuration g
 
 ---
 
-## Configuring Workloads in `krewire.yaml`
+## Configuring Workloads via directory conventions or CLI flags
 
-To set up project metadata and capabilities, configure `krewire.yaml`:
+To set up project metadata and capabilities, configure zero-configuration conventions:
 
 ```yaml
 project:
@@ -154,4 +154,4 @@ Krewire automatically detects project capabilities using shape markers and decla
 - Projects containing an `infra:` key activate cloud **infrastructure** management.
 - Repositories containing `main.go` or `cmd/` activate binary **app** execution.
 
-A pre-scaffold bootstrap project (only `go.mod`, `krewire.yaml`, and the starter `main.go`) is in a `pre-init` state until `krew init` equips layout and capabilities.
+A pre-scaffold bootstrap project (only `go.mod`, zero-configuration conventions, and the starter `main.go`) is in a `pre-init` state until `krew init` equips layout and capabilities.

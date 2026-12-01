@@ -59,7 +59,7 @@ err = errs.NewError("custom", errs.ExitCode(3))
 
 // Context that survives the error chain
 err = errs.WithHint(err, "run 'krew init' first")
-err = errs.WithAttrs(err, errs.Attr{Key: "path", Value: "krewire.yaml"})
+err = errs.WithAttrs(err, errs.Attr{Key: "path", Value: "go.mod"})
 err = errs.WithStack(err)
 
 fmt.Println(errs.FormatTree(err))
@@ -71,7 +71,7 @@ fmt.Println(errs.FormatTree(err))
 
 ## Environment Resolution (`env`)
 
-`env` owns the environment vocabulary; resolution itself comes from configuration (`env:` in `krewire.yaml`, `KIW_ENV`, or `--env`).
+`env` owns the environment vocabulary; resolution itself comes from configuration (`env:` via directory conventions or CLI flags, `KIW_ENV`, or `--env`).
 
 ```go
 import "github.com/krewire/krewire/env"

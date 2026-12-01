@@ -116,7 +116,7 @@ Ketika agen AI beroperasi di dalam proyek Krewire Boost, agen tersebut menjalank
 Agen membaca instruksi pengguna secara menyeluruh. Jika terdeteksi adanya ambiguitas atau batasan yang belum jelas, agen akan berhenti sejenak dan mengajukan pertanyaan terarah daripada menebak atau membuat asumsi tanpa verifikasi.
 
 ### 2. Petakan (Map - `/kickoff`)
-Pada sesi pertama di sebuah proyek, pengembang atau agen memicu `/kickoff`. Sub-agen `scout` menginventarisasi jenis proyek (`app`, `site`, `cli`, `worker`, dll.), memeriksa tata letak repositori serta override opsional `krewire.yaml`, mencari titik masuk (entry points), dan mencatat konteks ini untuk sesi-sesi berikutnya.
+Pada sesi pertama di sebuah proyek, pengembang atau agen memicu `/kickoff`. Sub-agen `scout` menginventarisasi jenis proyek (`app`, `site`, `cli`, `worker`, dll.), memeriksa tata letak repositori serta flag CLI `krew`, mencari titik masuk (entry points), dan mencatat konteks ini untuk sesi-sesi berikutnya.
 
 ### 3. Rancang & Susun Spesifikasi (Plan & Spec - `/spec`, `/plan`)
 Fitur penting atau refactor besar tidak pernah diimplementasikan secara membabi buta. Agen menyusun draf spesifikasi teknis ringkas di `docs/specs/` yang mendefinisikan:
@@ -159,7 +159,7 @@ Buka proyek Anda di OpenCode atau lingkungan berbasis AI pilihan Anda dan jalank
 /kickoff
 ```
 
-Agen akan memeriksa tata letak direktori (serta `krewire.yaml` jika ada), memeriksa dependensi Go, mendeteksi bahwa workload-nya adalah `site`, dan merespons:
+Agen akan memeriksa tata letak direktori (serta konvensi *zero-configuration* jika ada), memeriksa dependensi Go, mendeteksi bahwa workload-nya adalah `site`, dan merespons:
 
 ```text
 ✓ Identified Krewire project: "my-first-app" (workload: site)

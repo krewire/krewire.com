@@ -58,7 +58,7 @@ When you finish the track, keep the reference pages of this chapter at hand:
 | # | Page | Read it when you want to… |
 | :--- | :--- | :--- |
 | 2.3 | [Installation](/getting-started/installation) | install on another OS, pin a version, or set up shell completion. |
-| 2.4 | [Configuration](/getting-started/configuration) | understand zero-configuration defaults and optional `krewire.yaml` overrides. |
+| 2.4 | [Configuration](/getting-started/configuration) | understand zero-configuration defaults and `krew` CLI flags. |
 | 2.5 | [Directory Structure](/getting-started/directory-structure) | know where files go for each workload. |
 | 2.6 | [Agentic Development](/getting-started/agentic-development) | pair with AI coding agents on a Krewire project. |
 | 2.7 | [The `.kiw` DSL](/getting-started/dsl) | learn the full component syntax: props, slots, KrewireCSS, KrewireJS, scripts. |
@@ -118,7 +118,7 @@ The complete list is in the [CLI Command Reference](/cli-reference/commands).
 
 **`krew: command not found`** — the install directory is not on your `PATH`. Add `export PATH="$HOME/.local/bin:$PATH"` (shell installer) or `export PATH="$(go env GOPATH)/bin:$PATH"` (`go install`) to `~/.zshrc` or `~/.bashrc`, then open a new terminal.
 
-**`address already in use`** — another program owns port 8080. Override `dev.port` in an optional `krewire.yaml`, or preview a build on another address with `krew serve --addr :3000`.
+**`address already in use`** — another program owns port 8080. Override `dev.port` in an zero-configuration conventions, or preview a build on another address with `krew serve --addr :3000`.
 
 **`requires go >= 1.27.1`** — your Go is older than the one Krewire targets. Install a current Go from [go.dev/dl](https://go.dev/dl); distribution packages are often several versions behind.
 

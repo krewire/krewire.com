@@ -55,7 +55,7 @@ cd my-site
 `krew` mencetak berkas-berkas yang dibuatnya:
 
 ```text
-created my-site/krewire.yaml
+created my-site/konvensi zero-configuration
 created my-site/pages/index.kiw
 created my-site/layouts/Base.kiw
 created my-site/components/Hero.kiw
@@ -67,7 +67,6 @@ Kegunaan masing-masing berkas:
 
 ```text
 my-site/
-├── krewire.yaml         # project name, kind (site), build output, dev port
 ├── go.mod               # Go module (created by krew new)
 ├── pages/index.kiw      # the home page → /
 ├── layouts/Base.kiw     # the HTML shell every page renders inside

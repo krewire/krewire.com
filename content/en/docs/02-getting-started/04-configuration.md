@@ -1,37 +1,37 @@
 ---
 title: "Configuration"
-description: "Zero-configuration defaults in krew and the optional krewire.yaml override schema."
+description: "Zero-configuration defaults in krew and the optional zero-configuration conventions override schema."
 date: "2026-12-02"
 ---
 
 # Configuration
 
-Krewire is **zero-configuration by default**. Standard projects (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) build, run, and deploy without any `krewire.yaml` file.
+Krewire is **zero-configuration by default**. Standard projects (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) build, run, and deploy without any zero-configuration layout.
 
-When you need custom overrides (such as a non-default port, output path, or `gateway` route table), you can provide an optional **`krewire.yaml`**.
+When you need custom overrides (such as a non-default port, output path, or `gateway` route table), you can provide an optional **zero-configuration conventions**.
 
 ---
 
 ## 1. Zero-Configuration Defaults
 
-When `krewire.yaml` is absent, `krew` automatically infers your configuration from your repository layout:
+When zero-configuration conventions is absent, `krew` automatically infers your configuration from your repository layout:
 
 1. **Project Name & Title:** Inferred from your `go.mod` module basename or workspace directory name.
 2. **Build Output & Base URL:** Defaults to `.krewire/build` and `/` (override anytime with `--output` or `--base`).
 3. **Hybrid Site + Docs Mounting:** When both `pages/` and `content/` exist, `krew` automatically mounts the book at `/docs` with `book.toc: true`, while `pages/` owns `/`.
 4. **Multilingual i18n Discovery:** Localized directories under `content/<locale>/docs` (e.g. `content/en/docs`, `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
 5. **Scoped Asset Prefix:** KrewireCSS and KrewireJS default to the `kui-` prefix.
-6. **Decoupled Toolchain:** Go workloads compile cleanly with standard `go build` without needing `krewire.yaml`.
+6. **Decoupled Toolchain:** Go workloads compile cleanly with standard `go build` without needing zero-configuration conventions.
 
 ---
 
 ## 2. Complete Schema Reference
 
-Below is the complete, canonical schema of `krewire.yaml` with production defaults:
+Below is the complete, canonical schema of zero-configuration conventions with production defaults:
 
 ```yaml
 # =============================================================================
-# Krewire Devtool Configuration (krewire.yaml)
+# Krewire Devtool Configuration (zero-configuration conventions)
 # =============================================================================
 
 # Project Identity
@@ -97,7 +97,7 @@ scripts:
 The `project:` section defines the identity and workload behavior:
 
 - **`kind` (Optional):** Explicitly pins the architectural workload. When omitted, `krew` automatically infers the workload kind from filesystem markers via `shape.Detect`:
-  - `site`: Inferred from `pages/` directory or `ssg:` key in `krewire.yaml`.
+  - `site`: Inferred from `pages/` directory or `ssg:` key via directory conventions or CLI flags.
   - `app`: Inferred from root `main.go` or `cmd/` with `func main()`.
   - `book`: Inferred from `content/` directory.
   - `worker`: Inferred from `worker:` configuration key.
@@ -228,7 +228,7 @@ Tasks are executed using the native operating system shell (`sh -c` on Unix/macO
 
 ## 4. Environment Variables
 
-Runtime configuration can be overridden using environment variables without modifying `krewire.yaml`:
+Runtime configuration can be overridden using environment variables without modifying zero-configuration conventions:
 
 | Variable | Values | Description |
 | :--- | :--- | :--- |

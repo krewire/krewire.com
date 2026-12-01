@@ -32,7 +32,6 @@ Directory layout:
 
 ```text
 cloud-env/
-├── krewire.yaml          # Project configuration
 ├── go.mod
 └── main.go               # Infrastructure topology definition
 ```
@@ -91,7 +90,7 @@ func main() {
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
 ```yaml
 project:

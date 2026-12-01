@@ -6,7 +6,7 @@ date: "2026-10-08"
 
 # CLI Reference
 
-The **`krew`** CLI is the unified entry point for the entire Krewire ecosystem. It drives all eight project kinds (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`) behind one binary and one configuration file (**`krewire.yaml`**).
+The **`krew`** CLI is the unified entry point for the entire Krewire ecosystem. It drives all eight project kinds (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`) behind one binary and one configuration file (**zero-configuration conventions**).
 
 `krew` dogfoods Krewire's own `tui` and `tui/term` libraries, ensuring zero external dependencies, near-instant startup times (<2ms), and consistent POSIX exit code discipline.
 
@@ -32,11 +32,11 @@ The **`krew`** CLI is the unified entry point for the entire Krewire ecosystem. 
     <div class="chapter-card-head">
       <span class="chapter-card-num">9.2</span>
       <h3 class="chapter-card-title">
-        <a href="/cli-reference/configuration">Configuration Schema (krewire.yaml) <span class="arrow">→</span></a>
+        <a href="/cli-reference/configuration">Configuration Schema (zero-configuration conventions) <span class="arrow">→</span></a>
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Comprehensive specification of the <code>krewire.yaml</code> schema: project metadata, build targets, dev server ports, and workload-specific blocks.
+      Comprehensive specification of the <code>zero-configuration conventions</code> schema: project metadata, build targets, dev server ports, and workload-specific blocks.
     </p>
   </div>
 
@@ -48,7 +48,7 @@ The **`krew`** CLI is the unified entry point for the entire Krewire ecosystem. 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Define custom pipeline tasks, test scripts, and build chains directly in <code>krewire.yaml</code> with cross-platform argument forwarding.
+      Define custom pipeline tasks, test scripts, and build chains directly in <code>zero-configuration conventions</code> with cross-platform argument forwarding.
     </p>
   </div>
 
@@ -64,7 +64,7 @@ Every `krew` command respects the following global flags and environment variabl
 | :--- | :--- | :--- | :--- |
 | `--help`, `-h` | Boolean | `false` | Display command usage and flag descriptions. |
 | `--verbose`, `-v` | Boolean | `false` | Enable verbose debug output and diagnostics. |
-| `--addr` | String | `:8080` | Listen address for `krew serve`/`krew dev`; overrides any port declared in `krewire.yaml`. |
+| `--addr` | String | `:8080` | Listen address for `krew serve`/`krew dev`; overrides any port declared via directory conventions or CLI flags. |
 | `KIW_ENV` | String | `local` | Active runtime environment (`local`, `production`, `testing`). |
 | `KIW_DEBUG` | Flag | `false` | Enable debug mode (`1`, `true`, or `yes`). |
 | `NO_COLOR` | Flag | `false` | Disable ANSI color sequences in accordance with the `NO_COLOR` standard. |

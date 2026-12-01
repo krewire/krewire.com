@@ -35,14 +35,12 @@ The resulting directory tree follows Krewire's canonical modular monolith struct
 
 ```text
 storefront/
-├── krewire.yaml          # Project configuration (dev.port: 8080)
 ├── go.mod                # Go module definition
 ├── main.go               # Thin application entry point
 ├── internal/
 │   ├── app/
 │   │   └── app.go        # Composition root: wires providers into *web.App
 │   ├── config/
-│   │   └── config.go     # Typed configuration loaded from krewire.yaml and env
 │   └── http/
 │       └── http.go       # HTTP JSON API handlers & route mounting
 ├── web/
@@ -87,7 +85,7 @@ import (
 var Signature = "build with krewire"
 
 func main() {
-	meta, err := config.LoadMetadata("krewire.yaml")
+	meta, err := config.LoadMetadata("config.yaml")
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -237,9 +235,9 @@ func Register(a *web.App) {
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
-Configure server ports, project metadata, and optional client WebAssembly targets in `krewire.yaml`:
+Configure server ports, project metadata, and optional client WebAssembly targets via directory conventions or CLI flags:
 
 ```yaml
 project:

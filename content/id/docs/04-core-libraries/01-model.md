@@ -59,7 +59,7 @@ err = errs.NewError("custom", errs.ExitCode(3))
 
 // Konteks yang tetap bertahan dalam rantai error
 err = errs.WithHint(err, "jalankan 'krew init' terlebih dahulu")
-err = errs.WithAttrs(err, errs.Attr{Key: "path", Value: "krewire.yaml"})
+err = errs.WithAttrs(err, errs.Attr{Key: "path", Value: "go.mod"})
 err = errs.WithStack(err)
 
 fmt.Println(errs.FormatTree(err))
@@ -69,7 +69,7 @@ fmt.Println(errs.FormatTree(err))
 
 ## Resolusi Lingkungan (`env`)
 
-`env` memiliki kosakata lingkungan; resolusinya diperoleh dari konfigurasi (`env:` pada `krewire.yaml`, `KIW_ENV`, atau flag `--env`).
+`env` memiliki kosakata lingkungan; resolusinya diperoleh dari konfigurasi (`env:` melalui konvensi direktori atau flag CLI, `KIW_ENV`, atau flag `--env`).
 
 ```go
 import "github.com/krewire/krewire/env"

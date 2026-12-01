@@ -13,7 +13,6 @@ The repository operates as a **Pure Multi-Module Monorepo** comprising **2 indep
 ```text
 krewire.com/
 ├── go.work            # Go workspace linking mcp, examples/todo-app, and sibling checkouts
-├── krewire.yaml       # Site manifest (i18n en/id, book mounted at /docs)
 ├── pages/             # .kiw page templates
 ├── components/        # Site-specific .kiw components
 ├── layouts/           # Shared page layouts

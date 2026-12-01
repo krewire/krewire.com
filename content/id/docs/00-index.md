@@ -8,7 +8,7 @@ date: "2026-11-12"
 
 > **Misi:** Misi Krewire adalah membuatnya mendekati gratis — baik dalam biaya finansial, beban operasional, maupun beban kognitif — bagi siapa pun untuk membangun, memiliki, dan mengoperasikan produk digital yang aman, berkelanjutan, dan berskala besar. Baca selengkapnya di [Mengapa Krewire](/overview/why-krewire).
 
-**Krewire** adalah sekumpulan paket Go independen yang dijalankan melalui satu CLI (**`krew`**) dan satu berkas konfigurasi (**`krewire.yaml`**). Anda menggunakannya untuk membangun situs web, dokumentasi, aplikasi web, CLI, dan — saat Anda membutuhkannya — worker, microservices, gateway, serta infrastruktur.
+**Krewire** adalah sekumpulan paket Go independen yang dijalankan melalui satu CLI (**`krew`**) dan konvensi **zero-configuration**. Anda menggunakannya untuk membangun situs web, dokumentasi, aplikasi web, CLI, dan — saat Anda membutuhkannya — worker, microservices, gateway, serta infrastruktur.
 
 Anda **tidak** perlu membaca tentang arsitektur untuk menggunakannya. Ikuti tahapan di bawah ini secara berurutan, atau langsung menuju jalur yang sesuai dengan tujuan Anda.
 
@@ -126,6 +126,6 @@ Anda **tidak** perlu membaca tentang arsitektur untuk menggunakannya. Ikuti taha
 | [6. Krewire UI](/ui) | Design system dan seluruh 66 komponen, dengan pratinjau langsung. |
 | [7. Data, Penyimpanan & Layanan](/data-services) | ORM, penyimpanan objek, sistem berkas, cache, email, pembayaran. |
 | [8. Keamanan & Platform Ekosistem](/security-platforms) | Kontrol keamanan, auth, identitas, cloud, agen AI. |
-| [9. Referensi CLI](/cli-reference) | Setiap perintah `krew` dan field `krewire.yaml`. |
+| [9. Referensi CLI](/cli-reference) | Setiap perintah `krew` dan field konvensi *zero-configuration*. |
 | [10. Panduan & Praktik Terbaik](/guides) | Deployment, pengembangan berbantuan AI, hybrid cloud, lisensi open-core. |
 | [11. Pendalaman Arsitektur](/architecture) | Platform engineering: piramida, DAG ekosistem, level cakupan, alur data, dan jalur belajar bertahap untuk tim. |

@@ -32,9 +32,8 @@ Tata letak direktori:
 
 ```text
 my-gateway/
-├── krewire.yaml          # Konfigurasi proyek dan tabel rute
 ├── go.mod
-├── main.go               # Memuat krewire.yaml dan menyajikan gateway
+├── main.go               # Memuat konvensi zero-configuration dan menyajikan gateway
 ├── internal/
 │   └── config/           # Loader bertipe data untuk blok gateway:
 └── README.md
@@ -64,7 +63,7 @@ import (
 )
 
 func main() {
-	cfg, err := config.Load("krewire.yaml")
+	cfg, err := config.Load("config.yaml")
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "gateway: load config: %v\n", err)
 		os.Exit(1)
@@ -108,7 +107,7 @@ func main() {
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
 ```yaml
 project:

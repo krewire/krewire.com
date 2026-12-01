@@ -33,7 +33,6 @@ Directory layout:
 
 ```text
 my-book/
-├── krewire.yaml          # Project configuration
 └── content/              # Documentation manuscript files
     ├── 01-introduction/
     │   ├── index.md      # Chapter 1 overview
@@ -84,7 +83,7 @@ The frontmatter is automatically stripped before Markdown rendering, ensuring cl
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
 ```yaml
 project:

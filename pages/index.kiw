@@ -1,6 +1,6 @@
 ---
 title: "Krewire — The Pure-Go Software Engineering Ecosystem · One Ecosystem. Every Workload."
-description: "End-to-end digital SDLC ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config krewire.yaml, every workload."
+description: "End-to-end digital SDLC ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, zero configuration, every workload."
 layout: Landing
 ---
 
@@ -202,7 +202,7 @@ layout: Landing
     <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12" data-kui-reveal="fade-up">
       <Badge Variant="primary" Class="kui-mb-4">8 Progressive Workloads</Badge>
       <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">One CLI. Every Workload Kind.</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Scaffold, develop, verify, and compile any workload from a single <code class="code-inline">krewire.yaml</code> manifest.</p>
+      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Scaffold, develop, verify, and compile any workload with zero configuration.</p>
     </div>
 
     <div class="kui-grid kui-grid-cols-2 sm:kui-grid-cols-4 kui-gap-4 kui-mb-10" data-kui-reveal="fade-up" data-kui-delay="80">

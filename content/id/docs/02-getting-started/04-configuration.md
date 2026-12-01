@@ -1,37 +1,37 @@
 ---
 title: "Konfigurasi"
-description: "Default zero-configuration di krew serta skema override opsional krewire.yaml."
+description: "Default zero-configuration di krew serta skema override opsional konvensi zero-configuration."
 date: "2026-12-02"
 ---
 
 # Konfigurasi
 
-Krewire beroperasi secara **zero-configuration secara default**. Proyek standar (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) dapat di-build, dijalankan, dan di-deploy tanpa berkas `krewire.yaml`.
+Krewire beroperasi secara **zero-configuration secara default**. Proyek standar (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) dapat di-build, dijalankan, dan di-deploy tanpa konvensi proyek `krew`.
 
-Saat Anda membutuhkan penyesuaian khusus (seperti port non-default, direktori output, atau tabel rute `gateway`), Anda dapat menambahkan berkas opsional **`krewire.yaml`**.
+Saat Anda membutuhkan penyesuaian khusus (seperti port non-default, direktori output, atau tabel rute `gateway`), Anda dapat menambahkan berkas opsional **konvensi *zero-configuration***.
 
 ---
 
 ## 1. Default Zero-Configuration
 
-Ketika `krewire.yaml` tidak ada, `krew` menyimpulkan konfigurasi secara otomatis dari tata letak repositori Anda:
+Ketika konvensi *zero-configuration* tidak ada, `krew` menyimpulkan konfigurasi secara otomatis dari tata letak repositori Anda:
 
 1. **Nama & Judul Proyek:** Disimpulkan dari nama dasar modul `go.mod` atau nama direktori workspace.
 2. **Output Build & Base URL:** Default ke `.krewire/build` dan `/` (dapat di-override kapan saja lewat `--output` atau `--base`).
 3. **Mounting Hybrid Site + Docs:** Jika `pages/` dan `content/` sama-sama ada, `krew` otomatis memasang buku dokumentasi di `/docs` dengan `book.toc: true`, sementara `pages/` memegang `/`.
 4. **Penemuan i18n Multibahasa:** Direktori terlokalisasi di bawah `content/<locale>/docs` (mis. `content/en/docs`, `content/id/docs`) ditemukan otomatis, dengan `en` sebagai lokal default/fallback.
 5. **Prefiks Aset Ter-scope:** KrewireCSS dan KrewireJS menggunakan prefiks default `kui-`.
-6. **Toolchain Terpisah (Decoupled):** Workload Go terkompilasi bersih dengan `go build` standar tanpa memerlukan `krewire.yaml`.
+6. **Toolchain Terpisah (Decoupled):** Workload Go terkompilasi bersih dengan `go build` standar tanpa memerlukan konvensi *zero-configuration*.
 
 ---
 
 ## 2. Referensi Skema Lengkap
 
-Berikut adalah skema kanonikal lengkap dari `krewire.yaml` beserta nilai default produksinya:
+Berikut adalah skema kanonikal lengkap dari konvensi proyek beserta nilai default produksinya:
 
 ```yaml
 # =============================================================================
-# Konfigurasi Devtool Krewire (krewire.yaml)
+# Konfigurasi Devtool Krewire (konvensi zero-configuration)
 # =============================================================================
 
 # Identitas Proyek
@@ -97,7 +97,7 @@ scripts:
 Bagian `project:` mendefinisikan identitas dan perilaku workload:
 
 - **`kind` (Opsional):** Menetapkan jenis arsitektur workload secara eksplisit. Jika dikosongkan/dihapus, `krew` otomatis mendeteksi tipe proyek dari struktur direktori melalui `shape.Detect`:
-  - `site`: Terdeteksi dari adanya direktori `pages/` atau blok `ssg:` di `krewire.yaml`.
+  - `site`: Terdeteksi dari adanya direktori `pages/` atau blok `ssg:` melalui konvensi direktori atau flag CLI.
   - `app`: Terdeteksi dari adanya berkas `main.go` atau folder `cmd/` dengan `func main()`.
   - `book`: Terdeteksi dari adanya direktori `content/`.
   - `worker`: Terdeteksi dari adanya blok konfigurasi `worker:`.
@@ -210,7 +210,7 @@ Tugas dieksekusi menggunakan shell sistem operasi native (`sh -c` di Unix/macOS,
 
 ## 4. Variabel Lingkungan (Environment Variables)
 
-Konfigurasi runtime dapat ditimpa menggunakan variabel lingkungan tanpa perlu mengubah `krewire.yaml`:
+Konfigurasi runtime dapat ditimpa menggunakan variabel lingkungan tanpa perlu mengubah konvensi *zero-configuration*:
 
 | Variabel | Nilai | Deskripsi |
 | :--- | :--- | :--- |

@@ -85,13 +85,13 @@ CGO_ENABLED=0 go test ./...
 
 ---
 
-## 4. Migrating to Zero-Configuration (Optional `krewire.yaml`)
+## 4. Migrating to Zero-Configuration (Optional zero-configuration conventions)
 
-Krewire operates **zero-configuration by default**. A `krewire.yaml` file is **no longer required** for standard projects and may be safely deleted if you only used default values.
+Krewire operates **zero-configuration by default**. A zero-configuration layout is **no longer required** for standard projects and may be safely deleted if you only used default values.
 
 ### What `krew` Infers Automatically
 
-When `krewire.yaml` is absent, `krew` infers your configuration directly from your repository layout:
+When zero-configuration conventions is absent, `krew` infers your configuration directly from your repository layout:
 
 - **Project Name & Title:** Inferred from your `go.mod` module basename or workspace directory name.
 - **Output Directory & Base URL:** Defaults to `.krewire/build` and `/` (override anytime with `--output` or `--base`).
@@ -100,9 +100,9 @@ When `krewire.yaml` is absent, `krew` infers your configuration directly from yo
 - **Multilingual i18n (`content/<locale>/docs`):** Localized subdirectories under `content/` (such as `content/en/docs` and `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
 - **Scoped Styling Prefix:** Defaults to `kui-` for KrewireCSS and KrewireJS.
 
-### When to Keep an Optional `krewire.yaml`
+### When to Keep an Optional zero-configuration conventions
 
-You only need `krewire.yaml` when overriding defaults—for example, pinning a custom dev server port, defining `build.depends_on`, or declaring custom `gateway` routes:
+You only need zero-configuration conventions when overriding defaults—for example, pinning a custom dev server port, defining `build.depends_on`, or declaring custom `gateway` routes:
 
 ```yaml
 # Optional override file — omit entirely for zero-config defaults
@@ -117,8 +117,8 @@ build:
 
 | Setting / Data | Target Location | Rationale |
 | :--- | :--- | :--- |
-| **Project Identity & Kind** | Auto-inferred from `go.mod` / folder layout (optional override in `krewire.yaml`) | Zero boilerplate for standard repositories |
-| **Build Output & Dev Port** | Defaults `.krewire/build` and `8080` (optional CLI flags or `krewire.yaml`) | Overrides stay isolated to devtool config |
+| **Project Identity & Kind** | Auto-inferred from `go.mod` / folder layout (optional override via directory conventions or CLI flags) | Zero boilerplate for standard repositories |
+| **Build Output & Dev Port** | Defaults `.krewire/build` and `8080` (optional CLI flags or zero-configuration conventions) | Overrides stay isolated to devtool config |
 | **Page Title & SEO** | YAML frontmatter in `.kiw` (`pages/*.kiw`) or Markdown | Content-specific metadata belongs with content |
 | **Navigation & Footer** | Reusable `.kiw` layout shells (`layouts/*.kiw`, `components/*.kiw`) | Presentation structure belongs in UI components |
 | **Theme & Color Palettes** | KrewireCSS tokens (`ui/styles`) or scoped CSS | Styling variables belong in stylesheets |

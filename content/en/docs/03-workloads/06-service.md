@@ -32,7 +32,6 @@ Directory layout:
 
 ```text
 auth-service/
-├── krewire.yaml          # Project configuration
 ├── go.mod
 ├── cmd/
 │   └── service/
@@ -90,7 +89,7 @@ func main() {
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
 ```yaml
 project:

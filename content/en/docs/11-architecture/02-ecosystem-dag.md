@@ -21,7 +21,7 @@ Krewire is not one repository. The core libraries and CLI, the UI catalog, the a
 
 ## 1. The Ecosystem Architectural Battery
 
-All components, platforms, and workloads advance along a progressive architectural battery, driven entirely by the `krew` devtool CLI and declarative `krewire.yaml` schema:
+All components, platforms, and workloads advance along a progressive architectural battery, driven entirely by the `krew` devtool CLI and zero-configuration conventions schema:
 
 ```text
 Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krewire Agent ──► Krewire Cloud ──► Krewire Dash

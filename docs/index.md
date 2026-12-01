@@ -8,8 +8,8 @@ This repository is **100% built with Krewire**, dogfooding the native `site` wor
 
 ## Repository Overview
 
-- **Workload Kind:** `site` (declared in `krewire.yaml`).
-- **Current Version:** `v0.2.3` (single source of truth in `krewire.yaml`).
+- **Workload Kind:** `site` (declared via directory conventions or CLI flags).
+- **Current Version:** `v0.2.3` (single source of truth via directory conventions or CLI flags).
 - **Build Engine:** `krew build` driven by `ui/kiw`, `book`, and `web/ssg`.
 - **Runtime Model:** Pure static assets emitted into `.krewire/build/`, served locally via `krew serve` or in production via lightweight hardened Nginx containers.
 - **Go Module Requirement:** None (`go.mod` is not needed for `site` workloads).
@@ -21,7 +21,6 @@ This repository is **100% built with Krewire**, dogfooding the native `site` wor
 
 ```text
 krewire.com/
-├── krewire.yaml           # Devtool configuration (kind, version, i18n, book mount, nav)
 ├── pages/                 # File-based routes (index.kiw → /)
 ├── layouts/               # SSG layouts (Landing.kiw, Docs.kiw)
 ├── components/            # Reusable .kiw components (Navbar, Footer, SearchModal, etc.)

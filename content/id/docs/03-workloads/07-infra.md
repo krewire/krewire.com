@@ -32,7 +32,6 @@ Tata letak direktori:
 
 ```text
 cloud-env/
-├── krewire.yaml          # Konfigurasi proyek
 ├── go.mod
 └── main.go               # Definisi topologi infrastruktur
 ```
@@ -91,7 +90,7 @@ func main() {
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
 ```yaml
 project:

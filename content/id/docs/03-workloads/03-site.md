@@ -35,7 +35,6 @@ Tata letak direktori standar:
 
 ```text
 my-site/
-├── krewire.yaml          # Konfigurasi proyek
 ├── layouts/
 │   └── Base.kiw          # Layout dokumen HTML
 ├── pages/

@@ -29,8 +29,6 @@ Berkas `.kiw` tidak pernah mengambil data sendiri. Berkas ini adalah template ya
 
 ```text
 BUILD TIME — site, book (runs once, on your machine or in CI)
-
-  krewire.yaml ─┐
   content/*.md ─┤
   lang/*.json  ─┼──► krew build ──► page data = yaml values + frontmatter
   pages/*.kiw  ─┤    (ssg.LoadFromDir)        + Collections + i18n
@@ -63,7 +61,7 @@ Renderer di bagian tengah sama untuk kedua kolom. `web.App` membangun sebuah `ss
 | | SSG saat build (`site`, `book`) | SSR saat request (`app`) |
 | :--- | :--- | :--- |
 | Siapa yang menghitung data | `krew build` | Kode Go Anda pada setiap request (`PageSpec.DataFunc`) atau sekali saat startup (`PageSpec.Data`) |
-| Sumber data | `krewire.yaml`, frontmatter halaman, `content/<collection>/*.md`, kamus `lang/` | Apa pun yang dapat dijangkau Go: database (`orm`), layanan, request (query, cookie, sesi, token CSRF) |
+| Sumber data | konvensi *zero-configuration*, frontmatter halaman, `content/<collection>/*.md`, kamus `lang/` | Apa pun yang dapat dijangkau Go: database (`orm`), layanan, request (query, cookie, sesi, token CSRF) |
 | Output | Berkas `.html` statis di `.krewire/build/` | Respons HTML per request, dari satu binary Go |
 | Server yang dibutuhkan | Tidak ada — host statis apa pun | Binary aplikasi |
 | Konten per pengguna | Hanya di sisi klien, setelah dimuat | Ya — dihitung per request |
@@ -78,7 +76,7 @@ Renderer di bagian tengah sama untuk kedua kolom. `web.App` membangun sebuah `ss
 
 | Sumber | Tersedia di template sebagai |
 | :--- | :--- |
-| `krewire.yaml` → `project.version` | `.Version` (`{version}`) |
+| konvensi *zero-configuration* → `project.version` | `.Version` (`{version}`) |
 | Frontmatter halaman (`title`, kunci kustom apa pun) | `.Title`, `.Description`, dan setiap kunci **dengan ejaan aslinya**, misalnya `{{.tagline}}` |
 | Koleksi `content/<name>/*.md` | `.Collections.<name>` — daftar berisi `{Title, Date, Permalink, Data, Content, Draft, Slug, Description}` |
 | `lang/<locale>/*.json` | fungsi template `t` / `translate` |

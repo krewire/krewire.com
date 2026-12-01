@@ -33,7 +33,6 @@ Tata letak direktori:
 
 ```text
 my-book/
-├── krewire.yaml          # Konfigurasi proyek
 └── content/              # File manuskrip dokumentasi
     ├── 01-introduction/
     │   ├── index.md      # Ikhtisar Bab 1
@@ -84,7 +83,7 @@ Frontmatter akan dihapus otomatis sebelum perenderan Markdown untuk memastikan k
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
 ```yaml
 project:

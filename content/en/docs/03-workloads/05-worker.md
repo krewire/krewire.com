@@ -32,7 +32,6 @@ Directory structure:
 
 ```text
 email-worker/
-├── krewire.yaml          # Project configuration
 ├── go.mod
 ├── cmd/
 │   └── worker/
@@ -112,7 +111,7 @@ func main() {
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
 ```yaml
 project:
@@ -128,7 +127,7 @@ worker:
 
 `concurrency` and `queues` are the only `worker:` keys. The queue backend —
 in-memory, KV-backed, or your own `cloud/worker.Queue` implementation — is
-selected in Go code, not in `krewire.yaml`.
+selected in Go code, not via directory conventions or CLI flags.
 
 ---
 

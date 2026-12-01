@@ -49,18 +49,18 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Parses YAML frontmatter, scoped `<style>` blocks, inline `<markdown>`, and custom tags.
 - Injects standard page context into layouts and templates:
   - `.Title`, `.Description`: Page metadata.
-  - `.Version`: Propagated from `krewire.yaml` (SSOT: `v0.2.3`).
-  - `.Nav`: Navigation links configured in `krewire.yaml`.
+  - `.Version`: Propagated from directory conventions (SSOT: `v0.2.3`).
+  - `.Nav`: Navigation links configured via directory conventions or CLI flags.
 
 ### 2. Documentation Book Subsystem (`book`)
-- Configured via `book:` block in `krewire.yaml` (`mount: "/docs"`, `toc: true`).
+- Configured via `book:` block via directory conventions or CLI flags (`mount: "/docs"`, `toc: true`).
 - Parses markdown manuscripts from `content/en/docs/` and `content/id/docs/`.
 - Automatically extracts headings to generate hierarchical tables of contents with independent subchapter toggle states.
 - Generates HTML pages rendered through `layouts/Docs.kiw`.
 - Mounts default English documentation under `/docs/` and localized Indonesian documentation under `/id/docs/`.
 
 ### 3. Asset Injection & Bundling
-- Controlled by `auto_assets.bundle: true` in `krewire.yaml`.
+- Controlled by `auto_assets.bundle: true` via directory conventions or CLI flags.
 - All CSS and JS files in `public/assets/` are automatically bundled and injected into `<head>`:
   - Scoped CSS rules prevent style leaks across components (`data-kiw-*`).
   - Cache-busting queries (`?v=<version>`) are automatically appended based on `project.version`.
@@ -77,7 +77,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Accessible at `/ui/playground` and embedded directly in component documentation pages.
 
 ### 6. Internationalization (i18n) & Parity Pipeline
-- Configured in `krewire.yaml` (`locales: ["en", "id"]`, `default_locale: "en"`).
+- Configured via directory conventions or CLI flags (`locales: ["en", "id"]`, `default_locale: "en"`).
 - **Separation of Concerns**:
   - `content/{locale}/docs/`: Long-form markdown manuscripts compiled by `book`.
   - `lang/{locale}/site.json`: UI and shell localized strings for the client translation engine.
@@ -104,7 +104,7 @@ The official portal balances static site generation with production runtime daem
 1. **Framework-Reserved Discovery Roots**:
    - `pages/`: Evaluated by `web/ssg` for URL routing.
    - `layouts/`: Evaluated by `ui/kiw` for master layout wrappers.
-   - `krewire.yaml`: Workload specification.
+   - zero-configuration conventions: Workload specification.
 2. **Conventional Content Roots**:
    - `components/`: Project components. Subdirectories are recursively scanned and registered both by basename and namespaced identifier.
    - `content/`: Markdown manuscripts parsed exclusively by the book engine.

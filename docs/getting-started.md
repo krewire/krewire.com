@@ -59,7 +59,7 @@ Start the local development preview server:
 krew serve
 ```
 
-By default, the server listens at `http://localhost:8080`. You can configure the port in `krewire.yaml` under `dev.port`.
+By default, the server listens at `http://localhost:8080`. You can configure the port via directory conventions or CLI flags under `dev.port`.
 
 ---
 

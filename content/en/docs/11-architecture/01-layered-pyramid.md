@@ -28,7 +28,7 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krew
                                                                                                   (Unified Workspace)
 ```
 
-Every stage in this progression is driven and composed through the `krew` developer CLI and configured declaratively via `krewire.yaml`.
+Every stage in this progression is driven and composed through the `krew` developer CLI and configured via zero-configuration conventions.
 
 ## 2. The Ecosystem Pyramid (Strict Downward Dependencies)
 
@@ -39,7 +39,7 @@ Layer 5: Unified Studio & Apex Portals     Dash (virtual workspace) · krewire.c
    ↓
 Layer 4: Platform Engines & Cloud          Cloud (PaaS) ∥ Auth (IAM / SSO) ∥ Krew (AI agent)
    ↓
-Layer 3: Universal Developer Driver & CLI (krew driven by krewire.yaml)
+Layer 3: Universal Developer Driver & CLI (krew driven by zero-configuration conventions)
    ↓
 Layer 2: UI Foundation & Domain Libraries  ui (.kiw components) · hub · krewire modules (web, orm, sec, …)
    ↓

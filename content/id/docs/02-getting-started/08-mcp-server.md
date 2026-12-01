@@ -79,7 +79,7 @@ Saat asisten AI terhubung ke `https://krewire.com/mcp/sse`, agen memperoleh akse
 - `get_architecture_rules()`: Menyediakan aturan Arsitektur Piramida 6 Lapisan yang tidak dapat diubah, Tiga Pilar (3S), pengaman SafePath, dan invarian pure-Go.
 - `check_layering_rule(from, to)`: Memvalidasi apakah usulan impor atau koneksi lateral mematuhi aturan Arsitektur Piramida 6 Lapisan.
 - `generate_migration(table_name, migration_name)`: Membuat templat migrasi basis data Go code-first bergaya Laravel untuk `orm/migrate`.
-- `scaffold_project_config(template, name)`: Menghasilkan konfigurasi deklaratif `krewire.yaml` standar untuk beban kerja yang didukung.
+- `scaffold_project_config(template, name)`: Menghasilkan konfigurasi deklaratif konvensi *zero-configuration* standar untuk beban kerja yang didukung.
 - `get_cli_commands()`: Mengambil kamus perintah CLI pengembang resmi dan opsi penggunaan untuk `krew`.
 
 ---

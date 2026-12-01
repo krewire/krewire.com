@@ -32,7 +32,6 @@ Struktur direktori:
 
 ```text
 email-worker/
-├── krewire.yaml          # Konfigurasi proyek
 ├── go.mod
 ├── cmd/
 │   └── worker/
@@ -112,7 +111,7 @@ func main() {
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
 ```yaml
 project:
@@ -126,7 +125,7 @@ worker:
     - email
 ```
 
-`concurrency` dan `queues` adalah satu-satunya kunci di bawah `worker:`. Backend antrean—baik in-memory, berbasis KV, atau implementasi kustom `cloud/worker.Queue` milik Anda—dipilih langsung di dalam kode Go, bukan di `krewire.yaml`.
+`concurrency` dan `queues` adalah satu-satunya kunci di bawah `worker:`. Backend antrean—baik in-memory, berbasis KV, atau implementasi kustom `cloud/worker.Queue` milik Anda—dipilih langsung di dalam kode Go, bukan melalui konvensi direktori atau flag CLI.
 
 ---
 

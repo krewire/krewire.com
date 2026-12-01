@@ -85,13 +85,13 @@ CGO_ENABLED=0 go test ./...
 
 ---
 
-## 4. Migrasi ke Zero-Configuration (`krewire.yaml` Opsional)
+## 4. Migrasi ke Zero-Configuration (konvensi *zero-configuration* Opsional)
 
-Krewire beroperasi secara **zero-configuration secara default**. Berkas `krewire.yaml` **tidak lagi diwajibkan** untuk proyek standar dan dapat dihapus dengan aman jika Anda hanya menggunakan nilai bawaan.
+Krewire beroperasi secara **zero-configuration secara default**. Berkas konvensi *zero-configuration* **tidak lagi diwajibkan** untuk proyek standar dan dapat dihapus dengan aman jika Anda hanya menggunakan nilai bawaan.
 
 ### Apa yang Disimpulkan Otomatis oleh `krew`
 
-Saat `krewire.yaml` tidak ada, `krew` menyimpulkan konfigurasi langsung dari tata letak repositori Anda:
+Saat konvensi *zero-configuration* tidak ada, `krew` menyimpulkan konfigurasi langsung dari tata letak repositori Anda:
 
 - **Nama & Judul Proyek:** Disimpulkan dari nama dasar modul `go.mod` atau nama direktori workspace.
 - **Direktori Output & Base URL:** Default ke `.krewire/build` dan `/` (dapat di-override kapan saja dengan `--output` atau `--base`).
@@ -100,9 +100,9 @@ Saat `krewire.yaml` tidak ada, `krew` menyimpulkan konfigurasi langsung dari tat
 - **i18n Multibahasa (`content/<locale>/docs`):** Subdirektori terlokalisasi di bawah `content/` (seperti `content/en/docs` dan `content/id/docs`) ditemukan otomatis, dengan memprioritaskan `en` sebagai lokal default/fallback.
 - **Prefiks Styling Ter-scope:** Default ke `kui-` untuk KrewireCSS dan KrewireJS.
 
-### Kapan Tetap Menggunakan `krewire.yaml` Opsional
+### Kapan Tetap Menggunakan konvensi *zero-configuration* Opsional
 
-Anda hanya memerlukan `krewire.yaml` saat ingin menimpa nilai bawaan — misalnya menentukan port dev server khusus, mendefinisikan `build.depends_on`, atau mendeklarasikan rute `gateway` kustom:
+Anda hanya memerlukan konvensi *zero-configuration* saat ingin menimpa nilai bawaan — misalnya menentukan port dev server khusus, mendefinisikan `build.depends_on`, atau mendeklarasikan rute `gateway` kustom:
 
 ```yaml
 # Berkas override opsional — hapus seluruhnya untuk default zero-config
@@ -117,8 +117,8 @@ build:
 
 | Pengaturan / Data | Lokasi Target | Alasan |
 | :--- | :--- | :--- |
-| **Identitas & Tipe Proyek** | Disimpulkan otomatis dari `go.mod` / struktur folder (override opsional di `krewire.yaml`) | Nol boilerplate untuk repositori standar |
-| **Output Build & Port Dev** | Default `.krewire/build` dan `8080` (override opsional via flag CLI atau `krewire.yaml`) | Override tetap terisolasi pada devtool |
+| **Identitas & Tipe Proyek** | Disimpulkan otomatis dari `go.mod` / struktur folder (override opsional melalui konvensi direktori atau flag CLI) | Nol boilerplate untuk repositori standar |
+| **Output Build & Port Dev** | Default `.krewire/build` dan `8080` (override opsional via flag CLI atau konvensi *zero-configuration*) | Override tetap terisolasi pada devtool |
 | **Judul Halaman & SEO** | Frontmatter YAML di `.kiw` (`pages/*.kiw`) atau Markdown | Metadata konten berada bersama konten |
 | **Navigasi & Footer** | Layout `.kiw` yang dapat digunakan ulang (`layouts/*.kiw`, `components/*.kiw`) | Struktur presentasi menjadi milik komponen UI |
 | **Tema & Palet Warna** | Token KrewireCSS (`ui/styles`) atau CSS ter-scope | Variabel gaya berada di stylesheet |

@@ -35,14 +35,13 @@ Struktur direktori yang dihasilkan mengikuti arsitektur modular monolit kanonika
 
 ```text
 storefront/
-├── krewire.yaml          # Konfigurasi proyek (dev.port: 8080)
 ├── go.mod                # Definisi modul Go
 ├── main.go               # Titik masuk aplikasi yang ringkas (entry point)
 ├── internal/
 │   ├── app/
 │   │   └── app.go        # Komposisi root: merakit provider ke dalam *web.App
 │   ├── config/
-│   │   └── config.go     # Konfigurasi bertipe dimuat dari krewire.yaml & env
+│   │   └── config.go     # Konfigurasi bertipe dimuat dari konvensi zero-configuration & env
 │   └── http/
 │       └── http.go       # Handler HTTP API JSON & registrasi rute
 ├── web/
@@ -87,7 +86,7 @@ import (
 var Signature = "build with krewire"
 
 func main() {
-	meta, err := config.LoadMetadata("krewire.yaml")
+	meta, err := config.LoadMetadata("config.yaml")
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
@@ -237,9 +236,9 @@ func Register(a *web.App) {
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
-Konfigurasikan port server, metadata proyek, dan target opsional di `krewire.yaml`:
+Konfigurasikan port server, metadata proyek, dan target opsional melalui konvensi direktori atau flag CLI:
 
 ```yaml
 project:

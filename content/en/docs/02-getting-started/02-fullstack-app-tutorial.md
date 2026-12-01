@@ -41,7 +41,7 @@ cd todo-app
 ```text
 INFO scaffolded Krewire project name=todo-app variant=app files=17
 created todo-app/go.mod
-created todo-app/krewire.yaml
+created todo-app/zero-configuration conventions
 created todo-app/main.go
 created todo-app/internal/app/app.go
 created todo-app/internal/config/config.go
@@ -60,8 +60,7 @@ The parts you will touch:
 
 ```text
 todo-app/
-├── main.go                 # loads krewire.yaml, builds the app, runs it — unchanged
-├── krewire.yaml            # name, dev.port: 8080
+├── main.go                 # loads zero-configuration conventions, builds the app, runs it — unchanged
 ├── internal/app/app.go     # wiring: providers registered in the app container
 ├── internal/http/http.go   # a sample JSON API (/api/status) — unchanged
 ├── web/layouts/shell.go    # the HTML shell around every page — unchanged
@@ -833,10 +832,10 @@ file .krewire/build/bin/todo-app
 .krewire/build/bin/todo-app: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, ...
 ```
 
-Deploy by copying **two files** — the scaffolded `main.go` reads `krewire.yaml` from the working directory at start-up:
+Deploy by copying **two files** — the scaffolded `main.go` reads zero-configuration conventions from the working directory at start-up:
 
 ```bash
-scp .krewire/build/bin/todo-app krewire.yaml user@server:/opt/todo-app/
+scp .krewire/build/bin/todo-app user@server:/opt/todo-app/
 ssh user@server 'cd /opt/todo-app && APP_ADDR=:8080 TODO_DB=/opt/todo-app/data.db ./todo-app'
 ```
 

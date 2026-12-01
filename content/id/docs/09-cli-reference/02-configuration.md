@@ -1,12 +1,12 @@
 ---
-title: "Skema Konfigurasi (krewire.yaml)"
-description: "Referensi kanonikal untuk krewire.yaml: identitas proyek, input build dan konten, dev server, blok book/SSG/i18n, serta setiap bagian spesifik workload."
+title: "Skema Konfigurasi (konvensi zero-configuration)"
+description: "Referensi kanonikal untuk konvensi zero-configuration: identitas proyek, input build dan konten, dev server, blok book/SSG/i18n, serta setiap bagian spesifik workload."
 date: "2026-10-25"
 ---
 
-# Skema Konfigurasi (`krewire.yaml`)
+# Skema Konfigurasi (konvensi *zero-configuration*)
 
-Krewire beroperasi di bawah aturan **Satu Konfigurasi (One Config)**: semua pengaturan di seluruh delapan jenis workload dideklarasikan dalam satu berkas tunggal—**`krewire.yaml`**.
+Krewire beroperasi di bawah aturan **Satu Konfigurasi (One Config)**: semua pengaturan di seluruh delapan jenis workload dideklarasikan dalam satu berkas tunggal—**konvensi *zero-configuration***.
 
 Tidak ada berkas konfigurasi terpisah seperti `ssg.yaml` atau berkas spesifik perkakas lainnya. Konfigurasi memiliki tipe data kuat, divalidasi terhadap aturan skema (`validation`), dan dimuat menggunakan `config` (pemilik skema: `krew/internal/config`).
 
@@ -224,7 +224,7 @@ DATABASE_URL=postgres://user:pass@localhost:5432/db
 LOG_LEVEL=debug
 ```
 
-`KIW_ENV` dan `KIW_DEBUG` dibaca langsung dari lingkungan dan memiliki prioritas lebih tinggi dibandingkan kunci `env:` dan `debug:` dalam `krewire.yaml`.
+`KIW_ENV` dan `KIW_DEBUG` dibaca langsung dari lingkungan dan memiliki prioritas lebih tinggi dibandingkan kunci `env:` dan `debug:` dalam konvensi *zero-configuration*.
 
 Port server dev **bukan** sebuah variabel lingkungan. Alamat dengar ditentukan dengan urutan resolusi berikut:
 

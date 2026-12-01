@@ -359,7 +359,7 @@ func init() {
 }
 
 // ScaffoldKrewireYAML generates a zero-configuration project starter guide
-// (krew new command, directory layout, and starter entrypoint) without krewire.yaml.
+// (krew new command, directory layout, and starter entrypoint).
 func ScaffoldKrewireYAML(workload, projectName string) string {
 	if projectName == "" {
 		projectName = "my-krewire-project"

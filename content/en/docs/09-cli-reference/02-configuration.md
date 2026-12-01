@@ -1,12 +1,12 @@
 ---
-title: "Configuration Schema (krewire.yaml)"
-description: "Canonical reference for krewire.yaml: project identity, build and content inputs, dev server, book/SSG/i18n blocks, and every workload-specific section."
+title: "Configuration Schema (zero-configuration conventions)"
+description: "Canonical reference for zero-configuration conventions: project identity, build and content inputs, dev server, book/SSG/i18n blocks, and every workload-specific section."
 date: "2026-10-25"
 ---
 
-# Configuration Schema (`krewire.yaml`)
+# Configuration Schema (zero-configuration conventions)
 
-Krewire operates under the **One Config** rule: all settings across all eight workloads are declared in a single file—**`krewire.yaml`**.
+Krewire operates under the **One Config** rule: all settings across all eight workloads are declared in a single file—**zero-configuration conventions**.
 
 There is no separate `ssg.yaml` or tool-specific configuration file. Configuration is typed, validated against schema rules (`validation`), and loaded using `config` (schema owner: `krew/internal/config`).
 
@@ -233,7 +233,7 @@ LOG_LEVEL=debug
 ```
 
 `KIW_ENV` and `KIW_DEBUG` are read directly from the environment and take
-precedence over the `env:` and `debug:` keys in `krewire.yaml`.
+precedence over the `env:` and `debug:` keys via directory conventions or CLI flags.
 
 The dev server port is **not** an environment variable. The listen address
 resolves in this order:

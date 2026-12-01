@@ -8,7 +8,7 @@ date: "2026-12-02"
 
 Krewire dipandu oleh sebuah keyakinan fundamental — dirumuskan sebagai [misinya](/overview/why-krewire): **membuatnya mendekati gratis — baik dalam biaya finansial, beban operasional, maupun beban kognitif — bagi siapa pun untuk membangun, memiliki, dan mengoperasikan produk digital yang aman, berkelanjutan, dan berskala besar.**
 
-Perangkat lunak seharusnya mengubah pembangun menjadi produsen yang berdaulat, bukan penyewa abadi di atas platform kepemilikan tertutup (proprietary). Krewire dihadirkan sebagai **Pustaka Modular**: paket Go independen dengan satu tujuan yang Anda padukan di balik satu CLI terpadu (`krew`) dan konvensi zero-configuration (dengan `krewire.yaml` tersedia khusus untuk override opsional).
+Perangkat lunak seharusnya mengubah pembangun menjadi produsen yang berdaulat, bukan penyewa abadi di atas platform kepemilikan tertutup (proprietary). Krewire dihadirkan sebagai **Pustaka Modular**: paket Go independen dengan satu tujuan yang Anda padukan di balik satu CLI terpadu (`krew`) dan konvensi zero-configuration (dengan konvensi *zero-configuration* tersedia khusus untuk override opsional).
 
 ---
 
@@ -56,7 +56,7 @@ Fragmentasi membebani paling berat mereka yang memiliki sumber daya terbatas —
 
 Berkomitmen pada satu toolchain yang koheren mengubah eksplorasi yang terpecah menjadi penguasaan yang terakumulasi:
 
-- **Zero-Configuration Pertama:** `krew` menyimpulkan identitas proyek, bentuk workload, mount hybrid `/docs`, pohon i18n `content/<locale>/docs`, dan output `.krewire/build` secara otomatis dari konvensi direktori. `krewire.yaml` sepenuhnya opsional.
+- **Zero-Configuration Pertama:** `krew` menyimpulkan identitas proyek, bentuk workload, mount hybrid `/docs`, pohon i18n `content/<locale>/docs`, dan output `.krewire/build` secara otomatis dari konvensi direktori. konvensi *zero-configuration* sepenuhnya opsional.
 - **Satu CLI:** `krew` menangani pembuatan proyek, pengembangan lokal, pengujian, gerbang mutu, kompilasi, alur agen AI, dan deployment di seluruh tipe workload.
 - **Satu Bahasa:** Go mentenagai seluruh tumpukan — dari layanan backend, komponen `.kiw`, kompilasi KrewireCSS/KrewireJS, dan antrean worker hingga runtime WebAssembly client-side.
 - **Model Mental Universal:** Delapan jenis workload berbagi semantik direktori dan fase siklus hidup yang identik.

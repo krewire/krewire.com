@@ -8,7 +8,7 @@ date: "2026-12-02"
 
 Selamat datang di **Dokumentasi Krewire**.
 
-**Krewire** adalah ekosistem **SDLC digital menyeluruh** open-source yang disajikan sebagai **Pustaka Go Modular**: paket Go murni (`CGO_ENABLED=0`) yang independen dan bertujuan tunggal, dikomposisikan di balik satu CLI (**`krew`**) dengan **default zero-configuration** (serta override opsional melalui `krewire.yaml`) untuk membangun, menguji, dan men-deploy **delapan workload berbeda**:
+**Krewire** adalah ekosistem **SDLC digital menyeluruh** open-source yang disajikan sebagai **Pustaka Go Modular**: paket Go murni (`CGO_ENABLED=0`) yang independen dan bertujuan tunggal, dikomposisikan di balik satu CLI (**`krew`**) dengan **default zero-configuration** (serta override opsional melalui konvensi *zero-configuration*) untuk membangun, menguji, dan men-deploy **delapan workload berbeda**:
 
 1. **Monolit Web Fullstack (`app`)**
 2. **Antarmuka Terminal & TUI (`cli`)**
@@ -71,7 +71,7 @@ Bab **Ringkasan Ekosistem** ini memperkenalkan peta ekosistem, filosofi inti, ar
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Ketahui janji kompatibilitas SemVer, migrasi menuju zero-configuration (<code>krewire.yaml</code> opsional), serta cara memperbarui CLI <code>krew</code> dan modul Go.
+      Ketahui janji kompatibilitas SemVer, migrasi menuju zero-configuration (<code>konvensi zero-configuration</code> opsional), serta cara memperbarui CLI <code>krew</code> dan modul Go.
     </p>
   </div>
 
@@ -164,7 +164,7 @@ Krewire dibangun berlandaskan empat prinsip rekayasa utama:
 1. **Go sebagai Fondasi Arsitektural:** Standar Go (`net/http`, `html/template`, `embed`, `context`, `slog`, `flag`) mentenagai setiap lapisan. Driver pihak ketiga (`sqlite`, `postgres`, `mysql`, `redis`) dan bridge frontend (`svelte`, `tailwind`, `vue`) diisolasi ketat di `hub/*`, menjaga `krewire/*` 100% Go Standard Library.
 2. **Modular di Setiap Cakupan (SRP & SoC):** Dirancang menggunakan prinsip Tanggung Jawab Tunggal (*Single Responsibility Principle*) dan Kohesi Tinggi di lima cakupan (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Mulailah dari monolit modular sederhana, lalu ekstrak worker atau microservice secara bersih saat lalu lintas meningkat — tanpa merombak logika bisnis.
 3. **Bebas Kelelahan Toolchain JavaScript:** Bangun situs statis, portal dokumentasi, dan aplikasi fullstack dengan komponen `.kiw`, **KrewireCSS** (gaya dan token ter-scope `kui-*`), serta **KrewireJS** (reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), atau kompilasi Go ke WebAssembly (`runtime`) — seluruhnya tanpa Node.js, `npm`, maupun `node_modules`.
-4. **Pengalaman Pengembang Zero-Configuration:** Kelola seluruh siklus hidup perangkat lunak melalui **satu binary CLI tunggal (`krew`)**. `krew` mendeteksi otomatis bentuk proyek Anda (`pages/`, `content/`, `go.mod`, lokal i18n) dan menyimpulkan nilai bawaan secara cerdas; `krewire.yaml` sepenuhnya opsional dan hanya diperlukan untuk override khusus.
+4. **Pengalaman Pengembang Zero-Configuration:** Kelola seluruh siklus hidup perangkat lunak melalui **satu binary CLI tunggal (`krew`)**. `krew` mendeteksi otomatis bentuk proyek Anda (`pages/`, `content/`, `go.mod`, lokal i18n) dan menyimpulkan nilai bawaan secara cerdas; konvensi *zero-configuration* sepenuhnya opsional dan hanya diperlukan untuk override khusus.
 
 ---
 
@@ -182,7 +182,7 @@ Pelajari panduan lengkap untuk ekosistem Krewire:
 | **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireJS, design tokens, dan seluruh 66 komponen `.kiw` dengan pratinjau langsung. |
 | **7.** | [**Data, Penyimpanan & Layanan**](/data-services) | ORM multi-driver (adapter `hub/*`), penyimpanan objek, sistem berkas virtual, caching, email transaksional, dan pembayaran. |
 | **8.** | [**Keamanan & Platform Ekosistem**](/security-platforms) | Kontrol keamanan, platform identitas `auth`, PaaS hybrid `cloud`, engine AI `agent`, dan workspace `dash`. |
-| **9.** | [**Referensi CLI**](/cli-reference) | Katalog perintah `krew`, skema override opsional `krewire.yaml`, dan otomasi tugas. |
+| **9.** | [**Referensi CLI**](/cli-reference) | Katalog perintah `krew`, skema flag CLI `krew`, dan otomasi tugas. |
 | **10.** | [**Panduan & Praktik Terbaik**](/guides) | Invarian desain arsitektur, ketentuan lisensi open-core, dan panduan deployment produksi. |
 | **11.** | [**Pendalaman Arsitektur**](/architecture) | Platform engineering: piramida berlapis, DAG ekosistem, level cakupan, dan alur data. |
 

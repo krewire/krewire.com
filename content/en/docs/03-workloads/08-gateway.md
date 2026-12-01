@@ -36,9 +36,7 @@ Directory layout:
 
 ```text
 my-gateway/
-├── krewire.yaml          # Project configuration and route table
 ├── go.mod
-├── main.go               # Loads krewire.yaml and serves the gateway
 ├── internal/
 │   └── config/           # Typed loader for the gateway: block
 └── README.md
@@ -68,7 +66,7 @@ import (
 )
 
 func main() {
-	cfg, err := config.Load("krewire.yaml")
+	cfg, err := config.Load("config.yaml")
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "gateway: load config: %v\n", err)
 		os.Exit(1)
@@ -112,7 +110,7 @@ func main() {
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
 ```yaml
 project:

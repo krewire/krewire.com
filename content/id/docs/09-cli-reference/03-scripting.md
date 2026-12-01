@@ -1,6 +1,6 @@
 ---
 title: "Otomasi Tugas & Skrip"
-description: "Deklarasikan tugas alur kerja kustom, pipeline build, dan skrip otomasi langsung di krewire.yaml dengan penerusan argumen serta eksekusi lintas platform."
+description: "Deklarasikan tugas alur kerja kustom, pipeline build, dan skrip otomasi langsung di konvensi zero-configuration dengan penerusan argumen serta eksekusi lintas platform."
 date: "2026-10-08"
 ---
 
@@ -8,11 +8,11 @@ date: "2026-10-08"
 
 Krewire menyertakan mesin otomasi tugas bawaan langsung di dalam `krew`, menghilangkan kebutuhan akan `Makefile`, `npm run`, atau task runner eksternal lainnya.
 
-Tugas-tugas dideklarasikan di dalam blok `scripts:` pada `krewire.yaml` dan dieksekusi melalui `krew run <tugas>`.
+Tugas-tugas dideklarasikan di dalam blok `scripts:` melalui konvensi direktori atau flag CLI dan dieksekusi melalui `krew run <tugas>`.
 
 ---
 
-## Mendefinisikan Skrip di `krewire.yaml`
+## Mendefinisikan Skrip melalui konvensi direktori atau flag CLI
 
 ```yaml
 scripts:
@@ -66,7 +66,7 @@ go run ./cmd/migrate/main.go up --steps 2
 
 ## Tugas Ekosistem Bawaan
 
-Jika tidak ada skrip dengan nama yang cocok di `krewire.yaml`, `krew run` akan mencoba mengeksekusi berkas atau titik masuk (entry point) Go yang sesuai:
+Jika tidak ada skrip dengan nama yang cocok melalui konvensi direktori atau flag CLI, `krew run` akan mencoba mengeksekusi berkas atau titik masuk (entry point) Go yang sesuai:
 
 ```bash
 krew run ./cmd/server/main.go

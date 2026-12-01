@@ -304,7 +304,7 @@ krew tier [--check free|pro|enterprise]
 
 ### `krew config`
 
-Validate `krewire.yaml` against its JSON Schema or inspect the schema:
+Validate zero-configuration conventions against its JSON Schema or inspect the schema:
 
 ```bash
 krew config validate [--strict] [--json]
@@ -357,7 +357,7 @@ krew serve [--port 3000] [--dir .krewire/build]
 
 ### `krew run [task|args]`
 
-Run a Go entry point, file, or a custom task defined in `krewire.yaml`:
+Run a Go entry point, file, or a custom task defined via directory conventions or CLI flags:
 
 ```bash
 krew run [task-name] [-- args...]

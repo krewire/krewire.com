@@ -58,7 +58,7 @@ Setelah menyelesaikan jalur ini, simpan halaman referensi bab ini agar mudah dij
 | # | Halaman | Baca saat Anda ingin… |
 | :--- | :--- | :--- |
 | 2.3 | [Instalasi](/getting-started/installation) | menginstal di OS lain, mengunci versi, atau menyiapkan shell completion. |
-| 2.4 | [Konfigurasi](/getting-started/configuration) | memahami default zero-configuration dan override opsional `krewire.yaml`. |
+| 2.4 | [Konfigurasi](/getting-started/configuration) | memahami default zero-configuration dan flag CLI `krew`. |
 | 2.5 | [Struktur Direktori](/getting-started/directory-structure) | mengetahui letak berkas untuk setiap workload. |
 | 2.6 | [Pengembangan Berbantuan AI](/getting-started/agentic-development) | berkolaborasi dengan agen koding AI pada proyek Krewire. |
 | 2.7 | [DSL `.kiw`](/getting-started/dsl) | mempelajari sintaks komponen selengkapnya: props, slot, KrewireCSS, KrewireJS, skrip. |
@@ -118,7 +118,7 @@ Daftar lengkapnya ada di [Referensi Perintah CLI](/cli-reference/commands).
 
 **`krew: command not found`** — direktori instalasi tidak ada di `PATH` Anda. Tambahkan `export PATH="$HOME/.local/bin:$PATH"` (installer shell) atau `export PATH="$(go env GOPATH)/bin:$PATH"` (`go install`) ke `~/.zshrc` atau `~/.bashrc`, lalu buka terminal baru.
 
-**`address already in use`** — port 8080 sedang dipakai program lain. Override `dev.port` pada `krewire.yaml` opsional, atau pratinjau build di alamat lain dengan `krew serve --addr :3000`.
+**`address already in use`** — port 8080 sedang dipakai program lain. Override `dev.port` pada konvensi *zero-configuration*, atau pratinjau build di alamat lain dengan `krew serve --addr :3000`.
 
 **`requires go >= 1.27.1`** — versi Go Anda lebih lama dari yang ditargetkan Krewire. Instal Go terbaru dari [go.dev/dl](https://go.dev/dl); paket bawaan distribusi sering tertinggal beberapa versi.
 

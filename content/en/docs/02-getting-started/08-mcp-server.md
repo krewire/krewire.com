@@ -79,7 +79,7 @@ When your AI assistant connects to `https://krewire.com/mcp/sse`, it gains acces
 - `get_architecture_rules()`: Supplies the immutable 6-Layer Pyramid rules, Three Pillars (S1-S3), SafePath guards, and pure-Go invariants.
 - `check_layering_rule(from, to)`: Evaluates whether a proposed import or peer connection satisfies the 6-Layer Pyramid Architecture rules.
 - `generate_migration(table_name, migration_name)`: Scaffolds a Go code-first Laravel-style database migration template for `orm/migrate`.
-- `scaffold_project_config(template, name)`: Generates a canonical `krewire.yaml` declarative configuration for any supported workload.
+- `scaffold_project_config(template, name)`: Generates a canonical zero-configuration conventions declarative configuration for any supported workload.
 - `get_cli_commands()`: Returns the canonical developer CLI command dictionary and usage options for `krew`.
 
 ---

@@ -29,8 +29,6 @@ A `.kiw` file never fetches data itself. It is a template that receives a **data
 
 ```text
 BUILD TIME — site, book (runs once, on your machine or in CI)
-
-  krewire.yaml ─┐
   content/*.md ─┤
   lang/*.json  ─┼──► krew build ──► page data = yaml values + frontmatter
   pages/*.kiw  ─┤    (ssg.LoadFromDir)        + Collections + i18n
@@ -63,7 +61,7 @@ The renderer in the middle is the same in both columns. `web.App` builds an `ssg
 | | Build-time SSG (`site`, `book`) | Request-time SSR (`app`) |
 | :--- | :--- | :--- |
 | Who computes the data | `krew build` | Your Go code on every request (`PageSpec.DataFunc`) or once at startup (`PageSpec.Data`) |
-| Data sources | `krewire.yaml`, page frontmatter, `content/<collection>/*.md`, `lang/` dictionaries | Anything Go can reach: databases (`orm`), services, the request (query, cookies, session, CSRF token) |
+| Data sources | zero-configuration conventions, page frontmatter, `content/<collection>/*.md`, `lang/` dictionaries | Anything Go can reach: databases (`orm`), services, the request (query, cookies, session, CSRF token) |
 | Output | Static `.html` files in `.krewire/build/` | An HTML response per request, from one Go binary |
 | Server needed | None — any static host | The app binary |
 | Per-user content | Only client-side, after load | Yes — computed per request |
@@ -78,7 +76,7 @@ The renderer in the middle is the same in both columns. `web.App` builds an `ssg
 
 | Source | Available in templates as |
 | :--- | :--- |
-| `krewire.yaml` → `project.version` | `.Version` (`{version}`) |
+| zero-configuration conventions → `project.version` | `.Version` (`{version}`) |
 | Page frontmatter (`title`, any custom key) | `.Title`, `.Description`, and each key **with its original spelling**, e.g. `{{.tagline}}` |
 | `content/<name>/*.md` collections | `.Collections.<name>` — a list of `{Title, Date, Permalink, Data, Content, Draft, Slug, Description}` |
 | `lang/<locale>/*.json` | the `t` / `translate` template functions |

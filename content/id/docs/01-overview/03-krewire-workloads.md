@@ -8,7 +8,7 @@ date: "2026-12-02"
 
 Krewire menyatukan delapan jenis arsitektur workload di bawah satu antarmuka baris perintah (**`krew`**) dengan **deteksi bentuk proyek zero-configuration**.
 
-Alih-alih mewajibkan berkas manifes boilerplate, `krew` memeriksa struktur repositori Anda (`pages/`, `content/`, `go.mod`, entrypoint Go) dan secara otomatis menyimpulkan identitas proyek, target build, mount dokumentasi hybrid (`/docs`), serta lokal i18n (`content/<locale>/docs`). Berkas `krewire.yaml` bersifat opsional dan hanya diperlukan saat Anda ingin menimpa nilai bawaan (misalnya port khusus, base path, atau tabel rute gateway).
+Alih-alih mewajibkan berkas manifes boilerplate, `krew` memeriksa struktur repositori Anda (`pages/`, `content/`, `go.mod`, entrypoint Go) dan secara otomatis menyimpulkan identitas proyek, target build, mount dokumentasi hybrid (`/docs`), serta lokal i18n (`content/<locale>/docs`). Berkas konvensi *zero-configuration* bersifat opsional dan hanya diperlukan saat Anda ingin menimpa nilai bawaan (misalnya port khusus, base path, atau tabel rute gateway).
 
 ---
 

@@ -62,7 +62,7 @@
       "status": "active",
       "modules": ["cli", "core", "conformance", "version"],
       "invariants": [
-        "CLI driver driven declaratively by krewire.yaml",
+        "Zero-configuration CLI driver inferring project shape and conventions automatically",
         "May import domain modules, but domain modules never import krew"
       ]
     },

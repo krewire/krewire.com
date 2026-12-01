@@ -37,7 +37,7 @@ Typical Modern Stack:
 
 ## 2. The Krewire Solution
 
-Krewire unifies all of these workloads under **Go**, **`krew`**, and **zero-configuration convention** (with `krewire.yaml` available strictly as an optional override):
+Krewire unifies all of these workloads under **Go**, **`krew`**, and **zero-configuration convention** (with zero-configuration conventions available strictly as an optional override):
 
 | Workload | Traditional Fragmented Approach | The Krewire Approach |
 | :--- | :--- | :--- |

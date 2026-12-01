@@ -116,7 +116,7 @@ When an AI agent operates within a Krewire Boost project, it executes a rigorous
 The agent reads user instructions thoroughly. If any ambiguity or missing constraints are detected, the agent pauses and asks targeted questions rather than guessing or making unverified assumptions.
 
 ### 2. Map (`/kickoff`)
-On the first session in a project, the developer or agent triggers `/kickoff`. The `scout` subagent inventories the project kind (`app`, `site`, `cli`, `worker`, etc.), inspects the repository layout and any optional `krewire.yaml` overrides, locates entry points, and records this context for future sessions.
+On the first session in a project, the developer or agent triggers `/kickoff`. The `scout` subagent inventories the project kind (`app`, `site`, `cli`, `worker`, etc.), inspects the repository layout and any `krew` CLI flags, locates entry points, and records this context for future sessions.
 
 ### 3. Plan & Spec (`/spec`, `/plan`)
 Non-trivial features or refactorings are never implemented blind. The agent drafts a lightweight engineering specification in `docs/specs/` defining:
@@ -159,7 +159,7 @@ Open your project in OpenCode or your preferred AI-enabled environment and issue
 /kickoff
 ```
 
-The agent inspects the directory layout (and any optional `krewire.yaml`), checks Go dependencies, detects that the workload is `site`, and responds:
+The agent inspects the directory layout (and any zero-configuration conventions), checks Go dependencies, detects that the workload is `site`, and responds:
 
 ```text
 ✓ Identified Krewire project: "my-first-app" (workload: site)

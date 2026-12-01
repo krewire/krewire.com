@@ -11,7 +11,7 @@
 - **Ecosystem Layer**: Layer 5 example consuming Layer 2 libraries (`github.com/krewire/krewire/app`, `config`, `orm`, `validation`, `web`, `web/ssg`, `github.com/krewire/hub/sqlite`, and `github.com/krewire/ui/core`, `kiw`).
 - **Pure-Go Invariant**: Uses `github.com/krewire/hub/sqlite` (pure-Go SQLite driver) so the entire application compiles with `CGO_ENABLED=0`.
 - **Package Structure**:
-  - `main.go` — Thin entrypoint loading `krewire.yaml` via `config.LoadMetadata` and calling `app.New(meta).Run(meta.Addr())`.
+  - `main.go` — Thin entrypoint loading zero-configuration conventions via `config.LoadMetadata` and calling `app.New(meta).Run(meta.Addr())`.
   - `internal/config/` — Typed `Metadata` (`Project`, `Dev`) with `rconfig.Load`, `rconfig.Override`, and `validation.Struct`.
   - `internal/db/` — `Open(ctx, path)` opens SQLite (`MaxOpenConns: 1`) and runs `-- +up` sections from embedded `migrations.Files` inside `schema_migrations`.
   - `internal/models/` — `Task` struct (`ID`, `Title`, `Done`, `CreatedAt`) with `TableName() string`.

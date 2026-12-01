@@ -35,7 +35,6 @@ Standard directory layout:
 
 ```text
 my-site/
-├── krewire.yaml          # Project configuration
 ├── layouts/
 │   └── Base.kiw          # HTML document layout
 ├── pages/

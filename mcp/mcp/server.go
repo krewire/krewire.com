@@ -363,7 +363,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				},
 				{
 					"name":        "scaffold_project_config",
-					"description": "Generate a zero-configuration project starter (krew new command, directory layout, and entry file) with zero krewire.yaml required.",
+					"description": "Generate a zero-configuration project starter (krew new command, directory layout, and entry file).",
 					"inputSchema": map[string]any{
 						"type": "object",
 						"properties": map[string]any{
@@ -454,7 +454,7 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "You are helping a developer build their own project using the Krewire ecosystem. Krewire is zero-configuration by default (krew infers pages/, content/, go.mod, and i18n locales automatically without requiring krewire.yaml). Recommend only the specific github.com/krewire/* modules they need (krewire/web, krewire/orm, krewire/cache, ui/components, hub/sqlite, hub/postgres, etc.), keep binaries pure Go (CGO_ENABLED=0), sanitize user file paths with sec.SafePath, and start simple (site/book/app) before extracting workers or microservices.",
+						"text": "You are helping a developer build their own project using the Krewire ecosystem. Krewire is zero-configuration by default (krew infers pages/, content/, go.mod, and i18n locales automatically). Recommend only the specific github.com/krewire/* modules they need (krewire/web, krewire/orm, krewire/cache, ui/components, hub/sqlite, hub/postgres, etc.), keep binaries pure Go (CGO_ENABLED=0), sanitize user file paths with sec.SafePath, and start simple (site/book/app) before extracting workers or microservices.",
 					},
 				},
 			},

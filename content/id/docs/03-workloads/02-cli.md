@@ -32,7 +32,6 @@ Struktur direktori standar proyek:
 
 ```text
 sysmon/
-├── krewire.yaml          # Konfigurasi proyek
 ├── go.mod                # Definisi modul Go
 ├── cmd/
 │   └── sysmon/
@@ -123,7 +122,7 @@ func main() {
 
 ---
 
-## Konfigurasi (`krewire.yaml`)
+## Konfigurasi (konvensi *zero-configuration*)
 
 ```yaml
 project:

@@ -16,7 +16,6 @@ Below is the standard, unified file layout of a comprehensive Krewire project:
 
 ```text
 my-project/
-├── krewire.yaml          # Optional devtool override (omitted in zero-config)
 ├── go.mod                # Go module definition
 ├── go.sum                # Dependency checksums
 │
@@ -129,7 +128,6 @@ When scaffolding a new project via `krew new <project> [flags]`, `krew` equips t
 ### 1. Static Site (`krew new my-site --site`)
 ```text
 my-site/
-├── krewire.yaml
 ├── go.mod
 ├── pages/
 │   └── index.kiw
@@ -142,7 +140,6 @@ my-site/
 ### 2. Documentation Book (`krew new my-docs --book`)
 ```text
 my-docs/
-├── krewire.yaml
 ├── go.mod
 └── content/
     └── docs/
@@ -153,7 +150,6 @@ my-docs/
 ### 3. Fullstack Monolith (`krew new my-app --app`)
 ```text
 my-app/
-├── krewire.yaml
 ├── go.mod
 ├── main.go
 ├── internal/
@@ -186,7 +182,6 @@ my-app/
 ### 4. Terminal CLI (`krew new my-cli --cli`)
 ```text
 my-cli/
-├── krewire.yaml
 ├── go.mod
 ├── cmd/
 │   └── my-cli/
@@ -199,7 +194,7 @@ my-cli/
 
 ## 4. Customizing Directory Locations
 
-If you are incorporating Krewire into an established repository with non-standard folder conventions, override them in `krewire.yaml`:
+If you are incorporating Krewire into an established repository with non-standard folder conventions, override them via directory conventions or CLI flags:
 
 ```yaml
 project:

@@ -67,7 +67,7 @@ func main() {
 	}
 
 	// 2. Load YAML file
-	if err := config.Load("krewire.yaml", &cfg); err != nil {
+	if err := config.Load("config.yaml", &cfg); err != nil {
 		panic(err)
 	}
 

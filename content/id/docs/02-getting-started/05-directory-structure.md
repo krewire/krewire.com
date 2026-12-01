@@ -16,7 +16,6 @@ Berikut adalah tata letak berkas standar terpadu dari proyek Krewire yang kompre
 
 ```text
 my-project/
-├── krewire.yaml          # Override devtool opsional (dihilangkan pada zero-config)
 ├── go.mod                # Definisi modul Go
 ├── go.sum                # Checksum dependensi
 │
@@ -127,7 +126,6 @@ Saat membuat proyek baru melalui `krew new <project> [flags]`, `krew` akan menyi
 ### 1. Situs Statis (`krew new my-site --site`)
 ```text
 my-site/
-├── krewire.yaml
 ├── go.mod
 ├── pages/
 │   └── index.kiw
@@ -140,7 +138,6 @@ my-site/
 ### 2. Buku Dokumentasi (`krew new my-docs --book`)
 ```text
 my-docs/
-├── krewire.yaml
 ├── go.mod
 └── content/
     └── docs/
@@ -151,7 +148,6 @@ my-docs/
 ### 3. Monolit Fullstack (`krew new my-app --app`)
 ```text
 my-app/
-├── krewire.yaml
 ├── go.mod
 ├── main.go
 ├── internal/
@@ -184,7 +180,6 @@ my-app/
 ### 4. CLI Terminal (`krew new my-cli --cli`)
 ```text
 my-cli/
-├── krewire.yaml
 ├── go.mod
 ├── cmd/
 │   └── my-cli/
@@ -197,7 +192,7 @@ my-cli/
 
 ## 4. Menyesuaikan Lokasi Direktori
 
-Jika Anda mengintegrasikan Krewire ke dalam repositori lama yang memiliki konvensi folder non-standar, Anda dapat menimpanya di dalam `krewire.yaml`:
+Jika Anda mengintegrasikan Krewire ke dalam repositori lama yang memiliki konvensi folder non-standar, Anda dapat menimpanya melalui konvensi direktori atau flag CLI:
 
 ```yaml
 project:

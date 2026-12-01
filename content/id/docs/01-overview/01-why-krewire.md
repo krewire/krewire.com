@@ -37,7 +37,7 @@ Tumpukan Modern Tipikal:
 
 ## 2. Solusi Krewire
 
-Krewire menyatukan seluruh jenis workload ini di bawah payung **Go**, **`krew`**, dan **konvensi zero-configuration** (dengan `krewire.yaml` tersedia khusus sebagai override opsional):
+Krewire menyatukan seluruh jenis workload ini di bawah payung **Go**, **`krew`**, dan **konvensi zero-configuration** (dengan konvensi *zero-configuration* tersedia khusus sebagai override opsional):
 
 | Workload | Pendekatan Terfragmentasi Tradisional | Pendekatan Krewire |
 | :--- | :--- | :--- |

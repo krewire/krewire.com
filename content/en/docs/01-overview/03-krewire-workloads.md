@@ -8,7 +8,7 @@ date: "2026-12-02"
 
 Krewire unifies eight distinct architectural workload kinds under one command-line interface (**`krew`**) with **zero-configuration shape detection**.
 
-Instead of requiring boilerplate manifest files, `krew` inspects your repository structure (`pages/`, `content/`, `go.mod`, entrypoints) and automatically infers project identity, build targets, hybrid documentation mounts (`/docs`), and i18n locales (`content/<locale>/docs`). An optional `krewire.yaml` is only needed when you want to override defaults (such as a custom port, base path, or gateway route table).
+Instead of requiring boilerplate manifest files, `krew` inspects your repository structure (`pages/`, `content/`, `go.mod`, entrypoints) and automatically infers project identity, build targets, hybrid documentation mounts (`/docs`), and i18n locales (`content/<locale>/docs`). An zero-configuration conventions is only needed when you want to override defaults (such as a custom port, base path, or gateway route table).
 
 ---
 

@@ -32,7 +32,6 @@ Standard project directory structure:
 
 ```text
 sysmon/
-├── krewire.yaml          # Project configuration
 ├── go.mod                # Go module definition
 ├── cmd/
 │   └── sysmon/
@@ -123,7 +122,7 @@ func main() {
 
 ---
 
-## Configuration (`krewire.yaml`)
+## Configuration (zero-configuration conventions)
 
 ```yaml
 project:

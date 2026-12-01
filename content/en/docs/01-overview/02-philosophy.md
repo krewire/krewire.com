@@ -8,7 +8,7 @@ date: "2026-12-02"
 
 Krewire is guided by a fundamental belief — stated as its [mission](/overview/why-krewire): **make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.**
 
-Software should turn builders into sovereign producers, not perpetual renters of proprietary platforms. Krewire is delivered as **Modular Libraries**: independent, single-purpose Go packages that you compose behind one unified CLI (`krew`) and zero-configuration conventions (with `krewire.yaml` available strictly for optional overrides).
+Software should turn builders into sovereign producers, not perpetual renters of proprietary platforms. Krewire is delivered as **Modular Libraries**: independent, single-purpose Go packages that you compose behind one unified CLI (`krew`) and zero-configuration conventions (with zero-configuration conventions available strictly for optional overrides).
 
 ---
 
@@ -56,7 +56,7 @@ Fragmentation taxes hardest those who can least afford it — early-stage teams,
 
 Committing to one coherent toolchain transforms fragmented exploration into compounding mastery:
 
-- **Zero-Configuration First:** `krew` infers project identity, workload shape, hybrid `/docs` mounts, `content/<locale>/docs` i18n trees, and `.krewire/build` outputs automatically from directory convention. `krewire.yaml` is strictly optional.
+- **Zero-Configuration First:** `krew` infers project identity, workload shape, hybrid `/docs` mounts, `content/<locale>/docs` i18n trees, and `.krewire/build` outputs automatically from directory convention. zero-configuration conventions is strictly optional.
 - **One CLI:** `krew` handles scaffolding, local development, testing, quality gates, compilation, AI agent workflows, and deployment across all workloads.
 - **One Language:** Go powers the entire stack — from backend services, `.kiw` components, KrewireCSS/KrewireJS compilation, and worker queues to client-side WebAssembly runtimes.
 - **Universal Mental Model:** Eight workload kinds share identical directory semantics and lifecycle phases.

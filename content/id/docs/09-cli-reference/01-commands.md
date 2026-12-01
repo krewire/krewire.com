@@ -304,7 +304,7 @@ krew tier [--check free|pro|enterprise]
 
 ### `krew config`
 
-Memvalidasi `krewire.yaml` terhadap JSON Schema atau mencetak skemanya:
+Memvalidasi konvensi *zero-configuration* terhadap JSON Schema atau mencetak skemanya:
 
 ```bash
 krew config validate [--strict] [--json]
@@ -357,7 +357,7 @@ krew serve [--port 3000] [--dir .krewire/build]
 
 ### `krew run [task|args]`
 
-Menjalankan entry point Go, berkas, atau tugas kustom yang didefinisikan dalam `krewire.yaml`:
+Menjalankan entry point Go, berkas, atau tugas kustom yang didefinisikan dalam konvensi *zero-configuration*:
 
 ```bash
 krew run [task-name] [-- args...]

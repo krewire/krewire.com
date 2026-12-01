@@ -8,7 +8,7 @@ date: "2026-11-12"
 
 > **Mission:** Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable. Read more in [Why Krewire](/overview/why-krewire).
 
-**Krewire** is a set of independent Go packages driven by one CLI (**`krew`**) and one config file (**`krewire.yaml`**). You use it to build websites, documentation, web applications, CLIs, and — when you need them — workers, microservices, gateways, and infrastructure.
+**Krewire** is a set of independent Go packages driven by one CLI (**`krew`**) and **zero-configuration conventions**. You use it to build websites, documentation, web applications, CLIs, and — when you need them — workers, microservices, gateways, and infrastructure.
 
 You do **not** need to read about architecture to use it. Follow the stages below in order, or jump directly to the path that matches your goal.
 
@@ -126,6 +126,6 @@ You do **not** need to read about architecture to use it. Follow the stages belo
 | [6. Krewire UI](/ui) | The design system and all 66 components, with live previews. |
 | [7. Data, Storage & Services](/data-services) | ORM, object storage, filesystem, cache, mail, payments. |
 | [8. Security & Ecosystem Platforms](/security-platforms) | Security controls, auth, identity, cloud, AI agents. |
-| [9. CLI Reference](/cli-reference) | Every `krew` command and `krewire.yaml` field. |
+| [9. CLI Reference](/cli-reference) | Every `krew` command and zero-configuration conventions field. |
 | [10. Guides & Best Practices](/guides) | Deployment, agentic development, hybrid cloud, open-core licensing. |
 | [11. Architecture Deep-Dive](/architecture) | Platform engineering: pyramid, ecosystem DAG, scope levels, data flow, and the staged learning path for teams. |
