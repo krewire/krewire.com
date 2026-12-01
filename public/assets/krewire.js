@@ -245,7 +245,7 @@ var translations = {
       "badge": "Official Ecosystem",
       "title": "Unified Multi-Repo Architecture",
       "lead": "The Krewire digital SDLC platform is organized into focused, independent repositories that compose cleanly.",
-      "core_badge": "Core Monorepo",
+      "core_badge": "Modular Go Libraries (Krewire Libs)",
       "core_desc": "Modular Go packages (pkg/*), toolchain CLI (krew), WebAssembly web runtime, ORM, and autonomous AI agents.",
       "krew_badge": "AI Agent",
       "krew_desc": "Autonomous AI agent runtime: in-process embed, standalone CLI, HTTP/SSE transport, and MCP integration.",

@@ -56,7 +56,7 @@ These edges are Go module dependencies: an arrow means "imports packages from". 
 | Repository | Module | Imports from the ecosystem |
 | :--- | :--- | :--- |
 | `ui` (kui) | `github.com/krewire/ui` | nothing — standard library only (`TestModuleHasNoExternalDependencies`) |
-| `krewire` (core monorepo) | `github.com/krewire/krewire` | `ui` (`ui/components` re-exports the kui `embed.FS`) |
+| `krewire` (Krewire Libs) | `github.com/krewire/krewire` | `ui` (`ui/components` re-exports the kui `embed.FS`) |
 | `krew` (agent engine) | `github.com/krewire/krew` | `krewire` |
 | `auth` | `github.com/krewire/auth` | `krewire` |
 | `cloud` | `github.com/krewire/cloud` | `krewire`, `auth`, `krew` |

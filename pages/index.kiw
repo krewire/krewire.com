@@ -170,22 +170,22 @@ layout: Landing
     </div>
 
     <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5">
-      <Card title="krewire" badge="Layer 1–2" subtitle="35 stdlib modules">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Foundational kernel (model, errs, lifecycle, version) and domain libraries (web, orm, cache, sec, router, workgraph).</p>
+      <Card title="Krewire Libs" badge="Layer 1–2" subtitle="Modular Go Libraries · 35 stdlib modules">
+        <p class="kui-text-sm kui-text-muted kui-m-0">Foundational kernel (model, errs, lifecycle, version) and modular Go domain libraries (web, orm, cache, sec, router, workgraph).</p>
       </Card>
-      <Card title="hub" badge="Layer 2" subtitle="9 integration adapters">
+      <Card title="Krewire Hub" badge="Layer 2" subtitle="9 integration adapters">
         <p class="kui-text-sm kui-text-muted kui-m-0">Port &amp; Adapter boundary for third-party drivers (sqlite, postgres, mysql, redis) and frontend compilers (tailwind, svelte, vue).</p>
       </Card>
-      <Card title="ui &amp; tui" badge="Layer 2" subtitle="10 UI + 2 TUI modules">
-        <p class="kui-text-sm kui-text-muted kui-m-0">66 composable .kiw components, KrewireCSS design tokens, and zero-dependency ANSI terminal primitives.</p>
+      <Card title="Krewire UI &amp; TUI" badge="Layer 2" subtitle="11 UI + 2 TUI modules">
+        <p class="kui-text-sm kui-text-muted kui-m-0">66 composable .kiw components, scoped KrewireCSS &amp; KrewireJS, and zero-dependency ANSI terminal primitives.</p>
       </Card>
-      <Card title="agent" badge="Layer 2" subtitle="3 AI runtime modules">
+      <Card title="Krewire Agent" badge="Layer 2" subtitle="3 AI runtime modules">
         <p class="kui-text-sm kui-text-muted kui-m-0">Autonomous ReAct agent engine, multi-provider LLM drivers (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance.</p>
       </Card>
-      <Card title="krew" badge="Layer 3" subtitle="Unified developer CLI">
+      <Card title="Krewire Krew" badge="Layer 3" subtitle="Unified developer CLI">
         <p class="kui-text-sm kui-text-muted kui-m-0">Scaffolding, live reload, hermetic builds, multi-repo orchestration (krew ws), verification ledger, and native MCP server.</p>
       </Card>
-      <Card title="auth · cloud · dash" badge="Layer 4–5" subtitle="IAM · PaaS · Workspace">
+      <Card title="Krewire Auth · Cloud · Dash" badge="Layer 4–5" subtitle="IAM · PaaS · Workspace">
         <p class="kui-text-sm kui-text-muted kui-m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, and bubblewrap-sandboxed web workspaces with zero peer coupling.</p>
       </Card>
     </div>

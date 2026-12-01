@@ -69,7 +69,7 @@ Krewire Auth integrates with web services through standard OIDC protocols:
 
 ### Securing Open-Source Workloads Locally
 
-For open-source projects operating independently of the cloud service, Krewire provides native, zero-dependency authentication and security libraries directly in the core monorepo:
+For open-source projects operating independently of the cloud service, Krewire provides native, zero-dependency authentication and security libraries directly in Krewire Libs (Modular Go Libraries):
 
 - `sec`: Constant-time comparisons, OWASP security headers, CSRF token validation, and SSRF guards.
 - `auth`: Stateless JWT tokens, PBKDF2 password hashing, and HTTP Basic Auth middleware.

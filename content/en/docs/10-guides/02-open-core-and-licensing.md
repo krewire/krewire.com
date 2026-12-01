@@ -37,7 +37,7 @@ See the repository LICENSE files.
 └──────────────────────────────┘
 ```
 
-The core monorepo declares `Tier = model.TierFree` in `version.go`: all code in `krewire/krewire` is 100% open source, and all packages are free-tier by default.
+The Modular Go Libraries (`Krewire Libs`) declare `Tier = model.TierFree` in `version.go`: all code in `krewire/krewire` is 100% open source, and all packages are free-tier by default.
 
 | Tier | Status |
 | :--- | :--- |
