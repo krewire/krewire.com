@@ -1,12 +1,13 @@
 # ── Stage 1: Build MCP Server binary ─────────────────────────────────────────
-FROM golang:1.24-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /src
-COPY go.mod ./
-COPY cmd/ ./cmd/
-COPY internal/ ./internal/
+COPY ui/components/ ./ui/components/
+COPY krewire.com/mcp/ ./krewire.com/mcp/
 
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./cmd/krewire-mcp-server
+RUN go work init ./krewire.com/mcp ./ui/components
+WORKDIR /src/krewire.com/mcp
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./krewire-mcp-server
 
 # ── Stage 2: Serve Nginx + MCP ───────────────────────────────────────────────
 # Pin to digest to prevent unexpected image mutation on re-pull.
@@ -23,16 +24,16 @@ LABEL org.opencontainers.image.title="krewire-app" \
 RUN rm /etc/nginx/conf.d/default.conf
 
 # Inject hardened nginx configuration and entrypoint
-COPY docker/nginx.conf /etc/nginx/conf.d/krewire.conf
-COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY krewire.com/docker/nginx.conf /etc/nginx/conf.d/krewire.conf
+COPY krewire.com/docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # Copy MCP server binary from builder
 COPY --from=builder /bin/krewire-mcp-server /usr/local/bin/krewire-mcp-server
 
 # Copy compiled static site artifacts and content tree
-COPY .krewire/build /usr/share/nginx/html
-COPY content /usr/share/nginx/html/content
+COPY krewire.com/.krewire/build /usr/share/nginx/html
+COPY krewire.com/content /usr/share/nginx/html/content
 
 EXPOSE 80
 

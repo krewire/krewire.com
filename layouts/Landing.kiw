@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{title}</title>
-  <meta name="description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go — secure, sustainable, scalable. One CLI kiw, one config krewire.yaml.">
+  <meta name="description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config krewire.yaml.">
   <link rel="canonical" href="https://krewire.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -17,7 +17,7 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
-  <meta property="og:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go — secure, sustainable, scalable. One CLI kiw, one config krewire.yaml.">
+  <meta property="og:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config krewire.yaml.">
   <meta property="og:image" content="https://krewire.com/assets/images/krewire-with-mark-h-dark.png">
   <meta property="og:url" content="https://krewire.com/">
   <meta property="og:site_name" content="Krewire">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go — secure, sustainable, scalable. One CLI kiw, one config krewire.yaml.">
+  <meta name="twitter:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config krewire.yaml.">
 
 </head>
 <body class="w-full min-w-0 flex flex-col min-h-screen">
@@ -42,8 +42,7 @@
 </html>
 
 <style>
-/* Only what Tailwind can't express: CSS var-driven pop-shadow on dark
-   and the theme-css-var tokens for style.css compatibility */
+/* Krewire UI modern semantic tokens with soft elevation & glass surfaces */
 :root {
   --primary: #39D353;
   --primary-content: #0B1F3B;
@@ -52,19 +51,18 @@
   --accent: #FF3B2E;
   --accent-content: #ffffff;
   --bg: #FAF8F4;
-  --bg-2: #f2ede4;
+  --bg-2: #F2EDE4;
   --fg: #0B1F3B;
   --muted: #57677d;
-  --border: #0B1F3B;
-  --border-subtle: rgba(11,31,59,.18);
-  --pop-border: 2.5px solid var(--border);
-  --pop-border-thin: 2px solid var(--border);
-  --pop-shadow: 4px 4px 0px var(--border);
-  --pop-shadow-lg: 6px 6px 0px var(--border);
-  --pop-shadow-sm: 2px 2px 0px var(--border);
-  --dot-color: rgba(11,31,59,.08);
-  --radius: 14px;
-  --shadow: var(--pop-shadow);
+  --border: rgba(11, 31, 59, 0.14);
+  --border-subtle: rgba(11, 31, 59, 0.08);
+  --border-glass: rgba(11, 31, 59, 0.14);
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --dot-color: rgba(11, 31, 59, 0.07);
+  --radius: 12px;
+  --radius-lg: 14px;
+  --shadow: 0 4px 20px -2px rgba(11, 31, 59, 0.06), 0 2px 6px -1px rgba(11, 31, 59, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(11, 31, 59, 0.10), 0 4px 12px -2px rgba(11, 31, 59, 0.05);
   --success: #39D353;
   --warning: #ffb703;
   --error: #FF3B2E;
@@ -81,15 +79,13 @@
   --bg-2: #112646;
   --fg: #FAF8F4;
   --muted: #9ab0ce;
-  --border: #FAF8F4;
-  --border-subtle: rgba(250,248,244,.2);
-  --pop-border: 2.5px solid var(--border);
-  --pop-border-thin: 2px solid var(--border);
-  --pop-shadow: 4px 4px 0px var(--border);
-  --pop-shadow-lg: 6px 6px 0px var(--border);
-  --pop-shadow-sm: 2px 2px 0px var(--border);
-  --dot-color: rgba(250,248,244,.09);
-  --shadow: var(--pop-shadow);
+  --border: rgba(250, 248, 244, 0.16);
+  --border-subtle: rgba(250, 248, 244, 0.09);
+  --border-glass: rgba(250, 248, 244, 0.16);
+  --surface-glass: rgba(17, 38, 70, 0.78);
+  --dot-color: rgba(250, 248, 244, 0.07);
+  --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 14px 36px -4px rgba(0, 0, 0, 0.36);
   --show-sun: none;
   --show-moon: inline;
 }
