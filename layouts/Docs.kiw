@@ -410,8 +410,8 @@
     max-width: 20rem;
     padding: 1.25rem 1.15rem 2.5rem;
     background: var(--bg, #0B1F3B);
-    border-right: 2px solid var(--border-subtle, rgba(255,255,255,0.18));
-    box-shadow: 4px 0 24px rgba(0,0,0,0.35);
+    border-right: 1px solid var(--border-subtle, rgba(255,255,255,0.12));
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
     z-index: 100;
     overflow-y: auto;
     transform: translateX(0);

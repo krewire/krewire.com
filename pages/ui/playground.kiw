@@ -41,14 +41,15 @@ layout: Landing
 .cpv-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.85rem;
   border-radius: 999px;
-  border: 2px solid var(--border, #0B1F3B);
-  background: var(--bg-2, #f2ede4);
+  border: 1px solid var(--border-subtle, var(--border));
+  background: var(--surface, #ffffff);
   color: var(--fg, #0B1F3B);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.85rem;
   text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .cpv-chip:hover { background: var(--primary, #39D353); color: var(--primary-content, #0B1F3B); }
 </style>
