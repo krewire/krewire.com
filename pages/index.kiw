@@ -27,12 +27,12 @@ layout: Landing
           <span class="kui-text-primary">One Ecosystem. Every Workload.</span>
         </h1>
 
-        <p class="kui-text-sm sm:kui-text-base md:kui-text-lg kui-text-muted kui-leading-relaxed kui-max-w-xl kui-mb-7"
+        <p class="kui-w-full kui-text-sm sm:kui-text-base md:kui-text-lg kui-text-muted kui-leading-relaxed kui-mb-7"
            data-i18n-html="hero.lead_html">
           Krewire is an end-to-end <b class="kui-text-fg">digital SDLC platform and application ecosystem</b> in Pure Go — spanning modular stdlib libraries, <code class="code-inline">.kiw</code> UI components, autonomous AI agents, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class="code-inline">krew</code>. Built on three pillars: <b class="kui-text-fg">secure</b>, <b class="kui-text-fg">sustainable</b>, and <b class="kui-text-fg">scalable</b>.
         </p>
 
-        <div class="kui-w-full kui-max-w-xl kui-flex kui-flex-col kui-gap-3 kui-mb-8">
+        <div class="kui-w-full kui-flex kui-flex-col kui-gap-3 kui-mb-8">
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="kui-w-full" />
           <Terminal Command="krew new my-app && cd my-app && krew dev" PromptColor="muted" Class="kui-w-full" />
         </div>
