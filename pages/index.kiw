@@ -36,15 +36,13 @@ layout: Landing
           Krewire is an end-to-end <b class="kui-text-fg">digital SDLC platform and application ecosystem</b> in Pure Go — spanning modular stdlib libraries, <code class="code-inline">.kiw</code> UI components, autonomous AI agents, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class="code-inline">krew</code>. Built on three pillars: <b class="kui-text-fg">secure</b>, <b class="kui-text-fg">sustainable</b>, and <b class="kui-text-fg">scalable</b>.
         </p>
 
-        <div class="kui-w-full kui-flex kui-flex-col kui-gap-3 kui-mb-8">
+        <div class="kui-w-full kui-mb-8">
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="kui-w-full" />
-          <Terminal Command="krew new my-app && cd my-app && krew dev" PromptColor="muted" Class="kui-w-full" />
         </div>
 
         <div class="kui-w-full sm:kui-w-auto kui-flex kui-flex-wrap kui-items-center kui-gap-4 kui-mb-5">
           <Button Variant="primary" Size="lg" Href="/docs/getting-started"><span data-i18n="hero.cta_start">Get Started — 5 Min →</span></Button>
           <Button Variant="outline" Size="lg" Href="https://open.krewire.com"><span data-i18n="hero.cta_contribute">Contribute →</span></Button>
-          <Button Variant="ghost" Size="lg" Href="/ui/playground"><span>UI Playground</span></Button>
         </div>
 
         <p class="kui-text-xs kui-font-semibold kui-text-muted" data-i18n="hero.meta">Go 1.27.3+ · CGO_ENABLED=0 · 6-Layer Pyramid · Scoped .kiw UI · Progressive by design</p>
