@@ -11,18 +11,18 @@ Krewire separates a small, Pure-Go standard-library core (`krewire`) from an ope
 
 ### External CLI Plugins (`krew-<name>`)
 
-When you run `krew <name> [args...]`, the `krew` CLI automatically checks your `PATH` for an executable named `krew-<name>` and forwards arguments, standard I/O, and exit codes.
+When you run `krew <name> [args...]`, the `krew` CLI automatically checks `~/.krew/plugins` (`$KREW_PLUGIN_DIR`) and your `PATH` for an executable named `krew-<name>` and forwards arguments, standard I/O, and exit codes.
 
-Scaffold a conformance-ready plugin starter in seconds:
+Scaffold, verify, and install a conformance-ready plugin starter in seconds:
 
 ```bash
 krew plugin new hello
-cd krew-hello
-go test ./...
-CGO_ENABLED=0 go build -o krew-hello .
+krew plugin verify ./krew-hello
+krew plugin install ./krew-hello
+krew hello
 ```
 
-Place `krew-hello` on your `PATH`, verify discovery with `krew plugin list`, and invoke it directly via `krew hello`.
+Manage installed plugins with `krew plugin list` and `krew plugin remove hello`. You can also install remote Go module plugins directly via `krew plugin install github.com/owner/krew-hello@latest`.
 
 ### Hub Port & Adapter Modules
 

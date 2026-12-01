@@ -11,18 +11,18 @@ Krewire memisahkan inti berbasis standard library Go murni (`krewire`) dari ekos
 
 ### Plugin CLI Eksternal (`krew-<name>`)
 
-Saat Anda menjalankan `krew <name> [args...]`, CLI `krew` secara otomatis memeriksa `PATH` untuk mencari executable bernama `krew-<name>` dan meneruskan argumen, I/O standar, serta exit code-nya.
+Saat Anda menjalankan `krew <name> [args...]`, CLI `krew` secara otomatis memeriksa `~/.krew/plugins` (`$KREW_PLUGIN_DIR`) dan `PATH` untuk mencari executable bernama `krew-<name>` lalu meneruskan argumen, I/O standar, serta exit code-nya.
 
-Buat kerangka awal plugin yang siap uji dalam hitungan detik:
+Buat, verifikasi, dan pasang kerangka awal plugin dalam hitungan detik:
 
 ```bash
 krew plugin new hello
-cd krew-hello
-go test ./...
-CGO_ENABLED=0 go build -o krew-hello .
+krew plugin verify ./krew-hello
+krew plugin install ./krew-hello
+krew hello
 ```
 
-Letakkan `krew-hello` di direktori `PATH` Anda, verifikasi dengan `krew plugin list`, dan jalankan langsung lewat `krew hello`.
+Kelola plugin terpasang dengan `krew plugin list` dan `krew plugin remove hello`. Anda juga dapat memasang plugin modul Go jarak jauh secara langsung melalui `krew plugin install github.com/owner/krew-hello@latest`.
 
 ### Modul Port & Adapter Hub
 
