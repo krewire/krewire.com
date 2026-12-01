@@ -53,3 +53,7 @@ i18n:
 # Asset injection and bundling
 auto_assets:
   bundle: true
+
+# KrewireCSS scoped utility prefix (default: "kui-")
+styles:
+  prefix: "kui-"
