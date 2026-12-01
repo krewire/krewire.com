@@ -13,7 +13,7 @@ layout: Landing
     <div class="kui-flex kui-flex-col lg:kui-grid lg:kui-grid-cols-2 lg:kui-items-center kui-gap-10 lg:kui-gap-16">
 
       <!-- Hero Copy -->
-      <div class="kui-min-w-0 kui-w-full kui-flex kui-flex-col kui-items-start">
+      <div class="kui-min-w-0 kui-w-full kui-flex kui-flex-col kui-items-start" data-kui-reveal="fade-up">
         <div class="kui-mb-5">
           <Badge Variant="primary" dot=true>
             <span data-i18n="hero.eyebrow">PURE-GO SDLC ECOSYSTEM · {#if version}{version}{:else}v0.2.3{/if}</span>
@@ -47,7 +47,7 @@ layout: Landing
       </div>
 
       <!-- Hero Code Showcase -->
-      <div class="kui-min-w-0 kui-w-full">
+      <div class="kui-min-w-0 kui-w-full" data-kui-reveal="zoom-in" data-kui-delay="100">
         <CodeWindow title="main.go">
 <span class="c">// One Ecosystem. Every Workload.</span>
 <span class="k">package</span> main
@@ -75,7 +75,7 @@ layout: Landing
     </div>
 
     <!-- Live Ecosystem Metrics Strip using Krewire UI Stat -->
-    <div class="kui-grid kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-4 sm:kui-gap-6 kui-mt-12 sm:kui-mt-14">
+    <div class="kui-grid kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-4 sm:kui-gap-6 kui-mt-12 sm:kui-mt-14" data-kui-reveal="fade-up" data-kui-delay="140">
       <Stat label="Repositories" value="12" subtitle="Coordinated multi-repo SDLC" positive=true change="Bottom-Up DAG" />
       <Stat label="Core Modules" value="35" subtitle="100% Go stdlib, zero root go.mod" positive=true change="CGO_ENABLED=0" />
       <Stat label=".kiw UI Catalog" value="66" subtitle="Composable components in embed.FS" positive=true change="@krewire/ui" />
@@ -89,7 +89,7 @@ layout: Landing
      ===================================================================== -->
 <section class="kui-w-full kui-bg-subtle kui-py-7 kui-border-b kui-border-border-subtle">
   <div class="container-site">
-    <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-between kui-gap-y-3 kui-gap-x-4">
+    <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-between kui-gap-y-3 kui-gap-x-4" data-kui-reveal="fade-in">
       <Badge Variant="primary" Class="kui-shrink-0"><span data-i18n="trust.label">Unified Go Toolchain</span></Badge>
       <div class="kui-flex kui-flex-wrap kui-items-center kui-text-xs sm:kui-text-sm kui-font-semibold kui-text-muted kui-gap-y-2 kui-gap-x-4">
         <span><b class="kui-text-fg">Pure Go</b> CGO-Free</span>
@@ -109,13 +109,13 @@ layout: Landing
      ===================================================================== -->
 <section id="mission" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14">
+    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
       <Badge Variant="primary" Class="kui-mb-4"><span data-i18n="mission.badge">Our Mission</span></Badge>
       <h2 class="kui-text-3xl sm:kui-text-4xl lg:kui-text-5xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg" data-i18n="mission.title">Impact First. Sustainable by Design.</h2>
       <p class="kui-text-base sm:kui-text-lg kui-text-muted kui-leading-relaxed kui-font-medium" data-i18n="mission.statement">Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6">
+    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6" data-kui-reveal="fade-up" data-kui-delay="80">
       <Card title="Who it serves" subtitle="Builders &amp; teams">
         <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0" data-i18n="mission.who_desc">Independent developers and small engineering teams first. Learners and educators, open-source maintainers, and organizations benefit from the same open foundation.</p>
       </Card>
@@ -138,13 +138,13 @@ layout: Landing
      ===================================================================== -->
 <section id="pillars" class="kui-w-full kui-bg-subtle section-py kui-border-b kui-border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14">
+    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
       <Badge Variant="primary" Class="kui-mb-4">The Three Pillars (3S)</Badge>
       <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Secure. Sustainable. Scalable.</h2>
       <p class="kui-text-base kui-text-muted kui-leading-relaxed">Every module, CLI command, and runtime in Krewire is verified against the 3S operational filter.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6">
+    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6" data-kui-reveal="fade-up" data-kui-delay="80">
       <Card title="S1 · Secure by Default" badge="Safety">
         <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Stdlib-first supply chain, SafePath traversal guards, PBKDF2 hashing, SafeHTTPClient SSRF defense, contextual auto-escaping, and zero committed secrets.</p>
       </Card>
@@ -163,13 +163,13 @@ layout: Landing
      ===================================================================== -->
 <section id="ecosystem" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14">
+    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
       <Badge Variant="primary" Class="kui-mb-4">6-Layer Pyramid · 12 Repositories</Badge>
       <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Strict Downward-Only Architecture</h2>
       <p class="kui-text-base kui-text-muted kui-leading-relaxed">Pure multi-module monorepos coordinated via <code class="code-inline">go.work</code> with zero root <code class="code-inline">go.mod</code> files.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5">
+    <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5" data-kui-reveal="fade-up" data-kui-delay="80">
       <Card title="Krewire Libs" badge="Layer 1–2" subtitle="Modular Go Libraries · 35 stdlib modules">
         <p class="kui-text-sm kui-text-muted kui-m-0">Foundational kernel (model, errs, lifecycle, version) and modular Go domain libraries (web, orm, cache, sec, router, workgraph).</p>
       </Card>
@@ -197,13 +197,13 @@ layout: Landing
      ===================================================================== -->
 <section id="workloads" class="kui-w-full kui-bg-subtle section-py kui-border-b kui-border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12">
+    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12" data-kui-reveal="fade-up">
       <Badge Variant="primary" Class="kui-mb-4">8 Progressive Workloads</Badge>
       <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">One CLI. Every Workload Kind.</h2>
       <p class="kui-text-base kui-text-muted kui-leading-relaxed">Scaffold, develop, verify, and compile any workload from a single <code class="code-inline">krewire.yaml</code> manifest.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-2 sm:kui-grid-cols-4 kui-gap-4 kui-mb-10">
+    <div class="kui-grid kui-grid-cols-2 sm:kui-grid-cols-4 kui-gap-4 kui-mb-10" data-kui-reveal="fade-up" data-kui-delay="80">
       <Card title="site" subtitle="SSG &amp; .kiw pages" />
       <Card title="book" subtitle="Markdown docs &amp; i18n" />
       <Card title="app" subtitle="Full-stack web app" />
@@ -224,7 +224,7 @@ layout: Landing
      FINAL CTA
      ===================================================================== -->
 <section class="kui-w-full kui-bg-bg section-py">
-  <div class="container-site kui-text-center kui-max-w-2xl kui-mx-auto">
+  <div class="container-site kui-text-center kui-max-w-2xl kui-mx-auto" data-kui-reveal="fade-up">
     <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Build Software That Lasts a Decade.</h2>
     <p class="kui-text-base kui-text-muted kui-mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
     <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-center kui-gap-4">
