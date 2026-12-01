@@ -520,3 +520,33 @@ func validateDocPage(t *testing.T, doc *DocPage, expectedLocale string) {
 		t.Errorf("empty doc.URL for %s", doc.Path)
 	}
 }
+
+func TestRecommendPackages(t *testing.T) {
+	s := NewServer(nil)
+	resp := s.HandleRequest(context.Background(), Request{
+		JSONRPC: "2.0",
+		ID:      99,
+		Method:  "tools/call",
+		Params:  json.RawMessage(`{"name":"recommend_packages","arguments":{"goal":"fullstack web app with postgres and redis"}}`),
+	})
+	if resp == nil || resp.Error != nil {
+		t.Fatalf("recommend_packages failed: %+v", resp)
+	}
+	resMap, ok := resp.Result.(map[string]any)
+	if !ok {
+		t.Fatalf("unexpected result type: %T", resp.Result)
+	}
+	sc, ok := resMap["structuredContent"].(PackageRecommendation)
+	if !ok {
+		t.Fatalf("expected PackageRecommendation structuredContent, got %T", resMap["structuredContent"])
+	}
+	if sc.Workload != "app" {
+		t.Errorf("workload = %q, want app", sc.Workload)
+	}
+	joined := fmtJSON(sc.GoModules)
+	for _, want := range []string{"hub/postgres", "hub/redis", "krewire/orm"} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("expected module %q in %s", want, joined)
+		}
+	}
+}
