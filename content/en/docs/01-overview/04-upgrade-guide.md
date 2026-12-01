@@ -1,12 +1,12 @@
 ---
 title: "Upgrade Guide"
-description: "Versioning policies, CLI upgrade instructions, and configuration architecture for Krewire."
-date: "2026-09-29"
+description: "Versioning policies, krew CLI upgrade instructions, multi-module Go updates, and migrating to zero-configuration."
+date: "2026-12-02"
 ---
 
 # Upgrade Guide
 
-This guide details the versioning policies, upgrade procedures, and configuration standards across the Krewire ecosystem.
+This guide details the versioning policies, CLI and module upgrade procedures, and zero-configuration architecture across the Krewire ecosystem.
 
 ---
 
@@ -19,8 +19,7 @@ $$\text{vMAJOR}.\text{MINOR}.\text{PATCH}$$
 - **`PATCH` releases (`v0.1.0` → `v0.1.1`):** Bug fixes, performance optimizations, and documentation updates. Guaranteed 100% backward compatible with zero breaking changes.
 - **`MINOR` releases (`v0.1.0` → `v0.2.0`):** New workload capabilities, additive packages, and new CLI flags:
   > *"New capabilities are introduced as additive packages; breaking changes are not allowed in minor/patch releases."*
-
-- **`MAJOR` releases (`v1.0.0`):** Significant architectural evolutions. Any backward-incompatible changes will be preceded by deprecation warnings and automated migration helpers.
+- **`MAJOR` releases (`v1.0.0`):** Significant architectural evolutions. Any backward-incompatible changes are preceded by deprecation warnings and automated migration helpers.
 
 ---
 
@@ -28,7 +27,15 @@ $$\text{vMAJOR}.\text{MINOR}.\text{PATCH}$$
 
 To upgrade your local installation of `krew` to the latest release:
 
-### Option A: Shell Script (Linux & macOS)
+### Option A: Self-Update
+
+If `krew` is already installed:
+
+```bash
+krew self-update
+```
+
+### Option B: Shell Script (Linux & macOS)
 
 Re-run the automated installer:
 
@@ -36,12 +43,12 @@ Re-run the automated installer:
 curl -fsSL https://krewire.com/scripts/install.sh | sh
 ```
 
-The script automatically downloads the latest release matching your CPU architecture and replaces the binary in `/usr/local/bin/krew` (or `~/.local/bin/krew`).
+The script automatically detects your CPU architecture, downloads the latest binary, and installs it into `/usr/local/bin/krew` (or `~/.local/bin/krew`).
 
-### Option B: Via `go install`
+### Option C: Via `go install`
 
 ```bash
-go install github.com/krewire/krew/cmd/krew@latest
+go install github.com/krewire/krew/cli@latest
 ```
 
 ### Verify the Updated Version
@@ -50,65 +57,72 @@ go install github.com/krewire/krew/cmd/krew@latest
 krew version
 ```
 
-Confirm that the CLI version matches the current release (`v0.1.0`+).
-
 ---
 
 ## 3. Upgrading Go Dependencies
 
-In your application repository, update Krewire packages:
+Krewire follows the **Pure Multi-Module Monorepo** rule: repositories do **not** have a root `go.mod`. Instead, each domain library (`web`, `orm`, `ui/components`, `hub/sqlite`, etc.) is its own independent Go module.
+
+Update only the specific modules your application imports:
 
 ```bash
-# Update Krewire monorepo packages
-go get -u github.com/krewire/krewire@latest
+# Example: update the Krewire modules your project uses
+go get -u github.com/krewire/krewire/web@latest github.com/krewire/krewire/orm@latest github.com/krewire/ui/components@latest
 
 # Prune unused dependencies and sync go.sum
 go mod tidy
 ```
 
-Run your automated test suite to verify compatibility:
+Run the verification suite to confirm compatibility:
 
 ```bash
-krew test
-# Or standard go test
-go test ./...
+krew verify
+# Or standard Go gates
+gofmt -l .
+go vet ./...
+CGO_ENABLED=0 go test ./...
 ```
 
 ---
 
-## 4. Configuration Architecture: `krewire.yaml`
+## 4. Migrating to Zero-Configuration (Optional `krewire.yaml`)
 
-Krewire enforces strict **Separation of Concerns** in project configuration:
+Krewire operates **zero-configuration by default**. A `krewire.yaml` file is **no longer required** for standard projects and may be safely deleted if you only used default values.
 
-`krewire.yaml` is dedicated solely to **`krew` devtool and build pipeline configuration**:
+### What `krew` Infers Automatically
+
+When `krewire.yaml` is absent, `krew` infers your configuration directly from your repository layout:
+
+- **Project Name & Title:** Inferred from your `go.mod` module basename or workspace directory name.
+- **Output Directory & Base URL:** Defaults to `.krewire/build` and `/` (override anytime with `--output` or `--base`).
+- **Workload Shape:** Detected automatically from `pages/` (`site`), `content/` (`book`), or `go.mod` + Go entrypoints (`app`, `cli`, etc.).
+- **Hybrid Site + Docs Mounting:** If both `pages/` and `content/` exist, `krew` automatically mounts the documentation book at `/docs` with Table of Contents (`TOC`) enabled while `pages/index.kiw` owns `/`.
+- **Multilingual i18n (`content/<locale>/docs`):** Localized subdirectories under `content/` (such as `content/en/docs` and `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
+- **Scoped Styling Prefix:** Defaults to `kui-` for KrewireCSS and KrewireJS.
+
+### When to Keep an Optional `krewire.yaml`
+
+You only need `krewire.yaml` when overriding defaults—for example, pinning a custom dev server port, defining `build.depends_on`, or declaring custom `gateway` routes:
 
 ```yaml
-# Krewire Devtool Configuration (krew)
-project:
-  name: "my-site"
-  version: "v0.1.0"
-  author: "Krewire Team"
+# Optional override file — omit entirely for zero-config defaults
+dev:
+  port: 3000
 
 build:
-  output: ".krewire/build"
-  base: "/"
-
-dev:
-  port: 8080
+  output: "dist"
 ```
 
 ### Separation of Concerns Matrix
 
 | Setting / Data | Target Location | Rationale |
 | :--- | :--- | :--- |
-| **Project Identity & Kind** | `project.name`, `project.kind` in `krewire.yaml` | Declares workload and metadata for devtools |
-| **Build Output Directory** | `build.output:` in `krewire.yaml` | Configures target build destination |
-| **Dev Server Port** | `dev.port:` in `krewire.yaml` | Local development server port |
+| **Project Identity & Kind** | Auto-inferred from `go.mod` / folder layout (optional override in `krewire.yaml`) | Zero boilerplate for standard repositories |
+| **Build Output & Dev Port** | Defaults `.krewire/build` and `8080` (optional CLI flags or `krewire.yaml`) | Overrides stay isolated to devtool config |
 | **Page Title & SEO** | YAML frontmatter in `.kiw` (`pages/*.kiw`) or Markdown | Content-specific metadata belongs with content |
-| **Navigation & Links** | Reusable layout shell (`layouts/Base.kiw` or `components/Nav.kiw`) | Presentation structure belongs in UI components |
-| **Footer & Copyright** | Layout footer section (`layouts/Base.kiw`) | UI components manage responsive layout display |
-| **Theme & Color Palettes** | CSS design tokens (`theme.css` / `book.css`) | Styling variables belong in stylesheets |
-| **Database & API Keys** | Standard environment variables (`.env`) | Sensitive credentials must never be committed |
+| **Navigation & Footer** | Reusable `.kiw` layout shells (`layouts/*.kiw`, `components/*.kiw`) | Presentation structure belongs in UI components |
+| **Theme & Color Palettes** | KrewireCSS tokens (`ui/styles`) or scoped CSS | Styling variables belong in stylesheets |
+| **Database & API Keys** | Environment variables (`.env` / `${env:SECRET_NAME}`) | Sensitive credentials must never be committed |
 
 ---
 
@@ -128,6 +142,6 @@ location / {
 
 ## Next Steps
 
-After understanding the upgrade strategy, proceed to hands-on onboarding:
+After understanding the upgrade and zero-configuration model, proceed to hands-on onboarding:
 
 Continue to [**2. Getting Started →**](/getting-started).

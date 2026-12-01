@@ -1,14 +1,14 @@
 ---
 title: "Philosophy"
 description: "The core philosophy, three pillars, and foundational engineering tenets guiding Krewire's design and digital SDLC ecosystem."
-date: "2026-10-14"
+date: "2026-12-02"
 ---
 
 # Philosophy
 
 Krewire is guided by a fundamental belief — stated as its [mission](/overview/why-krewire): **make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.**
 
-Software should turn builders into sovereign producers, not perpetual renters of proprietary platforms. Krewire is delivered as **Modular Libraries**: independent, single-purpose Go packages that you compose behind one configuration file (`krewire.yaml`) and one unified CLI (`krew`).
+Software should turn builders into sovereign producers, not perpetual renters of proprietary platforms. Krewire is delivered as **Modular Libraries**: independent, single-purpose Go packages that you compose behind one unified CLI (`krew`) and zero-configuration conventions (with `krewire.yaml` available strictly for optional overrides).
 
 ---
 
@@ -18,9 +18,9 @@ Every architectural decision, package, and capability in the Krewire ecosystem m
 
 | Pillar | Principle | What it Looks Like in Krewire |
 | :--- | :--- | :--- |
-| **Secure** | Safety is the default, not an enterprise add-on. | Standard library first, strict downward dependency graphs, secure-by-default HTTP primitives, OWASP/CWE alignment, sandboxed runtimes, and secrets referenced via `${env:NAME}` rather than committed. |
-| **Sustainable** | Software a single builder can read, run, and afford decades later. | Single static binaries with embedded templates and assets, zero runtime lock-in, opt-in batteries that cost nothing when unused, and a permanent MIT open-core foundation. |
-| **Scalable** | Growth is progressive and additive, never a rewrite. | Reversible provider contracts, standard workload kinds, and the progressive pipeline allowing products to scale from a $5 VPS to hyperscale without rewriting business logic. |
+| **Secure** | Safety is the default, not an enterprise add-on. | Standard library first, strict downward dependency graphs, `SafePath` traversal guards, secure-by-default HTTP primitives, OWASP/CWE alignment, sandboxed runtimes, and secrets referenced via `${env:NAME}` rather than committed. |
+| **Sustainable** | Software a single builder can read, run, and afford decades later. | Single `CGO_ENABLED=0` static binaries with embedded templates and assets, zero runtime lock-in, opt-in batteries that cost nothing when unused, and a permanent MIT open-core foundation. |
+| **Scalable** | Growth is progressive and additive, never a rewrite. | Reversible provider contracts (`hub/*`), standard workload kinds, lateral peer decoupling, and the progressive pipeline allowing products to scale from a $5 VPS to hyperscale without rewriting business logic. |
 
 ---
 
@@ -34,9 +34,9 @@ Software you rent eventually governs you. When third-party platforms control the
 
 Krewire builds tools whose output builders own outright:
 
-- **Single-Binary Deploys:** Applications compile down to self-contained, statically linked machine code.
+- **Single-Binary Deploys:** Applications compile down to self-contained, statically linked, CGO-free machine code (`CGO_ENABLED=0`).
 - **Embedded Assets:** Templates, migrations, and static assets reside inside the binary via Go's `embed` package.
-- **Self-Sovereign Data:** Databases, file storage, and cache providers are decoupled from vendor lock-in.
+- **Self-Sovereign Data:** Databases, file storage, and cache providers are decoupled behind `krewire/*` interfaces and `hub/*` adapters, preventing vendor lock-in.
 - **Zero Runtime Dependencies:** No required external language interpreters, container runtimes, or proprietary cloud engines.
 
 ### 2. Cost is a Design Decision
@@ -45,10 +45,10 @@ Near-zero cost is engineered, never discounted. Every unnecessary dependency, in
 
 Krewire rejects stacks that silently exclude builders through prohibitive operational costs:
 
-- **Standard Library First:** Leverage Go's high-performance standard library (`net/http`, `html/template`, `log/slog`, `context`, `flag`) before introducing external third-party dependencies.
-- **Modular Packaging:** Projects import only what they use. If an app only needs static site generation, background queue packages are never linked into the build.
-- **Efficient Compute:** Lean memory footprints (10–30 MB) and millisecond boot times allow production workloads to run reliably on affordable hardware.
-- **Permanent Open Core:** The foundational tier remains MIT-licensed forever. No paid license is ever a prerequisite to build, deploy, or operate a complete system.
+- **Standard Library First:** Foundational `krewire/*` modules rely 100% on Go's high-performance standard library (`net/http`, `html/template`, `log/slog`, `context`, `flag`), isolating external drivers cleanly inside `hub/*`.
+- **Modular Packaging:** Each repository is a pure multi-module monorepo with no root `go.mod`. Projects import only what they use.
+- **Efficient Compute:** Lean memory footprints (10–30 MB) and millisecond boot times allow production workloads to run reliably on a $5/month VPS.
+- **Permanent Open Core:** Core layers (Layer 0 through Layer 3) remain MIT-licensed forever. No paid license is ever a prerequisite to build, deploy, or operate a complete system.
 
 ### 3. One Path Beats Many Choices
 
@@ -56,17 +56,17 @@ Fragmentation taxes hardest those who can least afford it — early-stage teams,
 
 Committing to one coherent toolchain transforms fragmented exploration into compounding mastery:
 
-- **One Config:** `krewire.yaml` is the single source of truth for all workload definitions, environment bindings, and build targets.
-- **One CLI:** `krew` handles project creation, local development, testing, compilation, and deployment across all workloads.
-- **One Language:** Go powers the entire stack — from backend services and worker queues to static sites and client-side WebAssembly runtimes.
-- **Universal Mental Model:** Eight workload kinds share identical directory semantics, configuration syntax, and lifecycle phases.
+- **Zero-Configuration First:** `krew` infers project identity, workload shape, hybrid `/docs` mounts, `content/<locale>/docs` i18n trees, and `.krewire/build` outputs automatically from directory convention. `krewire.yaml` is strictly optional.
+- **One CLI:** `krew` handles scaffolding, local development, testing, quality gates, compilation, AI agent workflows, and deployment across all workloads.
+- **One Language:** Go powers the entire stack — from backend services, `.kiw` components, KrewireCSS/KrewireJS compilation, and worker queues to client-side WebAssembly runtimes.
+- **Universal Mental Model:** Eight workload kinds share identical directory semantics and lifecycle phases.
 
 ### 4. Simple Enough to Teach, Boring Enough to Trust
 
 Security, sustainability, and reliability are outcomes of disciplined restraint, not features bolted on after the fact. Security comes from a minimal attack surface and sane defaults; sustainability comes from boring, battle-tested components; scalability comes from honest engineering rather than speculative abstraction.
 
 - **Explicit Over Magic:** No hidden reflection magic, unreadable metaprogramming, or implicit global state.
-- **Legible Architecture:** Every package has a single responsibility (SRP) and clear cohesion boundaries.
+- **Legible Architecture:** Every unit and package enforces Single Responsibility (SRP) and clear cohesion boundaries.
 - **Auditability:** Codebases engineered with Krewire can be read, understood, and audited by a junior engineer or a third-party security reviewer without proprietary training.
 
 ### 5. Learn by Shipping, Ship by Learning
@@ -74,7 +74,7 @@ Security, sustainability, and reliability are outcomes of disciplined restraint,
 True engineering competency is developed on production systems, not synthetic exercises. Learners should build software businesses actually run, and businesses should operate software learners can actually inspect and comprehend.
 
 - **Production-Grade Scaffolding:** `krew new` scaffolds real architectural foundations with structured error handling, health checks, and logging from minute one.
-- **Documentation as a First-Class Product:** Comprehensive, version-controlled guides, architecture decision records (ADRs), and executable examples accompany every package.
+- **Documentation as a First-Class Product (Docs-as-Code):** Comprehensive, version-controlled guides, architecture decision records (ADRs), and executable examples live alongside the code.
 - **Community-Driven SDLC:** Fostering an inclusive developer ecosystem where open collaboration bridges the gap between education and industry.
 
 ### 6. Openness is How We Work, Not Just a License
@@ -82,8 +82,8 @@ True engineering competency is developed on production systems, not synthetic ex
 Trust is earned in the open. Krewire commits to radical legibility across its codebase, roadmap, and development standards.
 
 - **Transparent Evolution:** Decisions, architectural compromises, and design choices are documented publicly in version-controlled records.
-- **Honest Open-Core Ladder:** The license ladder (`free` → `pro` → `team` → `enterprise`) is strictly additive. Higher tiers may wrap, harden, or add compliance automation for enterprise teams, but free tier modules are never crippled or feature-gated to drive upgrades.
-- **Shared Standards:** Tools, linters, and quality gates run identically on a developer's local laptop and on centralized CI/CD pipelines.
+- **Honest Open-Core Ladder:** The commercial ladder (`free` → `pro` → `team` → `enterprise`) is strictly additive. Enterprise platforms (`auth`, `cloud`, `dash`) add multi-tenant governance and compliance automation, while open-core modules are never crippled or feature-gated.
+- **Shared Standards:** Tools, linters, and conformance gates (`gofmt`, `go vet`, `go test`, `CGO_ENABLED=0 go build`) run identically on a developer's laptop and in CI/CD pipelines.
 
 ### 7. Modular Libraries over Monolithic Frameworks
 
@@ -92,8 +92,8 @@ Frameworks impose their conventions, lifecycle traps, and rigid class hierarchie
 Krewire approaches architecture through composable, modular libraries:
 
 - **Inversion of Control Stays with You:** You compose Krewire packages into your application's `main.go`, rather than inheriting an opinionated runtime container.
-- **Progressive Evolution:** Start with a static documentation portal or landing page (`site`), add server-rendered routes and database models (`app`), extract intensive tasks into background workers (`worker`), and decompose into autonomous microservices (`service`) only when organizational scale demands it.
-- **Zero Rewrite Tax:** Components, domain business logic, and configuration carry forward intact across each stage of growth.
+- **Progressive Evolution:** Start with a static documentation portal or landing page (`site`/`book`), add server-rendered routes and database models (`app`), extract intensive tasks into background workers (`worker`), and decompose into autonomous microservices (`service`) only when organizational scale demands it.
+- **Zero Rewrite Tax:** Components, domain business logic, and conventions carry forward intact across each stage of growth.
 
 ---
 

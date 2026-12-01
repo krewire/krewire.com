@@ -1,14 +1,14 @@
 ---
 title: "Ringkasan Ekosistem"
-description: "Selamat datang di Krewire — Pustaka Go Modular untuk Setiap Workload. Pelajari arsitektur inti, filosofi, jenis workload, dan alur kerja pengembang."
-date: "2026-09-29"
+description: "Selamat datang di Krewire — Pustaka Go Modular untuk Setiap Workload. Pelajari ekosistem 12 repositori, arsitektur 6 lapis, alur zero-configuration, filosofi, dan 8 jenis workload."
+date: "2026-12-02"
 ---
 
 # Ringkasan Ekosistem (Overview)
 
 Selamat datang di **Dokumentasi Krewire**.
 
-**Krewire** adalah ekosistem **SDLC digital menyeluruh** open-source yang disajikan sebagai **Pustaka Modular**: paket Go independen dengan satu tujuan yang Anda komposisi di balik satu CLI (**`krew`**) dan satu konfigurasi terpadu (**`krewire.yaml`**) untuk membangun, menguji, dan men-deploy **delapan workload berbeda**:
+**Krewire** adalah ekosistem **SDLC digital menyeluruh** open-source yang disajikan sebagai **Pustaka Go Modular**: paket Go murni (`CGO_ENABLED=0`) yang independen dan bertujuan tunggal, dikomposisikan di balik satu CLI (**`krew`**) dengan **default zero-configuration** (serta override opsional melalui `krewire.yaml`) untuk membangun, menguji, dan men-deploy **delapan workload berbeda**:
 
 1. **Monolit Web Fullstack (`app`)**
 2. **Antarmuka Terminal & TUI (`cli`)**
@@ -23,7 +23,7 @@ Selamat datang di **Dokumentasi Krewire**.
 
 ## Isi Bab Ini
 
-Bab **Ringkasan Ekosistem** ini memperkenalkan filosofi inti, arsitektur teknis, dan alur kerja rekayasa di Krewire:
+Bab **Ringkasan Ekosistem** ini memperkenalkan peta ekosistem, filosofi inti, arsitektur teknis, dan alur kerja rekayasa di Krewire:
 
 <div class="overview-grid">
 
@@ -59,7 +59,7 @@ Bab **Ringkasan Ekosistem** ini memperkenalkan filosofi inti, arsitektur teknis,
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Pelajari 8 tipe workload resmi secara mendalam (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>).
+      Pelajari 8 tipe workload resmi (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>) serta deteksi bentuk proyek zero-configuration.
     </p>
   </div>
 
@@ -71,11 +71,79 @@ Bab **Ringkasan Ekosistem** ini memperkenalkan filosofi inti, arsitektur teknis,
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Ketahui janji kompatibilitas SemVer tanpa breaking change, migrasi konfigurasi <code>krewire.yaml</code>, dan cara memperbarui CLI serta dependensi pustaka.
+      Ketahui janji kompatibilitas SemVer, migrasi menuju zero-configuration (<code>krewire.yaml</code> opsional), serta cara memperbarui CLI <code>krew</code> dan modul Go.
+    </p>
+  </div>
+
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">1.5</span>
+      <h3 class="chapter-card-title">
+        <a href="/overview/licensing">Lisensi <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      Periksa inventaris lisensi repositori terverifikasi, klasifikasi tier open-core di <code>model</code>, dan aturan yang melindungi inti gratis.
+    </p>
+  </div>
+
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">1.6</span>
+      <h3 class="chapter-card-title">
+        <a href="/overview/contributing">Panduan Kontribusi <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      Ikuti alur kerja kontributor, invarian arsitektur 6 lapis, conventional commits, dan gerbang mutu wajib.
+    </p>
+  </div>
+
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">1.7</span>
+      <h3 class="chapter-card-title">
+        <a href="/overview/sponsorship">Sponsorship <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      Dukung pemeliharaan open-source berkelanjutan melalui GitHub Sponsors, kontribusi kode dan dokumentasi, atau adopsi di produksi.
     </p>
   </div>
 
 </div>
+
+---
+
+## Peta Ekosistem & Arsitektur 6 Lapis
+
+Krewire ditata dalam **12 repositori** dengan struktur **Piramida 6 Lapis (6-Layer Pyramid)** yang menerapkan dependensi satu arah ke bawah (`Layer N → Layer < N`) dan nol kopling lateral antar-platform sejajar:
+
+```text
+Layer 5: Portal Puncak & Workspace
+         dash (13 modul), krewire.com (site + docs + mcp), krewire.github.io, internal
+   ↓
+Layer 4: Engine Enterprise & PaaS
+         cloud (13 modul: runner, supervisor, gateway, controlplane, mtls, secrets)
+         auth  (12 modul: identity, rbac, sso, webauth, delegation, audit)
+   ↓
+Layer 3: Driver Pengembang Universal & CLI
+         krew  (4 modul: cli, core, conformance, version)
+   ↓
+Layer 2: Pustaka Domain, UI, TUI, Agen & Adapter
+         krewire (35 modul stdlib: web, orm, book, router, runtime, cache, sec, ...)
+         hub     (9 port/adapter: sqlite, postgres, mysql, redis, svelte, tailwind, vue, plugin, resolver)
+         ui      (11 modul: 66 komponen .kiw, KrewireCSS styles, KrewireJS runtime, dsl, kiw, form)
+         tui     (2 modul: core, term)
+         agent   (3 modul: core, conformance, version)
+   ↓
+Layer 1: Fondasi Inti & Kernel
+         model, lifecycle, errs, version
+   ↓
+Layer 0: Pustaka Standar Go & Primitif OS (net/http, html/template, embed, crypto, slog)
+```
+
+Setiap repositori Go mematuhi aturan **Pure Multi-Module Monorepo**: **tidak ada `go.mod` di root repositori**. Setiap paket berada di `<repo>/<modul>/go.mod` dan dikoordinasikan secara lokal melalui `go.work`, sehingga proyek hanya mengimpor dan mengompilasi modul yang benar-benar digunakan.
 
 ---
 
@@ -85,18 +153,18 @@ Setiap kapabilitas yang dirilis oleh Krewire wajib memenuhi tiga pilar utama —
 
 | Pilar | Ringkasan |
 | :--- | :--- |
-| **Secure** | Keamanan adalah standar utama: grafik dependensi mengutamakan pustaka standar Go (stdlib), kontrol selaras OWASP/CWE, dan rahasia direferensikan via environment — tidak pernah disimpan di kode. |
-| **Sustainable** | Biaya mendekati nol yang dirancang secara sadar: binary statis tunggal, baterai opsional (opt-in), dan tanpa biaya lisensi permanen. |
+| **Secure** | Keamanan adalah standar utama: grafik dependensi mengutamakan pustaka standar Go (stdlib), penjaga traversal `SafePath`, kontrol selaras OWASP/CWE, dan rahasia direferensikan via `${env:NAME}` — tidak pernah disimpan di kode. |
+| **Sustainable** | Biaya mendekati nol yang dirancang secara sadar: binary statis tunggal `CGO_ENABLED=0` (10–30 MB RAM), baterai opsional (opt-in), dan fondasi open-core MIT permanen. |
 | **Scalable** | Bertumbuh tanpa menulis ulang: alur progresif dari situs statis hingga layanan mikro dan infrastruktur cloud, dari VPS $5 hingga skala besar. |
 
 ## Prinsip Inti Rekayasa
 
 Krewire dibangun berlandaskan empat prinsip rekayasa utama:
 
-1. **Go sebagai Fondasi Arsitektural:** Standar Go (`net/http`, `html/template`, `embed`, `context`, `slog`, `flag`) mentenagai setiap lapisan. Deployment binary tunggal dengan aset statis tersemat menjamin startup instan, penggunaan RAM sangat rendah (~15MB), dan bebas dependensi runtime eksternal.
-2. **Modular di Setiap Cakupan (SRP & SoC):** Dirancang menggunakan prinsip Tanggung Jawab Tunggal (*Single Responsibility Principle*) dan Kohesi Tinggi. Mulailah dari monolit modular sederhana, lalu ekstrak worker atau microservice secara bersih saat lalu lintas meningkat tanpa merombak logika bisnis.
-3. **Arsitektur Go Murni:** Hasilkan situs statis, portal dokumentasi, dan aplikasi fullstack super cepat menggunakan berkas komponen `.kiw` tanpa rantai perkakas yang rumit.
-4. **Pengalaman Pengembang Terpadu:** Kelola seluruh siklus hidup perangkat lunak — inisialisasi, pengembangan lokal, kompilasi aset, pengujian, hingga deployment — melalui **satu binary CLI tunggal (`krew`)** dan satu berkas konfigurasi devtool (**`krewire.yaml`**).
+1. **Go sebagai Fondasi Arsitektural:** Standar Go (`net/http`, `html/template`, `embed`, `context`, `slog`, `flag`) mentenagai setiap lapisan. Driver pihak ketiga (`sqlite`, `postgres`, `mysql`, `redis`) dan bridge frontend (`svelte`, `tailwind`, `vue`) diisolasi ketat di `hub/*`, menjaga `krewire/*` 100% Go Standard Library.
+2. **Modular di Setiap Cakupan (SRP & SoC):** Dirancang menggunakan prinsip Tanggung Jawab Tunggal (*Single Responsibility Principle*) dan Kohesi Tinggi di lima cakupan (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Mulailah dari monolit modular sederhana, lalu ekstrak worker atau microservice secara bersih saat lalu lintas meningkat — tanpa merombak logika bisnis.
+3. **Bebas Kelelahan Toolchain JavaScript:** Bangun situs statis, portal dokumentasi, dan aplikasi fullstack dengan komponen `.kiw`, **KrewireCSS** (gaya dan token ter-scope `kui-*`), serta **KrewireJS** (reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), atau kompilasi Go ke WebAssembly (`runtime`) — seluruhnya tanpa Node.js, `npm`, maupun `node_modules`.
+4. **Pengalaman Pengembang Zero-Configuration:** Kelola seluruh siklus hidup perangkat lunak melalui **satu binary CLI tunggal (`krew`)**. `krew` mendeteksi otomatis bentuk proyek Anda (`pages/`, `content/`, `go.mod`, lokal i18n) dan menyimpulkan nilai bawaan secara cerdas; `krewire.yaml` sepenuhnya opsional dan hanya diperlukan untuk override khusus.
 
 ---
 
@@ -106,16 +174,16 @@ Pelajari panduan lengkap untuk ekosistem Krewire:
 
 | Bab | Judul | Fokus |
 | :--- | :--- | :--- |
-| **1.** | [**Ringkasan Ekosistem**](/) | Arsitektur ekosistem, prinsip inti, tiga pilar, dan gambaran umum workload. |
-| **2.** | [**Memulai (Getting Started)**](/getting-started) | Jalur pemula: quickstart, tutorial aplikasi fullstack, instalasi, konfigurasi, dan DSL `.kiw`. |
+| **1.** | [**Ringkasan Ekosistem**](/) | Peta ekosistem, arsitektur 6 lapis, prinsip inti, tiga pilar, dan gambaran umum workload. |
+| **2.** | [**Memulai (Getting Started)**](/getting-started) | Jalur pemula: quickstart, tutorial aplikasi fullstack, instalasi, default zero-config, dan DSL `.kiw`. |
 | **3.** | [**Workload Mendalam**](/workloads) | Arsitektur rinci untuk 8 jenis workload (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`). |
 | **4.** | [**Pustaka Inti & Fondasi**](/core-libraries) | Model domain dasar, supervisor siklus hidup kernel, konfigurasi, validasi, resiliensi, dan pengujian. |
 | **5.** | [**Framework Web & UI**](/web-ui) | Router radix HTTP, wadah aplikasi monolit, runtime WebAssembly, dan toolkit TUI. |
-| **6.** | [**Krewire UI & Design System**](/ui) | Design system dan seluruh 66 komponen `.kiw`, dengan pratinjau langsung untuk komponen inti. |
-| **7.** | [**Data, Penyimpanan & Layanan**](/data-services) | ORM multi-driver, penyimpanan objek, sistem berkas virtual, caching, email transaksional, dan pembayaran Indonesia. |
-| **8.** | [**Keamanan & Platform Ekosistem**](/security-platforms) | Kontrol keamanan, primitif auth, platform identitas enterprise, hybrid PaaS, dan agen AI otonom. |
-| **9.** | [**Referensi CLI**](/cli-reference) | Katalog perintah `krew`, spesifikasi skema `krewire.yaml`, dan otomasi tugas. |
-| **10.** | [**Panduan & Praktik Terbaik**](/guides) | Desain arsitektur, ketentuan lisensi open-core, dan panduan deployment produksi. |
+| **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireJS, design tokens, dan seluruh 66 komponen `.kiw` dengan pratinjau langsung. |
+| **7.** | [**Data, Penyimpanan & Layanan**](/data-services) | ORM multi-driver (adapter `hub/*`), penyimpanan objek, sistem berkas virtual, caching, email transaksional, dan pembayaran. |
+| **8.** | [**Keamanan & Platform Ekosistem**](/security-platforms) | Kontrol keamanan, platform identitas `auth`, PaaS hybrid `cloud`, engine AI `agent`, dan workspace `dash`. |
+| **9.** | [**Referensi CLI**](/cli-reference) | Katalog perintah `krew`, skema override opsional `krewire.yaml`, dan otomasi tugas. |
+| **10.** | [**Panduan & Praktik Terbaik**](/guides) | Invarian desain arsitektur, ketentuan lisensi open-core, dan panduan deployment produksi. |
 | **11.** | [**Pendalaman Arsitektur**](/architecture) | Platform engineering: piramida berlapis, DAG ekosistem, level cakupan, dan alur data. |
 
 ---
