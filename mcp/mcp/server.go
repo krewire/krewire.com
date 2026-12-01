@@ -363,7 +363,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				},
 				{
 					"name":        "scaffold_project_config",
-					"description": "Generate an optional krewire.yaml override file (Krewire is zero-config by default; use this only when overriding port, output dir, or gateway routes).",
+					"description": "Generate a zero-configuration project starter (krew new command, directory layout, and entry file) with zero krewire.yaml required.",
 					"inputSchema": map[string]any{
 						"type": "object",
 						"properties": map[string]any{

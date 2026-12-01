@@ -217,7 +217,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 	g := strings.ToLower(goal)
 	rec := PackageRecommendation{
 		Goal:       goal,
-		ZeroConfig: "No krewire.yaml is required. krew infers project name, .krewire/build output, hybrid /docs mounts, and content/<locale>/docs i18n automatically.",
+		ZeroConfig: "Zero configuration: krew infers project name, .krewire/build output, hybrid /docs mounts, and content/<locale>/docs i18n automatically from directory conventions.",
 	}
 
 	switch {
@@ -281,7 +281,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 			"github.com/krewire/krewire/resilience",
 			"github.com/krewire/krewire/sec",
 		}
-		rec.DirectoryTip = "Define reverse-proxy routes via --routes or optional krewire.yaml gateway blocks."
+		rec.DirectoryTip = "Define reverse-proxy routes via krew gateway --port 8080 --routes '/api=http://127.0.0.1:8081'."
 
 	case strings.Contains(g, "service") || strings.Contains(g, "microservice") || strings.Contains(g, "api"):
 		rec.Workload = "service"
@@ -358,8 +358,8 @@ func init() {
 `, migrationName, tableName, tableName)
 }
 
-// ScaffoldKrewireYAML generates an optional krewire.yaml override file.
-// Krewire is zero-configuration by default; omit krewire.yaml unless overriding defaults.
+// ScaffoldKrewireYAML generates a zero-configuration project starter guide
+// (krew new command, directory layout, and starter entrypoint) without krewire.yaml.
 func ScaffoldKrewireYAML(workload, projectName string) string {
 	if projectName == "" {
 		projectName = "my-krewire-project"
@@ -368,17 +368,16 @@ func ScaffoldKrewireYAML(workload, projectName string) string {
 		workload = "site"
 	}
 
-	return fmt.Sprintf(`# Optional override file — omit entirely for Krewire zero-configuration defaults.
-project:
-  name: %q
-  version: "0.1.0"
-  kind: %q
-
-dev:
-  port: 8080
-
-build:
-  output: ".krewire/build"
-  base: "/"
-`, projectName, workload)
+	return fmt.Sprintf(`# Zero-Configuration Krewire Starter (%s)
+# No config file is required. Run:
+#   krew new %s --%s
+#   cd %s && krew dev
+#
+# Automatic conventions inferred by krew:
+#   - Project name : %s (from go.mod or directory name)
+#   - Build output : .krewire/build
+#   - Base URL     : /
+#   - Hybrid docs  : pages/ + content/ -> /docs automatically
+#   - i18n locales : content/<locale>/docs/ discovered automatically
+`, workload, projectName, workload, projectName, projectName)
 }
