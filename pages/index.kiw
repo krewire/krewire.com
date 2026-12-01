@@ -20,12 +20,16 @@ layout: Landing
           </Badge>
         </div>
 
-        <h1 class="kui-font-extrabold kui-tracking-tight kui-leading-tight kui-text-fg kui-break-words kui-mb-5"
+        <h1 class="kui-font-extrabold kui-tracking-tight kui-leading-tight kui-text-fg kui-break-words kui-mb-3"
             style="font-size:clamp(30px,6vw,54px); letter-spacing:-0.04em"
             data-i18n-html="hero.title_html">
-          The Pure-Go Software Engineering Ecosystem.<br class="kui-hidden sm:kui-inline">
-          <span class="kui-text-primary">One Ecosystem. Every Workload.</span>
+          The Pure-Go Software Engineering Ecosystem.
         </h1>
+
+        <p class="kui-w-full kui-text-xl sm:kui-text-2xl kui-font-bold kui-text-primary kui-tracking-tight kui-mb-4"
+           data-i18n="hero.subtitle">
+          One Ecosystem. Every Workload.
+        </p>
 
         <p class="kui-w-full kui-text-sm sm:kui-text-base md:kui-text-lg kui-text-muted kui-leading-relaxed kui-mb-7"
            data-i18n-html="hero.lead_html">
