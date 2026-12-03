@@ -22,7 +22,7 @@ my-project/
 ├── pages/                # File-based routes (.kiw component files)
 │   ├── index.kiw         # Serves "/"
 │   ├── about.kiw         # Serves "/about"
-│   └── 404.html          # Custom error page
+│   └── 404.kiw           # Custom error page
 │
 ├── layouts/              # Shared page wrappers (.kiw)
 │   ├── Base.kiw          # Default HTML document layout

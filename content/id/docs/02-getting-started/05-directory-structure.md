@@ -22,7 +22,7 @@ my-project/
 ├── pages/                # Rute berbasis berkas (berkas komponen .kiw)
 │   ├── index.kiw         # Menyajikan "/"
 │   ├── about.kiw         # Menyajikan "/about"
-│   └── 404.html          # Halaman error kustom
+│   └── 404.kiw           # Halaman error kustom
 │
 ├── layouts/              # Pembungkus halaman bersama (.kiw)
 │   ├── Base.kiw          # Layout dokumen HTML default
