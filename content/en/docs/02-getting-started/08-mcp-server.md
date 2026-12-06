@@ -13,9 +13,11 @@ tags:
 Krewire provides native, first-class support for Anthropic's **Model Context Protocol (MCP)** across two distinct, complementary environments:
 
 1. **Local Developer MCP Server (`krew mcp`)**: Built directly into the `krew` unified CLI driver. It inspects your active workspace, runs quality gates, produces evidence records (`TaskVerificationRecord`), benchmarks performance, and scaffolds modules locally over `stdio` or local HTTP/SSE.
-2. **Official Remote MCP Server (`https://krewire.com/mcp/sse`)**: Hosted globally on Krewire's official portal. It equips AI assistants (Cursor, Claude Desktop, Antigravity, Windsurf) with token-bounded lexical retrieval over official documentation, the complete 66-component clean, modern `.kiw` catalog, and the authoritative 12-repository 6-Layer Pyramid manifest.
+2. **Official Remote MCP Server (`https://krewire.com/mcp`)**: Hosted globally on Krewire's official portal. It equips AI assistants (Cursor, Claude Desktop, Antigravity, Windsurf) with token-bounded lexical retrieval over official documentation, the complete 66-component clean, modern `.kiw` catalog, and the authoritative 12-repository 6-Layer Pyramid manifest.
 
 ---
+
+> **Single endpoint**: `https://krewire.com/mcp` is the only URL you need. It accepts JSON-RPC over `POST` and opens an SSE stream on `GET` with `Accept: text/event-stream`. The former `https://krewire.com/mcp/sse` and `/mcp/message` routes remain available as backward-compatible aliases.
 
 ## 1. Quick Connection Setup
 
@@ -27,7 +29,7 @@ To connect Cursor to the live Krewire remote documentation server, add the follo
 {
   "mcpServers": {
     "krewire": {
-      "url": "https://krewire.com/mcp/sse"
+      "url": "https://krewire.com/mcp"
     }
   }
 }
@@ -58,7 +60,7 @@ Add Krewire to your Claude Desktop configuration file:
 {
   "mcpServers": {
     "krewire": {
-      "url": "https://krewire.com/mcp/sse"
+      "url": "https://krewire.com/mcp"
     }
   }
 }
@@ -68,7 +70,7 @@ Add Krewire to your Claude Desktop configuration file:
 
 ## 2. Available Remote MCP Tools
 
-When your AI assistant connects to `https://krewire.com/mcp/sse`, it gains access to the following 10 high-precision tools. All tools return concise human-readable text in `content` and strongly typed objects in `structuredContent`:
+When your AI assistant connects to `https://krewire.com/mcp`, it gains access to the following 10 high-precision tools. All tools return concise human-readable text in `content` and strongly typed objects in `structuredContent`:
 
 - `search_docs(query, locale, limit)`: Scored lexical full-text search across documentation guides with TF-IDF field weighting. Returns token-bounded excerpts (max 200 runes) without full markdown bodies to conserve LLM context.
 - `get_doc(path, locale)`: Fetches the complete markdown text and metadata of any official documentation chapter.

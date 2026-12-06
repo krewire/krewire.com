@@ -23,7 +23,7 @@ flowchart TD
 
     subgraph Inbound ["Telemetri & Kontrol Agen Masuk"]
         STDIO["krew mcp --stdio"]
-        SSE["krew dash (/mcp/sse)"]
+        SSE["krew dash (/mcp)"]
         SRV["Native MCP Server"]
     end
 
@@ -94,10 +94,10 @@ Saat mengembangkan layanan mikro, kontainer, atau menggunakan agen yang terhubun
 krew dash --port 4000
 ```
 
-Server MCP SSE secara otomatis tersedia di:
+Server MCP otomatis tersedia pada satu endpoint terpadu:
 
-- **Aliran SSE (SSE Stream)**: `http://127.0.0.1:4000/mcp/sse`
-- **Endpoint Pesan JSON-RPC**: `http://127.0.0.1:4000/mcp/message`
+- **Endpoint MCP**: `http://127.0.0.1:4000/mcp` (POST untuk JSON-RPC, GET dengan `Accept: text/event-stream` untuk aliran SSE)
+- **Alias lama**: `http://127.0.0.1:4000/mcp/sse` dan `http://127.0.0.1:4000/mcp/message` tetap tersedia untuk kompatibilitas mundur
 
 ---
 

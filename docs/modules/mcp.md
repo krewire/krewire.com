@@ -44,7 +44,7 @@ The `mcp` module implements Krewire's public **Model Context Protocol (MCP)** se
 
 ### Transports (`http.go`, `stdio.go`)
 
-- **`HTTPTransport`** & **`NewHTTPTransport(srv *Server)`**: `Mount(mux, "/mcp")` attaches `/mcp/sse` (Server-Sent Events with 15s keepalive pings and `event: endpoint`), `/mcp/message` (async SSE dispatch when `sessionId` is present, or synchronous JSON-RPC fallback), `/mcp/health`, and `/mcp/` metadata.
+- **`HTTPTransport`** & **`NewHTTPTransport(srv *Server)`**: `Mount(mux, "/mcp")` attaches one unified endpoint at `/mcp` — POST carries JSON-RPC (asynchronous SSE dispatch when `sessionId` is present, synchronous JSON-RPC response otherwise) and GET with `Accept: text/event-stream` opens the SSE stream (15s keepalive pings plus `event: endpoint`). Plain GET returns endpoint metadata and `/mcp/health` reports readiness. The legacy `/mcp/sse` and `/mcp/message` routes stay mounted as backward-compatible aliases.
 - **`StdioTransport`** & **`NewStdioTransport(srv, in, out)`**: Line-delimited JSON-RPC over `stdin`/`stdout` supporting payloads up to 4 MB.
 
 ---

@@ -23,7 +23,7 @@ flowchart TD
 
     subgraph Inbound ["Inbound Agent Telemetry & Control"]
         STDIO["krew mcp --stdio"]
-        SSE["krew dash (/mcp/sse)"]
+        SSE["krew dash (/mcp)"]
         SRV["Native MCP Server"]
     end
 
@@ -94,10 +94,10 @@ When developing microservices, containers, or using web-connected agents, start 
 krew dash --port 4000
 ```
 
-The MCP SSE server is automatically exposed at:
+The MCP server is automatically exposed on a single unified endpoint:
 
-- **SSE Stream**: `http://127.0.0.1:4000/mcp/sse`
-- **JSON-RPC Message Endpoint**: `http://127.0.0.1:4000/mcp/message`
+- **MCP Endpoint**: `http://127.0.0.1:4000/mcp` (POST for JSON-RPC, GET with `Accept: text/event-stream` for the SSE stream)
+- **Legacy aliases**: `http://127.0.0.1:4000/mcp/sse` and `http://127.0.0.1:4000/mcp/message` remain available for backward compatibility
 
 ---
 

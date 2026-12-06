@@ -62,7 +62,7 @@ Setelah menyelesaikan jalur ini, simpan halaman referensi bab ini agar mudah dij
 | 2.5 | [Struktur Direktori](/getting-started/directory-structure) | mengetahui letak berkas untuk setiap workload. |
 | 2.6 | [Pengembangan Berbantuan AI](/getting-started/agentic-development) | berkolaborasi dengan agen koding AI pada proyek Krewire. |
 | 2.7 | [DSL `.kiw`](/getting-started/dsl) | mempelajari sintaks komponen selengkapnya: props, slot, KrewireCSS, KrewireJS, skrip. |
-| 2.8 | [Server MCP](/getting-started/mcp-server) | menghubungkan asisten koding AI ke `krew mcp` atau `https://krewire.com/mcp/sse`. |
+| 2.8 | [Server MCP](/getting-started/mcp-server) | menghubungkan asisten koding AI ke `krew mcp` atau `https://krewire.com/mcp`. |
 
 ---
 

@@ -13,9 +13,11 @@ tags:
 Krewire menyediakan dukungan bawaan untuk **Model Context Protocol (MCP)** dari Anthropic melalui dua lingkungan berbeda yang saling melengkapi:
 
 1. **Server MCP Pengembang Lokal (`krew mcp`)**: Terintegrasi langsung dalam driver CLI terpadu `krew`. Menginspeksi ruang kerja aktif, menjalankan gerbang mutu (quality gates), menghasilkan rekaman bukti verifikasi (`TaskVerificationRecord`), mengukur tolok ukur kinerja, dan memanggil pembuat scaffolding secara lokal melalui `stdio` atau HTTP/SSE lokal.
-2. **Server MCP Publik Jarak Jauh (`https://krewire.com/mcp/sse`)**: Dihosting secara global di portal resmi Krewire. Membekali asisten AI (Cursor, Claude Desktop, Antigravity, Windsurf) dengan kemampuan temu kembali leksikal berbatas-token atas dokumentasi resmi, katalog lengkap 66 komponen clean, modern `.kiw`, dan manifes Arsitektur Piramida 6 Lapisan dari 12 repositori resmi.
+2. **Server MCP Publik Jarak Jauh (`https://krewire.com/mcp`)**: Dihosting secara global di portal resmi Krewire. Membekali asisten AI (Cursor, Claude Desktop, Antigravity, Windsurf) dengan kemampuan temu kembali leksikal berbatas-token atas dokumentasi resmi, katalog lengkap 66 komponen clean, modern `.kiw`, dan manifes Arsitektur Piramida 6 Lapisan dari 12 repositori resmi.
 
 ---
+
+> **Satu endpoint**: `https://krewire.com/mcp` adalah satu-satunya URL yang Anda butuhkan. Endpoint ini menerima JSON-RPC melalui `POST` dan membuka aliran SSE melalui `GET` dengan `Accept: text/event-stream`. Rute lama `https://krewire.com/mcp/sse` dan `/mcp/message` tetap tersedia sebagai alias kompatibilitas mundur.
 
 ## 1. Panduan Koneksi Cepat
 
@@ -27,7 +29,7 @@ Untuk menghubungkan Cursor ke server dokumentasi jarak jauh Krewire, tambahkan k
 {
   "mcpServers": {
     "krewire": {
-      "url": "https://krewire.com/mcp/sse"
+      "url": "https://krewire.com/mcp"
     }
   }
 }
@@ -58,7 +60,7 @@ Tambahkan Krewire ke berkas konfigurasi Claude Desktop:
 {
   "mcpServers": {
     "krewire": {
-      "url": "https://krewire.com/mcp/sse"
+      "url": "https://krewire.com/mcp"
     }
   }
 }
@@ -68,7 +70,7 @@ Tambahkan Krewire ke berkas konfigurasi Claude Desktop:
 
 ## 2. Perkakas (Tools) MCP Jarak Jauh yang Tersedia
 
-Saat asisten AI terhubung ke `https://krewire.com/mcp/sse`, agen memperoleh akses ke 10 perkakas presisi tinggi berikut. Seluruh perkakas mengembalikan teks ringkas dalam `content` dan objek bertipe kuat dalam `structuredContent`:
+Saat asisten AI terhubung ke `https://krewire.com/mcp`, agen memperoleh akses ke 10 perkakas presisi tinggi berikut. Seluruh perkakas mengembalikan teks ringkas dalam `content` dan objek bertipe kuat dalam `structuredContent`:
 
 - `search_docs(query, locale, limit)`: Pencarian teks lengkap leksikal berbobot TF-IDF di seluruh panduan dokumentasi Krewire. Mengembalikan kutipan berbatas-token (maksimal 200 rune) tanpa menyertakan seluruh badan markdown untuk menghemat konteks LLM.
 - `get_doc(path, locale)`: Mengambil konten markdown lengkap beserta metadata dari bab dokumentasi resmi mana pun.

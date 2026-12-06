@@ -87,7 +87,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 
 ### 7. Model Context Protocol (MCP) Subsystem (`internal/mcp`)
 - Implements the Model Context Protocol (MCP) specification to bridge external AI coding agents directly with portal knowledge.
-- Supports both **stdio transport** (`cmd/krewire-mcp-server`) and **HTTP/SSE transport** (`/mcp/sse`).
+- Supports both **stdio transport** (`cmd/krewire-mcp-server`) and a **single unified HTTP endpoint** (`/mcp`: JSON-RPC over POST, SSE over `GET` with `Accept: text/event-stream`; the legacy `/mcp/sse` and `/mcp/message` routes remain as backward-compatible aliases).
 - Exposes structured tools:
   - `docs_search`: Multilingual keyword and topic search across English and Indonesian documentation manuscripts.
   - `docs_get`: Retrieves complete markdown content for a given document chapter or path.

@@ -93,12 +93,12 @@ func (s *Server) Status() ServerStatus {
 		DocsStatus:       docsStatus,
 		DocsIndexed:      s.docs.Count(),
 		ComponentsLoaded: s.components.Count(),
-		Transport:        "sse+http",
+		Transport:        "http+sse",
 		Endpoints: map[string]string{
-			"sse":     "/mcp/sse",
-			"message": "/mcp/message",
-			"health":  "/mcp/health",
-			"portal":  "/mcp",
+			"mcp":            "/mcp",
+			"health":         "/mcp/health",
+			"legacy_sse":     "/mcp/sse",
+			"legacy_message": "/mcp/message",
 		},
 	}
 }

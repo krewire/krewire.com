@@ -2,7 +2,7 @@
 
 Agent guide for AI agents working inside the `krewire.com` repository.
 
-`krewire.com` is the official public website and documentation portal for Krewire.
+`krewire.com` is the official public website and documentation portal for Krewire ([https://krewire.com](https://krewire.com)).
 It is 100% dogfooded using the ecosystem itself: `project.kind: site`, `.kiw` DSL,
 `pages/`, `components/`, `layouts/`, bilingual `content/{en,id}/docs/` (1:1 parity), and built with `krew build`.
 
@@ -23,11 +23,13 @@ It is 100% dogfooded using the ecosystem itself: `project.kind: site`, `.kiw` DS
 
 ## Quality Gates
 
+Target local Go modules explicitly (since `go.work` also includes sibling `../` repositories):
+
 ```bash
 gofmt -l .
-go vet ./...
-go test ./...
-CGO_ENABLED=0 go build ./...
+go vet ./mcp/... ./examples/todo-app/...
+go test ./mcp/... ./examples/todo-app/...
+CGO_ENABLED=0 go build ./mcp/... ./examples/todo-app/...
 ```
 
 
@@ -37,21 +39,28 @@ CGO_ENABLED=0 go build ./...
 
 All AI coding agents and contributors should use **Krewire MCP** to ground architectural decisions, `.kiw` UI usage, migrations, and documentation lookups in the authoritative ecosystem state:
 
-- **Architecture & Layering**: `get_ecosystem()`, `get_architecture_rules()`, `check_layering_rule(from, to)`
-- **Documentation**: `search_docs(query, locale, limit)`, `get_doc(path, locale)`, `list_docs(locale)`
-- **UI Components**: `list_components(category)`, `get_component(name)`
-- **CLI & Scaffolding**: `get_cli_commands()`, `generate_migration(table_name, migration_name)`, `scaffold_project_config(template, name)`
+### Available Tools
+
+- **Remote MCP (`https://krewire.com/mcp`)**:
+  - **Architecture & Layering**: `get_ecosystem()`, `get_architecture_rules()`, `recommend_packages(goal)`, `check_layering_rule(from, to)`
+  - **Documentation**: `search_docs(query, locale, limit)`, `get_doc(path, locale)`, `list_docs(locale)`
+  - **UI Components**: `list_components(category)`, `get_component(name)`
+  - **CLI & Scaffolding**: `get_cli_commands()`, `generate_migration(table_name, migration_name)`, `scaffold_project_config(template, name)`
+- **Local Workspace MCP (`krew mcp` / `krew mcp --stdio`)**:
+  - **Project & Runtime**: `kiw_inspect_project`, `kiw_list_routes`, `kiw_get_metrics`, `kiw_context`
+  - **Scaffolding & Verification**: `kiw_make_scaffold`, `kiw_run_tests`, `kiw_verify`
+  - **Ecosystem & Docs Governance**: `kiw_ecosystem_topology`, `kiw_check_import`, `kiw_check_docs`, `kiw_ws_sync_check`
 
 ### Setup & Installation
 
 #### Option A: Remote MCP Server (Recommended)
-Connect any MCP-compatible client (Antigravity, Cursor `.cursor/mcp.json`, Claude Desktop `claude_desktop_config.json`) to `https://krewire.com/mcp/sse`:
+Connect any MCP-compatible client (Antigravity, Cursor `.cursor/mcp.json`, Claude Desktop `claude_desktop_config.json`) to the single unified endpoint `https://krewire.com/mcp` (JSON-RPC over POST, SSE over GET):
 
 ```json
 {
   "mcpServers": {
     "krewire": {
-      "url": "https://krewire.com/mcp/sse"
+      "url": "https://krewire.com/mcp"
     }
   }
 }

@@ -20,7 +20,7 @@ Host Nginx Reverse Proxy (Port 80)
        ▼
 Docker Container: krewire-app (127.0.0.1:8090:80)
    ├── Alpine Nginx (PID 1, Port 80) — Serves .krewire/build/ & proxies /mcp/*
-   └── krewire-mcp-server (127.0.0.1:8088) — Serves /mcp/sse, /mcp/message, /mcp/health
+   └── krewire-mcp-server (127.0.0.1:8088) — Serves the unified /mcp endpoint (POST JSON-RPC, GET SSE) and /mcp/health
 ```
 
 ---

@@ -87,9 +87,9 @@ func main() {
 	}()
 
 	log.Printf("Krewire MCP Server v%s listening on http://%s", version, addr)
-	log.Printf("  SSE endpoint:    http://%s/mcp/sse", addr)
-	log.Printf("  Message endpoint: http://%s/mcp/message", addr)
-	log.Printf("  Health endpoint: http://%s/mcp/health", addr)
+	log.Printf("  MCP endpoint:     http://%s/mcp  (POST JSON-RPC, GET SSE)", addr)
+	log.Printf("  Health endpoint:  http://%s/mcp/health", addr)
+	log.Printf("  Legacy aliases:   http://%s/mcp/sse, http://%s/mcp/message", addr, addr)
 
 	if err := httpServer.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("http server error: %v", err)
