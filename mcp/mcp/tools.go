@@ -137,12 +137,9 @@ var toolRegistry = []toolDef{
 		handler: toolListDocs,
 	},
 	{
-		name:  "list_components",
-		title: "List UI components",
-		description: func(s *Server) string {
-			return fmt.Sprintf("List the %d .kiw UI components of the Krewire UI catalog (generated from krewire/ui %s), optionally filtered by category.",
-				s.components.Count(), s.components.Info().UIVersion)
-		},
+		name:        "list_components",
+		title:       "List UI components",
+		description: func(s *Server) string { return componentsSummary(s) + " Optionally filter by category." },
 		input: objSchema(map[string]any{
 			"category": strProp("Optional category filter (case-insensitive); the result lists all valid categories"),
 		}),
@@ -226,6 +223,20 @@ var toolRegistry = []toolDef{
 		output:      reflect.TypeOf(CLICommandsResult{}),
 		handler:     toolGetCLICommands,
 	},
+}
+
+// componentsSummary describes catalog coverage, claiming completeness only
+// when the parity check against the pinned krewire/ui revision passes.
+func componentsSummary(s *Server) string {
+	info := s.components.Info()
+	rev := info.UIRevision
+	if len(rev) > 12 {
+		rev = rev[:12]
+	}
+	if info.ParityVerified {
+		return fmt.Sprintf("Lists all %d .kiw UI components of krewire/ui %s (revision %s), generated from the UI source.", info.Components, info.UIVersion, rev)
+	}
+	return fmt.Sprintf("Lists %d .kiw UI components from krewire/ui %s; parity with the pinned revision %s is NOT verified (%d drift findings).", info.Components, info.UIVersion, rev, len(info.Drift))
 }
 
 var workloads = []string{"app", "site", "book", "cli", "worker", "service", "gateway", "infra"}

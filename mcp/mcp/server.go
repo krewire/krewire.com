@@ -161,7 +161,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				"name":    "krewire",
 				"version": ServerVersion,
 			},
-			"instructions": "Model Context Protocol (MCP) server for developers building projects with the Krewire ecosystem. Provides documentation search, 66 ready-to-use .kiw UI components, Go package recommendations, zero-config CLI workflows, and ORM migration scaffolding.",
+			"instructions": fmt.Sprintf("Model Context Protocol (MCP) server for developers building projects with the Krewire ecosystem. Provides lexical documentation search, the %d-component .kiw UI catalog generated from krewire/ui, Go package recommendations, zero-config CLI workflows, and ORM migration scaffolding.", s.components.Count()),
 		}, nil
 
 	case "ping":
@@ -185,7 +185,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				{
 					"uri":         "krewire://components",
 					"name":        "Krewire UI Component Catalog",
-					"description": "66 ready-to-use .kiw UI components, props, variants, and markup templates",
+					"description": componentsSummary(s),
 					"mimeType":    "application/json",
 				},
 				{
@@ -286,8 +286,8 @@ func (s *Server) readResource(uri string) (string, error) {
 		return string(b), nil
 
 	case "krewire://components":
-		comps := s.components.List("")
-		b, _ := json.MarshalIndent(comps, "", "  ")
+		b, _ := json.MarshalIndent(ListComponentsResult{Count: s.components.Count(), Total: s.components.Count(),
+			Categories: s.components.Categories(), Catalog: s.components.Info(), Components: s.components.List("")}, "", "  ")
 		return string(b), nil
 
 	case "krewire://architecture-rules", "krewire://rules":

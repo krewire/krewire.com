@@ -42,6 +42,28 @@ jobs:
           echo "version=${VER}" >> "$GITHUB_OUTPUT"
           echo "Generated Portal Nightly Version: ${VER}"
 
+  mcp-catalog-drift:
+    name: MCP component catalog drift vs krewire/ui main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Go
+        uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 # v5.3.0
+        with:
+          go-version-file: mcp/go.mod
+          cache: false
+
+      # Fails when krewire/ui main has added, removed, or changed components
+      # since the pinned lock: regenerate with `go generate ./mcp/...`.
+      - name: Run MCP gates against krewire/ui main
+        env:
+          UI_REF: origin/main
+        run: ./scripts/sh/mcp-gates.sh
+
   build-site:
     name: Build Portal Static Artifacts (Nightly)
     needs: [classify]
