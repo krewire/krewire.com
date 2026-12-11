@@ -154,14 +154,14 @@ Setiap kapabilitas yang dirilis oleh Krewire wajib memenuhi tiga pilar utama —
 | Pilar | Ringkasan |
 | :--- | :--- |
 | **Secure** | Keamanan adalah standar utama: grafik dependensi mengutamakan pustaka standar Go (stdlib), penjaga traversal `SafePath`, kontrol selaras OWASP/CWE, dan rahasia direferensikan via `${env:NAME}` — tidak pernah disimpan di kode. |
-| **Sustainable** | Biaya mendekati nol yang dirancang secara sadar: binary statis tunggal `CGO_ENABLED=0` (10–30 MB RAM), baterai opsional (opt-in), dan fondasi open-core MIT permanen. |
+| **Sustainable** | Biaya mendekati nol yang dirancang secara sadar: binary statis tunggal `CGO_ENABLED=0` (target desain 10–30 MB RAM, belum di-benchmark), baterai opsional (opt-in), dan fondasi open-core MIT permanen. |
 | **Scalable** | Bertumbuh tanpa menulis ulang: alur progresif dari situs statis hingga layanan mikro dan infrastruktur cloud, dari VPS $5 hingga skala besar. |
 
 ## Prinsip Inti Rekayasa
 
 Krewire dibangun berlandaskan empat prinsip rekayasa utama:
 
-1. **Go sebagai Fondasi Arsitektural:** Standar Go (`net/http`, `html/template`, `embed`, `context`, `slog`, `flag`) mentenagai setiap lapisan. Driver pihak ketiga (`sqlite`, `postgres`, `mysql`, `redis`) dan bridge frontend (`svelte`, `tailwind`, `vue`) diisolasi ketat di `hub/*`, menjaga `krewire/*` 100% Go Standard Library.
+1. **Go sebagai Fondasi Arsitektural:** Standar Go (`net/http`, `html/template`, `embed`, `context`, `slog`, `flag`) mentenagai setiap lapisan. Driver pihak ketiga (`sqlite`, `postgres`, `mysql`, `redis`) dan bridge frontend (`svelte`, `tailwind`, `vue`) diisolasi ketat di `hub/*`, menjaga `krewire/*` tetap di pustaka standar Go (pengecualian: dependensi gambar dan minifikasi di `krewire/web`).
 2. **Modular di Setiap Cakupan (SRP & SoC):** Dirancang menggunakan prinsip Tanggung Jawab Tunggal (*Single Responsibility Principle*) dan Kohesi Tinggi di lima cakupan (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Mulailah dari monolit modular sederhana, lalu ekstrak worker atau microservice secara bersih saat lalu lintas meningkat — tanpa merombak logika bisnis.
 3. **Bebas Kelelahan Toolchain JavaScript:** Bangun situs statis, portal dokumentasi, dan aplikasi fullstack dengan komponen `.kiw`, **KrewireCSS** (gaya dan token ter-scope `kui-*`), serta **KrewireJS** (reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), atau kompilasi Go ke WebAssembly (`runtime`) — seluruhnya tanpa Node.js, `npm`, maupun `node_modules`.
 4. **Pengalaman Pengembang Zero-Configuration:** Kelola seluruh siklus hidup perangkat lunak melalui **satu binary CLI tunggal (`krew`)**. `krew` mendeteksi otomatis bentuk proyek Anda (`pages/`, `content/`, `go.mod`, lokal i18n) dan menyimpulkan nilai bawaan secara cerdas; konvensi *zero-configuration* sepenuhnya opsional dan hanya diperlukan untuk override khusus.

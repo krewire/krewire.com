@@ -113,3 +113,38 @@ Pemilihan jenis workload memberi tahu kompiler, server dev lokal, dan pipeline d
   </div>
 
 </div>
+
+---
+
+## Matriks Perbandingan Workload
+
+| Jenis Workload | Titik Masuk | Paket Utama | Artefak Keluaran | Target Deployment |
+| :--- | :--- | :--- | :--- | :--- |
+| **`app`** | `cmd/server/main.go` atau `main.go` | `web`, `app`, `ui`, `sec` | Satu Binary Go | VPS, Docker, VM |
+| **`cli`** | `cmd/<name>/main.go` | `tui`, `term`, `kern/errs` | Binary CLI Mandiri | Terminal Pengguna, PATH |
+| **`site`** | `pages/index.kiw` | `kiw`, `web/ssg`, `ui` | HTML / CSS / JS Statis | GitHub Pages, S3, Nginx |
+| **`book`** | `content/` | `book`, `markdown` | Situs Buku Statis | CDN Dokumentasi |
+| **`worker`** | `cmd/worker/main.go` | `cloud/worker`, `resilience` | Daemon Berjalan Lama | Docker, K8s, Systemd |
+| **`service`** | `cmd/service/main.go` | `cloud/service`, `sec` | Layanan RPC/HTTP | Kubernetes, ECS, Bare Metal |
+| **`infra`** | `infra/main.go` | `cloud/infra` | Rencana / State Deployment | AWS, GCP, Azure, K8s |
+| **`gateway`** | `main.go` | `web/gateway`, `cloud/service/registry` | Binary Go (reverse proxy) | Edge, Kubernetes, VM |
+
+---
+
+## Mengonfigurasi Workload lewat konvensi direktori atau flag CLI
+
+Krewire tidak memerlukan berkas konfigurasi. `krew` mendeteksi kapabilitas proyek dari tata letak direktorinya (`krew/core/shape`):
+
+```text
+pages/            -> kapabilitas situs statis (SSG)
+content/          -> kapabilitas buku dokumentasi
+infra/            -> kapabilitas infrastruktur
+main.go or cmd/*  -> binary aplikasi (package main)
+```
+
+- Direktori dengan `pages/` mengaktifkan pembuatan **situs**; `content/` mengaktifkan compiler **buku**.
+- Direktori dengan `infra/` mengaktifkan perencanaan **infrastruktur**.
+- `main.go` atau `cmd/<name>/` dengan `package main` mengaktifkan jalur **app** berupa binary. Proyek worker, service, gateway, dan CLI juga berupa binary; `krew new <name> --worker|--service|--gateway|--cli` membuat tata letak yang sesuai.
+- Nama proyek, direktori keluaran (`.krewire/build`), dan locale (`content/<locale>/docs`) disimpulkan otomatis; timpa per perintah dengan flag CLI seperti `krew build --output` atau `krew dev --addr`.
+
+Proyek bootstrap pra-scaffold (hanya `go.mod` dan `main.go` awal) dilaporkan sebagai `pre-init` sampai `krew init` menambahkan tata letak.

@@ -146,3 +146,6 @@ Buka `http://localhost:8080`. Perubahan pada file `.kiw`, layout, dan komponen a
 
 ```bash
 krew build
+```
+
+Keluaran di `.krewire/build` sepenuhnya statis dan dapat langsung di-deploy ke GitHub Pages, Cloudflare Pages, AWS S3, atau Nginx.

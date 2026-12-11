@@ -160,3 +160,4 @@ krew build
 
 # Jalankan tabel rute bersama tanpa perlu melakukan build binary proyek
 krew gateway --port 8080 --routes "/api=user-service,/pay=payment-service"
+```

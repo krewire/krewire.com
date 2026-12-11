@@ -128,3 +128,4 @@ Plan: 3 to add, 0 to change, 0 to destroy.
 
 ```bash
 krew deploy --target infra
+```

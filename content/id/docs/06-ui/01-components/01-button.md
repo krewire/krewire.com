@@ -76,3 +76,12 @@ Bingkai di atas memuat `Button.kiw` asli dari Krewire UI, yang sudah di-render o
 - `id`: ID opsional untuk elemen tombol.
 - `ariaLabel`: Label aksesibilitas untuk pembaca layar.
 - `class`: Kelas CSS tambahan yang ingin disematkan.
+
+---
+
+## Token Visual & Gaya
+
+- **Border**: `var(--pop-border-thin, 2px solid var(--border))`
+- **Bayangan**: `var(--pop-shadow-sm, 2px 2px 0px var(--border))`
+- **Transisi Hover**: `translate(-1.5px, -1.5px)` dengan `var(--pop-shadow, 4px 4px 0px var(--border))`
+- **Status Aktif**: `translate(0px, 0px)` dengan `1px 1px 0px var(--border)`

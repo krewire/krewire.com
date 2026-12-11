@@ -102,6 +102,15 @@ def doc_files(content_dir, locale):
     return sorted(files)
 
 
+KREW_COMMANDS = os.path.join(ROOT, "tests", "site", "krew-commands.txt")
+KREW_LINE = re.compile(r"^\s*(?:\$\s+)?krew\s+([a-z][a-z-]*)")
+
+
+def known_krew_commands():
+    with open(KREW_COMMANDS, encoding="utf-8") as f:
+        return {l.strip() for l in f if l.strip() and not l.startswith("#")}
+
+
 MD_LINK = re.compile(r"(!?)\[[^\]]*\]\((/[^)\s#?]*)(?:[?#][^)\s]*)?\)")
 
 
@@ -133,6 +142,19 @@ def lint_content(content_dir, public_dir, rep):
         rep.error("content", f"content/en/docs/{rel}: missing Indonesian translation content/id/docs/{rel}")
     for rel in sorted(idl - en):
         rep.error("content", f"content/id/docs/{rel}: orphan translation without content/en/docs/{rel}")
+
+    commands = known_krew_commands()
+    for locale in LOCALES:
+        for rel in files[locale]:
+            in_code, shell = False, False
+            for n, line in enumerate(open(os.path.join(content_dir, locale, "docs", rel), encoding="utf-8"), 1):
+                if line.startswith("```"):
+                    in_code = not in_code
+                    shell = in_code and line[3:].strip() in ("bash", "sh", "shell", "console", "zsh", "")
+                    continue
+                m = KREW_LINE.match(line) if in_code and shell else None
+                if m and m.group(1) not in commands:
+                    rep.error("content", f"content/{locale}/docs/{rel}:{n}: stale command `krew {m.group(1)}` (not a krew command in tests/site/krew-commands.txt)")
 
     known = {"/" + r if r else "" for r in routes["en"]}
     for locale, prefix in LOCALES.items():

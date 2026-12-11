@@ -53,3 +53,30 @@ CLI **`krew`** adalah pintu masuk tunggal yang menyatukan seluruh ekosistem Krew
   </div>
 
 </div>
+
+---
+
+## Opsi Global & Variabel Lingkungan
+
+Perintah `krew` mengenali flag dan variabel lingkungan berikut:
+
+| Flag / Variabel | Tipe | Bawaan | Deskripsi |
+| :--- | :--- | :--- | :--- |
+| `--help`, `-h` | Boolean | `false` | Menampilkan cara pakai perintah dan deskripsi flag. |
+| `--verbose`, `-v` | Boolean | `false` | Keluaran tes yang lebih rinci; hanya diterima oleh `krew test` (bukan flag global). |
+| `--addr` | String | `:8080` | Alamat listen untuk `krew serve` dan `krew dev`. |
+| `KIW_ENV` | String | `local` | Lingkungan runtime aktif (`local`, `production`, `testing`). |
+| `KIW_DEBUG` | Flag | `false` | Mengaktifkan mode debug (`1`, `true`, atau `yes`). |
+| `NO_COLOR` | Flag | `false` | Menonaktifkan urutan warna ANSI sesuai standar `NO_COLOR`. |
+
+---
+
+## Kontrak Kode Keluar POSIX
+
+`krew` mengikuti standar kode keluar yang ketat di semua perintah (`errs`):
+
+| Kode Keluar | Konstanta | Arti |
+| :---: | :--- | :--- |
+| **`0`** | `ExitCodeSuccess` | Perintah selesai dengan sukses tanpa error. |
+| **`1`** | `ExitCodeFailure` | Kegagalan operasional atau eksekusi umum (build gagal, tes gagal, error runtime). |
+| **`2`** | `ExitCodeUsage` | Kesalahan sintaks baris perintah (flag tidak valid, argumen wajib hilang, perintah tidak dikenal). |

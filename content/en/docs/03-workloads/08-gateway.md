@@ -37,6 +37,7 @@ Directory layout:
 ```text
 my-gateway/
 ├── go.mod
+├── main.go               # Serves the gateway using zero-configuration conventions
 ├── internal/
 │   └── config/           # Typed loader for the gateway: block
 └── README.md

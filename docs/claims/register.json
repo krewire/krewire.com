@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "description": "Public-claim register for krewire.com. Every measurable or assurance-related statement in the portal is listed with its scope, verification method, evidence, limitations, and status. Statuses: implemented-verified, implemented-limited, experimental, planned, retired. Evidence paths are repository-relative; 'external:' paths live in other krewire repositories. Validated by scripts/py/test_claims.py.",
+  "statuses": [
+    "implemented-verified",
+    "implemented-limited",
+    "experimental",
+    "planned",
+    "retired"
+  ],
+  "claims": [
+    {
+      "id": "C-I18N-PARITY",
+      "claim": "English and Indonesian documentation have full 1:1 parity.",
+      "category": "documentation",
+      "status": "implemented-verified",
+      "pages": [
+        "README.md",
+        "AGENTS.md"
+      ],
+      "scope": "content/{en,id}/docs: files, frontmatter title/description/tags, heading/code/table sequence, code block line counts, internal link targets.",
+      "verification": "python3 scripts/py/check-i18n-parity.py (CI job site-smoke)",
+      "evidence": [
+        "scripts/py/check-i18n-parity.py",
+        ".github/workflows/ci.yaml"
+      ],
+      "limitations": "Prose meaning is reviewed by humans; automation checks structure and code, not translation quality.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-NO-NODE",
+      "claim": "The portal is built and served with zero Node.js/npm dependencies.",
+      "category": "zero-dependency",
+      "status": "implemented-limited",
+      "pages": [
+        "README.md"
+      ],
+      "scope": "Production build (krew build) and runtime (nginx + Go MCP server).",
+      "verification": "Dockerfile and deploy workflow build with Go and krew only.",
+      "evidence": [
+        "Dockerfile",
+        ".github/workflows/deploy.yaml"
+      ],
+      "limitations": "The optional browser smoke test (scripts/js/browser-smoke.mjs) runs on Node; it is test tooling, not a build or runtime dependency.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-MCP-SURFACE",
+      "claim": "The MCP guide documents every remote tool, resource, prompt, error category, and endpoint.",
+      "category": "integration",
+      "status": "implemented-verified",
+      "pages": [
+        "content/en/docs/02-getting-started/08-mcp-server.md",
+        "content/id/docs/02-getting-started/08-mcp-server.md"
+      ],
+      "scope": "Remote MCP server in mcp/.",
+      "verification": "go test ./mcp/... (guide_test.go, fixture_test.go, golden_test.go) via scripts/sh/mcp-gates.sh",
+      "evidence": [
+        "mcp/mcp/guide_test.go",
+        "mcp/mcp/testdata/contract/conformance.json",
+        "mcp/mcp/testdata/contract/catalog.json"
+      ],
+      "limitations": "The deployed endpoint matches only after a release; scripts/py/mcp-smoke.py checks it post-deploy.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-MCP-SEARCH",
+      "claim": "search_docs is lexical keyword search with bounded excerpts.",
+      "category": "integration",
+      "status": "implemented-verified",
+      "pages": [
+        "content/en/docs/02-getting-started/08-mcp-server.md",
+        "content/id/docs/02-getting-started/08-mcp-server.md"
+      ],
+      "scope": "mcp/mcp/search.go",
+      "verification": "TestRelevanceBenchmark (Recall@5 1.000, MRR 0.982 on corpus v1) and TestSearchResponse_StaysWithinBudget",
+      "evidence": [
+        "mcp/mcp/relevance_test.go",
+        "mcp/mcp/testdata/relevance.json",
+        "mcp/mcp/search_test.go"
+      ],
+      "limitations": "No semantic or embedding retrieval.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-UI-66",
+      "claim": "Krewire UI ships 66 .kiw components.",
+      "category": "compatibility",
+      "status": "implemented-verified",
+      "pages": [
+        "content/en/docs/00-index.md",
+        "pages/mcp.kiw"
+      ],
+      "scope": "krewire/ui components module at the revision pinned in mcp/mcp/components.lock.json.",
+      "verification": "TestCatalogParity_* (CI) and the nightly drift job against krewire/ui main",
+      "evidence": [
+        "mcp/mcp/catalog_parity_test.go",
+        "mcp/mcp/components.lock.json"
+      ],
+      "limitations": "Counts the pinned revision; krewire/ui main may move ahead until the lock is regenerated.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-ECOSYSTEM-12",
+      "claim": "The Krewire ecosystem consists of 12 repositories.",
+      "category": "integration",
+      "status": "implemented-verified",
+      "pages": [
+        "pages/mcp.kiw"
+      ],
+      "scope": "GitHub organization krewire (public and private repositories).",
+      "verification": "TestEcosystemInventory against mcp/mcp/testdata/ecosystem-inventory.json; nightly live check with KREWIRE_INVENTORY_TOKEN",
+      "evidence": [
+        "mcp/mcp/ecosystem.json",
+        "mcp/mcp/ecosystem_test.go"
+      ],
+      "limitations": "Live inventory comparison needs an organization read token.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-STDLIB-FIRST",
+      "claim": "Foundational krewire/* modules use only the Go standard library.",
+      "category": "zero-dependency",
+      "status": "implemented-limited",
+      "pages": [
+        "content/en/docs/01-overview/02-philosophy.md",
+        "content/en/docs/01-overview/00-index.md"
+      ],
+      "scope": "external:krewire/krewire */go.mod",
+      "verification": "Inspection of krewire/krewire go.mod files on 2026-12-11: 34 of 35 modules have no direct third-party requirements.",
+      "evidence": [
+        "external:krewire/krewire/web/go.mod"
+      ],
+      "limitations": "krewire/web directly requires chai2010/webp (cgo-only build), disintegration/imaging, tdewolff/minify/v2, and golang.org/x/net; orm and others pull drivers indirectly. Docs now state the exception.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-KIW-STDLIB",
+      "claim": "The .kiw engine is 100% Go standard library with zero npm dependencies.",
+      "category": "zero-dependency",
+      "status": "implemented-verified",
+      "pages": [
+        "content/en/docs/02-getting-started/07-dsl.md"
+      ],
+      "scope": "external:krewire/ui kiw and dsl modules",
+      "verification": "ui/kiw/go.mod and ui/dsl/go.mod require only krewire modules (2026-12-11).",
+      "evidence": [
+        "external:krewire/ui/kiw/go.mod",
+        "external:krewire/ui/dsl/go.mod"
+      ],
+      "limitations": "Point-in-time inspection; not yet automated.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-CGO-FREE",
+      "claim": "Workloads build into single CGO_ENABLED=0 static binaries.",
+      "category": "compatibility",
+      "status": "implemented-limited",
+      "pages": [
+        "content/en/docs/01-overview/00-index.md"
+      ],
+      "scope": "Verified for the remote MCP server in this repository.",
+      "verification": "scripts/sh/mcp-gates.sh builds with CGO_ENABLED=0; the Docker image builds the MCP server with CGO_ENABLED=0.",
+      "evidence": [
+        "scripts/sh/mcp-gates.sh",
+        "Dockerfile"
+      ],
+      "limitations": "Not verified for every ecosystem module here; krewire/web keeps WebP encoding behind a cgo build file.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-MEMORY",
+      "claim": "Binaries run in 10-30 MB of memory.",
+      "category": "performance",
+      "status": "experimental",
+      "pages": [
+        "content/en/docs/01-overview/02-philosophy.md",
+        "content/en/docs/01-overview/00-index.md"
+      ],
+      "scope": "Design target for small services.",
+      "verification": "None published.",
+      "evidence": [],
+      "limitations": "No reproducible benchmark yet; the docs present the figure as a design target.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-QUICKSTART-5MIN",
+      "claim": "The quickstart takes about five minutes.",
+      "category": "onboarding",
+      "status": "experimental",
+      "pages": [
+        "content/en/docs/02-getting-started/01-quickstart.md",
+        "content/en/docs/00-index.md"
+      ],
+      "scope": "Time estimate for a first static site.",
+      "verification": "None published.",
+      "evidence": [],
+      "limitations": "Estimate, not a measured onboarding completion time.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-PATCH-COMPAT",
+      "claim": "PATCH releases are fully backward compatible.",
+      "category": "compatibility",
+      "status": "planned",
+      "pages": [
+        "content/en/docs/01-overview/04-upgrade-guide.md"
+      ],
+      "scope": "Release policy.",
+      "verification": "No automated compatibility check in this repository.",
+      "evidence": [],
+      "limitations": "Docs now describe it as an intended policy rather than a guarantee.",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-SITE-ROUTES",
+      "claim": "Every documented page and public route is generated and every internal link resolves.",
+      "category": "documentation",
+      "status": "implemented-verified",
+      "pages": [
+        "README.md"
+      ],
+      "scope": "krew build output for EN and ID.",
+      "verification": "python3 scripts/py/site_smoke.py (CI, release, deploy)",
+      "evidence": [
+        "scripts/py/site_smoke.py",
+        "tests/site/manifest.json"
+      ],
+      "limitations": "Landing-layout pages /mcp and /ui/playground declare the home page as canonical (known issue in site_smoke.py).",
+      "last_verified": "2026-12-11",
+      "tested_revision": "krewire.com fino (pre-merge)"
+    }
+  ]
+}

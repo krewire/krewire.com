@@ -117,3 +117,4 @@ Periksa endpoint yang terdaftar dan status kesehatan service:
 
 ```bash
 curl http://localhost:8080/healthz
+```

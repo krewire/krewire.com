@@ -41,6 +41,7 @@ storefront/
 │   ├── app/
 │   │   └── app.go        # Composition root: wires providers into *web.App
 │   ├── config/
+│   │   └── config.go     # Typed configuration loaded from zero-configuration conventions & env
 │   └── http/
 │       └── http.go       # HTTP JSON API handlers & route mounting
 ├── web/

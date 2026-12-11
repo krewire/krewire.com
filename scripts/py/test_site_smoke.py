@@ -63,6 +63,15 @@ class ContentLint(unittest.TestCase):
         self.assertNotIn("in-code", out)
 
 
+    def test_stale_krew_command(self):
+        body = GOOD + "```bash\nkrew build\nkrew teleport --now\n```\n```text\nkrew v0.2.3\n```\n"
+        f = self.base() | {"content/en/docs/01-a.md": body, "content/id/docs/01-a.md": GOOD}
+        out = self.lint(f)
+        self.assertIn("stale command `krew teleport`", out)
+        self.assertNotIn("krew build`", out)
+        self.assertNotIn("krew v`", out)
+
+
 class OutputChecks(unittest.TestCase):
     def test_links_assets_and_fragments(self):
         with tempfile.TemporaryDirectory() as b:

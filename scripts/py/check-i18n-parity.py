@@ -8,6 +8,47 @@ import os
 import re
 import sys
 
+LINK = re.compile(r"\]\((/[^)\s]*)\)")
+
+
+def structure(text):
+    """Language-independent structure: heading levels, fenced code blocks (language
+    and line count), tables, internal link targets, and frontmatter tags, in order."""
+    tags = []
+    body = text
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) >= 3:
+            fm, body = parts[1], parts[2]
+            in_tags = False
+            for line in fm.splitlines():
+                if line.startswith("tags:"):
+                    in_tags = True
+                elif in_tags and line.strip().startswith("- "):
+                    tags.append(line.strip()[2:].strip().strip("\"'"))
+                elif line and not line.startswith(" "):
+                    in_tags = False
+    seq, links, in_code, code_lines = [], [], False, 0
+    for line in body.splitlines():
+        if line.startswith("```"):
+            if in_code:
+                seq.append(f"code({lang},{code_lines} lines)")
+                in_code = False
+            else:
+                in_code, lang, code_lines = True, line[3:].strip() or "plain", 0
+            continue
+        if in_code:
+            code_lines += 1
+            continue
+        m = re.match(r"^(#{1,6}) ", line)
+        if m:
+            seq.append(f"h{len(m.group(1))}")
+        if re.match(r"^\|[-: |]+\|\s*$", line):
+            seq.append("table")
+        for target in LINK.findall(line):
+            links.append(re.sub(r"^/(id/)?docs(?=/|$)", "", target) or "/")
+    return {"tags": sorted(tags), "sequence": seq, "links": sorted(links)}
+
 def parse_frontmatter(text):
     data = {}
     if text.startswith("---"):
@@ -76,6 +117,24 @@ def main():
             if not en_fm.get("description") or not id_fm.get("description"):
                 frontmatter_errors.append(f"{rel}: missing description in frontmatter")
 
+    structural = []
+    for rel in sorted(en_files):
+        with open(os.path.join(en_dir, rel), encoding="utf-8") as fe, open(os.path.join(id_dir, rel), encoding="utf-8") as fi:
+            a, b = structure(fe.read()), structure(fi.read())
+        for key in ("tags", "sequence", "links"):
+            if a[key] != b[key]:
+                if key == "sequence":
+                    i = next((i for i, (x, y) in enumerate(zip(a[key], b[key])) if x != y), min(len(a[key]), len(b[key])))
+                    detail = f"first difference at element {i + 1}: en={a[key][i:i + 3]} id={b[key][i:i + 3]}"
+                else:
+                    detail = f"en-only={sorted(set(a[key]) - set(b[key]))} id-only={sorted(set(b[key]) - set(a[key]))}"
+                structural.append(f"{rel}: {key} differ ({detail})")
+    if structural:
+        print(f"ERROR: {len(structural)} EN/ID structural parity mismatches (headings, code blocks, tables, links, tags):", file=sys.stderr)
+        for e in structural:
+            print(f" - {e}", file=sys.stderr)
+        sys.exit(1)
+
     if untranslated:
         print(f"WARNING: The following {len(untranslated)} files are identical to English (untranslated):", file=sys.stderr)
         for u in untranslated:
@@ -88,7 +147,7 @@ def main():
             print(f" - {e}", file=sys.stderr)
         sys.exit(1)
 
-    print(f"SUCCESS: 1:1 bilingual documentation parity verified across all {len(en_files)} documents!")
+    print(f"SUCCESS: 1:1 bilingual documentation parity (files, frontmatter, structure, code blocks, links, tags) verified across all {len(en_files)} documents!")
 
 if __name__ == "__main__":
     main()
