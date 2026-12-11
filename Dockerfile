@@ -37,8 +37,9 @@ COPY krewire.com/content /usr/share/nginx/html/content
 
 EXPOSE 80
 
-# Liveness check: nginx process is running and can serve root page & mcp health
-HEALTHCHECK --interval=5s --timeout=3s --start-period=3s --retries=3 \
-  CMD wget --quiet --tries=1 --spider http://127.0.0.1/mcp/health || wget --quiet --tries=1 --spider http://127.0.0.1/ || exit 1
+# Readiness check: nginx serves the site AND the MCP documentation index is fully
+# built (/mcp/ready answers 503 while the index is missing, empty, or partial).
+HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --quiet --tries=1 --spider http://127.0.0.1/ && wget --quiet --tries=1 --spider http://127.0.0.1/mcp/ready || exit 1
 
 CMD ["/usr/local/bin/entrypoint.sh"]

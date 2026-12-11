@@ -239,45 +239,6 @@ func TestTools_TypedStructuredOutputs(t *testing.T) {
 	}
 }
 
-func TestIndexReadiness_SafeFallback(t *testing.T) {
-	// Nil filesystem returns non-nil empty indexer
-	idx, err := NewDocIndexer(nil)
-	if err != nil {
-		t.Fatalf("unexpected error for nil FS: %v", err)
-	}
-	if idx == nil {
-		t.Fatal("expected non-nil indexer")
-	}
-	if idx.Status() != IndexEmpty {
-		t.Errorf("expected IndexEmpty, got %s", idx.Status())
-	}
-	if idx.Count() != 0 {
-		t.Errorf("expected count 0, got %d", idx.Count())
-	}
-
-	// Server initialized with empty indexer does not panic
-	srv := NewServer(idx)
-	st := srv.Status()
-	if st.DocsStatus != "empty" {
-		t.Errorf("expected docs_status 'empty', got %s", st.DocsStatus)
-	}
-	if st.Status != "ready" { // empty is ready in fallback mode
-		t.Errorf("expected status 'ready', got %s", st.Status)
-	}
-
-	// Server handles docs search without panic
-	res := idx.Search("anything", "en", 5)
-	if len(res) != 0 {
-		t.Errorf("expected 0 results, got %d", len(res))
-	}
-
-	// Server handles get without panic
-	_, err = idx.Get("anything", "en")
-	if err == nil {
-		t.Fatal("expected error on get from empty index")
-	}
-}
-
 func TestHTTPTransport_MethodRestrictions(t *testing.T) {
 	srv := NewServer(createTestIndexer())
 	h := NewHTTPTransport(srv)

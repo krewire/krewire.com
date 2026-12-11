@@ -45,11 +45,13 @@ func (h *HTTPTransport) Mount(mux *http.ServeMux, prefix string) {
 	ssePath := prefix + "/sse"
 	msgPath := prefix + "/message"
 	healthPath := prefix + "/health"
+	readyPath := prefix + "/ready"
 	rootPath := prefix + "/"
 
 	mux.HandleFunc(ssePath, h.handleSSE)
 	mux.HandleFunc(msgPath, h.handleMessage)
 	mux.HandleFunc(healthPath, h.handleHealth)
+	mux.HandleFunc(readyPath, h.handleReady)
 	mux.HandleFunc(prefix, h.handleRoot)
 	mux.HandleFunc(rootPath, h.handleRoot)
 }
@@ -234,17 +236,35 @@ func (h *HTTPTransport) handleMessage(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// handleHealth is the liveness probe: it answers 200 while the process serves
+// requests and reports documentation readiness in the body.
 func (h *HTTPTransport) handleHealth(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Content-Type", "application/json")
-
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		w.Header().Set("Allow", "GET, HEAD")
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, h.srv.Status())
+}
 
-	status := h.srv.Status()
-	_ = json.NewEncoder(w).Encode(status)
+// handleReady is the readiness probe: it answers 200 only when the documentation
+// index is fully built, and 503 otherwise. Deployment health checks use it.
+func (h *HTTPTransport) handleReady(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		w.Header().Set("Allow", "GET, HEAD")
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Cache-Control", "no-store")
+	st := h.srv.Status()
+	code := http.StatusOK
+	if !st.Ready {
+		code = http.StatusServiceUnavailable
+	}
+	writeJSON(w, code, st)
 }
 
 func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
@@ -268,11 +288,12 @@ func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
 		"server":           "krewire",
 		"description":      "Krewire Model Context Protocol (MCP) Server",
 		"protocol_version": ProtocolVersion,
-		"version":          "0.2.4",
+		"version":          ServerVersion,
 		"endpoints": map[string]string{
 			"sse":     "/mcp/sse",
 			"message": "/mcp/message",
 			"health":  "/mcp/health",
+			"ready":   "/mcp/ready",
 		},
 		"documentation": "https://krewire.com/docs/getting-started/mcp-server",
 		"repository":    "https://github.com/krewire/krewire.com",

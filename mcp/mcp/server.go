@@ -43,14 +43,24 @@ const (
 	CodeInternalError  = -32603
 )
 
-// ServerStatus provides a transparent readiness and operational health status.
+// ServerVersion is the released version of the remote Krewire MCP server.
+const ServerVersion = "0.2.4"
+
+// ServerStatus separates process liveness from documentation readiness.
+//
+// Status is "ready" only when the documentation index is fully built. It is
+// "degraded" when the server runs with a partial, empty, or missing index
+// (only possible when degraded operation is explicitly allowed at startup).
 type ServerStatus struct {
 	Status           string            `json:"status"` // "ready" or "degraded"
+	Live             bool              `json:"live"`
+	Ready            bool              `json:"ready"`
 	Server           string            `json:"server"`
 	Version          string            `json:"version"`
 	Uptime           string            `json:"uptime"`
 	DocsStatus       string            `json:"docs_status"`
 	DocsIndexed      int               `json:"docs_indexed"`
+	Docs             IndexInfo         `json:"docs"`
 	ComponentsLoaded int               `json:"components_loaded"`
 	Transport        string            `json:"transport"`
 	Endpoints        map[string]string `json:"endpoints"`
@@ -76,28 +86,31 @@ func NewServer(docs *DocIndexer) *Server {
 	}
 }
 
-// Status returns the comprehensive readiness and health state of the server.
+// Status returns the liveness and readiness state of the server.
+// It never panics, whatever the state of the documentation index.
 func (s *Server) Status() ServerStatus {
-	docsStatus := string(s.docs.Status())
-	overallStatus := "ready"
-	if s.docs.Status() == IndexDegraded {
-		overallStatus = "degraded"
+	info := s.docs.Info()
+	overall := "ready"
+	if !info.Ready {
+		overall = "degraded"
 	}
-
-	uptime := time.Since(s.startTime).Round(time.Second)
 	return ServerStatus{
-		Status:           overallStatus,
+		Status:           overall,
+		Live:             true,
+		Ready:            info.Ready,
 		Server:           "krewire",
-		Version:          "0.2.4",
-		Uptime:           uptime.String(),
-		DocsStatus:       docsStatus,
-		DocsIndexed:      s.docs.Count(),
+		Version:          ServerVersion,
+		Uptime:           time.Since(s.startTime).Round(time.Second).String(),
+		DocsStatus:       string(info.Status),
+		DocsIndexed:      info.DocumentsIndexed,
+		Docs:             info,
 		ComponentsLoaded: s.components.Count(),
 		Transport:        "sse+http",
 		Endpoints: map[string]string{
 			"sse":     "/mcp/sse",
 			"message": "/mcp/message",
 			"health":  "/mcp/health",
+			"ready":   "/mcp/ready",
 			"portal":  "/mcp",
 		},
 	}
@@ -138,7 +151,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 			},
 			"serverInfo": map[string]any{
 				"name":    "krewire",
-				"version": "0.2.4",
+				"version": ServerVersion,
 			},
 			"instructions": "Model Context Protocol (MCP) server for developers building projects with the Krewire ecosystem. Provides documentation search, 66 ready-to-use .kiw UI components, Go package recommendations, zero-config CLI workflows, and ORM migration scaffolding.",
 		}, nil

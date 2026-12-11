@@ -2,6 +2,8 @@ package mcp
 
 import (
 	"bufio"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"io/fs"
 	"net/url"
@@ -17,11 +19,28 @@ import (
 type IndexReadiness string
 
 const (
-	IndexReady    IndexReadiness = "ready"
-	IndexEmpty    IndexReadiness = "empty"
+	// IndexReady means at least one document was indexed and no document failed.
+	IndexReady IndexReadiness = "ready"
+	// IndexEmpty means the content source was readable but held no Markdown documents.
+	IndexEmpty IndexReadiness = "empty"
+	// IndexDegraded means some documents (or the walk itself) failed; the index is partial.
 	IndexDegraded IndexReadiness = "degraded"
+	// IndexMissing means no content source was configured or discovered.
+	IndexMissing IndexReadiness = "missing"
 )
 
+// IndexInfo is the readiness and provenance record of a documentation index.
+// It never contains filesystem paths, so it is safe to expose on public health endpoints.
+type IndexInfo struct {
+	Status            IndexReadiness `json:"status"`
+	Ready             bool           `json:"ready"`
+	DocumentsExpected int            `json:"documents_expected"`
+	DocumentsIndexed  int            `json:"documents_indexed"`
+	DocumentsFailed   int            `json:"documents_failed"`
+	Locales           map[string]int `json:"locales"`
+	IndexedAt         string         `json:"indexed_at"`
+	ContentDigest     string         `json:"content_digest,omitempty"`
+}
 // DocPage represents a fully parsed documentation chapter.
 type DocPage struct {
 	Path        string   `json:"path"`       // e.g. "02-getting-started/01-quickstart"
@@ -58,67 +77,119 @@ type SearchResult struct {
 	Excerpt     string   `json:"excerpt"`
 }
 
-// DocIndexer provides in-memory indexing and full-text search over Krewire documentation.
+// DocIndexer provides in-memory indexing and lexical search over Krewire documentation.
 type DocIndexer struct {
 	mu        sync.RWMutex
 	pages     []DocPage
 	status    IndexReadiness
 	err       error
+	expected  int
+	failed    int
+	digest    string
 	indexedAt time.Time
 }
 
 // NewDocIndexer parses and indexes markdown documents from the provided filesystem.
-// It is guaranteed to return a non-nil *DocIndexer even if indexing fails or is empty.
+//
+// It always returns a non-nil *DocIndexer. A nil filesystem yields an index in the
+// IndexMissing state. Documents that cannot be read are skipped and counted, the index
+// is marked IndexDegraded, and a non-nil error describing the first failure is returned
+// so callers can apply a fail-fast policy.
 func NewDocIndexer(contentFS fs.FS) (*DocIndexer, error) {
 	idx := &DocIndexer{
-		status:    IndexEmpty,
-		indexedAt: time.Now(),
+		status:    IndexMissing,
+		indexedAt: time.Now().UTC(),
 	}
 	if contentFS == nil {
 		return idx, nil
 	}
 
-	err := fs.WalkDir(contentFS, ".", func(path string, d fs.DirEntry, err error) error {
+	h := sha256.New()
+	var firstErr error
+	walkErr := fs.WalkDir(contentFS, ".", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
-			return err
+			idx.failed++
+			if firstErr == nil {
+				firstErr = err
+			}
+			if d != nil && d.IsDir() && path != "." {
+				return fs.SkipDir
+			}
+			return nil
 		}
 		if d.IsDir() || !strings.HasSuffix(path, ".md") {
 			return nil
 		}
+		idx.expected++
 
 		data, err := fs.ReadFile(contentFS, path)
 		if err != nil {
-			return err
+			idx.failed++
+			if firstErr == nil {
+				firstErr = err
+			}
+			return nil
 		}
+		h.Write([]byte(path))
+		h.Write([]byte{0})
+		h.Write(data)
 
-		page := parseDocPage(path, string(data))
-		idx.pages = append(idx.pages, page)
+		idx.pages = append(idx.pages, parseDocPage(path, string(data)))
 		return nil
 	})
-
-	if err != nil {
-		idx.status = IndexDegraded
-		idx.err = err
-		return idx, fmt.Errorf("indexing docs: %w", err)
+	if walkErr != nil && firstErr == nil {
+		firstErr = walkErr
+		idx.failed++
 	}
+	idx.digest = "sha256:" + hex.EncodeToString(h.Sum(nil))[:16]
 
-	if len(idx.pages) > 0 {
+	switch {
+	case firstErr != nil:
+		idx.status = IndexDegraded
+		idx.err = firstErr
+		return idx, fmt.Errorf("indexing docs: %d of %d documents failed: %w", idx.failed, idx.expected, firstErr)
+	case len(idx.pages) > 0:
 		idx.status = IndexReady
-	} else {
+	default:
 		idx.status = IndexEmpty
 	}
-
 	return idx, nil
 }
 
 // Status returns the current operational readiness of the indexer.
 func (idx *DocIndexer) Status() IndexReadiness {
 	if idx == nil {
-		return IndexDegraded
+		return IndexMissing
 	}
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 	return idx.status
+}
+
+// Ready reports whether the index is fully usable (IndexReady).
+func (idx *DocIndexer) Ready() bool { return idx.Status() == IndexReady }
+
+// Info returns the readiness and provenance record of the index.
+func (idx *DocIndexer) Info() IndexInfo {
+	if idx == nil {
+		return IndexInfo{Status: IndexMissing, Locales: map[string]int{}}
+	}
+	idx.mu.RLock()
+	defer idx.mu.RUnlock()
+	locales := map[string]int{}
+	for _, p := range idx.pages {
+		locales[p.Locale]++
+	}
+	return IndexInfo{
+		Status:            idx.status,
+		Ready:             idx.status == IndexReady,
+		DocumentsExpected: idx.expected,
+		DocumentsIndexed:  len(idx.pages),
+		DocumentsFailed:   idx.failed,
+		Locales:           locales,
+		IndexedAt:         idx.indexedAt.Format(time.RFC3339),
+		ContentDigest:     idx.digest,
+	}
 }
 
 // Error returns the underlying indexing error if degraded.

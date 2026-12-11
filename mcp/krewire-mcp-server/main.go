@@ -1,9 +1,18 @@
+// Command krewire-mcp-server runs the public Krewire documentation MCP server.
+//
+// Documentation is a mandatory dependency: startup fails when the content
+// directory is missing, cannot be indexed completely, or holds no documents.
+// Degraded operation (partial, empty, or missing index) must be enabled
+// explicitly with -allow-degraded or KREWIRE_MCP_ALLOW_DEGRADED=1; the server
+// then reports "degraded" on /mcp/health and 503 on /mcp/ready.
 package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"net/http"
@@ -16,84 +25,138 @@ import (
 	"github.com/krewire/krewire.com/mcp/mcp"
 )
 
-const version = "0.2.4"
-
 func main() {
-	var (
-		portFlag    = flag.String("port", "8088", "HTTP port for SSE and JSON-RPC endpoints")
-		hostFlag    = flag.String("host", "0.0.0.0", "Host address to bind HTTP server")
-		docsDirFlag = flag.String("docs", "", "Path to content directory (default: auto-detected 'content')")
-		stdioFlag   = flag.Bool("stdio", false, "Run in stdio mode for local IDEs (Cursor, Claude, Antigravity)")
-		versionFlag = flag.Bool("version", false, "Print version and exit")
-	)
-	flag.Parse()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx, os.Args[1:], os.Stdin, os.Stdout, os.Stderr, nil); err != nil {
+		fmt.Fprintf(os.Stderr, "krewire-mcp-server: %v\n", err)
+		os.Exit(1)
+	}
+}
 
-	if *versionFlag {
-		fmt.Printf("krewire-mcp-server version %s (protocol %s)\n", version, mcp.ProtocolVersion)
-		os.Exit(0)
+// config holds the parsed command-line configuration.
+type config struct {
+	port          string
+	host          string
+	docsDir       string
+	stdio         bool
+	version       bool
+	allowDegraded bool
+	minDocs       int
+}
+
+func parseFlags(args []string, stderr io.Writer) (config, error) {
+	var c config
+	fs := flag.NewFlagSet("krewire-mcp-server", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	fs.StringVar(&c.port, "port", "8088", "HTTP port for SSE and JSON-RPC endpoints")
+	fs.StringVar(&c.host, "host", "0.0.0.0", "Host address to bind HTTP server")
+	fs.StringVar(&c.docsDir, "docs", "", "Path to content directory (default: auto-detected 'content')")
+	fs.BoolVar(&c.stdio, "stdio", false, "Run in stdio mode for local IDEs (Cursor, Claude, Antigravity)")
+	fs.BoolVar(&c.version, "version", false, "Print version and exit")
+	fs.BoolVar(&c.allowDegraded, "allow-degraded", os.Getenv("KREWIRE_MCP_ALLOW_DEGRADED") == "1",
+		"Start even when the documentation index is missing, empty, or partial (reported as degraded)")
+	fs.IntVar(&c.minDocs, "min-docs", 1, "Minimum number of indexed documents required for readiness at startup")
+	if err := fs.Parse(args); err != nil {
+		return c, err
+	}
+	return c, nil
+}
+
+// run starts the server and blocks until ctx is cancelled or a fatal error occurs.
+// When ready is non-nil it receives the bound HTTP address once listening.
+func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer, ready chan<- string) error {
+	cfg, err := parseFlags(args, stderr)
+	if err != nil {
+		return err
+	}
+	logger := log.New(stderr, "", log.LstdFlags)
+
+	if cfg.version {
+		fmt.Fprintf(stdout, "krewire-mcp-server version %s (protocol %s)\n", mcp.ServerVersion, mcp.ProtocolVersion)
+		return nil
 	}
 
-	docsDir := resolveDocsDir(*docsDirFlag)
-	var docsIndexer *mcp.DocIndexer
-	if docsDir != "" {
-		idx, err := mcp.NewDocIndexer(os.DirFS(docsDir))
-		if err != nil {
-			log.Printf("warning: indexing docs from %s: %v (running in degraded mode)", docsDir, err)
-		} else {
-			log.Printf("indexed %d documentation documents from %s", idx.Count(), docsDir)
-		}
-		docsIndexer = idx
-	} else {
-		log.Printf("warning: content directory not found, starting with empty doc index")
-		docsIndexer, _ = mcp.NewDocIndexer(nil)
+	docs, err := loadDocs(cfg, logger)
+	if err != nil {
+		return err
+	}
+	srv := mcp.NewServer(docs)
+
+	if cfg.stdio {
+		return mcp.NewStdioTransport(srv, stdin, stdout).Serve(ctx)
 	}
 
-	srv := mcp.NewServer(docsIndexer)
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-
-	sigChan := make(chan os.Signal, 1)
-	signal.Notify(sigChan, os.Interrupt, syscall.SIGTERM)
-	go func() {
-		<-sigChan
-		cancel()
-	}()
-
-	if *stdioFlag {
-		stdioTransport := mcp.NewStdioTransport(srv, os.Stdin, os.Stdout)
-		if err := stdioTransport.Serve(ctx); err != nil {
-			log.Fatalf("stdio transport: %v", err)
-		}
-		return
-	}
-
-	// HTTP/SSE Transport
 	mux := http.NewServeMux()
 	httpTransport := mcp.NewHTTPTransport(srv)
 	httpTransport.Mount(mux, "/mcp")
 
-	addr := net.JoinHostPort(*hostFlag, *portFlag)
+	ln, err := net.Listen("tcp", net.JoinHostPort(cfg.host, cfg.port))
+	if err != nil {
+		return fmt.Errorf("listen: %w", err)
+	}
+	addr := ln.Addr().String()
 	httpServer := &http.Server{
-		Addr:              addr,
 		Handler:           mux,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
-	go func() {
-		<-ctx.Done()
-		shutdownCtx, sCancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer sCancel()
-		_ = httpServer.Shutdown(shutdownCtx)
-	}()
+	errCh := make(chan error, 1)
+	go func() { errCh <- httpServer.Serve(ln) }()
 
-	log.Printf("Krewire MCP Server v%s listening on http://%s", version, addr)
-	log.Printf("  SSE endpoint:    http://%s/mcp/sse", addr)
-	log.Printf("  Message endpoint: http://%s/mcp/message", addr)
-	log.Printf("  Health endpoint: http://%s/mcp/health", addr)
-
-	if err := httpServer.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-		log.Fatalf("http server error: %v", err)
+	logger.Printf("Krewire MCP Server v%s listening on http://%s", mcp.ServerVersion, addr)
+	logger.Printf("  SSE endpoint:     http://%s/mcp/sse", addr)
+	logger.Printf("  Message endpoint: http://%s/mcp/message", addr)
+	logger.Printf("  Health endpoint:  http://%s/mcp/health (liveness)", addr)
+	logger.Printf("  Ready endpoint:   http://%s/mcp/ready (readiness)", addr)
+	if ready != nil {
+		ready <- addr
 	}
+
+	select {
+	case err := <-errCh:
+		if err != nil && !errors.Is(err, http.ErrServerClosed) {
+			return fmt.Errorf("http server: %w", err)
+		}
+		return nil
+	case <-ctx.Done():
+	}
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := httpServer.Shutdown(shutdownCtx); err != nil {
+		return fmt.Errorf("shutdown: %w", err)
+	}
+	return nil
+}
+
+// loadDocs applies the documentation readiness policy. Log lines and errors name
+// the configured flag value only, never auto-discovered absolute paths.
+func loadDocs(cfg config, logger *log.Logger) (*mcp.DocIndexer, error) {
+	docsDir := resolveDocsDir(cfg.docsDir)
+	if docsDir == "" {
+		if !cfg.allowDegraded {
+			return nil, fmt.Errorf("documentation content directory not found (set -docs, or -allow-degraded to start without documentation)")
+		}
+		logger.Printf("warning: content directory not found; starting DEGRADED with a missing documentation index")
+		idx, _ := mcp.NewDocIndexer(nil)
+		return idx, nil
+	}
+
+	idx, err := mcp.NewDocIndexer(os.DirFS(docsDir))
+	info := idx.Info()
+	switch {
+	case err != nil && !cfg.allowDegraded:
+		return nil, fmt.Errorf("documentation index failed (%d of %d documents unreadable): %w", info.DocumentsFailed, info.DocumentsExpected, err)
+	case err != nil:
+		logger.Printf("warning: documentation index is partial (%d of %d documents unreadable); starting DEGRADED", info.DocumentsFailed, info.DocumentsExpected)
+	case info.DocumentsIndexed < cfg.minDocs && !cfg.allowDegraded:
+		return nil, fmt.Errorf("documentation index holds %d documents, below the required minimum of %d", info.DocumentsIndexed, cfg.minDocs)
+	case info.DocumentsIndexed < cfg.minDocs:
+		logger.Printf("warning: documentation index holds %d documents (minimum %d); starting DEGRADED", info.DocumentsIndexed, cfg.minDocs)
+	default:
+		logger.Printf("indexed %d documentation documents (%v, digest %s)", info.DocumentsIndexed, info.Locales, info.ContentDigest)
+	}
+	return idx, nil
 }
 
 func resolveDocsDir(explicit string) string {
@@ -104,7 +167,6 @@ func resolveDocsDir(explicit string) string {
 		return ""
 	}
 
-	// Try candidate locations in order
 	candidates := []string{
 		"content",
 		"../content",
@@ -112,7 +174,6 @@ func resolveDocsDir(explicit string) string {
 		"/usr/share/nginx/html/content",
 		"/app/content",
 	}
-
 	for _, cand := range candidates {
 		abs, err := filepath.Abs(cand)
 		if err == nil {
@@ -121,6 +182,5 @@ func resolveDocsDir(explicit string) string {
 			}
 		}
 	}
-
 	return ""
 }
