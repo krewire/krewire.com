@@ -1,0 +1,1055 @@
+{
+  "capabilities": {
+    "prompts": {},
+    "resources": {},
+    "tools": {}
+  },
+  "prompts": [
+    "krewire-architect",
+    "kiw-component-builder",
+    "krewire-migrator"
+  ],
+  "protocol_versions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "resources": [
+    {
+      "mimeType": "application/json",
+      "name": "Documentation Table of Contents",
+      "uri": "krewire://docs/toc"
+    },
+    {
+      "mimeType": "application/json",
+      "name": "Krewire Packages \u0026 Adapters",
+      "uri": "krewire://ecosystem"
+    },
+    {
+      "mimeType": "application/json",
+      "name": "Krewire UI Component Catalog",
+      "uri": "krewire://components"
+    },
+    {
+      "mimeType": "application/json",
+      "name": "Krewire Best Practices \u0026 Patterns",
+      "uri": "krewire://architecture-rules"
+    },
+    {
+      "mimeType": "application/json",
+      "name": "Architecture Rules Alias",
+      "uri": "krewire://rules"
+    }
+  ],
+  "server": "krewire",
+  "tool_error_classes": [
+    "invalid_arguments",
+    "not_found",
+    "unavailable",
+    "resource_limit",
+    "internal"
+  ],
+  "tools": [
+    {
+      "name": "search_docs",
+      "title": "Search documentation",
+      "inputSchema": {
+        "properties": {
+          "limit": {
+            "description": "Maximum results (1-20, default 5)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "locale": {
+            "description": "Language code: 'en', 'id', or 'all'; default 'en'",
+            "type": "string"
+          },
+          "query": {
+            "description": "Search keywords or a \"quoted phrase\" (e.g. 'orm postgres', '\"zero config\"')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "index_status": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "properties": {
+                "clean_path": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "clean_path",
+                "locale",
+                "title",
+                "description",
+                "url",
+                "score",
+                "excerpt"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "retrieval": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "locale",
+          "limit",
+          "count",
+          "retrieval",
+          "index_status",
+          "results"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search documentation"
+      }
+    },
+    {
+      "name": "get_doc",
+      "title": "Get documentation page",
+      "inputSchema": {
+        "properties": {
+          "locale": {
+            "description": "Language code: 'en' (English) or 'id' (Indonesian); default 'en'",
+            "type": "string"
+          },
+          "path": {
+            "description": "Documentation path or clean path (e.g. '02-getting-started/01-quickstart' or 'getting-started/quickstart')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "clean_path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "clean_path",
+          "locale",
+          "title",
+          "description",
+          "content",
+          "url"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get documentation page"
+      }
+    },
+    {
+      "name": "list_docs",
+      "title": "List documentation pages",
+      "inputSchema": {
+        "properties": {
+          "locale": {
+            "description": "Language code: 'en', 'id', or 'all'; default 'en'",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "documents": {
+            "items": {
+              "properties": {
+                "clean_path": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "tags": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "clean_path",
+                "locale",
+                "title",
+                "description",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "index_status": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "locale",
+          "count",
+          "index_status",
+          "documents"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List documentation pages"
+      }
+    },
+    {
+      "name": "list_components",
+      "title": "List UI components",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "description": "Optional category filter (case-insensitive); the result lists all valid categories",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "catalog": {
+            "properties": {
+              "components": {
+                "type": "integer"
+              },
+              "drift": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "manifest_version": {
+                "type": "integer"
+              },
+              "parity_verified": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "string"
+              },
+              "source_only": {
+                "type": "integer"
+              },
+              "ui_revision": {
+                "type": "string"
+              },
+              "ui_version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "ui_version",
+              "ui_revision",
+              "manifest_version",
+              "components",
+              "source_only",
+              "parity_verified"
+            ],
+            "type": "object"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "category": {
+            "type": "string"
+          },
+          "components": {
+            "items": {
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "defaults": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "dependencies": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "install": {
+                  "type": "string"
+                },
+                "metadata_status": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "preview": {
+                  "type": "string"
+                },
+                "props": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "required_components": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "script": {
+                  "type": "boolean"
+                },
+                "styles": {
+                  "type": "boolean"
+                },
+                "template": {
+                  "type": "string"
+                },
+                "usage": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "category",
+                "description",
+                "file",
+                "styles",
+                "script",
+                "preview",
+                "metadata_status"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "count",
+          "total",
+          "categories",
+          "catalog",
+          "components"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List UI components"
+      }
+    },
+    {
+      "name": "get_component",
+      "title": "Get UI component",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "description": "Component name, case-insensitive (e.g. Button, Card, Modal)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "defaults": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "dependencies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "install": {
+            "type": "string"
+          },
+          "metadata_status": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "props": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "required_components": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "script": {
+            "type": "boolean"
+          },
+          "styles": {
+            "type": "boolean"
+          },
+          "template": {
+            "type": "string"
+          },
+          "usage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "description",
+          "file",
+          "styles",
+          "script",
+          "preview",
+          "metadata_status"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get UI component"
+      }
+    },
+    {
+      "name": "get_ecosystem",
+      "title": "Get ecosystem manifest",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "architecture_layer_count": {
+            "type": "integer"
+          },
+          "architecture_rules": {
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "enforcement": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "pillar": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "pillar",
+                "title",
+                "description",
+                "enforcement"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "disclosure_policy": {
+            "type": "string"
+          },
+          "inventory_source": {
+            "type": "string"
+          },
+          "last_verified": {
+            "type": "string"
+          },
+          "layer_overrides": {
+            "items": {
+              "properties": {
+                "layer": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "layer",
+                "note"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "manifest_version": {
+            "type": "string"
+          },
+          "repositories": {
+            "items": {
+              "properties": {
+                "canonical_url": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "disclosure": {
+                  "type": "string"
+                },
+                "invariants": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "layer": {
+                  "type": "integer"
+                },
+                "modules": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "visibility": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "layer",
+                "role",
+                "canonical_url",
+                "visibility",
+                "status",
+                "disclosure"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "source_revision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "manifest_version",
+          "last_verified",
+          "source_revision",
+          "inventory_source",
+          "disclosure_policy",
+          "architecture_layer_count",
+          "repositories",
+          "layer_overrides",
+          "architecture_rules"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get ecosystem manifest"
+      }
+    },
+    {
+      "name": "get_architecture_rules",
+      "title": "Get architecture rules",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "rules": {
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "enforcement": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "pillar": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "pillar",
+                "title",
+                "description",
+                "enforcement"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "rules"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get architecture rules"
+      }
+    },
+    {
+      "name": "check_layering_rule",
+      "title": "Check layering rule",
+      "inputSchema": {
+        "properties": {
+          "from": {
+            "description": "Importing repository or package (e.g. 'krew', 'krewire', 'model')",
+            "type": "string"
+          },
+          "to": {
+            "description": "Imported repository or package (e.g. 'krewire', 'cloud')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "from_layer": {
+            "type": "integer"
+          },
+          "from_repo": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "to_layer": {
+            "type": "integer"
+          },
+          "to_repo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "allowed",
+          "from_repo",
+          "from_layer",
+          "to_repo",
+          "to_layer",
+          "explanation",
+          "rule"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check layering rule"
+      }
+    },
+    {
+      "name": "recommend_packages",
+      "title": "Recommend packages",
+      "inputSchema": {
+        "properties": {
+          "goal": {
+            "description": "What you are building (e.g. 'fullstack web app with postgres', 'static site', 'cli tool')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "goal"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "build_cmd": {
+            "type": "string"
+          },
+          "dev_cmd": {
+            "type": "string"
+          },
+          "directory_tip": {
+            "type": "string"
+          },
+          "go_modules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "scaffold_cmd": {
+            "type": "string"
+          },
+          "workload": {
+            "type": "string"
+          },
+          "zero_config_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "goal",
+          "workload",
+          "scaffold_cmd",
+          "dev_cmd",
+          "build_cmd",
+          "go_modules",
+          "directory_tip",
+          "zero_config_note"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Recommend packages"
+      }
+    },
+    {
+      "name": "generate_migration",
+      "title": "Generate migration",
+      "inputSchema": {
+        "properties": {
+          "migration_name": {
+            "description": "Migration name slug (default 'create_\u003ctable\u003e_table')",
+            "type": "string"
+          },
+          "table_name": {
+            "description": "Target table name (letters, digits, underscore; e.g. 'users', 'api_tokens')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table_name"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "migration_name": {
+            "type": "string"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "table_name",
+          "migration_name",
+          "template"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Generate migration"
+      }
+    },
+    {
+      "name": "scaffold_project_config",
+      "title": "Scaffold project",
+      "inputSchema": {
+        "properties": {
+          "name": {
+            "description": "Project name (default my-krewire-project)",
+            "type": "string"
+          },
+          "template": {
+            "description": "Workload type: app, site, book, cli, worker, service, gateway, infra (default site)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "project_name": {
+            "type": "string"
+          },
+          "workload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_name",
+          "workload",
+          "content"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Scaffold project"
+      }
+    },
+    {
+      "name": "get_cli_commands",
+      "title": "Get krew CLI commands",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "commands": {
+            "items": {
+              "properties": {
+                "command": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "layer": {
+                  "type": "integer"
+                },
+                "usage": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "command",
+                "description",
+                "usage",
+                "layer"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "commands"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get krew CLI commands"
+      }
+    }
+  ]
+}

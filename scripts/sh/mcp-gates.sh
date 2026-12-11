@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the remote MCP server quality gates (gofmt, vet, race tests, CGO-free
-# build) in an isolated Go workspace that links krewire/ui/components at the
+# build, local end-to-end smoke test) in an isolated Go workspace that links krewire/ui/components at the
 # revision pinned in mcp/mcp/components.lock.json.
 #
 #   UI_DIR=/path/to/ui   use an existing krewire/ui checkout instead of cloning
@@ -42,4 +42,8 @@ fi
 go vet ./...
 go test -race -count=1 ./...
 CGO_ENABLED=0 go build ./...
+CGO_ENABLED=0 go build -o "$WORK/krewire-mcp-server" ./krewire-mcp-server
+
+# End-to-end smoke test against a locally launched server and the real content tree.
+python3 "$ROOT/scripts/py/mcp-smoke.py" --binary "$WORK/krewire-mcp-server" --docs "$ROOT/content"
 echo "✓ MCP gates passed"

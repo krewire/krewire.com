@@ -168,40 +168,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 		return map[string]any{}, nil
 
 	case "resources/list":
-		return map[string]any{
-			"resources": []map[string]any{
-				{
-					"uri":         "krewire://docs/toc",
-					"name":        "Documentation Table of Contents",
-					"description": "Hierarchical index of all Krewire documentation chapters and guides",
-					"mimeType":    "application/json",
-				},
-				{
-					"uri":         "krewire://ecosystem",
-					"name":        "Krewire Packages & Adapters",
-					"description": "Versioned ecosystem manifest: repositories, layers, lifecycle status, visibility, public package scopes, and provenance (same data as get_ecosystem)",
-					"mimeType":    "application/json",
-				},
-				{
-					"uri":         "krewire://components",
-					"name":        "Krewire UI Component Catalog",
-					"description": componentsSummary(s),
-					"mimeType":    "application/json",
-				},
-				{
-					"uri":         "krewire://architecture-rules",
-					"name":        "Krewire Best Practices & Patterns",
-					"description": "Production best practices for Krewire projects: pure-Go CGO_ENABLED=0 binaries, SafePath, swappable hub adapters, and zero-config conventions",
-					"mimeType":    "application/json",
-				},
-				{
-					"uri":         "krewire://rules",
-					"name":        "Architecture Rules Alias",
-					"description": "Canonical alias for krewire://architecture-rules",
-					"mimeType":    "application/json",
-				},
-			},
-		}, nil
+		return map[string]any{"resources": s.resourceList()}, nil
 
 	case "resources/read":
 		var p struct {
@@ -225,22 +192,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 		}, nil
 
 	case "prompts/list":
-		return map[string]any{
-			"prompts": []map[string]any{
-				{
-					"name":        "krewire-architect",
-					"description": "Guidance for building apps, sites, docs, CLIs, and services with Krewire's zero-config workflow and modular Go packages.",
-				},
-				{
-					"name":        "kiw-component-builder",
-					"description": "Guidance on building accessible .kiw components with KrewireCSS (kui-*) and KrewireJS (data-kui-*).",
-				},
-				{
-					"name":        "krewire-migrator",
-					"description": "Instructions for writing code-first Go database migrations with krewire/orm/migrate and hub adapters.",
-				},
-			},
-		}, nil
+		return map[string]any{"prompts": promptList()}, nil
 
 	case "prompts/get":
 		var p struct {
@@ -346,5 +298,59 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 
 	default:
 		return nil, &Error{Code: CodeInvalidParams, Message: fmt.Sprintf("prompt %q not found", name)}
+	}
+}
+
+// resourceList returns the advertised resources.
+func (s *Server) resourceList() []map[string]any {
+	return []map[string]any{
+		{
+			"uri":         "krewire://docs/toc",
+			"name":        "Documentation Table of Contents",
+			"description": "Hierarchical index of all Krewire documentation chapters and guides",
+			"mimeType":    "application/json",
+		},
+		{
+			"uri":         "krewire://ecosystem",
+			"name":        "Krewire Packages & Adapters",
+			"description": "Versioned ecosystem manifest: repositories, layers, lifecycle status, visibility, public package scopes, and provenance (same data as get_ecosystem)",
+			"mimeType":    "application/json",
+		},
+		{
+			"uri":         "krewire://components",
+			"name":        "Krewire UI Component Catalog",
+			"description": componentsSummary(s),
+			"mimeType":    "application/json",
+		},
+		{
+			"uri":         "krewire://architecture-rules",
+			"name":        "Krewire Best Practices & Patterns",
+			"description": "Production best practices for Krewire projects: pure-Go CGO_ENABLED=0 binaries, SafePath, swappable hub adapters, and zero-config conventions",
+			"mimeType":    "application/json",
+		},
+		{
+			"uri":         "krewire://rules",
+			"name":        "Architecture Rules Alias",
+			"description": "Canonical alias for krewire://architecture-rules",
+			"mimeType":    "application/json",
+		},
+	}
+}
+
+// promptList returns the advertised prompts.
+func promptList() []map[string]any {
+	return []map[string]any{
+		{
+			"name":        "krewire-architect",
+			"description": "Guidance for building apps, sites, docs, CLIs, and services with Krewire's zero-config workflow and modular Go packages.",
+		},
+		{
+			"name":        "kiw-component-builder",
+			"description": "Guidance on building accessible .kiw components with KrewireCSS (kui-*) and KrewireJS (data-kui-*).",
+		},
+		{
+			"name":        "krewire-migrator",
+			"description": "Instructions for writing code-first Go database migrations with krewire/orm/migrate and hub adapters.",
+		},
 	}
 }

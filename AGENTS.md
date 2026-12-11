@@ -30,6 +30,13 @@ go test ./...
 CGO_ENABLED=0 go build ./...
 ```
 
+Remote MCP server (`mcp/`): run `./scripts/sh/mcp-gates.sh` (isolated workspace with
+`krewire/ui` at the revision pinned in `mcp/mcp/components.lock.json`; gofmt, vet,
+`go test -race`, CGO-free build, and a local end-to-end smoke test). After changing the
+advertised tools/resources/prompts, review and regenerate the golden contract with
+`go test ./mcp/ -run TestGoldenContract -update`; after moving the UI pin, run
+`go generate ./mcp/...`. Protocol cases live in `mcp/mcp/testdata/contract/conformance.json`.
+
 
 ---
 
