@@ -12,7 +12,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unicode/utf8"
 )
 
 // IndexReadiness represents the operational readiness status of the documentation indexer.
@@ -73,23 +72,12 @@ type DocSummary struct {
 	URL         string   `json:"url"`
 }
 
-// SearchResult contains a search match with scoring and bounded excerpt (never the full document body).
-type SearchResult struct {
-	Path        string   `json:"path"`
-	CleanPath   string   `json:"clean_path"`
-	Locale      string   `json:"locale"`
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	Tags        []string `json:"tags,omitempty"`
-	URL         string   `json:"url"`
-	Score       int      `json:"score"`
-	Excerpt     string   `json:"excerpt"`
-}
-
 // DocIndexer provides in-memory indexing and lexical search over Krewire documentation.
 type DocIndexer struct {
 	mu        sync.RWMutex
 	pages     []DocPage
+	terms     []pageTerms // parallel to pages
+	excerpt   int         // maximum excerpt runes
 	status    IndexReadiness
 	err       error
 	expected  int
@@ -106,6 +94,7 @@ type DocIndexer struct {
 // so callers can apply a fail-fast policy.
 func NewDocIndexer(contentFS fs.FS) (*DocIndexer, error) {
 	idx := &DocIndexer{
+		excerpt:   MaxExcerptRunes,
 		status:    IndexMissing,
 		indexedAt: time.Now().UTC(),
 	}
@@ -151,6 +140,11 @@ func NewDocIndexer(contentFS fs.FS) (*DocIndexer, error) {
 		idx.failed++
 	}
 	idx.digest = "sha256:" + hex.EncodeToString(h.Sum(nil))[:16]
+	idx.excerpt = MaxExcerptRunes
+	idx.terms = make([]pageTerms, len(idx.pages))
+	for i := range idx.pages {
+		idx.terms[i] = analyzePage(idx.pages[i])
+	}
 
 	switch {
 	case firstErr != nil:
@@ -219,103 +213,6 @@ func (idx *DocIndexer) Count() int {
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 	return len(idx.pages)
-}
-
-// Search finds documentation pages matching the given query string.
-// Results are token-bounded: only metadata and a bounded excerpt are returned, never full markdown content.
-func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchResult {
-	if idx == nil {
-		return nil
-	}
-	idx.mu.RLock()
-	defer idx.mu.RUnlock()
-
-	if limit <= 0 {
-		limit = 5
-	}
-	if locale == "" {
-		locale = "en"
-	} else {
-		locale = strings.ToLower(strings.TrimSpace(locale))
-	}
-
-	rawQuery := strings.TrimSpace(query)
-	tokens := strings.Fields(strings.ToLower(rawQuery))
-	if len(tokens) == 0 {
-		return nil
-	}
-
-	var results []SearchResult
-	queryLower := strings.ToLower(rawQuery)
-
-	for _, page := range idx.pages {
-		if page.Locale != locale && locale != "all" {
-			continue
-		}
-
-		score := 0
-		titleLower := strings.ToLower(page.Title)
-		descLower := strings.ToLower(page.Description)
-		pathLower := strings.ToLower(page.Path)
-		contentLower := strings.ToLower(page.Content)
-
-		// Exact phrase match boosts
-		if strings.Contains(titleLower, queryLower) {
-			score += 100
-		} else if strings.Contains(descLower, queryLower) {
-			score += 50
-		} else if strings.Contains(contentLower, queryLower) {
-			score += 30
-		}
-
-		for _, token := range tokens {
-			if strings.Contains(titleLower, token) {
-				score += 25
-			}
-			if strings.Contains(descLower, token) {
-				score += 15
-			}
-			if strings.Contains(pathLower, token) {
-				score += 10
-			}
-			for _, tag := range page.Tags {
-				if strings.Contains(strings.ToLower(tag), token) {
-					score += 20
-				}
-			}
-			// Frequency damped body match (max 3 occurrences counted)
-			count := strings.Count(contentLower, token)
-			if count > 3 {
-				count = 3
-			}
-			score += count * 4
-		}
-
-		if score > 0 {
-			excerpt := generateBoundedExcerpt(page.Content, tokens, 200)
-			results = append(results, SearchResult{
-				Path:        page.Path,
-				CleanPath:   page.CleanPath,
-				Locale:      page.Locale,
-				Title:       page.Title,
-				Description: page.Description,
-				Tags:        page.Tags,
-				URL:         page.URL,
-				Score:       score,
-				Excerpt:     excerpt,
-			})
-		}
-	}
-
-	sort.Slice(results, func(i, j int) bool {
-		return results[i].Score > results[j].Score
-	})
-
-	if len(results) > limit {
-		results = results[:limit]
-	}
-
-	return results
 }
 
 // Get retrieves a single documentation page by path and locale, returning full content.
@@ -610,63 +507,4 @@ func fallbackDescription(body string) string {
 		}
 	}
 	return "Documentation manuscript"
-}
-
-// generateBoundedExcerpt generates a rune-safe, context-bounded excerpt around matched tokens.
-func generateBoundedExcerpt(content string, tokens []string, maxRunes int) string {
-	if maxRunes <= 0 {
-		maxRunes = 200
-	}
-
-	lines := strings.Split(content, "\n")
-	var candidate string
-
-	for _, line := range lines {
-		clean := strings.TrimSpace(line)
-		if len(clean) < 20 || strings.HasPrefix(clean, "#") || strings.HasPrefix(clean, "---") || strings.HasPrefix(clean, "```") {
-			continue
-		}
-		cleanLower := strings.ToLower(clean)
-		for _, token := range tokens {
-			if strings.Contains(cleanLower, token) {
-				candidate = clean
-				break
-			}
-		}
-		if candidate != "" {
-			break
-		}
-	}
-
-	if candidate == "" {
-		for _, line := range lines {
-			clean := strings.TrimSpace(line)
-			if len(clean) >= 20 && !strings.HasPrefix(clean, "#") && !strings.HasPrefix(clean, "---") && !strings.HasPrefix(clean, "```") {
-				candidate = clean
-				break
-			}
-		}
-	}
-
-	if candidate == "" {
-		candidate = content
-	}
-
-	// Safe rune-aware truncation
-	runes := []rune(candidate)
-	if len(runes) <= maxRunes {
-		return candidate
-	}
-
-	truncated := string(runes[:maxRunes-3])
-	// Try to truncate at word boundary
-	if lastSpace := strings.LastIndex(truncated, " "); lastSpace > maxRunes/2 {
-		truncated = truncated[:lastSpace]
-	}
-
-	if !utf8.ValidString(truncated) {
-		truncated = strings.ToValidUTF8(truncated, "")
-	}
-
-	return truncated + "..."
 }
