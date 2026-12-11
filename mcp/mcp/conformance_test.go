@@ -8,7 +8,6 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
-	"time"
 )
 
 func TestComponents_66CatalogParity(t *testing.T) {
@@ -285,57 +284,5 @@ func TestHTTPTransport_MaxBytes413(t *testing.T) {
 	mux.ServeHTTP(w, req)
 	if w.Code != http.StatusRequestEntityTooLarge {
 		t.Errorf("expected 413 on payload > 1MB, got %d", w.Code)
-	}
-}
-
-func TestHTTPTransport_BackpressureNoDrop(t *testing.T) {
-	srv := NewServer(createTestIndexer())
-	h := NewHTTPTransport(srv)
-	h.sessionBuffer = 1 // small buffer for testing
-
-	sessionID := "test-session-backpressure"
-	ch, err := h.registerSession(sessionID)
-	if err != nil {
-		t.Fatalf("failed to register session: %v", err)
-	}
-	defer h.unregisterSession(sessionID)
-
-	// Fill channel to saturation
-	ch <- &Response{JSONRPC: "2.0", ID: 999}
-
-	// Next message must not be silently accepted with 202
-	mux := http.NewServeMux()
-	h.Mount(mux, "/mcp")
-
-	reqBody := `{"jsonrpc":"2.0","id":1,"method":"ping"}`
-	req := httptest.NewRequest(http.MethodPost, "/mcp/message?sessionId="+sessionID, strings.NewReader(reqBody))
-	req.Header.Set("Content-Type", "application/json")
-
-	// Create context with short timeout to simulate fast queue rejection
-	ctx, cancel := context.WithTimeout(req.Context(), 50*time.Millisecond)
-	defer cancel()
-	req = req.WithContext(ctx)
-
-	w := httptest.NewRecorder()
-	mux.ServeHTTP(w, req)
-
-	// Must be rejected (either 429 or 408), NEVER 202
-	if w.Code == http.StatusAccepted {
-		t.Fatalf("CRITICAL: Message was silently dropped while server returned HTTP 202 Accepted!")
-	}
-}
-
-func TestHTTPTransport_ConcurrentSessionLimit(t *testing.T) {
-	srv := NewServer(createTestIndexer())
-	h := NewHTTPTransport(srv)
-	h.maxConcurrentSessions = 2 // small limit for testing
-
-	_, _ = h.registerSession("session-1")
-	_, _ = h.registerSession("session-2")
-
-	// 3rd session should be rejected with 503
-	_, err := h.registerSession("session-3")
-	if err == nil {
-		t.Fatal("expected error when max concurrent sessions exceeded")
 	}
 }

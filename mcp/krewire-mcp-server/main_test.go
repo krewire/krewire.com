@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -47,10 +48,13 @@ func startServer(t *testing.T, args ...string) (string, context.CancelFunc, <-ch
 
 func status(t *testing.T, url string) int {
 	t.Helper()
-	resp, err := http.Get(url)
+	// No keep-alive: a pooled or speculative connection would delay Shutdown.
+	client := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}}
+	resp, err := client.Get(url)
 	if err != nil {
 		t.Fatal(err)
 	}
+	_, _ = io.Copy(io.Discard, resp.Body)
 	resp.Body.Close()
 	return resp.StatusCode
 }
@@ -109,5 +113,27 @@ func TestVersionFlag(t *testing.T) {
 	}
 	if !strings.Contains(out.String(), "krewire-mcp-server version") {
 		t.Fatalf("unexpected version output %q", out.String())
+	}
+}
+
+func TestShutdownWithOpenSSESession(t *testing.T) {
+	dir := t.TempDir()
+	writeDoc(t, dir, "en/docs/00-index.md", "---\ntitle: Home\n---\nWelcome to the Krewire documentation portal.")
+	base, cancel, done := startServer(t, "-docs", dir, "-session-idle-timeout", "0")
+	resp, err := http.Get(base + "/mcp/sse")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("SSE = %d", resp.StatusCode)
+	}
+	start := time.Now()
+	cancel()
+	if err := <-done; err != nil {
+		t.Fatalf("shutdown with open SSE stream: %v", err)
+	}
+	if d := time.Since(start); d > 2*time.Second {
+		t.Fatalf("shutdown waited %s on an open SSE stream", d)
 	}
 }

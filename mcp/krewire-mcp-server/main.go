@@ -43,6 +43,7 @@ type config struct {
 	version       bool
 	allowDegraded bool
 	minDocs       int
+	limits        mcp.HTTPLimits
 }
 
 func parseFlags(args []string, stderr io.Writer) (config, error) {
@@ -57,6 +58,13 @@ func parseFlags(args []string, stderr io.Writer) (config, error) {
 	fs.BoolVar(&c.allowDegraded, "allow-degraded", os.Getenv("KREWIRE_MCP_ALLOW_DEGRADED") == "1",
 		"Start even when the documentation index is missing, empty, or partial (reported as degraded)")
 	fs.IntVar(&c.minDocs, "min-docs", 1, "Minimum number of indexed documents required for readiness at startup")
+	def := mcp.DefaultHTTPLimits()
+	fs.IntVar(&c.limits.MaxSessions, "max-sessions", def.MaxSessions, "Maximum concurrent SSE sessions")
+	fs.IntVar(&c.limits.SessionQueue, "session-queue", def.SessionQueue, "Maximum queued responses per SSE session")
+	fs.DurationVar(&c.limits.EnqueueTimeout, "enqueue-timeout", def.EnqueueTimeout, "Maximum wait for a full session queue before answering 503")
+	fs.DurationVar(&c.limits.SessionIdleTimeout, "session-idle-timeout", def.SessionIdleTimeout, "Close SSE sessions idle for longer than this (0 disables)")
+	fs.Int64Var(&c.limits.MaxBodyBytes, "max-body-bytes", def.MaxBodyBytes, "Maximum JSON-RPC request body size in bytes")
+	c.limits.KeepAlive = def.KeepAlive
 	if err := fs.Parse(args); err != nil {
 		return c, err
 	}
@@ -88,7 +96,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	}
 
 	mux := http.NewServeMux()
-	httpTransport := mcp.NewHTTPTransport(srv)
+	httpTransport := mcp.NewHTTPTransportWithLimits(srv, cfg.limits)
 	httpTransport.Mount(mux, "/mcp")
 
 	ln, err := net.Listen("tcp", net.JoinHostPort(cfg.host, cfg.port))
@@ -100,6 +108,8 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		Handler:           mux,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
+	// Close SSE sessions first so Shutdown does not wait on long-lived streams.
+	httpServer.RegisterOnShutdown(httpTransport.Close)
 
 	errCh := make(chan error, 1)
 	go func() { errCh <- httpServer.Serve(ln) }()
