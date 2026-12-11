@@ -47,7 +47,7 @@ All AI coding agents and contributors should use **Krewire MCP** to ground archi
 - **Architecture & Layering**: `get_ecosystem()`, `get_architecture_rules()`, `check_layering_rule(from, to)`
 - **Documentation**: `search_docs(query, locale, limit)`, `get_doc(path, locale)`, `list_docs(locale)`
 - **UI Components**: `list_components(category)`, `get_component(name)`
-- **CLI & Scaffolding**: `get_cli_commands()`, `generate_migration(table_name, migration_name)`, `scaffold_project_config(template, name)`
+- **CLI & Scaffolding**: `get_cli_commands()`, `recommend_packages(goal)`, `generate_migration(table_name, migration_name)`, `scaffold_project_config(template, name)`
 
 ### Setup & Installation
 

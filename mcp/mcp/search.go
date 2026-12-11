@@ -81,8 +81,8 @@ var phraseRe = regexp.MustCompile(`"([^"]+)"`)
 // parseQuery splits a query into required quoted phrases and scored terms.
 func parseQuery(q string) (phrases, terms []string) {
 	for _, m := range phraseRe.FindAllStringSubmatch(q, -1) {
-		if p := normalizeSpace(strings.ToLower(m[1])); p != "" {
-			phrases = append(phrases, p)
+		if toks := tokenize(m[1]); len(toks) > 0 {
+			phrases = append(phrases, strings.Join(toks, " "))
 		}
 	}
 	return phrases, queryTerms(strings.ReplaceAll(q, `"`, " "))
@@ -95,7 +95,8 @@ type pageTerms struct {
 	title, tags, path, desc map[string]bool
 	body                    map[string]int
 	all                     map[string]bool
-	text                    string // normalized lowercase title+description+body for phrase matching
+	text                    string // " "-joined tokens of title, description, and body, padded, for phrase matching
+	titleText               string // " "-joined title tokens, padded
 }
 
 func termSet(s string) map[string]bool {
@@ -108,13 +109,14 @@ func termSet(s string) map[string]bool {
 
 func analyzePage(p DocPage) pageTerms {
 	pt := pageTerms{
-		title: termSet(p.Title),
-		tags:  termSet(strings.Join(p.Tags, " ")),
-		path:  termSet(p.CleanPath),
-		desc:  termSet(p.Description),
-		body:  map[string]int{},
-		all:   map[string]bool{},
-		text:  normalizeSpace(strings.ToLower(p.Title + "\n" + p.Description + "\n" + p.Content)),
+		title:     termSet(p.Title),
+		tags:      termSet(strings.Join(p.Tags, " ")),
+		path:      termSet(p.CleanPath),
+		desc:      termSet(p.Description),
+		body:      map[string]int{},
+		all:       map[string]bool{},
+		text:      " " + strings.Join(tokenize(p.Title+"\n"+p.Description+"\n"+p.Content), " ") + " ",
+		titleText: " " + strings.Join(tokenize(p.Title), " ") + " ",
 	}
 	for _, t := range tokenize(p.Content) {
 		pt.body[t]++
@@ -189,7 +191,7 @@ func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchRe
 	if len(terms) == 0 && len(phrases) == 0 {
 		return []SearchResult{}
 	}
-	fullQuery := normalizeSpace(strings.ToLower(strings.ReplaceAll(query, `"`, " ")))
+	fullQuery := " " + strings.Join(tokenize(query), " ") + " "
 
 	var candidates []int
 	for i, p := range idx.pages {
@@ -218,7 +220,7 @@ func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchRe
 		pt := idx.terms[i]
 		ok := true
 		for _, ph := range phrases {
-			if !strings.Contains(pt.text, ph) {
+			if !strings.Contains(pt.text, " "+ph+" ") {
 				ok = false
 				break
 			}
@@ -243,13 +245,12 @@ func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchRe
 			}
 			score *= 0.5 + 0.5*float64(matched)/float64(len(terms))
 		}
-		title := strings.ToLower(idx.pages[i].Title)
-		if len(terms) > 1 && strings.Contains(title, fullQuery) {
+		if len(terms) > 1 && strings.Contains(pt.titleText, fullQuery) {
 			score += 4
 		}
 		for _, ph := range phrases {
 			score += 3
-			if strings.Contains(title, ph) {
+			if strings.Contains(pt.titleText, " "+ph+" ") {
 				score += 4
 			}
 		}
@@ -304,6 +305,7 @@ func truncateRunes(s string, max int) string {
 
 var mdNoise = strings.NewReplacer("**", "", "__", "", "`", "")
 var mdLink = regexp.MustCompile(`\[([^\]]+)\]\([^)]*\)`)
+var inlineHTML = regexp.MustCompile(`</?(?:code|strong|em|b|i|span|a|kbd)(?:\s[^>]*)?>`)
 
 // generateBoundedExcerpt returns at most maxRunes runes of the most relevant
 // prose line, centered on the first match. It never returns the whole body.
@@ -323,10 +325,11 @@ func generateBoundedExcerpt(content string, phrases, terms []string, maxRunes in
 			continue
 		}
 		clean = mdLink.ReplaceAllString(mdNoise.Replace(strings.TrimLeft(clean, "-*> ")), "$1")
-		lower := strings.ToLower(clean)
+		clean = inlineHTML.ReplaceAllString(clean, "")
+		lineText := " " + strings.Join(tokenize(clean), " ") + " "
 		hits := 0
 		for _, ph := range phrases {
-			if strings.Contains(lower, ph) {
+			if strings.Contains(lineText, " "+ph+" ") {
 				hits += 3
 			}
 		}
