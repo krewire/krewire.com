@@ -4,33 +4,49 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"sort"
 	"strings"
+	"time"
 )
 
 //go:embed ecosystem.json
 var ecosystemData []byte
 
-// EcosystemManifest represents the authoritative source of truth for the Krewire SDLC ecosystem.
+// EcosystemManifest is the single, version-controlled source of truth for
+// Krewire ecosystem metadata (ecosystem.json). get_ecosystem and the
+// krewire://ecosystem resource both serve PublicEcosystemManifest().
 type EcosystemManifest struct {
 	ManifestVersion        string             `json:"manifest_version"`
 	LastVerified           string             `json:"last_verified"`
 	SourceRevision         string             `json:"source_revision"`
+	InventorySource        string             `json:"inventory_source"`
+	DisclosurePolicy       string             `json:"disclosure_policy"`
 	ArchitectureLayerCount int                `json:"architecture_layer_count"`
 	Repositories           []RepoInfo         `json:"repositories"`
+	LayerOverrides         []LayerOverride    `json:"layer_overrides"`
 	ArchitectureRules      []ArchitectureRule `json:"architecture_rules"`
 }
 
-// RepoInfo documents a repository in the Krewire digital SDLC ecosystem.
+// RepoInfo documents a repository in the Krewire ecosystem.
 type RepoInfo struct {
 	Name         string   `json:"name"`
-	Layer        int      `json:"layer"` // 0 to 5
+	Layer        int      `json:"layer"` // 0 to ArchitectureLayerCount-1
 	Role         string   `json:"role"`
-	Description  string   `json:"description"`
+	Description  string   `json:"description,omitempty"`
 	CanonicalURL string   `json:"canonical_url"`
 	Visibility   string   `json:"visibility"` // "public" or "private"
 	Status       string   `json:"status"`     // "active", "experimental", "archived", "retired"
+	Disclosure   string   `json:"disclosure"` // "full" or "summary"
 	Modules      []string `json:"modules,omitempty"`
 	Invariants   []string `json:"invariants,omitempty"`
+}
+
+// LayerOverride assigns a layer to a package that sits below its repository's
+// layer (for example krewire/model at layer 1 inside the layer-2 krewire repo).
+type LayerOverride struct {
+	Name  string `json:"name"`
+	Layer int    `json:"layer"`
+	Note  string `json:"note"`
 }
 
 // ArchitectureRule represents a core engineering invariant.
@@ -42,29 +58,203 @@ type ArchitectureRule struct {
 	Enforcement string `json:"enforcement"`
 }
 
+// Allowed manifest enumerations.
+var (
+	repoStatuses     = map[string]bool{"active": true, "experimental": true, "archived": true, "retired": true}
+	repoVisibilities = map[string]bool{"public": true, "private": true}
+	repoDisclosures  = map[string]bool{"full": true, "summary": true}
+)
+
 var manifest = loadManifest()
 
 func loadManifest() EcosystemManifest {
-	var m EcosystemManifest
-	if err := json.Unmarshal(ecosystemData, &m); err != nil {
-		panic(fmt.Sprintf("corrupt ecosystem.json: %v", err))
+	m, err := parseManifest(ecosystemData)
+	if err != nil {
+		panic(err)
 	}
 	return m
 }
 
-// GetEcosystemManifest returns the full versioned ecosystem manifest with provenance metadata.
+func parseManifest(data []byte) (EcosystemManifest, error) {
+	var m EcosystemManifest
+	if err := json.Unmarshal(data, &m); err != nil {
+		return m, fmt.Errorf("corrupt ecosystem.json: %w", err)
+	}
+	return m, nil
+}
+
+// GetEcosystemManifest returns the full internal manifest, including entries
+// withheld from the public endpoint. Use PublicEcosystemManifest for responses.
 func GetEcosystemManifest() EcosystemManifest {
 	return manifest
 }
 
-// GetEcosystem returns the authoritative breakdown of the 12 Krewire repositories.
-func GetEcosystem() []RepoInfo {
-	return manifest.Repositories
+// PublicEcosystemManifest applies the disclosure policy: entries marked
+// "summary" keep identity, layer, role, URL, visibility and status only.
+func PublicEcosystemManifest() EcosystemManifest {
+	return publicView(manifest)
 }
 
-// GetArchitectureRules returns the immutable 6-Layer Pyramid rules and Three Pillars (3S) filters.
+func publicView(m EcosystemManifest) EcosystemManifest {
+	out := m
+	out.Repositories = make([]RepoInfo, len(m.Repositories))
+	for i, r := range m.Repositories {
+		if r.Disclosure != "full" {
+			r.Description, r.Modules, r.Invariants = "", nil, nil
+		}
+		out.Repositories[i] = r
+	}
+	return out
+}
+
+// GetEcosystem returns the public repository entries.
+func GetEcosystem() []RepoInfo {
+	return PublicEcosystemManifest().Repositories
+}
+
+// GetArchitectureRules returns the architecture rules from the manifest.
 func GetArchitectureRules() []ArchitectureRule {
 	return manifest.ArchitectureRules
+}
+
+// ValidateManifest checks the structural invariants every manifest must meet.
+func ValidateManifest(m EcosystemManifest, now time.Time) []string {
+	var errs []string
+	add := func(format string, args ...any) { errs = append(errs, fmt.Sprintf(format, args...)) }
+	if m.ManifestVersion == "" || m.SourceRevision == "" || m.InventorySource == "" || m.DisclosurePolicy == "" {
+		add("manifest_version, source_revision, inventory_source and disclosure_policy are required")
+	}
+	if ts, err := time.Parse(time.RFC3339, m.LastVerified); err != nil {
+		add("last_verified %q is not RFC 3339", m.LastVerified)
+	} else if ts.After(now) {
+		add("last_verified %s is in the future", m.LastVerified)
+	}
+	seen := map[string]bool{}
+	for _, r := range m.Repositories {
+		if seen[r.Name] {
+			add("duplicate repository %q", r.Name)
+		}
+		seen[r.Name] = true
+		if r.Layer < 0 || r.Layer >= m.ArchitectureLayerCount {
+			add("%s: layer %d outside 0..%d", r.Name, r.Layer, m.ArchitectureLayerCount-1)
+		}
+		if !repoStatuses[r.Status] {
+			add("%s: unknown status %q", r.Name, r.Status)
+		}
+		if !repoVisibilities[r.Visibility] {
+			add("%s: unknown visibility %q", r.Name, r.Visibility)
+		}
+		if !repoDisclosures[r.Disclosure] {
+			add("%s: unknown disclosure %q", r.Name, r.Disclosure)
+		}
+		if r.Visibility == "private" && r.Disclosure == "full" {
+			add("%s: private repository with full public disclosure requires explicit approval", r.Name)
+		}
+		if want := "https://github.com/krewire/" + r.Name; r.CanonicalURL != want {
+			add("%s: canonical_url %q, want %q", r.Name, r.CanonicalURL, want)
+		}
+		if r.Role == "" {
+			add("%s: role is required", r.Name)
+		}
+		if !sort.StringsAreSorted(r.Modules) {
+			add("%s: modules must be sorted", r.Name)
+		}
+		for i := 1; i < len(r.Modules); i++ {
+			if r.Modules[i] == r.Modules[i-1] {
+				add("%s: duplicate module %q", r.Name, r.Modules[i])
+			}
+		}
+	}
+	for _, o := range m.LayerOverrides {
+		if seen[o.Name] {
+			add("layer override %q shadows a repository", o.Name)
+		}
+		if o.Layer < 0 || o.Layer >= m.ArchitectureLayerCount {
+			add("layer override %q: layer %d out of range", o.Name, o.Layer)
+		}
+	}
+	return errs
+}
+
+// InventoryRepo is one repository as reported by the hosting organization.
+// Modules is nil when the repository tree could not be read.
+type InventoryRepo struct {
+	Name       string   `json:"name"`
+	Visibility string   `json:"visibility"`
+	Archived   bool     `json:"archived"`
+	Modules    []string `json:"modules"`
+}
+
+// Inventory is a snapshot produced by scripts/py/ecosystem-inventory.py.
+type Inventory struct {
+	Organization string          `json:"organization"`
+	GeneratedAt  string          `json:"generated_at"`
+	Repositories []InventoryRepo `json:"repositories"`
+}
+
+// DiffInventory reports repository-inventory and package-scope drift between
+// the manifest and an organization snapshot: added, removed, renamed,
+// archived/unarchived, visibility, and module (go.mod) changes.
+func DiffInventory(m EcosystemManifest, inv Inventory) []string {
+	var drift []string
+	have := map[string]InventoryRepo{}
+	for _, r := range inv.Repositories {
+		have[r.Name] = r
+	}
+	known := map[string]RepoInfo{}
+	var removed, added []string
+	for _, r := range m.Repositories {
+		known[r.Name] = r
+		ir, ok := have[r.Name]
+		if !ok {
+			if r.Status != "retired" {
+				removed = append(removed, r.Name)
+				drift = append(drift, fmt.Sprintf("removed: %q is in the manifest (status %s) but not in the organization; mark it retired or delete it", r.Name, r.Status))
+			}
+			continue
+		}
+		if r.Status == "retired" {
+			drift = append(drift, fmt.Sprintf("status: %q is retired in the manifest but still exists", r.Name))
+		}
+		if ir.Archived && r.Status != "archived" {
+			drift = append(drift, fmt.Sprintf("archived: %q is archived upstream but %s in the manifest", r.Name, r.Status))
+		}
+		if !ir.Archived && r.Status == "archived" {
+			drift = append(drift, fmt.Sprintf("archived: %q is archived in the manifest but active upstream", r.Name))
+		}
+		if !strings.EqualFold(ir.Visibility, r.Visibility) {
+			drift = append(drift, fmt.Sprintf("visibility: %q is %s upstream, %s in the manifest", r.Name, strings.ToLower(ir.Visibility), r.Visibility))
+		}
+		if ir.Modules != nil {
+			want := map[string]bool{}
+			for _, mod := range ir.Modules {
+				want[mod] = true
+			}
+			got := map[string]bool{}
+			for _, mod := range r.Modules {
+				got[mod] = true
+				if !want[mod] {
+					drift = append(drift, fmt.Sprintf("package scope: %s/%s is in the manifest but has no go.mod upstream", r.Name, mod))
+				}
+			}
+			for mod := range want {
+				if !got[mod] {
+					drift = append(drift, fmt.Sprintf("package scope: %s/%s has a go.mod upstream but is missing from the manifest", r.Name, mod))
+				}
+			}
+		}
+	}
+	for _, r := range inv.Repositories {
+		if _, ok := known[r.Name]; !ok {
+			added = append(added, r.Name)
+			drift = append(drift, fmt.Sprintf("added: %q exists in the organization but not in the manifest", r.Name))
+		}
+	}
+	if len(removed) > 0 && len(added) > 0 {
+		drift = append(drift, fmt.Sprintf("renamed?: %v disappeared while %v appeared; update name and canonical_url if this is a rename", removed, added))
+	}
+	sort.Strings(drift)
+	return drift
 }
 
 // LayeringEvaluation represents the result of validating a proposed import or peer connection.
@@ -78,32 +268,18 @@ type LayeringEvaluation struct {
 	Rule        string `json:"rule"`
 }
 
-var repoLayerMap = map[string]int{
-	"stdlib":            0,
-	"pkg/model":         1,
-	"model":             1,
-	"pkg/lifecycle":     1,
-	"lifecycle":         1,
-	"pkg/errs":          1,
-	"errs":              1,
-	"pkg/version":       1,
-	"version":           1,
-	"krewire":           2,
-	"hub":               2,
-	"tui":               2,
-	"ui":                2,
-	"pkg/web":           2,
-	"pkg/orm":           2,
-	"pkg/cache":         2,
-	"pkg/sec":           2,
-	"agent":             3,
-	"krew":              3,
-	"cloud":             4,
-	"auth":              4,
-	"dash":              5,
-	"internal":          5,
-	"krewire.com":       5,
-	"krewire.github.io": 5,
+// repoLayerMap is derived from the manifest: repository layers plus layer overrides.
+var repoLayerMap = buildLayerMap(manifest)
+
+func buildLayerMap(m EcosystemManifest) map[string]int {
+	out := map[string]int{}
+	for _, r := range m.Repositories {
+		out[r.Name] = r.Layer
+	}
+	for _, o := range m.LayerOverrides {
+		out[o.Name] = o.Layer
+	}
+	return out
 }
 
 // CheckLayering validates whether an import from one repo/package to another

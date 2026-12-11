@@ -503,7 +503,7 @@ func toolGetComponent(_ context.Context, s *Server, args json.RawMessage) (toolO
 }
 
 func toolGetEcosystem(_ context.Context, _ *Server, _ json.RawMessage) (toolOutput, *ToolError) {
-	return toolOutput{structured: GetEcosystemManifest()}, nil
+	return toolOutput{structured: PublicEcosystemManifest()}, nil
 }
 
 func toolGetArchitectureRules(_ context.Context, _ *Server, _ json.RawMessage) (toolOutput, *ToolError) {

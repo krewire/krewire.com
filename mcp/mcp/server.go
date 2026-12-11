@@ -179,7 +179,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				{
 					"uri":         "krewire://ecosystem",
 					"name":        "Krewire Packages & Adapters",
-					"description": "Public Go modules, hub database/frontend adapters, and UI/TUI packages for building Krewire projects",
+					"description": "Versioned ecosystem manifest: repositories, layers, lifecycle status, visibility, public package scopes, and provenance (same data as get_ecosystem)",
 					"mimeType":    "application/json",
 				},
 				{
@@ -281,7 +281,7 @@ func (s *Server) readResource(uri string) (string, error) {
 		return string(b), nil
 
 	case "krewire://ecosystem":
-		manifest := GetEcosystemManifest()
+		manifest := PublicEcosystemManifest()
 		b, _ := json.MarshalIndent(manifest, "", "  ")
 		return string(b), nil
 
