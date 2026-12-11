@@ -30,6 +30,11 @@ go test ./...
 CGO_ENABLED=0 go build ./...
 ```
 
+Portal: `python3 scripts/py/site_smoke.py` (clean isolated `krew build`, route manifest in
+`tests/site/manifest.json`, links/anchors/asset versions, search index; `--update-manifest` after
+reviewing intended route changes), `python3 -m unittest discover -s scripts/py -p 'test_*.py'`, and
+`node --experimental-websocket scripts/js/browser-smoke.mjs` (headless Chromium; skips without a browser).
+
 Remote MCP server (`mcp/`): run `./scripts/sh/mcp-gates.sh` (isolated workspace with
 `krewire/ui` at the revision pinned in `mcp/mcp/components.lock.json`; gofmt, vet,
 `go test -race`, CGO-free build, and a local end-to-end smoke test). After changing the

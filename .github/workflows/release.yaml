@@ -170,6 +170,9 @@ jobs:
           krew build
           test -d .krewire/build || { echo "Build output missing"; exit 1; }
 
+      - name: Site route, link, and search smoke (blocks release on missing routes or assets)
+        run: python3 scripts/py/site_smoke.py --build-dir .krewire/build
+
       - name: Package Bundle
         run: |
           VERSION="${{ needs.classify.outputs.version }}"
