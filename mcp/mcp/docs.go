@@ -41,6 +41,7 @@ type IndexInfo struct {
 	IndexedAt         string         `json:"indexed_at"`
 	ContentDigest     string         `json:"content_digest,omitempty"`
 }
+
 // DocPage represents a fully parsed documentation chapter.
 type DocPage struct {
 	Path        string   `json:"path"`       // e.g. "02-getting-started/01-quickstart"
