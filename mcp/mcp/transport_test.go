@@ -390,6 +390,9 @@ func TestHTTP_RequestValidation(t *testing.T) {
 		{"health POST", http.MethodPost, "/mcp/health", "", "", "", http.StatusMethodNotAllowed},
 		{"ready POST", http.MethodPost, "/mcp/ready", "", "", "", http.StatusMethodNotAllowed},
 		{"root PUT", http.MethodPut, "/mcp", "", "", "", http.StatusMethodNotAllowed},
+		{"root GET info", http.MethodGet, "/mcp", "", "application/json", "", http.StatusOK},
+		{"root GET stream probe", http.MethodGet, "/mcp", "", "text/event-stream", "", http.StatusMethodNotAllowed},
+		{"root POST stateless", http.MethodPost, "/mcp", "application/json", "application/json, text/event-stream", ping, http.StatusOK},
 	}
 	for _, tc := range cases {
 		if got := do(tc.method, tc.path, tc.ctype, tc.accept, tc.body); got != tc.want {

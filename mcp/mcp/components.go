@@ -24,6 +24,19 @@ type ComponentDetail struct {
 	Template     string            `json:"template,omitempty"`
 }
 
+// CatalogInfo records which krewire/ui source the catalog was built from.
+type CatalogInfo struct {
+	Source          string `json:"source"`
+	UIVersion       string `json:"ui_version"`
+	ManifestVersion int    `json:"manifest_version"`
+	Components      int    `json:"components"`
+}
+
+// Info returns the catalog provenance.
+func (c *ComponentCatalog) Info() CatalogInfo {
+	return CatalogInfo{Source: "github.com/krewire/ui/components", UIVersion: components.Version(), ManifestVersion: c.manifestVer, Components: c.Count()}
+}
+
 // ComponentCatalog provides the authoritative 66-component catalog of Krewire UI (.kiw) components.
 type ComponentCatalog struct {
 	mu          sync.RWMutex

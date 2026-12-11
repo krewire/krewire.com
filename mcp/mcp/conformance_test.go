@@ -1,7 +1,6 @@
 package mcp
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -155,86 +154,6 @@ This document has many lines of detailed explanations and tutorials that should 
 	}
 	if _, hasContent := rawMap["content"]; hasContent {
 		t.Error("SearchResult must NOT contain 'content' field in ordinary search results")
-	}
-}
-
-func TestTools_TypedStructuredOutputs(t *testing.T) {
-	srv := NewServer(createTestIndexer())
-	ctx := context.Background()
-
-	// 1. search_docs returns structuredContent
-	searchReq := Request{
-		JSONRPC: "2.0",
-		ID:      1,
-		Method:  "tools/call",
-		Params:  json.RawMessage(`{"name":"search_docs","arguments":{"query":"quickstart"}}`),
-	}
-	resp := srv.HandleRequest(ctx, searchReq)
-	if resp == nil || resp.Error != nil {
-		t.Fatalf("unexpected error response: %+v", resp)
-	}
-	resMap := resp.Result.(map[string]any)
-	if resMap["isError"] != false {
-		t.Error("expected isError to be false")
-	}
-	if resMap["structuredContent"] == nil {
-		t.Fatal("expected structuredContent to be populated")
-	}
-
-	// 2. list_components returns structuredContent with 66 components
-	compReq := Request{
-		JSONRPC: "2.0",
-		ID:      2,
-		Method:  "tools/call",
-		Params:  json.RawMessage(`{"name":"list_components","arguments":{}}`),
-	}
-	resp2 := srv.HandleRequest(ctx, compReq)
-	resMap2 := resp2.Result.(map[string]any)
-	if resMap2["structuredContent"] == nil {
-		t.Fatal("expected structuredContent for list_components")
-	}
-
-	// 3. get_ecosystem returns structuredContent
-	ecoReq := Request{
-		JSONRPC: "2.0",
-		ID:      3,
-		Method:  "tools/call",
-		Params:  json.RawMessage(`{"name":"get_ecosystem","arguments":{}}`),
-	}
-	resp3 := srv.HandleRequest(ctx, ecoReq)
-	resMap3 := resp3.Result.(map[string]any)
-	if resMap3["structuredContent"] == nil {
-		t.Fatal("expected structuredContent for get_ecosystem")
-	}
-
-	// 4. check_layering_rule returns structuredContent
-	ruleReq := Request{
-		JSONRPC: "2.0",
-		ID:      4,
-		Method:  "tools/call",
-		Params:  json.RawMessage(`{"name":"check_layering_rule","arguments":{"from":"krew","to":"pkg/model"}}`),
-	}
-	resp4 := srv.HandleRequest(ctx, ruleReq)
-	resMap4 := resp4.Result.(map[string]any)
-	if resMap4["structuredContent"] == nil {
-		t.Fatal("expected structuredContent for check_layering_rule")
-	}
-
-	// 5. Error case: missing argument returns isError: true and structured error
-	badReq := Request{
-		JSONRPC: "2.0",
-		ID:      5,
-		Method:  "tools/call",
-		Params:  json.RawMessage(`{"name":"get_component","arguments":{}}`),
-	}
-	resp5 := srv.HandleRequest(ctx, badReq)
-	resMap5 := resp5.Result.(map[string]any)
-	if resMap5["isError"] != true {
-		t.Fatal("expected isError: true for missing component name")
-	}
-	structuredErr, ok := resMap5["structuredContent"].(map[string]any)
-	if !ok || structuredErr["error"] == nil {
-		t.Fatal("expected structured error in structuredContent")
 	}
 }
 

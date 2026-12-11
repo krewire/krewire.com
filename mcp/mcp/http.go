@@ -28,10 +28,9 @@ const (
 
 // Transport-level JSON-RPC error codes (implementation-defined server error range).
 const (
-	CodeSessionNotFound  = -32001
-	CodeQueueSaturated   = -32002
-	CodeSessionClosed    = -32003
-	CodeTransportBusy    = -32004
+	CodeSessionNotFound  = -32011
+	CodeQueueSaturated   = -32012
+	CodeSessionClosed    = -32013
 	retryAfterSaturation = 1 // seconds
 )
 
@@ -465,6 +464,12 @@ func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
 		h.handleMessage(w, r)
 		return
 	case http.MethodGet, http.MethodHead:
+		// Streamable HTTP clients probe GET for a server-initiated stream; this
+		// server has none at the root, which the spec signals with 405.
+		if strings.Contains(r.Header.Get("Accept"), "text/event-stream") {
+			h.methodNotAllowed(w, "POST, OPTIONS")
+			return
+		}
 	default:
 		h.methodNotAllowed(w, "GET, HEAD, POST, OPTIONS")
 		return

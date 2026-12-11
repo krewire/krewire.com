@@ -42,6 +42,14 @@ type IndexInfo struct {
 	ContentDigest     string         `json:"content_digest,omitempty"`
 }
 
+// Search bounds. They are part of the search_docs contract.
+const (
+	DefaultSearchLimit = 5
+	MaxSearchLimit     = 20
+	MaxExcerptRunes    = 200
+	MaxQueryRunes      = 256
+)
+
 // DocPage represents a fully parsed documentation chapter.
 type DocPage struct {
 	Path        string   `json:"path"`       // e.g. "02-getting-started/01-quickstart"

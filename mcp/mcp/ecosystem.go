@@ -106,15 +106,16 @@ var repoLayerMap = map[string]int{
 	"krewire.github.io": 5,
 }
 
-// CheckLayering validates whether an import from one repo/package to another satisfies the 6-Layer Pyramid.
-func CheckLayering(from, to string) LayeringEvaluation {
+// CheckLayering validates whether an import from one repo/package to another
+// satisfies the layer pyramid. Unknown names are an error, never a guess.
+func CheckLayering(from, to string) (LayeringEvaluation, error) {
 	fromLayer, hasFrom := repoLayerMap[from]
 	if !hasFrom {
-		fromLayer = 2 // default to domain library
+		return LayeringEvaluation{}, fmt.Errorf("unknown repository or package %q", from)
 	}
 	toLayer, hasTo := repoLayerMap[to]
 	if !hasTo {
-		toLayer = 2
+		return LayeringEvaluation{}, fmt.Errorf("unknown repository or package %q", to)
 	}
 
 	if from == to {
@@ -126,7 +127,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 			ToLayer:     toLayer,
 			Explanation: "Same module/repository internal import is permitted.",
 			Rule:        "INTERNAL-PACKAGE-IMPORT",
-		}
+		}, nil
 	}
 
 	if fromLayer < toLayer {
@@ -138,7 +139,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 			ToLayer:     toLayer,
 			Explanation: fmt.Sprintf("Upward dependency violation: Layer %d (%s) cannot import higher Layer %d (%s).", fromLayer, from, toLayer, to),
 			Rule:        "RULE-PYRAMID-DOWNWARD",
-		}
+		}, nil
 	}
 
 	if fromLayer == toLayer && (fromLayer == 4 || fromLayer == 5) {
@@ -150,7 +151,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 			ToLayer:     toLayer,
 			Explanation: fmt.Sprintf("Zero peer coupling violation: Sibling platforms at Layer %d (%s and %s) must not import each other. Use API Gateways or token federation.", fromLayer, from, to),
 			Rule:        "RULE-ZERO-PEER-COUPLING",
-		}
+		}, nil
 	}
 
 	return LayeringEvaluation{
@@ -161,7 +162,7 @@ func CheckLayering(from, to string) LayeringEvaluation {
 		ToLayer:     toLayer,
 		Explanation: fmt.Sprintf("Valid downward dependency: Layer %d imports Layer %d.", fromLayer, toLayer),
 		Rule:        "RULE-PYRAMID-DOWNWARD",
-	}
+	}, nil
 }
 
 // CLICommandInfo documents a developer CLI command in krew.
