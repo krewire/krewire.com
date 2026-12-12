@@ -76,4 +76,16 @@ Bab ini menyediakan panduan operasional praktis dan resep integrasi untuk memban
     </p>
   </div>
 
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">10.6</span>
+      <h3 class="chapter-card-title">
+        <a href="/guides/build-an-online-store">Membangun Toko Online <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      Dari <code>krew new --store</code> sampai toko multi-tenant: checkout, sandbox pembayaran, landing page, email, serta wildcard DNS dan TLS. Membutuhkan rilis commerce mendatang.
+    </p>
+  </div>
+
 </div>

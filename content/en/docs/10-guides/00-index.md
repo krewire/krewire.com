@@ -78,4 +78,16 @@ Whether you are contributing to core packages or authoring mission-critical appl
     </p>
   </div>
 
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">10.6</span>
+      <h3 class="chapter-card-title">
+        <a href="/guides/build-an-online-store">Build an Online Store <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      From <code>krew new --store</code> to a multi-store shop: checkout, sandbox payments, landing page, email, wildcard DNS and TLS. Requires the upcoming commerce release.
+    </p>
+  </div>
+
 </div>

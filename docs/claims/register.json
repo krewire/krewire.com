@@ -241,6 +241,25 @@
       "limitations": "Landing-layout pages /mcp and /ui/playground declare the home page as canonical (known issue in site_smoke.py).",
       "last_verified": "2026-12-11",
       "tested_revision": "krewire.com fino (pre-merge)"
+    },
+    {
+      "id": "C-STORE-GUIDE",
+      "claim": "The online store guide can be followed step by step, from krew new --store to a deployed multi-store shop.",
+      "category": "documentation",
+      "status": "experimental",
+      "pages": [
+        "content/en/docs/10-guides/08-build-an-online-store.md",
+        "content/id/docs/10-guides/08-build-an-online-store.md"
+      ],
+      "scope": "Steps 1-5 and the production start-up behind nginx, run on macOS against krewire/krewire fino-store and krewire/krew fino.",
+      "verification": "python3 scripts/py/test_store_guide.py compares variables, routes, and Go names with the starter (skipped until ../krewire contains templates/new/store); the code blocks of steps 1-4 and the build were extracted from the page and run in order.",
+      "evidence": [
+        "scripts/py/test_store_guide.py",
+        "external:krewire/krewire@49caca1 templates/new/store"
+      ],
+      "limitations": "Not released: needs core and krew versions after the commerce release. Not run: delivery through a real SMTP server, a payment in a provider sandbox, the Cloudflare tunnel, and issuing a wildcard certificate.",
+      "last_verified": "2026-12-12",
+      "tested_revision": "krewire.com fino (pre-merge)"
     }
   ]
 }
