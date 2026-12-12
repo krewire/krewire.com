@@ -2,6 +2,8 @@ package mcp
 
 import (
 	"bufio"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"io/fs"
 	"net/url"
@@ -10,16 +12,41 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unicode/utf8"
 )
 
 // IndexReadiness represents the operational readiness status of the documentation indexer.
 type IndexReadiness string
 
 const (
-	IndexReady    IndexReadiness = "ready"
-	IndexEmpty    IndexReadiness = "empty"
+	// IndexReady means at least one document was indexed and no document failed.
+	IndexReady IndexReadiness = "ready"
+	// IndexEmpty means the content source was readable but held no Markdown documents.
+	IndexEmpty IndexReadiness = "empty"
+	// IndexDegraded means some documents (or the walk itself) failed; the index is partial.
 	IndexDegraded IndexReadiness = "degraded"
+	// IndexMissing means no content source was configured or discovered.
+	IndexMissing IndexReadiness = "missing"
+)
+
+// IndexInfo is the readiness and provenance record of a documentation index.
+// It never contains filesystem paths, so it is safe to expose on public health endpoints.
+type IndexInfo struct {
+	Status            IndexReadiness `json:"status"`
+	Ready             bool           `json:"ready"`
+	DocumentsExpected int            `json:"documents_expected"`
+	DocumentsIndexed  int            `json:"documents_indexed"`
+	DocumentsFailed   int            `json:"documents_failed"`
+	Locales           map[string]int `json:"locales"`
+	IndexedAt         string         `json:"indexed_at"`
+	ContentDigest     string         `json:"content_digest,omitempty"`
+}
+
+// Search bounds. They are part of the search_docs contract.
+const (
+	DefaultSearchLimit = 5
+	MaxSearchLimit     = 20
+	MaxExcerptRunes    = 200
+	MaxQueryRunes      = 256
 )
 
 // DocPage represents a fully parsed documentation chapter.
@@ -45,80 +72,127 @@ type DocSummary struct {
 	URL         string   `json:"url"`
 }
 
-// SearchResult contains a search match with scoring and bounded excerpt (never the full document body).
-type SearchResult struct {
-	Path        string   `json:"path"`
-	CleanPath   string   `json:"clean_path"`
-	Locale      string   `json:"locale"`
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	Tags        []string `json:"tags,omitempty"`
-	URL         string   `json:"url"`
-	Score       int      `json:"score"`
-	Excerpt     string   `json:"excerpt"`
-}
-
-// DocIndexer provides in-memory indexing and full-text search over Krewire documentation.
+// DocIndexer provides in-memory indexing and lexical search over Krewire documentation.
 type DocIndexer struct {
 	mu        sync.RWMutex
 	pages     []DocPage
+	terms     []pageTerms // parallel to pages
+	excerpt   int         // maximum excerpt runes
 	status    IndexReadiness
 	err       error
+	expected  int
+	failed    int
+	digest    string
 	indexedAt time.Time
 }
 
 // NewDocIndexer parses and indexes markdown documents from the provided filesystem.
-// It is guaranteed to return a non-nil *DocIndexer even if indexing fails or is empty.
+//
+// It always returns a non-nil *DocIndexer. A nil filesystem yields an index in the
+// IndexMissing state. Documents that cannot be read are skipped and counted, the index
+// is marked IndexDegraded, and a non-nil error describing the first failure is returned
+// so callers can apply a fail-fast policy.
 func NewDocIndexer(contentFS fs.FS) (*DocIndexer, error) {
 	idx := &DocIndexer{
-		status:    IndexEmpty,
-		indexedAt: time.Now(),
+		excerpt:   MaxExcerptRunes,
+		status:    IndexMissing,
+		indexedAt: time.Now().UTC(),
 	}
 	if contentFS == nil {
 		return idx, nil
 	}
 
-	err := fs.WalkDir(contentFS, ".", func(path string, d fs.DirEntry, err error) error {
+	h := sha256.New()
+	var firstErr error
+	walkErr := fs.WalkDir(contentFS, ".", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
-			return err
+			idx.failed++
+			if firstErr == nil {
+				firstErr = err
+			}
+			if d != nil && d.IsDir() && path != "." {
+				return fs.SkipDir
+			}
+			return nil
 		}
 		if d.IsDir() || !strings.HasSuffix(path, ".md") {
 			return nil
 		}
+		idx.expected++
 
 		data, err := fs.ReadFile(contentFS, path)
 		if err != nil {
-			return err
+			idx.failed++
+			if firstErr == nil {
+				firstErr = err
+			}
+			return nil
 		}
+		h.Write([]byte(path))
+		h.Write([]byte{0})
+		h.Write(data)
 
-		page := parseDocPage(path, string(data))
-		idx.pages = append(idx.pages, page)
+		idx.pages = append(idx.pages, parseDocPage(path, string(data)))
 		return nil
 	})
-
-	if err != nil {
-		idx.status = IndexDegraded
-		idx.err = err
-		return idx, fmt.Errorf("indexing docs: %w", err)
+	if walkErr != nil && firstErr == nil {
+		firstErr = walkErr
+		idx.failed++
+	}
+	idx.digest = "sha256:" + hex.EncodeToString(h.Sum(nil))[:16]
+	idx.excerpt = MaxExcerptRunes
+	idx.terms = make([]pageTerms, len(idx.pages))
+	for i := range idx.pages {
+		idx.terms[i] = analyzePage(idx.pages[i])
 	}
 
-	if len(idx.pages) > 0 {
+	switch {
+	case firstErr != nil:
+		idx.status = IndexDegraded
+		idx.err = firstErr
+		return idx, fmt.Errorf("indexing docs: %d of %d documents failed: %w", idx.failed, idx.expected, firstErr)
+	case len(idx.pages) > 0:
 		idx.status = IndexReady
-	} else {
+	default:
 		idx.status = IndexEmpty
 	}
-
 	return idx, nil
 }
 
 // Status returns the current operational readiness of the indexer.
 func (idx *DocIndexer) Status() IndexReadiness {
 	if idx == nil {
-		return IndexDegraded
+		return IndexMissing
 	}
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 	return idx.status
+}
+
+// Ready reports whether the index is fully usable (IndexReady).
+func (idx *DocIndexer) Ready() bool { return idx.Status() == IndexReady }
+
+// Info returns the readiness and provenance record of the index.
+func (idx *DocIndexer) Info() IndexInfo {
+	if idx == nil {
+		return IndexInfo{Status: IndexMissing, Locales: map[string]int{}}
+	}
+	idx.mu.RLock()
+	defer idx.mu.RUnlock()
+	locales := map[string]int{}
+	for _, p := range idx.pages {
+		locales[p.Locale]++
+	}
+	return IndexInfo{
+		Status:            idx.status,
+		Ready:             idx.status == IndexReady,
+		DocumentsExpected: idx.expected,
+		DocumentsIndexed:  len(idx.pages),
+		DocumentsFailed:   idx.failed,
+		Locales:           locales,
+		IndexedAt:         idx.indexedAt.Format(time.RFC3339),
+		ContentDigest:     idx.digest,
+	}
 }
 
 // Error returns the underlying indexing error if degraded.
@@ -139,103 +213,6 @@ func (idx *DocIndexer) Count() int {
 	idx.mu.RLock()
 	defer idx.mu.RUnlock()
 	return len(idx.pages)
-}
-
-// Search finds documentation pages matching the given query string.
-// Results are token-bounded: only metadata and a bounded excerpt are returned, never full markdown content.
-func (idx *DocIndexer) Search(query string, locale string, limit int) []SearchResult {
-	if idx == nil {
-		return nil
-	}
-	idx.mu.RLock()
-	defer idx.mu.RUnlock()
-
-	if limit <= 0 {
-		limit = 5
-	}
-	if locale == "" {
-		locale = "en"
-	} else {
-		locale = strings.ToLower(strings.TrimSpace(locale))
-	}
-
-	rawQuery := strings.TrimSpace(query)
-	tokens := strings.Fields(strings.ToLower(rawQuery))
-	if len(tokens) == 0 {
-		return nil
-	}
-
-	var results []SearchResult
-	queryLower := strings.ToLower(rawQuery)
-
-	for _, page := range idx.pages {
-		if page.Locale != locale && locale != "all" {
-			continue
-		}
-
-		score := 0
-		titleLower := strings.ToLower(page.Title)
-		descLower := strings.ToLower(page.Description)
-		pathLower := strings.ToLower(page.Path)
-		contentLower := strings.ToLower(page.Content)
-
-		// Exact phrase match boosts
-		if strings.Contains(titleLower, queryLower) {
-			score += 100
-		} else if strings.Contains(descLower, queryLower) {
-			score += 50
-		} else if strings.Contains(contentLower, queryLower) {
-			score += 30
-		}
-
-		for _, token := range tokens {
-			if strings.Contains(titleLower, token) {
-				score += 25
-			}
-			if strings.Contains(descLower, token) {
-				score += 15
-			}
-			if strings.Contains(pathLower, token) {
-				score += 10
-			}
-			for _, tag := range page.Tags {
-				if strings.Contains(strings.ToLower(tag), token) {
-					score += 20
-				}
-			}
-			// Frequency damped body match (max 3 occurrences counted)
-			count := strings.Count(contentLower, token)
-			if count > 3 {
-				count = 3
-			}
-			score += count * 4
-		}
-
-		if score > 0 {
-			excerpt := generateBoundedExcerpt(page.Content, tokens, 200)
-			results = append(results, SearchResult{
-				Path:        page.Path,
-				CleanPath:   page.CleanPath,
-				Locale:      page.Locale,
-				Title:       page.Title,
-				Description: page.Description,
-				Tags:        page.Tags,
-				URL:         page.URL,
-				Score:       score,
-				Excerpt:     excerpt,
-			})
-		}
-	}
-
-	sort.Slice(results, func(i, j int) bool {
-		return results[i].Score > results[j].Score
-	})
-
-	if len(results) > limit {
-		results = results[:limit]
-	}
-
-	return results
 }
 
 // Get retrieves a single documentation page by path and locale, returning full content.
@@ -530,63 +507,4 @@ func fallbackDescription(body string) string {
 		}
 	}
 	return "Documentation manuscript"
-}
-
-// generateBoundedExcerpt generates a rune-safe, context-bounded excerpt around matched tokens.
-func generateBoundedExcerpt(content string, tokens []string, maxRunes int) string {
-	if maxRunes <= 0 {
-		maxRunes = 200
-	}
-
-	lines := strings.Split(content, "\n")
-	var candidate string
-
-	for _, line := range lines {
-		clean := strings.TrimSpace(line)
-		if len(clean) < 20 || strings.HasPrefix(clean, "#") || strings.HasPrefix(clean, "---") || strings.HasPrefix(clean, "```") {
-			continue
-		}
-		cleanLower := strings.ToLower(clean)
-		for _, token := range tokens {
-			if strings.Contains(cleanLower, token) {
-				candidate = clean
-				break
-			}
-		}
-		if candidate != "" {
-			break
-		}
-	}
-
-	if candidate == "" {
-		for _, line := range lines {
-			clean := strings.TrimSpace(line)
-			if len(clean) >= 20 && !strings.HasPrefix(clean, "#") && !strings.HasPrefix(clean, "---") && !strings.HasPrefix(clean, "```") {
-				candidate = clean
-				break
-			}
-		}
-	}
-
-	if candidate == "" {
-		candidate = content
-	}
-
-	// Safe rune-aware truncation
-	runes := []rune(candidate)
-	if len(runes) <= maxRunes {
-		return candidate
-	}
-
-	truncated := string(runes[:maxRunes-3])
-	// Try to truncate at word boundary
-	if lastSpace := strings.LastIndex(truncated, " "); lastSpace > maxRunes/2 {
-		truncated = truncated[:lastSpace]
-	}
-
-	if !utf8.ValidString(truncated) {
-		truncated = strings.ToValidUTF8(truncated, "")
-	}
-
-	return truncated + "..."
 }

@@ -141,3 +141,4 @@ Jalankan dengan konkurensi atau antrean kustom:
 
 ```bash
 krew worker --concurrency 16
+```

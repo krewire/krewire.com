@@ -154,14 +154,14 @@ Everything Krewire ships is held to three pillars — **secure**, **sustainable*
 | Pillar | In one line |
 | :--- | :--- |
 | **Secure** | Security is the default: a stdlib-first dependency graph, `SafePath` traversal guards, OWASP/CWE-aligned controls, and secrets referenced via `${env:NAME}` — never stored. |
-| **Sustainable** | Near-zero cost, engineered: single `CGO_ENABLED=0` static binaries (10–30 MB RAM), opt-in batteries, and a permanent MIT open-core foundation. |
+| **Sustainable** | Near-zero cost, engineered: single `CGO_ENABLED=0` static binaries (10–30 MB RAM design target, not yet benchmarked), opt-in batteries, and a permanent MIT open-core foundation. |
 | **Scalable** | Growth without rewrite: the progressive pipeline from static site to services and infra, from a $5 VPS to hyperscale. |
 
 ## Core Tenets
 
 Krewire is engineered around four guiding tenets:
 
-1. **Go as the Architectural Foundation:** Standard Go (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) powers every layer. Third-party drivers (`sqlite`, `postgres`, `mysql`, `redis`) and frontend bridges (`svelte`, `tailwind`, `vue`) are strictly isolated in `hub/*`, keeping `krewire/*` 100% Go Standard Library.
+1. **Go as the Architectural Foundation:** Standard Go (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) powers every layer. Third-party drivers (`sqlite`, `postgres`, `mysql`, `redis`) and frontend bridges (`svelte`, `tailwind`, `vue`) are strictly isolated in `hub/*`, keeping `krewire/*` on the Go standard library (exception: `krewire/web` image and minification dependencies).
 2. **Modular at Every Scope (SRP & SoC):** Engineered using strict Single Responsibility and High Cohesion principles across five scopes (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Start with a simple modular monolith and extract services or workers as traffic scales — without rewriting business logic.
 3. **Zero JavaScript Toolchain Fatigue:** Build static sites, documentation portals, and fullstack apps with `.kiw` components, **KrewireCSS** (`kui-*` scoped styles and tokens), and **KrewireJS** (`data-kui-*` zero-dependency reactivity, enter/leave transitions, and scroll-reveal), or compile Go to WebAssembly (`runtime`) — all without Node.js, `npm`, or `node_modules`.
 4. **Zero-Configuration Developer Experience:** Manage your entire software lifecycle through **one CLI binary (`krew`)**. `krew` auto-detects your project shape (`pages/`, `content/`, `go.mod`, i18n locales) and infers sensible defaults automatically; zero-configuration conventions is completely optional and only needed for custom overrides.

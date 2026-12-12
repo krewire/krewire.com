@@ -45,9 +45,9 @@ Biaya mendekati nol dirancang secara sadar, bukan dari potongan diskon sementara
 
 Krewire menolak tumpukan teknologi yang secara diam-diam membebani pengembang dengan biaya operasional tinggi:
 
-- **Pustaka Standar Pertama (Stdlib First):** Modul fondasi `krewire/*` mengandalkan 100% pustaka bawaan Go (`net/http`, `html/template`, `log/slog`, `context`, `flag`), mengisolasi driver eksternal secara bersih di dalam `hub/*`.
+- **Pustaka Standar Pertama (Stdlib First):** Modul fondasi `krewire/*` dibangun di atas pustaka standar Go (`net/http`, `html/template`, `log/slog`, `context`, `flag`), dan driver basis data serta frontend berada di `hub/*`. Pengecualian saat ini: `krewire/web` memakai pustaka pihak ketiga untuk gambar dan minifikasi (`chai2010/webp`, `disintegration/imaging`, `tdewolff/minify`, `golang.org/x/net`).
 - **Kemasan Modular:** Setiap repositori adalah monorepo multi-modul murni tanpa `go.mod` di root. Proyek hanya mengimpor apa yang digunakan.
-- **Komputasi Efisien:** Penggunaan memori yang ramping (10–30 MB) dan waktu booting sub-milidetik memungkinkan aplikasi produksi berjalan stabil di VPS $5/bulan.
+- **Komputasi Efisien:** Binary tunggal yang kecil dirancang untuk pemakaian memori yang hemat dan start yang cepat sehingga workload kecil muat di VPS murah. Angka 10–30 MB adalah target desain, bukan benchmark yang dipublikasikan (klaim `C-MEMORY` di register klaim dokumentasi).
 - **Open Core Permanen:** Lapisan inti (Layer 0 hingga Layer 3) tetap berlisensi MIT selamanya. Tidak ada lisensi berbayar yang menjadi prasyarat wajib untuk membangun, men-deploy, atau mengoperasikan sistem lengkap.
 
 ### 3. Satu Jalur yang Jelas Melampaui Banyak Pilihan (One Path Beats Many Choices)

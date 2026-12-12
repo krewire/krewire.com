@@ -2,17 +2,24 @@
 
 ## Purpose & Workspace Role
 
-The `mcp` module implements Krewire's public **Model Context Protocol (MCP)** server (`ProtocolVersion = "2024-11-05"`), powering both the hosted endpoints at `https://krewire.com/mcp/*` and local IDE integrations (Cursor, Claude, Antigravity) via `--stdio`. It gives AI coding assistants live, structured access to Krewire's bilingual documentation (`en` and `id`), clean, modern `.kiw` component catalog, 6-Layer Pyramid architecture rules, layering validator, and project/migration generators.
+The `mcp` module implements Krewire's public **remote documentation MCP server**, served at `https://krewire.com/mcp/*` (HTTP+SSE and stateless JSON-RPC) and runnable locally over `--stdio`. It negotiates MCP protocol versions `2025-06-18`, `2025-03-26`, and `2024-11-05`. It is distinct from the local developer MCP in `krewire/krew` (`krew mcp`, `kiw_*` tools); the two share no tools.
+
+The public contract (tools, arguments, results, error categories, endpoints, limits) is documented in `content/{en,id}/docs/02-getting-started/08-mcp-server.md`; `guide_test.go` fails when that guide drifts from the advertised surface.
 
 ---
 
-## Architectural Position
+## Layout
 
-- **Ecosystem Layer**: Layer 5 (`krewire.com` public portal & tooling).
-- **Dependencies**: Pure Go Standard Library only (`bufio`, `context`, `crypto/rand`, `encoding/hex`, `encoding/json`, `io/fs`, `net/http`, `os`, `path/filepath`, `sort`, `strings`, `sync`, `time`). Zero third-party dependencies and `CGO_ENABLED=0`.
-- **Module Layout**:
-  - `mcp/mcp/` — Core MCP library (`Server`, `DocIndexer`, `ComponentCatalog`, `HTTPTransport`, `StdioTransport`, ecosystem/architecture helpers).
-  - `mcp/krewire-mcp-server/` — CLI/daemon entrypoint (`main.go`).
+- `mcp/mcp/` — library:
+  - `server.go` — JSON-RPC dispatch, `initialize` negotiation, resources, prompts.
+  - `tools.go` — tool registry (single source for `tools/list` and `tools/call`), typed result DTOs.
+  - `contract.go` — protocol versions, error categories (`invalid_arguments`, `not_found`, `unavailable`, `resource_limit`, `internal`), reflection-derived `outputSchema`.
+  - `docs.go`, `search.go` — documentation index with readiness/provenance (`IndexInfo`) and lexical, field-weighted search with bounded excerpts.
+  - `components.go`, `catalog_lock.go`, `components.lock.json` — UI catalog compiled from `github.com/krewire/ui/components` and pinned to an upstream revision (`go generate ./mcp/...`).
+  - `ecosystem.go`, `ecosystem.json` — versioned ecosystem manifest, disclosure policy, inventory drift checks, manifest-driven layering rules.
+  - `http.go`, `stdio.go` — transports (bounded sessions, queues, bodies; `/mcp/health` liveness, `/mcp/ready` readiness).
+  - `testdata/contract/` — protocol conformance fixture (run over direct, stdio, HTTP, and SSE) and golden contract snapshot.
+- `mcp/krewire-mcp-server/` — daemon (`run()`), documentation fail-fast policy (`-allow-degraded` to opt out), transport limit flags.
 
 ---
 
@@ -54,23 +61,15 @@ The `mcp` module implements Krewire's public **Model Context Protocol (MCP)** se
 ### Running Locally in Stdio or HTTP Mode
 
 ```bash
-cd /home/krewire/workspace/krewire/krewire.com/mcp
-
-# Stdio mode for local IDEs (auto-detects ../content)
-go run ./krewire-mcp-server --stdio
-
-# HTTP/SSE mode on 127.0.0.1:8088
+cd krewire.com/mcp
+go run ./krewire-mcp-server --stdio --docs ../content
 go run ./krewire-mcp-server --host 127.0.0.1 --port 8088 --docs ../content
 ```
-
----
 
 ## Verification
 
 ```bash
-cd /home/krewire/workspace/krewire/krewire.com/mcp
-gofmt -l .
-go vet ./...
-CGO_ENABLED=0 go test -v ./...
-CGO_ENABLED=0 go build ./krewire-mcp-server
+./scripts/sh/mcp-gates.sh          # isolated workspace, krewire/ui at the pinned revision, race tests, smoke test
+UI_DIR=../ui ./scripts/sh/mcp-gates.sh
+python3 scripts/py/mcp-smoke.py --url https://krewire.com/mcp   # deployed endpoint (release smoke)
 ```

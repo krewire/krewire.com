@@ -23,27 +23,32 @@ import (
     "context"
     "fmt"
     "os"
-    
+
     "github.com/krewire/krewire/commerce"
 )
 
 func main() {
-    client := commerce.NewMidtransClient(commerce.Config{
-        ServerKey:   os.Getenv("MIDTRANS_SERVER_KEY"),
-        ClientKey:   os.Getenv("MIDTRANS_CLIENT_KEY"),
-        Environment: commerce.EnvProduction, // atau EnvSandbox
-    })
-
-    // Menagih pelanggan via QRIS
-    charge, err := client.ChargeQRIS(context.Background(), commerce.ChargeRequest{
-        OrderID:       "ORDER-2026-9021",
-        GrossAmount:   150000, // IDR 150.000
-        CustomerEmail: "alice@example.id",
+    provider, err := commerce.NewMidtransProvider(commerce.MidtransConfig{
+        ServerKey:    os.Getenv("MIDTRANS_SERVER_KEY"),
+        ClientKey:    os.Getenv("MIDTRANS_CLIENT_KEY"),
+        IsProduction: false, // true untuk transaksi live
     })
     if err != nil {
         panic(err)
     }
 
-    fmt.Printf("Pindai QRIS untuk membayar: %s\n", charge.QRString)
+    // Menagih pelanggan via QRIS
+    payment, err := provider.CreatePayment(context.Background(), commerce.PaymentRequest{
+        OrderID:     "ORDER-2026-9021",
+        GrossAmount: 150000, // IDR 150.000
+        Currency:    "IDR",
+        Method:      commerce.PaymentMethodQRIS,
+        Customer:    commerce.CustomerDetail{FirstName: "Alice", Email: "alice@example.id"},
+    })
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Printf("Selesaikan pembayaran QRIS di: %s\n", payment.PaymentURL)
 }
 ```

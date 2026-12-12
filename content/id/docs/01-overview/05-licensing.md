@@ -23,7 +23,7 @@ Berdasarkan berkas `LICENSE` yang terdapat pada masing-masing repositori:
 | `agent` | Layer 2 | MIT License | Engine agen AI otonom dan runtime tata kelola SDLC |
 | `krew` | Layer 3 | MIT License | Toolchain CLI terpadu (`cli`, `core`, `conformance`, `version`) |
 | `krewire.com` | Layer 5 | MIT License | Situs resmi, portal dokumentasi, dan server `mcp` |
-| `krewire.github.io` | Layer 5 | MIT License | Portal komunitas dan sponsorship open-source |
+| `krewire.github.io` | Layer 5 | MIT License | Launchpad komunitas, pusat distribusi rilis, portal kontributor, dan pusat informasi sponsorship |
 | `auth` | Layer 4 | Proprietary License | Platform IAM enterprise privat (`Copyright (c) 2026 Krewire. All rights reserved.`) |
 | `cloud` | Layer 4 | Proprietary License | PaaS hybrid enterprise & control plane multi-tenant privat |
 | `dash` | Layer 5 | Proprietary License | Workspace pengembangan virtual & control plane privat |

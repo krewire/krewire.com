@@ -45,9 +45,9 @@ Near-zero cost is engineered, never discounted. Every unnecessary dependency, in
 
 Krewire rejects stacks that silently exclude builders through prohibitive operational costs:
 
-- **Standard Library First:** Foundational `krewire/*` modules rely 100% on Go's high-performance standard library (`net/http`, `html/template`, `log/slog`, `context`, `flag`), isolating external drivers cleanly inside `hub/*`.
+- **Standard Library First:** Foundational `krewire/*` modules are built on Go's standard library (`net/http`, `html/template`, `log/slog`, `context`, `flag`), and database and frontend drivers live in `hub/*`. Current exception: `krewire/web` uses third-party image and minification libraries (`chai2010/webp`, `disintegration/imaging`, `tdewolff/minify`, `golang.org/x/net`).
 - **Modular Packaging:** Each repository is a pure multi-module monorepo with no root `go.mod`. Projects import only what they use.
-- **Efficient Compute:** Lean memory footprints (10–30 MB) and millisecond boot times allow production workloads to run reliably on a $5/month VPS.
+- **Efficient Compute:** Small single binaries are designed for modest memory use and fast startup so small workloads fit inexpensive VPS hosts. The 10–30 MB figure is a design target, not a published benchmark (claim `C-MEMORY` in the documentation claim register).
 - **Permanent Open Core:** Core layers (Layer 0 through Layer 3) remain MIT-licensed forever. No paid license is ever a prerequisite to build, deploy, or operate a complete system.
 
 ### 3. One Path Beats Many Choices

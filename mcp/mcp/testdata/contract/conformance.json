@@ -1,0 +1,1256 @@
+{
+  "version": 1,
+  "description": "Transport-independent MCP conformance fixture for the remote Krewire server. Each case is one JSON-RPC message (request) or raw line (raw) and the expected outcome. Runners assign unique ids; cases are portable to krewire/krew's local MCP where capabilities overlap (protocol cases and tools with the same name).",
+  "content": "krewire.com content/ tree (en + id)",
+  "cases": [
+    {
+      "name": "initialize negotiates 2024-11-05",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "id": 0,
+        "params": {
+          "protocolVersion": "2024-11-05",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "fixture",
+            "version": "1"
+          }
+        }
+      },
+      "expect": {
+        "result_equals": {
+          "protocolVersion": "2024-11-05"
+        },
+        "result_keys": [
+          "capabilities",
+          "serverInfo",
+          "instructions"
+        ]
+      }
+    },
+    {
+      "name": "initialize negotiates 2025-03-26",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "id": 0,
+        "params": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "fixture",
+            "version": "1"
+          }
+        }
+      },
+      "expect": {
+        "result_equals": {
+          "protocolVersion": "2025-03-26"
+        },
+        "result_keys": [
+          "capabilities",
+          "serverInfo",
+          "instructions"
+        ]
+      }
+    },
+    {
+      "name": "initialize negotiates 2025-06-18",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "id": 0,
+        "params": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "fixture",
+            "version": "1"
+          }
+        }
+      },
+      "expect": {
+        "result_equals": {
+          "protocolVersion": "2025-06-18"
+        },
+        "result_keys": [
+          "capabilities",
+          "serverInfo",
+          "instructions"
+        ]
+      }
+    },
+    {
+      "name": "initialize falls back to the newest version",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "id": 0,
+        "params": {
+          "protocolVersion": "1999-01-01",
+          "capabilities": {}
+        }
+      },
+      "expect": {
+        "result_equals": {
+          "protocolVersion": "2025-06-18"
+        }
+      }
+    },
+    {
+      "name": "notifications/initialized gets no response",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "expect": {
+        "no_response": true
+      }
+    },
+    {
+      "name": "notifications/cancelled gets no response",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/cancelled",
+        "params": {
+          "requestId": 1
+        }
+      },
+      "expect": {
+        "no_response": true
+      }
+    },
+    {
+      "name": "ping",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "ping",
+        "id": 0
+      },
+      "expect": {
+        "result_keys": []
+      }
+    },
+    {
+      "name": "unknown method",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/subscribe_all",
+        "id": 0
+      },
+      "expect": {
+        "error_code": -32601
+      }
+    },
+    {
+      "name": "wrong jsonrpc version",
+      "request": {
+        "jsonrpc": "1.0",
+        "id": 0,
+        "method": "ping"
+      },
+      "expect": {
+        "error_code": -32600
+      }
+    },
+    {
+      "name": "missing method",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 0
+      },
+      "expect": {
+        "error_code": -32600
+      }
+    },
+    {
+      "name": "parse error",
+      "raw": "{\"jsonrpc\":\"2.0\",\"id\":",
+      "expect": {
+        "error_code": -32700
+      }
+    },
+    {
+      "name": "tools/list",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "id": 0
+      },
+      "expect": {
+        "result_keys": [
+          "tools"
+        ]
+      }
+    },
+    {
+      "name": "tools/call without name",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "error_code": -32602
+      }
+    },
+    {
+      "name": "tools/call unknown tool",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "no_such_tool",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "error_code": -32602
+      }
+    },
+    {
+      "name": "tools/call non-object arguments",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_docs",
+          "arguments": [
+            1,
+            2
+          ]
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "resources/list",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/list",
+        "id": 0
+      },
+      "expect": {
+        "result_keys": [
+          "resources"
+        ]
+      }
+    },
+    {
+      "name": "resources/read krewire://docs/toc",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": {
+          "uri": "krewire://docs/toc"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "contents"
+        ]
+      }
+    },
+    {
+      "name": "resources/read krewire://ecosystem",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": {
+          "uri": "krewire://ecosystem"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "contents"
+        ]
+      }
+    },
+    {
+      "name": "resources/read krewire://components",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": {
+          "uri": "krewire://components"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "contents"
+        ]
+      }
+    },
+    {
+      "name": "resources/read krewire://architecture-rules",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": {
+          "uri": "krewire://architecture-rules"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "contents"
+        ]
+      }
+    },
+    {
+      "name": "resources/read krewire://rules",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": {
+          "uri": "krewire://rules"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "contents"
+        ]
+      }
+    },
+    {
+      "name": "resources/read unknown uri",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": {
+          "uri": "krewire://nope"
+        }
+      },
+      "expect": {
+        "error_code": -32002
+      }
+    },
+    {
+      "name": "resources/read malformed params",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "id": 0,
+        "params": "krewire://docs/toc"
+      },
+      "expect": {
+        "error_code": -32602
+      }
+    },
+    {
+      "name": "prompts/list",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "prompts/list",
+        "id": 0
+      },
+      "expect": {
+        "result_keys": [
+          "prompts"
+        ]
+      }
+    },
+    {
+      "name": "prompts/get krewire-architect",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "prompts/get",
+        "id": 0,
+        "params": {
+          "name": "krewire-architect"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "messages"
+        ]
+      }
+    },
+    {
+      "name": "prompts/get kiw-component-builder",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "prompts/get",
+        "id": 0,
+        "params": {
+          "name": "kiw-component-builder"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "messages"
+        ]
+      }
+    },
+    {
+      "name": "prompts/get krewire-migrator",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "prompts/get",
+        "id": 0,
+        "params": {
+          "name": "krewire-migrator"
+        }
+      },
+      "expect": {
+        "result_keys": [
+          "messages"
+        ]
+      }
+    },
+    {
+      "name": "prompts/get unknown",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "prompts/get",
+        "id": 0,
+        "params": {
+          "name": "nope"
+        }
+      },
+      "expect": {
+        "error_code": -32602
+      }
+    },
+    {
+      "name": "get_doc numeric path",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "02-getting-started/08-mcp-server"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "en"
+        }
+      }
+    },
+    {
+      "name": "get_doc clean path",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "getting-started/mcp-server"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "en"
+        }
+      }
+    },
+    {
+      "name": "get_doc .md path",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "02-getting-started/08-mcp-server.md"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "en"
+        }
+      }
+    },
+    {
+      "name": "get_doc site URL path",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "/docs/getting-started/mcp-server"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "en"
+        }
+      }
+    },
+    {
+      "name": "get_doc absolute id URL",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "https://krewire.com/id/docs/getting-started/mcp-server"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "id"
+        }
+      }
+    },
+    {
+      "name": "get_doc id locale",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "getting-started/mcp-server",
+            "locale": "id"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "id"
+        }
+      }
+    },
+    {
+      "name": "get_doc index alias",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "index"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "path",
+          "locale",
+          "title",
+          "content",
+          "url"
+        ],
+        "structured_equals": {
+          "locale": "en"
+        }
+      }
+    },
+    {
+      "name": "get_doc unknown path",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "getting-started/does-not-exist"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "not_found"
+      }
+    },
+    {
+      "name": "get_doc missing path",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "get_doc bad locale",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_doc",
+          "arguments": {
+            "path": "index",
+            "locale": "fr"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "search_docs en",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "search_docs",
+          "arguments": {
+            "query": "mcp server"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "locale": "en",
+          "retrieval": "lexical"
+        },
+        "min_items": {
+          "results": 1
+        }
+      }
+    },
+    {
+      "name": "search_docs id",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "search_docs",
+          "arguments": {
+            "query": "instalasi",
+            "locale": "id"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "locale": "id"
+        },
+        "min_items": {
+          "results": 1
+        }
+      }
+    },
+    {
+      "name": "search_docs no result is success",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "search_docs",
+          "arguments": {
+            "query": "xyzzy plugh frobnicate"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "count": 0
+        }
+      }
+    },
+    {
+      "name": "search_docs missing query",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "search_docs",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "search_docs limit too large",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "search_docs",
+          "arguments": {
+            "query": "go",
+            "limit": 100
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "resource_limit"
+      }
+    },
+    {
+      "name": "list_docs en",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_docs",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "min_items": {
+          "documents": 1
+        }
+      }
+    },
+    {
+      "name": "list_docs id",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_docs",
+          "arguments": {
+            "locale": "id"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "locale": "id"
+        },
+        "min_items": {
+          "documents": 1
+        }
+      }
+    },
+    {
+      "name": "list_docs bad locale",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_docs",
+          "arguments": {
+            "locale": "xx"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "list_components",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_components",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "count": 66,
+          "total": 66
+        },
+        "min_items": {
+          "components": 66
+        }
+      }
+    },
+    {
+      "name": "list_components by category",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_components",
+          "arguments": {
+            "category": "forms"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "total": 66
+        },
+        "min_items": {
+          "components": 1
+        }
+      }
+    },
+    {
+      "name": "list_components unknown category",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "list_components",
+          "arguments": {
+            "category": "nope"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "get_component",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_component",
+          "arguments": {
+            "name": "Modal"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "name",
+          "category",
+          "template",
+          "install",
+          "usage"
+        ]
+      }
+    },
+    {
+      "name": "get_component missing",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_component",
+          "arguments": {
+            "name": "NoSuchWidget"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "not_found"
+      }
+    },
+    {
+      "name": "get_component empty",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_component",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "get_ecosystem",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_ecosystem",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_nonempty": [
+          "manifest_version",
+          "last_verified",
+          "source_revision"
+        ],
+        "min_items": {
+          "repositories": 1
+        }
+      }
+    },
+    {
+      "name": "get_architecture_rules",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_architecture_rules",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "min_items": {
+          "rules": 1
+        }
+      }
+    },
+    {
+      "name": "check_layering_rule allowed",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "check_layering_rule",
+          "arguments": {
+            "from": "krew",
+            "to": "krewire"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "allowed": true
+        }
+      }
+    },
+    {
+      "name": "check_layering_rule upward",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "check_layering_rule",
+          "arguments": {
+            "from": "krewire",
+            "to": "cloud"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "allowed": false
+        }
+      }
+    },
+    {
+      "name": "check_layering_rule unknown",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "check_layering_rule",
+          "arguments": {
+            "from": "krew",
+            "to": "left-pad"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "not_found"
+      }
+    },
+    {
+      "name": "check_layering_rule missing",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "check_layering_rule",
+          "arguments": {
+            "from": "krew"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "recommend_packages",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "recommend_packages",
+          "arguments": {
+            "goal": "documentation book"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "workload": "book"
+        }
+      }
+    },
+    {
+      "name": "recommend_packages missing",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "recommend_packages",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "generate_migration",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "generate_migration",
+          "arguments": {
+            "table_name": "posts"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "migration_name": "create_posts_table"
+        }
+      }
+    },
+    {
+      "name": "generate_migration invalid",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "generate_migration",
+          "arguments": {
+            "table_name": "a-b"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "scaffold_project_config",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "scaffold_project_config",
+          "arguments": {
+            "template": "cli",
+            "name": "tool"
+          }
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "structured_equals": {
+          "workload": "cli",
+          "project_name": "tool"
+        }
+      }
+    },
+    {
+      "name": "scaffold_project_config invalid",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "scaffold_project_config",
+          "arguments": {
+            "template": "rocket"
+          }
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "get_cli_commands",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_cli_commands",
+          "arguments": {}
+        }
+      },
+      "expect": {
+        "is_error": false,
+        "min_items": {
+          "commands": 1
+        }
+      }
+    },
+    {
+      "name": "get_ecosystem rejects non-object arguments",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_ecosystem",
+          "arguments": "all"
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "get_architecture_rules rejects non-object arguments",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_architecture_rules",
+          "arguments": "all"
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    },
+    {
+      "name": "get_cli_commands rejects non-object arguments",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "id": 0,
+        "params": {
+          "name": "get_cli_commands",
+          "arguments": "all"
+        }
+      },
+      "expect": {
+        "is_error": true,
+        "error_category": "invalid_arguments"
+      }
+    }
+  ]
+}

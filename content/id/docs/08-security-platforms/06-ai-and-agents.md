@@ -133,7 +133,7 @@ func handleStream(w http.ResponseWriter, r *http.Request) {
 
 Sementara `ai` menyediakan abstraksi tingkat rendah untuk LLM, **`krew`** adalah platform AI agent otonom Krewire:
 
-- **CLI Terdedikasi (`cmd/krew`):** Binary terminal mandiri (`krew run`, `krew session`, `krew exec`, `krew doctor`).
+- **CLI Terdedikasi (`cmd/krew`):** Binary terminal mandiri (`krew run`, `krew sessions`, `krew agent`, `krew doctor`).
 - **Daemon HTTP/SSE Transport:** `transport.NewHTTPServer` yang diamankan token bearer dari Krewire Auth dan isolasi workspace tenant (sandboxing).
 - **Delegasi Sub-Agen:** Dekomposisi tugas otomatis dengan ringkasan eksekusi terstruktur.
 - **RBAC & Audit Berbasis Tool:** Integrasi dengan Krewire Auth yang mengevaluasi kebijakan `ToolPermission` dan menghasilkan audit log forensik.

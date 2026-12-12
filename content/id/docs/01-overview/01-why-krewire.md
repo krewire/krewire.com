@@ -72,7 +72,7 @@ Pilar-pilar ini memberi jawaban konkret untuk setiap tahapan siklus rekayasa: sa
 Pemilihan bahasa Go adalah keputusan **arsitektural, bukan sekadar preferensi pribadi**:
 
 1. **Kelengkapan Pustaka Standar (Stdlib):** Pustaka standar Go (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) menyediakan jaringan kelas produksi, templating, dan penyematan aset bawaan. Modul dasar `krewire/*` tetap 100% stdlib, sementara driver database pihak ketiga dan bridge frontend diisolasi rapi di `hub/*`.
-2. **Binary Statis Tunggal Sejati (`CGO_ENABLED=0`):** Satu perintah `go build` menghasilkan binary mandiri bebas CGO yang memuat kode terkompilasi, template `.kiw`, serta aset web. Waktu mulai hanya hitungan milidetik dengan konsumsi memori sangat minim (10–30 MB RAM).
+2. **Binary Statis Tunggal Sejati (`CGO_ENABLED=0`):** Satu perintah `go build` menghasilkan binary mandiri bebas CGO yang memuat kode terkompilasi, template `.kiw`, serta aset web. Binary mulai dengan cepat dan memakai memori kecil (10–30 MB RAM adalah target desain, belum berupa benchmark yang dipublikasikan).
 3. **Satu Gerbang Tooling:** Satu alur perintah (`gofmt`, `go vet`, `go test`, `krew verify`) memvalidasi dan memformat seluruh workload di repositori Anda — dari SSG frontend hingga rancangan infrastruktur cloud.
 4. **Kecepatan Kompilasi & Konkurensi:** Go mengompilasi dalam hitungan detik dan menawarkan goroutine ringan yang mampu menangani puluhan ribu koneksi jaringan konkuren tanpa kehabisan thread.
 5. **Bebas Beban Mesin Virtual atau Interpreter:** Berbeda dengan Node.js atau Python, Go tidak memerlukan pengelolaan environment runtime (`nvm`, `venv`), sehingga terbebas dari masalah perbedaan versi antara laptop pengembang dan server produksi.

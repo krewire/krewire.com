@@ -135,23 +135,18 @@ This chapter provides comprehensive architectural documentation, configuration g
 
 ## Configuring Workloads via directory conventions or CLI flags
 
-To set up project metadata and capabilities, configure zero-configuration conventions:
+Krewire needs no configuration file. `krew` detects a project's capabilities from its directory layout (`krew/core/shape`):
 
-```yaml
-project:
-  name: "storefront"
-  version: "0.1.0"
-  author: "Acme Corp"
+```text
+pages/            -> static site (SSG) capability
+content/          -> documentation book capability
+infra/            -> infrastructure capability
+main.go or cmd/*  -> application binary (package main)
 ```
 
-Krewire automatically detects project capabilities using shape markers and declarative configuration blocks:
+- A directory with `pages/` activates **site** generation; `content/` activates the **book** compiler.
+- A directory with `infra/` activates **infrastructure** planning.
+- `main.go` or `cmd/<name>/` with `package main` activates the binary **app** path. Worker, service, gateway, and CLI projects are binaries too; `krew new <name> --worker|--service|--gateway|--cli` scaffolds the matching layout.
+- Project name, output directory (`.krewire/build`), and locales (`content/<locale>/docs`) are inferred; override them per command with CLI flags such as `krew build --output` or `krew dev --addr`.
 
-- Directories containing `pages/` or an `ssg:` key activate **SSG** capabilities.
-- Directories containing `content/` activate **book** documentation capabilities.
-- Projects containing a `worker:` key activate background **worker** queues.
-- Projects containing a `service:` key activate headless **service** capabilities.
-- Projects containing a `gateway:` key activate edge API **gateway** routing.
-- Projects containing an `infra:` key activate cloud **infrastructure** management.
-- Repositories containing `main.go` or `cmd/` activate binary **app** execution.
-
-A pre-scaffold bootstrap project (only `go.mod`, zero-configuration conventions, and the starter `main.go`) is in a `pre-init` state until `krew init` equips layout and capabilities.
+A pre-scaffold bootstrap project (only `go.mod` and the starter `main.go`) is reported as `pre-init` until `krew init` adds a layout.

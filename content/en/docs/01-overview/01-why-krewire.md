@@ -72,7 +72,7 @@ These pillars give "Why Krewire?" a concrete answer for every stage of the lifec
 Choosing Go is **architectural, not preferential**:
 
 1. **Standard Library Completeness:** Go's standard library (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) provides production-grade networking, templating, and asset embedding out of the box. Foundational `krewire/*` modules remain 100% stdlib, while third-party database drivers and frontend bridges are cleanly isolated in `hub/*`.
-2. **True Static Single Binaries (`CGO_ENABLED=0`):** A single `go build` produces a statically linked, CGO-free binary containing compiled code, `.kiw` templates, and static assets. Startups occur in milliseconds with tiny memory footprints (10–30 MB RAM).
+2. **True Static Single Binaries (`CGO_ENABLED=0`):** A single `go build` produces a statically linked, CGO-free binary containing compiled code, `.kiw` templates, and static assets. Binaries start quickly with small memory footprints (10–30 MB RAM is a design target, not yet a published benchmark).
 3. **One Tooling Gate:** A single command pipeline (`gofmt`, `go vet`, `go test`, `krew verify`) checks and formats every workload in your repository — from frontend SSG to cloud infrastructure plans.
 4. **Compile Speed & Concurrency:** Go compiles in seconds and offers lightweight goroutines that handle tens of thousands of concurrent network connections without thread exhaustion.
 5. **No Virtual Machine or Interpreter Tax:** Unlike Node.js or Python, Go requires no runtime environment managers (`nvm`, `venv`), eliminating version drift between local laptops and production containers.

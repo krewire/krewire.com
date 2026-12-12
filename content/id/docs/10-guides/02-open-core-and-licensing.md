@@ -6,7 +6,7 @@ date: "2026-11-09"
 
 # Open Core & Lisensi
 
-Krewire adalah ekosistem open-source dengan desain **open-core**: inti publik berlisensi MIT, dan layanan platform opsional dikembangkan secara terpisah. Panduan ini menjelaskan batas lisensi **sebagaimana adanya saat ini** dan memisahkannya dari hal yang belum didefinisikan.
+Krewire adalah ekosistem berlisensi campuran dengan desain **open-core**: repositori inti publik berlisensi MIT, sedangkan platform enterprise dan internal bersifat proprietary. Krewire secara keseluruhan bukan satu proyek open source; setiap repositori dilisensikan oleh berkas `LICENSE` miliknya sendiri. Panduan ini menjelaskan batas lisensi **sebagaimana adanya saat ini** dan memisahkannya dari hal yang belum didefinisikan.
 
 ---
 

@@ -11,7 +11,7 @@ layout: Landing
       <div class="kui-mb-4">
         <span class="badge badge-primary">
           <span class="kui-inline-block kui-w-2 kui-h-2 kui-rounded-full kui-bg-success kui-animate-pulse"></span>
-          LIVE REMOTE MCP SERVER · PROTOCOL 2024-11-05
+          LIVE REMOTE MCP SERVER · PROTOCOL 2025-06-18 / 2025-03-26 / 2024-11-05
         </span>
       </div>
 
@@ -128,7 +128,7 @@ layout: Landing
             <span class="kui-font-mono kui-font-bold kui-text-primary">search_docs(query, locale, limit)</span>
             <span class="kui-text-xs kui-font-semibold kui-uppercase kui-text-muted">Documentation Search</span>
           </div>
-          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Performs scored full-text search across all 70+ chapters of official Krewire documentation, returning titles, paths, excerpts, and URLs.</p>
+          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Lexical keyword search (field-weighted, exact phrases, no embeddings) across the English and Indonesian documentation, returning titles, paths, bounded excerpts, and URLs.</p>
         </div>
 
         <div class="card">
@@ -144,7 +144,7 @@ layout: Landing
             <span class="kui-font-mono kui-font-bold kui-text-primary">list_components(category)</span>
             <span class="kui-text-xs kui-font-semibold kui-uppercase kui-text-muted">UI Catalog</span>
           </div>
-          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Lists all clean, modern .kiw components (Button, Card, Modal, Input, Badge, etc.) with their categories and descriptions.</p>
+          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Lists the 66 .kiw components generated from a pinned krewire/ui revision (Button, Card, Modal, Input, Badge, etc.) with categories, props, and catalog provenance.</p>
         </div>
 
         <div class="card">
@@ -160,7 +160,7 @@ layout: Landing
             <span class="kui-font-mono kui-font-bold kui-text-primary">get_ecosystem()</span>
             <span class="kui-text-xs kui-font-semibold kui-uppercase kui-text-muted">Ecosystem Matrix</span>
           </div>
-          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Returns the complete Krewire 12-repository architectural map, layer classifications (Layer 0–5), and package layout.</p>
+          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Returns the versioned ecosystem manifest: repositories, layers (0–5), lifecycle status, public package scopes, and last-verified provenance.</p>
         </div>
 
         <div class="card">
@@ -172,6 +172,8 @@ layout: Landing
         </div>
       </div>
 
+      <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-mb-12">Also available: <span class="kui-font-mono kui-text-primary">list_docs</span>, <span class="kui-font-mono kui-text-primary">check_layering_rule</span>, <span class="kui-font-mono kui-text-primary">recommend_packages</span>, <span class="kui-font-mono kui-text-primary">generate_migration</span>, <span class="kui-font-mono kui-text-primary">scaffold_project_config</span>, and <span class="kui-font-mono kui-text-primary">get_cli_commands</span>. Every tool returns typed <span class="kui-font-mono">structuredContent</span>; see the <a href="/docs/getting-started/mcp-server" class="kui-text-primary">full MCP reference</a> for arguments, results, and error categories.</p>
+
       <!-- Resources & Prompts -->
       <div class="kui-w-full kui-grid kui-grid-cols-1 md:kui-grid-cols-2 kui-gap-6 kui-mb-12">
         <div class="card">
@@ -180,7 +182,7 @@ layout: Landing
             <li>• <span class="kui-text-primary kui-font-bold">krewire://docs/toc</span> — Full TOC</li>
             <li>• <span class="kui-text-primary kui-font-bold">krewire://ecosystem</span> — Repositories &amp; Layers</li>
             <li>• <span class="kui-text-primary kui-font-bold">krewire://components</span> — UI component catalog</li>
-            <li>• <span class="kui-text-primary kui-font-bold">krewire://rules</span> — 3S Filter &amp; Invariants</li>
+            <li>• <span class="kui-text-primary kui-font-bold">krewire://architecture-rules</span> (alias <span class="kui-text-primary kui-font-bold">krewire://rules</span>) — 3S Filter &amp; Invariants</li>
           </ul>
         </div>
 

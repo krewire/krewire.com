@@ -23,7 +23,7 @@ Based on the `LICENSE` files present in each repository:
 | `agent` | Layer 2 | MIT License | Autonomous AI agent engine and SDLC governance runtime |
 | `krew` | Layer 3 | MIT License | Unified CLI toolchain (`cli`, `core`, `conformance`, `version`) |
 | `krewire.com` | Layer 5 | MIT License | Official website, documentation portal, and `mcp` server |
-| `krewire.github.io` | Layer 5 | MIT License | Community and open-source sponsorship portal |
+| `krewire.github.io` | Layer 5 | MIT License | Community launchpad, release distribution hub, contributor portal, and sponsorship information hub |
 | `auth` | Layer 4 | Proprietary License | Private enterprise IAM platform (`Copyright (c) 2026 Krewire. All rights reserved.`) |
 | `cloud` | Layer 4 | Proprietary License | Private enterprise hybrid PaaS & multi-tenant control plane |
 | `dash` | Layer 5 | Proprietary License | Private enterprise virtual development workspace & control plane |

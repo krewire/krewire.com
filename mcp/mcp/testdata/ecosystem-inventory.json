@@ -1,0 +1,152 @@
+{
+  "organization": "krewire",
+  "generated_at": "2026-12-11T07:09:19Z",
+  "repositories": [
+    {
+      "name": "agent",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "conformance",
+        "core",
+        "version"
+      ]
+    },
+    {
+      "name": "auth",
+      "visibility": "private",
+      "archived": false,
+      "modules": null
+    },
+    {
+      "name": "cloud",
+      "visibility": "private",
+      "archived": false,
+      "modules": null
+    },
+    {
+      "name": "dash",
+      "visibility": "private",
+      "archived": false,
+      "modules": null
+    },
+    {
+      "name": "hub",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "mysql",
+        "plugin",
+        "postgres",
+        "redis",
+        "resolver",
+        "sqlite",
+        "svelte",
+        "tailwind",
+        "vue"
+      ]
+    },
+    {
+      "name": "internal",
+      "visibility": "private",
+      "archived": false,
+      "modules": null
+    },
+    {
+      "name": "krew",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "cli",
+        "conformance",
+        "core",
+        "version"
+      ]
+    },
+    {
+      "name": "krewire",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "apicontract",
+        "app",
+        "assets",
+        "auth",
+        "book",
+        "cache",
+        "cloud",
+        "collab",
+        "commerce",
+        "config",
+        "conformance",
+        "env",
+        "errs",
+        "file",
+        "fs",
+        "functional",
+        "i18n",
+        "lifecycle",
+        "log",
+        "mail",
+        "markdown",
+        "model",
+        "observe",
+        "orm",
+        "resilience",
+        "router",
+        "runtime",
+        "sec",
+        "storage",
+        "testing",
+        "toolchain",
+        "validation",
+        "version",
+        "web",
+        "workgraph"
+      ]
+    },
+    {
+      "name": "krewire.com",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "examples/todo-app",
+        "mcp"
+      ]
+    },
+    {
+      "name": "krewire.github.io",
+      "visibility": "public",
+      "archived": false,
+      "modules": []
+    },
+    {
+      "name": "tui",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "core",
+        "term"
+      ]
+    },
+    {
+      "name": "ui",
+      "visibility": "public",
+      "archived": false,
+      "modules": [
+        "components",
+        "core",
+        "dsl",
+        "editors",
+        "form",
+        "js",
+        "kiw",
+        "node",
+        "panel",
+        "styles",
+        "widget"
+      ]
+    }
+  ],
+  "note": "Snapshot of the krewire organization (private repositories without module lists, per the manifest disclosure policy). Refresh with scripts/py/ecosystem-inventory.py."
+}

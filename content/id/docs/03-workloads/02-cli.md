@@ -148,3 +148,4 @@ Build binary rilis:
 ```bash
 krew build
 ./bin/sysmon
+```

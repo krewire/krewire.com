@@ -1,7 +1,9 @@
 {
-  "manifest_version": "1.0.0",
-  "last_verified": "2026-11-26T00:00:00Z",
+  "manifest_version": "1.1.0",
+  "last_verified": "2026-12-11T00:00:00Z",
   "source_revision": "v0.2.0",
+  "inventory_source": "GitHub organization krewire: repository list and go.mod locations on each default branch (scripts/py/ecosystem-inventory.py)",
+  "disclosure_policy": "Public endpoint shows full entries only for disclosure \"full\". Entries with disclosure \"summary\" expose name, layer, role, canonical_url, visibility and status; description, modules and invariants are withheld. Private repositories default to \"summary\" unless public disclosure is explicitly approved.",
   "architecture_layer_count": 6,
   "repositories": [
     {
@@ -12,11 +14,16 @@
       "canonical_url": "https://github.com/krewire/agent",
       "visibility": "public",
       "status": "active",
-      "modules": ["core", "conformance", "version"],
+      "modules": [
+        "conformance",
+        "core",
+        "version"
+      ],
       "invariants": [
         "Pure Go stdlib runtime with zero CGO dependencies",
         "Provides foundational agent engine consumed by krew CLI"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "krewire",
@@ -27,16 +34,48 @@
       "visibility": "public",
       "status": "active",
       "modules": [
-        "apicontract", "app", "assets", "auth", "book", "cache", "cloud", "collab", "commerce",
-        "config", "conformance", "env", "errs", "file", "fs", "functional", "i18n", "lifecycle",
-        "log", "mail", "markdown", "model", "observe", "orm", "resilience", "router", "runtime",
-        "sec", "storage", "testing", "toolchain", "validation", "version", "web", "workgraph"
+        "apicontract",
+        "app",
+        "assets",
+        "auth",
+        "book",
+        "cache",
+        "cloud",
+        "collab",
+        "commerce",
+        "config",
+        "conformance",
+        "env",
+        "errs",
+        "file",
+        "fs",
+        "functional",
+        "i18n",
+        "lifecycle",
+        "log",
+        "mail",
+        "markdown",
+        "model",
+        "observe",
+        "orm",
+        "resilience",
+        "router",
+        "runtime",
+        "sec",
+        "storage",
+        "testing",
+        "toolchain",
+        "validation",
+        "version",
+        "web",
+        "workgraph"
       ],
       "invariants": [
         "100% Go Standard Library, CGO-free, zero third-party drivers",
         "Pure multi-module monorepo using go.work",
         "Must never import krew CLI"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "hub",
@@ -46,11 +85,22 @@
       "canonical_url": "https://github.com/krewire/hub",
       "visibility": "public",
       "status": "active",
-      "modules": ["sqlite", "postgres", "mysql", "redis", "svelte", "tailwind", "vue", "plugin", "resolver"],
+      "modules": [
+        "mysql",
+        "plugin",
+        "postgres",
+        "redis",
+        "resolver",
+        "sqlite",
+        "svelte",
+        "tailwind",
+        "vue"
+      ],
       "invariants": [
         "Sole boundary where third-party drivers and npm/framework bridges enter the ecosystem",
         "Core monorepo krewire remains untouched by third-party imports"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "krew",
@@ -60,11 +110,17 @@
       "canonical_url": "https://github.com/krewire/krew",
       "visibility": "public",
       "status": "active",
-      "modules": ["cli", "core", "conformance", "version"],
+      "modules": [
+        "cli",
+        "conformance",
+        "core",
+        "version"
+      ],
       "invariants": [
         "Zero-configuration CLI driver inferring project shape and conventions automatically",
         "May import domain modules, but domain modules never import krew"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "tui",
@@ -74,11 +130,15 @@
       "canonical_url": "https://github.com/krewire/tui",
       "visibility": "public",
       "status": "active",
-      "modules": ["core", "term"],
+      "modules": [
+        "core",
+        "term"
+      ],
       "invariants": [
         "Zero third-party terminal dependencies",
         "100% Go Standard Library"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "ui",
@@ -88,11 +148,24 @@
       "canonical_url": "https://github.com/krewire/ui",
       "visibility": "public",
       "status": "active",
-      "modules": ["components", "core", "dsl", "editors", "form", "kiw", "node", "panel", "styles", "widget"],
+      "modules": [
+        "components",
+        "core",
+        "dsl",
+        "editors",
+        "form",
+        "js",
+        "kiw",
+        "node",
+        "panel",
+        "styles",
+        "widget"
+      ],
       "invariants": [
         "Distributed as standard importable Go packages (github.com/krewire/ui/components)",
         "Compiled natively via .kiw engine without mandatory Node.js runtime"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "cloud",
@@ -102,11 +175,26 @@
       "canonical_url": "https://github.com/krewire/cloud",
       "visibility": "private",
       "status": "active",
-      "modules": ["agentruntime", "api", "billing", "compliance", "conformance", "controlplane", "gateway", "mtls", "runner", "secrets", "server", "supervisor", "version"],
+      "modules": [
+        "agentruntime",
+        "api",
+        "billing",
+        "compliance",
+        "conformance",
+        "controlplane",
+        "gateway",
+        "mtls",
+        "runner",
+        "secrets",
+        "server",
+        "supervisor",
+        "version"
+      ],
       "invariants": [
         "Lateral peer to auth and dash; zero direct source code coupling",
         "Communicates exclusively via Edge API Gateway or token federation"
-      ]
+      ],
+      "disclosure": "summary"
     },
     {
       "name": "auth",
@@ -116,11 +204,25 @@
       "canonical_url": "https://github.com/krewire/auth",
       "visibility": "private",
       "status": "active",
-      "modules": ["audit", "conformance", "delegation", "identity", "middleware", "rbac", "server", "sso", "state", "version", "web", "webauth"],
+      "modules": [
+        "audit",
+        "conformance",
+        "delegation",
+        "identity",
+        "middleware",
+        "rbac",
+        "server",
+        "sso",
+        "state",
+        "version",
+        "web",
+        "webauth"
+      ],
       "invariants": [
         "Lateral peer to cloud and dash; zero direct source code coupling",
         "Federation via OpenID Connect discovery and public JWKS verification"
-      ]
+      ],
+      "disclosure": "summary"
     },
     {
       "name": "dash",
@@ -130,10 +232,25 @@
       "canonical_url": "https://github.com/krewire/dash",
       "visibility": "private",
       "status": "active",
-      "modules": ["api", "audit", "authn", "authz", "conformance", "egress", "fs", "metrics", "sandbox", "server", "session", "terminal", "version"],
+      "modules": [
+        "api",
+        "audit",
+        "authn",
+        "authz",
+        "conformance",
+        "egress",
+        "fs",
+        "metrics",
+        "sandbox",
+        "server",
+        "session",
+        "terminal",
+        "version"
+      ],
       "invariants": [
         "Apex portal workspace integrating Layer 0-4 platforms via decoupled APIs"
-      ]
+      ],
+      "disclosure": "summary"
     },
     {
       "name": "internal",
@@ -146,7 +263,8 @@
       "modules": [],
       "invariants": [
         "Single source of truth for architectural invariants, ADRs, and technical research"
-      ]
+      ],
+      "disclosure": "summary"
     },
     {
       "name": "krewire.com",
@@ -156,11 +274,15 @@
       "canonical_url": "https://github.com/krewire/krewire.com",
       "visibility": "public",
       "status": "active",
-      "modules": ["mcp"],
+      "modules": [
+        "examples/todo-app",
+        "mcp"
+      ],
       "invariants": [
         "SSG site workload compiled via krew build",
         "Hosts public remote MCP interface on /mcp"
-      ]
+      ],
+      "disclosure": "full"
     },
     {
       "name": "krewire.github.io",
@@ -173,7 +295,75 @@
       "modules": [],
       "invariants": [
         "100% site workload with bilingual support (EN/ID) and verifiable quality gates"
-      ]
+      ],
+      "disclosure": "full"
+    }
+  ],
+  "layer_overrides": [
+    {
+      "name": "stdlib",
+      "layer": 0,
+      "note": "Go standard library"
+    },
+    {
+      "name": "model",
+      "layer": 1,
+      "note": "krewire/model foundational package"
+    },
+    {
+      "name": "pkg/model",
+      "layer": 1,
+      "note": "alias of model"
+    },
+    {
+      "name": "lifecycle",
+      "layer": 1,
+      "note": "krewire/lifecycle foundational package"
+    },
+    {
+      "name": "pkg/lifecycle",
+      "layer": 1,
+      "note": "alias of lifecycle"
+    },
+    {
+      "name": "errs",
+      "layer": 1,
+      "note": "krewire/errs foundational package"
+    },
+    {
+      "name": "pkg/errs",
+      "layer": 1,
+      "note": "alias of errs"
+    },
+    {
+      "name": "version",
+      "layer": 1,
+      "note": "krewire/version foundational package"
+    },
+    {
+      "name": "pkg/version",
+      "layer": 1,
+      "note": "alias of version"
+    },
+    {
+      "name": "pkg/web",
+      "layer": 2,
+      "note": "krewire/web domain library"
+    },
+    {
+      "name": "pkg/orm",
+      "layer": 2,
+      "note": "krewire/orm domain library"
+    },
+    {
+      "name": "pkg/cache",
+      "layer": 2,
+      "note": "krewire/cache domain library"
+    },
+    {
+      "name": "pkg/sec",
+      "layer": 2,
+      "note": "krewire/sec domain library"
     }
   ],
   "architecture_rules": [

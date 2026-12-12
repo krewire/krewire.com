@@ -6,7 +6,7 @@ date: "2026-11-09"
 
 # Open Core & Licensing
 
-Krewire is an open-source ecosystem with an **open-core** design: the public core is MIT-licensed, and optional platform services are developed separately. This guide describes the licensing boundary **as it exists today** and separates it from what is not yet defined.
+Krewire is a mixed-license ecosystem with an **open-core** design: the public core repositories are MIT-licensed, and the enterprise and internal platforms are proprietary. Krewire as a whole is not a single open-source project; each repository is licensed by its own `LICENSE` file. This guide describes the licensing boundary **as it exists today** and separates it from what is not yet defined.
 
 ---
 
