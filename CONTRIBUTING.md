@@ -1,6 +1,6 @@
 # Contributing to krewire.com
 
-Guidelines for contributing to **krewire.com** (`github.com/krewire/krewire.com`).
+Guidelines for contributing to **krewire.com** (`github.com/krewire/krewire.com`, [https://krewire.com](https://krewire.com)).
 
 > All code, comments, docstrings, commit messages, and documentation are strictly in **English**.
 
@@ -12,9 +12,11 @@ Guidelines for contributing to **krewire.com** (`github.com/krewire/krewire.com`
 
 ## Quality Gates
 
+Target local Go modules explicitly (since `go.work` also links sibling `../` repositories):
+
 ```bash
 gofmt -l .
-go vet ./...
-go test ./...
-CGO_ENABLED=0 go build ./...
+go vet ./mcp/... ./examples/todo-app/...
+go test ./mcp/... ./examples/todo-app/...
+CGO_ENABLED=0 go build ./mcp/... ./examples/todo-app/...
 ```

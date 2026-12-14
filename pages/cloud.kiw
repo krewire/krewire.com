@@ -1,0 +1,21 @@
+---
+title: "Krewire Cloud — Pure-Go PaaS"
+description: "Deploy pure-Go Krewire apps, static .kiw sites, and services with zero-config simplicity."
+layout: Landing
+---
+
+<section class="py-16">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <div class="mb-4">
+      <span class="badge">Krewire Cloud · PaaS</span>
+    </div>
+    <h1 class="text-4xl font-bold mb-4">Deploy Pure-Go Krewire Apps in Seconds</h1>
+    <p class="text-lg opacity-80 mb-8">
+      Managed control plane for Krewire applications, static <code>.kiw</code> sites, and services — backed by <code>api.krewire.com</code>, encrypted environment secrets, live deployment logs, and Krewire Single Sign-On.
+    </p>
+    <div class="flex gap-4 flex-wrap">
+      <a href="https://cloud.krewire.com/" class="btn btn-primary">Open Cloud Console</a>
+      <a href="https://auth.krewire.com/login?return_to=https%3A%2F%2Fcloud.krewire.com%2F" class="btn btn-secondary">Sign in with Krewire SSO</a>
+    </div>
+  </div>
+</section>

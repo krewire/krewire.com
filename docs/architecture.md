@@ -131,7 +131,7 @@ The repository employs two distinct deployment pathways:
    - Bypasses tag requirements and standard multi-stage approval.
    - Pushed directly to the dedicated `hotfix` branch (`git checkout hotfix && git merge main --ff-only && git push origin hotfix`).
    - Workflow: [`.github/workflows/hotfix.yaml`](../.github/workflows/hotfix.yaml).
-   - **Automated Rollback Guarantee**: If container health checks or live smoke tests fail, the workflow immediately rolls back to the last known stable production image (`krewire-app:stable`).
+   - **Automated Rollback Guarantee**: If container health checks or live smoke tests fail, the workflow immediately rolls back to the last known stable production image (`krewire-web:stable`).
 
 ---
 

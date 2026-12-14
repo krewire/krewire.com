@@ -1,0 +1,853 @@
+---
+title: "Krewire Dash — AI-Native Virtual Workspace & Execution Sandbox"
+description: "Sovereign, sandboxed cloud environments where human developers and autonomous Krew AI agents build, test, and collaborate inside the same execution boundary."
+layout: Landing
+---
+
+<!-- =====================================================================
+     HERO SECTION
+     ===================================================================== -->
+<section class="w-full bg-bg dark:bg-bg-dark bg-dots py-12 sm:py-16 md:py-20 lg:py-22 border-b-2 border-border">
+  <div class="container-site">
+    <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-10 lg:gap-14 xl:gap-16">
+
+      <!-- Copy -->
+      <div class="min-w-0 w-full">
+        <div class="flex flex-col items-start w-full">
+          <!-- Eyebrow -->
+          <div class="mb-4 sm:mb-6">
+            <Badge variant="primary" dot=true>
+              <span>AI-NATIVE VIRTUAL WORKSPACE · BUBBLEWRAP &amp; CGROUPS · PURE GO</span>
+            </Badge>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-black tracking-tighter leading-tight text-fg dark:text-fg-dark break-words mb-5 sm:mb-6"
+              style="font-size:clamp(30px,5.8vw,54px); letter-spacing:-0.04em">
+            The AI-Native Virtual Workspace.<br class="hidden sm:inline">
+            <span class="text-primary">Human Code. Autonomous Agents. Zero Host Leakage.</span>
+          </h1>
+
+          <!-- Lead -->
+          <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed max-w-xl mb-6 sm:mb-8">
+            <b class="text-fg dark:text-fg-dark">Krewire Dash</b> is the sovereign execution sandbox and collaborative virtual workspace where human developers and autonomous <b class="text-fg dark:text-fg-dark">Krew AI agents</b> build, test, and ship inside the same execution boundary. Sub-millisecond browser PTY terminals, hardware-enforced cgroup v2 quotas, unprivileged Linux namespaces, and deep AST-aware agent reasoning — compiled into a single static Go binary.
+          </p>
+
+          <!-- Quick terminal commands -->
+          <div class="w-full max-w-xl flex flex-col gap-3 mb-8 sm:mb-10">
+            <Terminal command="kiw ws create payment-gateway --quota=2cpu-4gb" class="w-full" />
+            <Terminal command="krew agent run 'implement stripe webhook verification'" prompt-color="muted" class="w-full" />
+          </div>
+
+          <!-- CTAs -->
+          <div class="w-full sm:w-auto flex flex-wrap items-center gap-4 sm:gap-5 mb-5 sm:mb-6">
+            <Button variant="primary" size="lg" href="https://dash.krewire.com/">Open Krewire Dash →</Button>
+            <Button variant="outline" size="lg" href="#architecture">Explore Architecture</Button>
+          </div>
+
+          <p class="text-xs font-semibold text-muted dark:text-muted-dark mt-1">
+            Bubblewrap User Namespaces · cgroup v2 Quotas · Sub-ms Browser PTY · CRDT Collaboration · 100% Pure Go
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Sandbox Visualizer -->
+      <div class="min-w-0 w-full mt-4 lg:mt-0">
+        <div class="w-full rounded-2xl overflow-hidden" style="background:#071426; border:var(--pop-border); box-shadow:var(--pop-shadow-lg)">
+          <!-- Window Header -->
+          <div class="flex items-center justify-between px-4 py-3 bg-[#040d1a] border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-accent inline-block border border-black/40"></span>
+              <span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block border border-black/40"></span>
+              <span class="w-3 h-3 rounded-full bg-primary inline-block border border-black/40"></span>
+              <span class="font-mono text-xs text-slate-300 font-bold ml-2">sandbox // payment-gateway</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              <span class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded bg-primary/20 text-primary border border-primary/40">LIVE · 12ms</span>
+            </div>
+          </div>
+
+          <!-- Window Body -->
+          <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-300 flex flex-col gap-3">
+            <div class="flex items-center justify-between text-slate-400 border-b border-white/10 pb-2 text-[11px]">
+              <span>PID: 18491 (unprivileged userns)</span>
+              <span class="text-emerald-400 font-bold">cgroup: 2 CPU · 4 GB</span>
+            </div>
+
+            <div class="text-emerald-400 font-bold">$ kiw ws open payment-gateway</div>
+            <div class="text-slate-400 text-xs">
+              <span class="text-primary font-bold">✓</span> Bubblewrap isolated sandbox mounted (12ms)<br>
+              <span class="text-primary font-bold">✓</span> Rootfs bound read-only · Ephemeral /tmp overlay<br>
+              <span class="text-primary font-bold">✓</span> WebSocket PTY connected on /pty (0.4ms latency)
+            </div>
+
+            <div class="text-cyan-300 font-bold mt-2">$ krew agent run "implement webhook handler"</div>
+            <div class="bg-black/40 p-3 rounded-lg border border-white/10 text-xs text-slate-300 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-slate-400 text-[11px]">
+                <span class="text-cyan-400 font-bold">⚡ Krew ReAct Agent Active</span>
+                <span>Model: gpt-4o / gemini-2.5</span>
+              </div>
+              <div class="text-slate-300">
+                <span class="text-slate-500">└─</span> AST Search: located <code class="text-emerald-400">pkg/web/handler.go</code>
+              </div>
+              <div class="text-slate-300">
+                <span class="text-slate-500">└─</span> Diff: added HMAC-SHA256 signature verification
+              </div>
+              <div class="text-slate-300">
+                <span class="text-slate-500">└─</span> Tests: <span class="text-emerald-400 font-bold">28/28 passed</span> (0.8s)
+              </div>
+              <div class="flex items-center gap-2 mt-1 pt-1.5 border-t border-white/10 text-amber-300 text-[11px] font-bold">
+                <span class="animate-spin inline-block">⚙</span>
+                <span>Awaiting human approval in Dash Console...</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 text-[11px] text-slate-400 border-t border-white/10">
+              <span>Status: <b class="text-white">Active Session (1 peer)</b></span>
+              <span class="text-cyan-400 font-bold">Ready to ship</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TRUST BAR
+     ===================================================================== -->
+<section class="w-full bg-bg-2 dark:bg-bg-dark-2 py-6 sm:py-7 border-b-2 border-border">
+  <div class="container-site">
+    <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-4">
+      <Badge variant="primary" class="shrink-0">
+        <span>Autonomous Sandbox Engine</span>
+      </Badge>
+      <div class="flex flex-wrap items-center text-xs sm:text-xs md:text-sm font-semibold text-muted dark:text-muted-dark gap-y-2 gap-x-3 sm:gap-x-4">
+        <span><b class="text-fg dark:text-fg-dark">12ms</b> Spin-up</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <span><b class="text-fg dark:text-fg-dark">0</b> Host Privileges Required</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <span><b class="text-fg dark:text-fg-dark">&lt; 1ms</b> Web PTY Latency</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <span><b class="text-fg dark:text-fg-dark">0 npm</b> Zero Node.js Bloat</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <span><b class="text-fg dark:text-fg-dark">&lt; 30 MB</b> RAM Footprint</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <a href="https://github.com/krewire/dash" target="_blank" rel="noopener" class="font-bold text-fg dark:text-fg-dark hover:text-primary underline decoration-dotted underline-offset-4">Open Source · MIT</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CORE CAPABILITIES
+     ===================================================================== -->
+<section id="features" class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+      <Badge variant="primary" class="mb-3 sm:mb-4">
+        <span>Core Capabilities</span>
+      </Badge>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 sm:mb-5 text-fg dark:text-fg-dark">
+        Engineered for Developers &amp; Autonomous Agents
+      </h2>
+      <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed">
+        Dash is not another bloated webview or Electron wrapper. It is an ultra-fast, single-binary execution sandbox engine designed specifically for modern autonomous development workflows.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+      <!-- Feature 1 -->
+      <div class="card p-7 sm:p-8 bg-bg-2 dark:bg-bg-dark-2 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">🛡</span>
+            <Badge variant="primary" size="sm">bwrap</Badge>
+          </div>
+          <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mb-2.5">
+            Bubblewrap Namespaces
+          </h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Workspaces execute in unprivileged Linux user namespaces with read-only rootfs mounts, ephemeral <code class="code-inline">/tmp</code> overlays, and strict isolation from the host filesystem.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-xs font-mono font-bold text-muted dark:text-muted-dark">
+          <span>Rootfs: Read-Only</span>
+          <span class="text-primary">Zero Root Escalation</span>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="card p-7 sm:p-8 bg-bg-2 dark:bg-bg-dark-2 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">⚡</span>
+            <Badge variant="primary" size="sm">&lt; 1ms</Badge>
+          </div>
+          <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mb-2.5">
+            Zero-Latency Browser PTY
+          </h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Full VT100/xterm terminal emulation directly in the browser over raw WebSockets. Run vim, nano, htop, shells, and CLI tools with zero keystroke lag and full ANSI color support.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-xs font-mono font-bold text-muted dark:text-muted-dark">
+          <span>Transport: WebSocket</span>
+          <span class="text-primary">Sub-ms Keystroke</span>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="card p-7 sm:p-8 bg-bg-2 dark:bg-bg-dark-2 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">🤖</span>
+            <Badge variant="primary" size="sm">krew AI</Badge>
+          </div>
+          <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mb-2.5">
+            Embedded Krew AI Agents
+          </h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Krew agents execute directly within your workspace sandbox. They inspect AST, write files, run tests, and propose diffs while staying strictly within your permission boundary.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-xs font-mono font-bold text-muted dark:text-muted-dark">
+          <span>Engine: ReAct Core</span>
+          <span class="text-primary">AST-Aware</span>
+        </div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="card p-7 sm:p-8 bg-bg-2 dark:bg-bg-dark-2 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">⚖️</span>
+            <Badge variant="primary" size="sm">cgroup v2</Badge>
+          </div>
+          <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mb-2.5">
+            Hardware Resource Quotas
+          </h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Hardware-enforced CPU limits (<code class="code-inline">cpu.max</code>) and memory ceilings (<code class="code-inline">memory.max</code>) ensure runaway builds or infinite loops never starve the host server.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-xs font-mono font-bold text-muted dark:text-muted-dark">
+          <span>Quota: Deterministic</span>
+          <span class="text-primary">OOM-Protected</span>
+        </div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="card p-7 sm:p-8 bg-bg-2 dark:bg-bg-dark-2 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">🚀</span>
+            <Badge variant="primary" size="sm">Apex L5</Badge>
+          </div>
+          <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mb-2.5">
+            Single Unified Console
+          </h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Dash serves as the unified, role-aware portal for the entire ecosystem (`dash.krewire.com/` for general users and `/admin/` for tenant admins). Manage sandboxes, trigger Krewire Cloud PaaS deployments, and verify Krewire Auth SSO from one place.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-xs font-mono font-bold text-muted dark:text-muted-dark">
+          <span>Scope: Ecosystem</span>
+          <span class="text-primary">Cloud + Auth + CLI</span>
+        </div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="card p-7 sm:p-8 bg-bg-2 dark:bg-bg-dark-2 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">📦</span>
+            <Badge variant="primary" size="sm">0 npm</Badge>
+          </div>
+          <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mb-2.5">
+            Pure-Go Runtime Engine
+          </h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Dash compiles to a single CGO-free static binary (<code class="code-inline">CGO_ENABLED=0</code>). No Node.js runtime, no webpack bloat, and sub-30 MB RAM footprint at idle on minimal hardware.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-border-subtle flex items-center justify-between text-xs font-mono font-bold text-muted dark:text-muted-dark">
+          <span>Footprint: &lt; 30MB</span>
+          <span class="text-primary">100% Pure Go</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SANDBOXES & ISOLATION DEEP-DIVE
+     ===================================================================== -->
+<section id="sandboxes" class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+
+      <!-- Left Column: Metrics & Sandbox Boundary (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <Badge variant="primary" class="mb-3 sm:mb-4">
+          <span>Execution Boundary</span>
+        </Badge>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-fg dark:text-fg-dark mb-4 sm:mb-5">
+          Hardware-Enforced Isolation. Sub-15ms Spin-up.
+        </h2>
+        <p class="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed mb-6 sm:mb-8">
+          Unlike brittle Docker-in-Docker daemons or sluggish 2 GB virtual machines, Krewire Dash harnesses Linux native unprivileged user namespaces and cgroup v2 slices to initialize hermetic developer sandboxes instantly.
+        </p>
+
+        <!-- 2x2 Metric Matrix using Stat components -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-2">
+          <Stat label="Startup Time" value="12" unit="ms" subtitle="Instant sandbox launch" />
+          <Stat label="Host Privileges" value="0" unit="root" subtitle="Unprivileged userns" />
+          <Stat label="Overhead" value="< 15" unit="MB" subtitle="Per active sandbox" />
+          <Stat label="Hardware Limits" value="v2" unit="cgroups" subtitle="CPU & RAM quotas" />
+        </div>
+      </div>
+
+      <!-- Right Column: Architecture Pillars (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+
+        <div class="card p-5 sm:p-6 bg-bg dark:bg-bg-dark flex items-start gap-4 sm:gap-5 hover:-translate-y-1 transition-all duration-150">
+          <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)] shrink-0">01</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black tracking-tight mb-1.5 text-fg dark:text-fg-dark">
+              Unprivileged Bubblewrap Namespaces
+            </h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed m-0">
+              When a workspace opens, Dash creates a bwrap container with private user, mount, IPC, and PID namespaces. The host rootfs is bound strictly read-only, preventing any host modification.
+            </p>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6 bg-bg dark:bg-bg-dark flex items-start gap-4 sm:gap-5 hover:-translate-y-1 transition-all duration-150">
+          <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)] shrink-0">02</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black tracking-tight mb-1.5 text-fg dark:text-fg-dark">
+              cgroup v2 Resource Ceilings
+            </h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed m-0">
+              Each workspace process tree is moved to a private cgroup v2 slice. CPU quota (<code class="code-inline">cpu.max</code>) and RAM bounds (<code class="code-inline">memory.max</code>) are enforced deterministically by the Linux kernel.
+            </p>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6 bg-bg dark:bg-bg-dark flex items-start gap-4 sm:gap-5 hover:-translate-y-1 transition-all duration-150">
+          <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)] shrink-0">03</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black tracking-tight mb-1.5 text-fg dark:text-fg-dark">
+              SafePath Traversal Guards
+            </h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed m-0">
+              All workspace file operations (reading, writing, deleting, listing) are validated against strict path-traversal boundaries. No agent or terminal process can escape its designated workspace directory.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     AI AGENT PAIR-PROGRAMMING
+     ===================================================================== -->
+<section id="agents" class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+      <Badge variant="primary" class="mb-3 sm:mb-4">
+        <span>Autonomous AI Engineering</span>
+      </Badge>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 sm:mb-5 text-fg dark:text-fg-dark">
+        Pair-Program with Autonomous Krew Agents
+      </h2>
+      <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed">
+        Stop copying and pasting code between ChatGPT and your IDE. In Krewire Dash, autonomous agents live inside your execution sandbox, sharing the same filesystem, terminal, and compiler.
+      </p>
+    </div>
+
+    <!-- Bento Grid Container -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+
+      <!-- Bento 1 (Large Spotlight, 7 cols): ReAct Agent Control Plane -->
+      <div class="lg:col-span-7 card flex flex-col justify-between p-6 sm:p-8 md:p-9 bg-bg-2 dark:bg-bg-dark-2 hover:-translate-y-1 transition-all duration-200">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-5 sm:mb-7">
+            <div class="flex items-center gap-3.5">
+              <span class="icon-box bg-primary text-primary-content text-2xl w-12 h-12 flex items-center justify-center font-black">⚡</span>
+              <div>
+                <Badge variant="primary" size="sm" class="uppercase font-mono">Control Plane</Badge>
+                <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-fg dark:text-fg-dark mt-1">
+                  ReAct AI Agent Control Plane
+                </h3>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed mb-6 sm:mb-8">
+            Integrated via <code class="code-inline">github.com/krewire/krewire/pkg/ai/assistant</code>. Agents evaluate code through a multi-step reasoning cycle: <b>Plan</b> → <b>AST Search</b> → <b>Patch</b> → <b>Test</b> → <b>Review</b>.
+          </p>
+
+          <!-- Code Window inside card -->
+          <div class="w-full mb-6 sm:mb-8">
+            <CodeWindow title="assistant_policy.go">
+<span class="c">// Sandbox Control Plane with Human-in-the-Loop</span>
+<span class="k">package</span> sandbox
+
+<span class="k">import</span> (
+    <span class="s">"github.com/krewire/krewire/pkg/ai/assistant"</span>
+    <span class="s">"github.com/krewire/krewire/pkg/ai/tools"</span>
+)
+
+<span class="k">func</span> <span class="f">NewSandboxedAgent</span>(runner <span class="k">assistant</span>.Runner) *<span class="k">assistant</span>.ControlPlane {
+    <span class="k">return</span> <span class="k">assistant</span>.NewControlPlane(
+        <span class="k">assistant</span>.Config{
+            <span class="c">// Human approval gate required for patches</span>
+            Policy: <span class="k">assistant</span>.ApprovalRequired,
+            Tools: []<span class="k">assistant</span>.Tool{
+                <span class="k">tools</span>.NewASTSearchTool(),
+                <span class="k">assistant</span>.NewCommandTool(runner),
+            },
+        },
+    )
+}
+            </CodeWindow>
+          </div>
+
+          <!-- Feature tags -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4">
+            <div class="flex items-center gap-2.5 text-xs font-bold text-fg dark:text-fg-dark bg-bg dark:bg-bg-dark p-3 rounded-lg border border-border-subtle">
+              <span class="text-primary font-black">✓</span>
+              <span>Approval Gates</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-xs font-bold text-fg dark:text-fg-dark bg-bg dark:bg-bg-dark p-3 rounded-lg border border-border-subtle">
+              <span class="text-primary font-black">✓</span>
+              <span>Diff Inspection</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-xs font-bold text-fg dark:text-fg-dark bg-bg dark:bg-bg-dark p-3 rounded-lg border border-border-subtle">
+              <span class="text-primary font-black">✓</span>
+              <span>Test Auto-Verification</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-border-subtle mt-auto">
+          <Button variant="primary" size="md" href="https://dash.krewire.com/">
+            <span>Open Krewire Dash →</span>
+          </Button>
+          <span class="badge badge-neutral text-xs font-mono">pkg/assistant</span>
+        </div>
+      </div>
+
+      <!-- Bento 2 & 3 (Stacked Duo, 5 cols): AST Search & Review Gates -->
+      <div class="lg:col-span-5 flex flex-col gap-6 sm:gap-8 h-full">
+
+        <!-- Card: AST & Semantic Search -->
+        <div class="card flex-1 flex flex-col justify-between p-6 sm:p-7 md:p-8 bg-bg-2 dark:bg-bg-dark-2 hover:-translate-y-1 transition-all duration-200">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">🔍</span>
+                <div>
+                  <Badge variant="primary" size="sm" class="uppercase font-mono">Semantic</Badge>
+                  <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mt-0.5">
+                    AST &amp; Symbol Search
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed mb-5">
+              Agents in Dash don't rely on fragile grep text matching. Powered by <code class="code-inline">krewire/pkg/ai/tools/ast.go</code>, agents parse Go AST directly to inspect types, function signatures, interfaces, and struct fields with compiler precision.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mb-5">
+              <Badge variant="neutral" size="sm">Go AST Parsing</Badge>
+              <Badge variant="neutral" size="sm">Type Inspection</Badge>
+              <Badge variant="neutral" size="sm">Interface Mapping</Badge>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 mt-auto border-t border-border-subtle">
+            <span class="text-xs font-mono font-bold text-fg dark:text-fg-dark">ASTSearchTool</span>
+            <span class="text-xs font-bold text-primary">Compiler Precision →</span>
+          </div>
+        </div>
+
+        <!-- Card: Human-in-the-Loop Review Gates -->
+        <div class="card flex-1 flex flex-col justify-between p-6 sm:p-7 md:p-8 bg-bg-2 dark:bg-bg-dark-2 hover:-translate-y-1 transition-all duration-200">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-3">
+                <span class="icon-box bg-primary text-primary-content text-xl w-10 h-10 flex items-center justify-center font-bold">🛡</span>
+                <div>
+                  <Badge variant="primary" size="sm" class="uppercase font-mono">Safety Guard</Badge>
+                  <h3 class="text-xl font-black tracking-tight text-fg dark:text-fg-dark mt-0.5">
+                    Human-in-the-Loop Gates
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed mb-5">
+              Safety by default (ADR-3S001). No AI agent can commit code, overwrite files, or trigger deployments without explicit human review and approval in the Dash Web Console.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mb-5">
+              <Badge variant="neutral" size="sm">ApprovalRequired Policy</Badge>
+              <Badge variant="neutral" size="sm">Visual Git Diffs</Badge>
+              <Badge variant="neutral" size="sm">Atomic Rollback</Badge>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 mt-auto border-t border-border-subtle">
+            <span class="text-xs font-mono font-bold text-fg dark:text-fg-dark">Policy: Guarded</span>
+            <span class="text-xs font-bold text-primary">Zero Rogue Edits →</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     BROWSER PTY & TERMINAL
+     ===================================================================== -->
+<section class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 xl:gap-16 items-center">
+
+      <!-- Left Column: Copy -->
+      <div class="min-w-0 w-full">
+        <Badge variant="primary" class="mb-3 sm:mb-4">
+          <span>Pure-Go Terminal</span>
+        </Badge>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-fg dark:text-fg-dark mb-4 sm:mb-5">
+          Real Terminal. In the Browser. Zero Lag.
+        </h2>
+        <p class="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed mb-6 sm:mb-8">
+          Dash mounts a real pseudo-terminal (<code class="code-inline">PTY</code>) inside each Bubblewrap sandbox. Streamed directly over WebSockets via pure-Go runner (<code class="code-inline">dash/pkg/runner</code>), developers get full interactive terminal performance with instant keystroke response.
+        </p>
+
+        <div class="flex flex-col gap-3.5 mb-8">
+          <div class="flex items-start gap-3 text-sm text-muted dark:text-muted-dark">
+            <span class="text-primary font-black text-base shrink-0">✓</span>
+            <span><b class="text-fg dark:text-fg-dark">Full VT100 / xterm:</b> Run Vim, Emacs, htop, and rich TUI apps without rendering artifacts.</span>
+          </div>
+          <div class="flex items-start gap-3 text-sm text-muted dark:text-muted-dark">
+            <span class="text-primary font-black text-base shrink-0">✓</span>
+            <span><b class="text-fg dark:text-fg-dark">Pure web client:</b> Lightweight terminal canvas compiled with pure web standards.</span>
+          </div>
+          <div class="flex items-start gap-3 text-sm text-muted dark:text-muted-dark">
+            <span class="text-primary font-black text-base shrink-0">✓</span>
+            <span><b class="text-fg dark:text-fg-dark">Multi-party Sharing:</b> Multiple engineers can attach to the same PTY session in real time.</span>
+          </div>
+        </div>
+
+        <Button variant="primary" size="lg" href="https://auth.krewire.com/login">Sign In to Dash →</Button>
+      </div>
+
+      <!-- Right Column: Interactive CodeWindow -->
+      <div class="min-w-0 w-full mt-4 lg:mt-0">
+        <CodeWindow title="dash-pty // 127.0.0.1:8092">
+<span class="c"># Connecting to Krewire Dash sovereign sandbox PTY</span>
+<span class="p">$ </span><span class="f">kiw ws open auth-service</span>
+<span class="s">[✓] Authenticated via Krewire Auth (OIDC PKCE)</span>
+<span class="s">[✓] PTY session attached: /dev/pts/3 (ws://dash.krewire.com/pty?session=s_8291)</span>
+
+<span class="p">$ </span><span class="f">git status</span>
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	<span class="text-primary">modified:   pkg/auth/pkce.go</span>
+	<span class="text-primary">modified:   pkg/auth/pkce_test.go</span>
+
+<span class="p">$ </span><span class="f">go test -v ./pkg/auth/...</span>
+=== RUN   TestPKCE_ChallengeVerification
+--- PASS: TestPKCE_ChallengeVerification (0.01s)
+=== RUN   TestPKCE_S256_Sanitization
+--- PASS: TestPKCE_S256_Sanitization (0.00s)
+PASS
+ok  	github.com/krewire/services/auth/auth	0.018s
+
+<span class="p">$ </span><span class="f">kiw deploy --target cloud</span>
+<span class="text-primary">✓</span> Hermetic binary compiled in 1.2s (100% pure Go)
+<span class="text-primary">✓</span> Dispatched to Krewire Cloud PaaS supervisor (zero-downtime blue-green)
+        </CodeWindow>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     4 STEPS WORKFLOW
+     ===================================================================== -->
+<section id="workflow" class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+      <Badge variant="primary" class="mb-3 sm:mb-4">
+        <span>Developer Workflow</span>
+      </Badge>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 sm:mb-5 text-fg dark:text-fg-dark">
+        From Zero to Sandboxed Production in 4 Steps
+      </h2>
+      <p class="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
+        Launch a micro-sandbox in milliseconds, pair-program with AI agents, review patches, and promote directly to cloud PaaS.
+      </p>
+    </div>
+
+    <!-- Pipeline Timeline Container -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 relative">
+
+      <!-- Step 1: Provision -->
+      <div class="card h-full flex flex-col justify-between p-6 sm:p-7 bg-bg-2 dark:bg-bg-dark-2 relative hover:-translate-y-1 transition-all duration-150">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)]">01</span>
+            <Badge variant="primary" size="sm" class="font-mono">Provision</Badge>
+          </div>
+          <h3 class="text-lg font-black tracking-tight mb-2.5 text-fg dark:text-fg-dark">kiw ws create</h3>
+          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Spin up an unprivileged Bubblewrap sandbox with custom CPU/RAM quotas in under 15ms.
+          </p>
+        </div>
+        <Terminal command="kiw ws create payment --quota=2cpu" hide-copy=true class="mt-4 w-full" />
+      </div>
+
+      <!-- Step 2: Connect -->
+      <div class="card h-full flex flex-col justify-between p-6 sm:p-7 bg-bg-2 dark:bg-bg-dark-2 relative hover:-translate-y-1 transition-all duration-150">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)]">02</span>
+            <Badge variant="primary" size="sm" class="font-mono">Connect</Badge>
+          </div>
+          <h3 class="text-lg font-black tracking-tight mb-2.5 text-fg dark:text-fg-dark">kiw ws open</h3>
+          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Attach directly from your local terminal or open the Dash web console in any browser.
+          </p>
+        </div>
+        <Terminal command="kiw ws open payment" hide-copy=true class="mt-4 w-full" />
+      </div>
+
+      <!-- Step 3: Automate -->
+      <div class="card h-full flex flex-col justify-between p-6 sm:p-7 bg-bg-2 dark:bg-bg-dark-2 relative hover:-translate-y-1 transition-all duration-150">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)]">03</span>
+            <Badge variant="primary" size="sm" class="font-mono">Automate</Badge>
+          </div>
+          <h3 class="text-lg font-black tracking-tight mb-2.5 text-fg dark:text-fg-dark">krew agent run</h3>
+          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Delegate refactoring, unit tests, and feature additions to autonomous Krew ReAct agents.
+          </p>
+        </div>
+        <Terminal command="krew agent run 'fix race condition'" hide-copy=true class="mt-4 w-full" />
+      </div>
+
+      <!-- Step 4: Promote -->
+      <div class="card h-full flex flex-col justify-between p-6 sm:p-7 bg-bg-2 dark:bg-bg-dark-2 relative hover:-translate-y-1 transition-all duration-150">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-primary text-primary-content flex items-center justify-center font-black text-sm border-2 border-border shadow-[2px_2px_0px_var(--border)]">04</span>
+            <Badge variant="primary" size="sm" class="font-mono">Promote</Badge>
+          </div>
+          <h3 class="text-lg font-black tracking-tight mb-2.5 text-fg dark:text-fg-dark">kiw deploy</h3>
+          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Review git diffs, approve changes, and ship directly to Krewire Cloud PaaS with zero downtime.
+          </p>
+        </div>
+        <Terminal command="kiw deploy --target cloud" hide-copy=true class="mt-4 w-full" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     ARCHITECTURE & ECOSYSTEM SYNERGY
+     ===================================================================== -->
+<section id="architecture" class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+      <Badge variant="primary" class="mb-3 sm:mb-4">
+        <span>Pyramid Architecture</span>
+      </Badge>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 sm:mb-5 text-fg dark:text-fg-dark">
+        Apex Layer 5: The Ecosystem's Single Studio
+      </h2>
+      <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed">
+        Dash occupies Apex Layer 5 in the Krewire 6-Layer Pyramid Architecture (ADR-E8P9D). It bridges developer workflows with Cloud PaaS hosting and Auth IAM without direct lateral code coupling.
+      </p>
+    </div>
+
+    <!-- Visual Architecture Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
+
+      <!-- Layer 5 Apex Console -->
+      <div class="card h-full p-6 sm:p-7 bg-bg dark:bg-bg-dark border-2 border-primary flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <Badge variant="primary" size="sm">Layer 5 Apex</Badge>
+            <span class="font-mono text-xs font-bold text-primary">dash.krewire.com</span>
+          </div>
+          <h3 class="text-xl font-black text-fg dark:text-fg-dark mb-2">Krewire Dash Studio</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Visual workspace manager, Web PTY terminal emulator, AI agent orchestration console, and collaborative session hub.
+          </p>
+        </div>
+        <div class="text-xs font-mono font-bold text-fg dark:text-fg-dark bg-bg-2 dark:bg-bg-dark-2 p-2.5 rounded border border-border-subtle mt-auto">
+          Unified UI · Pure Go · WebSocket Engine
+        </div>
+      </div>
+
+      <!-- Layer 4 Peer Integrations -->
+      <div class="card h-full p-6 sm:p-7 bg-bg dark:bg-bg-dark flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <Badge variant="neutral" size="sm">Layer 4 Engines</Badge>
+            <span class="font-mono text-xs font-bold text-muted">cloud + auth + krew</span>
+          </div>
+          <h3 class="text-xl font-black text-fg dark:text-fg-dark mb-2">Decoupled Peer Platforms</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Communication via standard edge gateway reverse proxies, OIDC token discovery, and asynchronous event buses.
+          </p>
+        </div>
+        <div class="text-xs font-mono font-bold text-fg dark:text-fg-dark bg-bg-2 dark:bg-bg-dark-2 p-2.5 rounded border border-border-subtle mt-auto">
+          Cloud PaaS · Auth IAM · Krew Agent
+        </div>
+      </div>
+
+      <!-- Layer 0-3 Foundation -->
+      <div class="card h-full p-6 sm:p-7 bg-bg dark:bg-bg-dark flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <Badge variant="neutral" size="sm">Layers 0-3 Foundation</Badge>
+            <span class="font-mono text-xs font-bold text-muted">krewire/pkg/*</span>
+          </div>
+          <h3 class="text-xl font-black text-fg dark:text-fg-dark mb-2">Core Kernel &amp; Toolchain</h3>
+          <p class="text-sm text-muted dark:text-muted-dark leading-relaxed mb-4">
+            Built on Go stdlib, modular domain libraries (<code class="code-inline">pkg/web</code>, <code class="code-inline">pkg/sec</code>, <code class="code-inline">pkg/model</code>), and the unified <code class="code-inline">kiw</code> toolchain.
+          </p>
+        </div>
+        <div class="text-xs font-mono font-bold text-fg dark:text-fg-dark bg-bg-2 dark:bg-bg-dark-2 p-2.5 rounded border border-border-subtle mt-auto">
+          100% Pure Go · CGO_ENABLED=0
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Architectural Principle Note -->
+    <div class="card p-6 sm:p-7 bg-bg dark:bg-bg-dark flex items-center justify-between flex-wrap gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🏛️</span>
+        <div>
+          <h4 class="font-bold text-base text-fg dark:text-fg-dark">Strict Zero Lateral Peer Coupling (ADR-E8P9D)</h4>
+          <p class="text-xs sm:text-sm text-muted dark:text-muted-dark leading-relaxed m-0">
+            Dash never imports private Go packages of peer repositories directly. All cross-platform actions happen through documented HTTP APIs and token federation.
+          </p>
+        </div>
+      </div>
+      <Button variant="outline" size="sm" href="/docs">Read Architectural Specs →</Button>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     COMPARISON MATRIX
+     ===================================================================== -->
+<section class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
+  <div class="container-site">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+      <Badge variant="primary" class="mb-3 sm:mb-4">
+        <span>Stack Comparison</span>
+      </Badge>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4 sm:mb-5 text-fg dark:text-fg-dark">
+        Why Engineers Choose Krewire Dash
+      </h2>
+      <p class="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
+        Compare sovereign, lightweight Linux namespace sandboxing against bloated legacy cloud IDEs.
+      </p>
+    </div>
+
+    <div class="w-full overflow-x-auto rounded-xl min-w-0" style="border:var(--pop-border); box-shadow:var(--pop-shadow-lg); background:var(--bg)">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+        <thead>
+          <tr style="border-bottom:var(--pop-border); background:var(--bg-2)">
+            <th class="py-3.5 sm:py-4 px-4 sm:px-6 font-black text-2xs sm:text-xs uppercase tracking-wider text-fg dark:text-fg-dark">Dimension</th>
+            <th class="py-3.5 sm:py-4 px-4 sm:px-6 font-black text-2xs sm:text-xs uppercase tracking-wider text-muted dark:text-muted-dark">Traditional Cloud IDEs</th>
+            <th class="py-3.5 sm:py-4 px-4 sm:px-6 font-black text-2xs sm:text-xs uppercase tracking-wider text-primary">Krewire Dash Sovereign Sandbox</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y" style="border-color:var(--border-subtle)">
+          <tr class="hover:bg-primary/5 transition-colors">
+            <td class="py-4 px-4 sm:px-6 font-bold text-fg dark:text-fg-dark">Startup Latency</td>
+            <td class="py-4 px-4 sm:px-6 text-muted dark:text-muted-dark">30–90 seconds (Heavy VM / DinD container boot)</td>
+            <td class="py-4 px-4 sm:px-6 font-bold text-primary">✓ 12–15 milliseconds (bwrap namespace fork)</td>
+          </tr>
+          <tr class="hover:bg-primary/5 transition-colors">
+            <td class="py-4 px-4 sm:px-6 font-bold text-fg dark:text-fg-dark">Memory Footprint</td>
+            <td class="py-4 px-4 sm:px-6 text-muted dark:text-muted-dark">2–4 GB RAM minimum per active environment</td>
+            <td class="py-4 px-4 sm:px-6 font-bold text-primary">✓ &lt; 30 MB RAM daemon overhead (Runs on $5 VPS)</td>
+          </tr>
+          <tr class="hover:bg-primary/5 transition-colors">
+            <td class="py-4 px-4 sm:px-6 font-bold text-fg dark:text-fg-dark">Host Isolation</td>
+            <td class="py-4 px-4 sm:px-6 text-muted dark:text-muted-dark">Requires root Docker socket or privileged container</td>
+            <td class="py-4 px-4 sm:px-6 font-bold text-primary">✓ Unprivileged user namespaces &amp; read-only rootfs</td>
+          </tr>
+          <tr class="hover:bg-primary/5 transition-colors">
+            <td class="py-4 px-4 sm:px-6 font-bold text-fg dark:text-fg-dark">AI Agent Integration</td>
+            <td class="py-4 px-4 sm:px-6 text-muted dark:text-muted-dark">Generic LLM autocomplete extension</td>
+            <td class="py-4 px-4 sm:px-6 font-bold text-primary">✓ Embedded ReAct Agent with AST search &amp; review gates</td>
+          </tr>
+          <tr class="hover:bg-primary/5 transition-colors">
+            <td class="py-4 px-4 sm:px-6 font-bold text-fg dark:text-fg-dark">Web Runtime Stack</td>
+            <td class="py-4 px-4 sm:px-6 text-muted dark:text-muted-dark">Heavy Node.js, Electron, and hundreds of npm packages</td>
+            <td class="py-4 px-4 sm:px-6 font-bold text-primary">✓ 100% Pure Go static binary</td>
+          </tr>
+          <tr class="hover:bg-primary/5 transition-colors">
+            <td class="py-4 px-4 sm:px-6 font-bold text-fg dark:text-fg-dark">Licensing &amp; Sovereignty</td>
+            <td class="py-4 px-4 sm:px-6 text-muted dark:text-muted-dark">Proprietary SaaS or seat-gated commercial tier</td>
+            <td class="py-4 px-4 sm:px-6 font-bold text-primary">✓ 100% Open Core · MIT · Self-hostable anywhere</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     FINAL CALL TO ACTION
+     ===================================================================== -->
+<section class="w-full bg-bg dark:bg-bg-dark bg-dots py-10 sm:py-12 md:py-14 lg:py-16 border-b-2 border-border">
+  <div class="container-site">
+    <div class="rounded-2xl text-center bg-bg-2 dark:bg-bg-dark-2 bg-dots px-6 py-8 sm:px-10 sm:py-10 md:px-14 md:py-12 flex flex-col items-center justify-center w-full"
+         style="border:var(--pop-border); box-shadow:var(--pop-shadow-lg)">
+      <div class="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto">
+        <Badge variant="primary" class="mb-2">
+          <span>Ready to Launch</span>
+        </Badge>
+        <h2 class="font-black tracking-tight text-fg dark:text-fg-dark text-center"
+            style="font-size:clamp(24px,5vw,40px); letter-spacing:-0.03em">
+          Step Inside the Sovereign Sandbox Today
+        </h2>
+        <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed max-w-xl text-center mb-4">
+          Access the unified Krewire Dash portal with role-based SSO (`/` for user dashboard, `/admin/` for tenant administration), create isolated workspaces, and collaborate with autonomous Krew agents.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <Button variant="primary" size="lg" href="https://dash.krewire.com/">Open Krewire Dash →</Button>
+          <Button variant="outline" size="lg" href="https://github.com/krewire/dash" target="_blank"><span>★</span> Star on GitHub</Button>
+          <Button variant="outline" size="lg" href="/docs">Read Documentation →</Button>
+        </div>
+        <div class="w-full max-w-md sm:max-w-lg md:max-w-xl mx-auto text-left mt-6 sm:mt-8">
+          <Terminal command="kiw ws create my-workspace && kiw ws open my-workspace" class="bg-bg dark:bg-bg-dark" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

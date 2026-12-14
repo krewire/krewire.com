@@ -8,7 +8,7 @@ It is 100% dogfooded using the ecosystem itself: `project.kind: site`, `.kiw` DS
 
 ## Deployment Invariant
 
-- Production runs via Docker container `krewire-app` (`127.0.0.1:8090:80`) behind host Nginx (port 80 only) and Cloudflare Edge Proxy. Never install origin SSL/ACME certificates.
+- Production runs via Docker container `krewire-web` (`127.0.0.1:8090:80`) behind host Nginx (port 80 only) and Cloudflare Edge Proxy. Never install origin SSL/ACME certificates.
 
 ## Multi-Module Layout
 

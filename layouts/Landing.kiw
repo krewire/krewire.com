@@ -36,16 +36,20 @@
     <a href="/#ecosystem" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Ecosystem</a>
     <a href="/#pillars" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Pillars</a>
     <a href="/mcp" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">MCP</a>
+    <a href="/dash" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Dash</a>
     <a href="/ui/playground" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">UI</a>
     <a href="/docs" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Docs</a>
+    <a href="https://auth.krewire.com/login" class="kui-text-sm kui-font-semibold kui-text-primary kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle">Login</a>
     <template slot="drawerBody">
       <div class="kui-flex kui-flex-col kui-gap-2">
         <a href="/docs/getting-started" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Get Started</a>
         <a href="/#ecosystem" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Ecosystem</a>
         <a href="/#pillars" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Three Pillars</a>
         <a href="/mcp" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">MCP Server</a>
+        <a href="/dash" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Krewire Dash</a>
         <a href="/ui/playground" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">UI Playground</a>
         <a href="/docs" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Docs</a>
+        <a href="https://auth.krewire.com/login" class="kui-text-sm kui-font-semibold kui-text-primary kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Login</a>
       </div>
     </template>
   </Navbar>

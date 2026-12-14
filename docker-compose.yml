@@ -3,8 +3,8 @@ services:
     build:
       context: ..
       dockerfile: krewire.com/Dockerfile
-    image: krewire-app:latest
-    container_name: krewire-app
+    image: krewire-web:latest
+    container_name: krewire-web
     restart: unless-stopped
     ports:
       - "127.0.0.1:8090:80"

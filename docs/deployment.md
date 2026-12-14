@@ -18,7 +18,7 @@ Host Nginx Reverse Proxy (Port 80)
    • /etc/nginx/conf.d/cloudflare.conf (Restores real client IP & X-Forwarded-Proto)
        │  HTTP Proxy Pass (127.0.0.1:8090)
        ▼
-Docker Container: krewire-app (127.0.0.1:8090:80)
+Docker Container: krewire-web (127.0.0.1:8090:80)
    ├── Alpine Nginx (PID 1, Port 80) — Serves .krewire/build/ & proxies /mcp/*
    └── krewire-mcp-server (127.0.0.1:8088) — Serves the unified /mcp endpoint (POST JSON-RPC, GET SSE) and /mcp/health
 ```
@@ -32,7 +32,7 @@ Docker Container: krewire-app (127.0.0.1:8090:80)
    - TLS termination is handled entirely at the Cloudflare Edge (Flexible SSL).
    - Host Nginx listens on **port 80 only**.
 2. **Container Identity & Port Binding**:
-   - Defined in [`docker-compose.yml`](../docker-compose.yml): the container name must remain `krewire-app`, bound strictly to loopback `127.0.0.1:8090:80`.
+   - Defined in [`docker-compose.yml`](../docker-compose.yml): the container name must remain `krewire-web`, bound strictly to loopback `127.0.0.1:8090:80`.
 3. **Container Internals ([`Dockerfile`](../Dockerfile), [`docker/entrypoint.sh`](../docker/entrypoint.sh), [`docker/nginx.conf`](../docker/nginx.conf))**:
    - Stage 1 (`golang:1.24-alpine`) compiles `krewire-mcp-server` with `CGO_ENABLED=0` and `-ldflags="-s -w"`.
    - Stage 2 (`nginx:alpine` pinned by digest) copies `.krewire/build` to `/usr/share/nginx/html` and `content/` to `/usr/share/nginx/html/content`.
@@ -59,7 +59,7 @@ docker compose up -d
 After deploying, verify the container status, host Nginx routing, container HTTP response, and MCP health endpoint:
 
 ```bash
-docker ps --filter "name=krewire-app"
+docker ps --filter "name=krewire-web"
 curl -sI -H "Host: krewire.com" http://127.0.0.1/
 curl -sI http://127.0.0.1:8090/
 curl -s http://127.0.0.1:8090/mcp/health

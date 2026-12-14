@@ -14,7 +14,7 @@ RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./krewire
 # To update: run `docker pull nginx:alpine` then update the digest below.
 FROM nginx:alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2
 
-LABEL org.opencontainers.image.title="krewire-app" \
+LABEL org.opencontainers.image.title="krewire-web" \
       org.opencontainers.image.description="Krewire documentation site and public MCP server" \
       org.opencontainers.image.source="https://github.com/krewire/krewire.com" \
       org.opencontainers.image.version="v0.2.4" \

@@ -37,7 +37,7 @@ krewire.com/
 
 ## Quality Gates
 
-Before submitting changes:
+Before submitting changes (target local Go modules explicitly since `go.work` also links sibling `../` repositories):
 ```bash
 python3 scripts/py/check-i18n-parity.py
 python3 scripts/py/sync-i18n.py --check
@@ -45,6 +45,10 @@ python3 -m unittest discover -s scripts/py -p 'test_*.py'
 python3 scripts/py/site_smoke.py            # clean krew build + routes, links, search
 ./scripts/sh/mcp-gates.sh                    # remote MCP server gates
 node --experimental-websocket scripts/js/browser-smoke.mjs   # optional, needs Chromium
+gofmt -l .
+go vet ./mcp/... ./examples/todo-app/...
+go test ./mcp/... ./examples/todo-app/...
+CGO_ENABLED=0 go build ./mcp/... ./examples/todo-app/...
 ```
 
 ## License

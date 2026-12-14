@@ -58,14 +58,15 @@ Sisi-sisi ini adalah dependensi modul Go: sebuah panah berarti "mengimpor paket 
 | `ui` (kui) | `github.com/krewire/ui` | tidak ada — hanya pustaka standar (`TestModuleHasNoExternalDependencies`) |
 | `krewire` (monorepo inti) | `github.com/krewire/krewire` | `ui` (`ui/components` mengekspor ulang `embed.FS` milik kui) |
 | `krew` (engine agen) | `github.com/krewire/krew` | `krewire` |
-| `auth` | `github.com/krewire/auth` | `krewire` |
-| `cloud` | `github.com/krewire/cloud` | `krewire`, `auth`, `krew` |
-| `dash` | `github.com/krewire/dash` | `krewire`, `auth`, `krew` |
+| `services` | `github.com/krewire/services` | `krewire`, `krew` |
+| └ `services/auth` | `github.com/krewire/services/auth` | `krewire` |
+| └ `services/cloud` | `github.com/krewire/services/cloud` | `krewire`, `services/auth`, `krew` |
+| `dash` | `github.com/krewire/dash` | `krewire`, `services/auth`, `krew` |
 | `krewire.com`, `krewire.github.io` | — | tidak ada di Go; di-build dengan `krew build`, yang merender komponen kui |
 
 Dua sifat yang penting:
 
-- **Grafiknya asiklik.** `kui` tidak mengimpor apa pun, inti hanya mengimpor `kui`, dan setiap produk mengimpor ke arah bawah. Tidak ada produk yang mengimpor produk lain: `dash` dan `cloud` tidak berbagi kode Go.
+- **Grafiknya asiklik.** `kui` tidak mengimpor apa pun, inti hanya mengimpor `kui`, dan setiap produk mengimpor ke arah bawah. Tidak ada produk yang mengimpor produk lain: `dash` boleh memakai kontrak publik Auth tetapi tidak pernah menautkan control plane Cloud yang privat.
 - **CLI adalah daun bagi konsumen.** Produk mengimpor modul domain `krewire`; tidak ada yang mengimpor `krew`.
 
 ## 3. Integrasi Runtime (Protokol Terpisah)

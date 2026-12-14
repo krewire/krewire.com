@@ -58,14 +58,15 @@ These edges are Go module dependencies: an arrow means "imports packages from". 
 | `ui` (kui) | `github.com/krewire/ui` | nothing — standard library only (`TestModuleHasNoExternalDependencies`) |
 | `krewire` (Krewire Libs) | `github.com/krewire/krewire` | `ui` (`ui/components` re-exports the kui `embed.FS`) |
 | `krew` (agent engine) | `github.com/krewire/krew` | `krewire` |
-| `auth` | `github.com/krewire/auth` | `krewire` |
-| `cloud` | `github.com/krewire/cloud` | `krewire`, `auth`, `krew` |
-| `dash` | `github.com/krewire/dash` | `krewire`, `auth`, `krew` |
+| `services` | `github.com/krewire/services` | `krewire`, `krew` |
+| └ `services/auth` | `github.com/krewire/services/auth` | `krewire` |
+| └ `services/cloud` | `github.com/krewire/services/cloud` | `krewire`, `services/auth`, `krew` |
+| `dash` | `github.com/krewire/dash` | `krewire`, `services/auth`, `krew` |
 | `krewire.com`, `krewire.github.io` | — | none in Go; built with `krew build`, which renders kui components |
 
 Two properties matter:
 
-- **The graph is acyclic.** `kui` imports nothing, the core imports only `kui`, and every product imports downward. No product imports another product: `dash` and `cloud` share no Go code.
+- **The graph is acyclic.** `kui` imports nothing, the core imports only `kui`, and every product imports downward. No product imports another product: `dash` may consume Auth's public contracts but never links the private Cloud control plane.
 - **The CLI is a leaf for consumers.** Products import domain modules; none imports `krew`.
 
 ## 3. Runtime Integrations (Decoupled Protocols)
