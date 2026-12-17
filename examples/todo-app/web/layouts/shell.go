@@ -1,7 +1,7 @@
 // Package layouts defines the application page shells (FRK-STR-006).
 package layouts
 
-import "github.com/krewire/krewire/web/ssg"
+import "go.krewire.com/web/server/ssg"
 
 const shellBody = "<!DOCTYPE html>\n" +
 	"<html lang=\"en\">\n" +

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	_ "github.com/krewire/hub/sqlite" // pure-Go SQLite driver, registers "sqlite"
-	"github.com/krewire/krewire/orm"
+	"go.krewire.com/data/orm"
+	_ "go.krewire.com/data/sqlite" // pure-Go SQLite driver, registers "sqlite"
 
 	"todo-app/migrations"
 )

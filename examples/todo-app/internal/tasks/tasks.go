@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/krewire/krewire/orm"
-	"github.com/krewire/krewire/validation"
-	"github.com/krewire/krewire/web"
+	"go.krewire.com/data/orm"
+	"go.krewire.com/security/validation"
+	"go.krewire.com/web/server"
 
 	"todo-app/internal/models"
 )

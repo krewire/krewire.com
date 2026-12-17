@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"os"
 
-	rconfig "github.com/krewire/krewire/config"
-	validation "github.com/krewire/krewire/validation"
+	rconfig "go.krewire.com/core/config"
+	validation "go.krewire.com/security/validation"
 )
 
 // Metadata holds zero-config application metadata.

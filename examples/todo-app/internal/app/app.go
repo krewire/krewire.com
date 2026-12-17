@@ -7,8 +7,8 @@ import (
 	"context"
 	"io/fs"
 
-	rvapp "github.com/krewire/krewire/app"
-	rvweb "github.com/krewire/krewire/web"
+	rvapp "go.krewire.com/core/app"
+	rvweb "go.krewire.com/web/server"
 	"todo-app/assets"
 	"todo-app/internal/config"
 	"todo-app/internal/db"
