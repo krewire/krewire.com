@@ -22,7 +22,7 @@ layout: Landing
 
       <!-- Lead -->
       <p class="kui-text-base sm:kui-text-lg kui-text-muted kui-leading-relaxed kui-max-w-3xl kui-mb-8">
-        Connect your AI coding assistants (<b class="kui-text-fg">Claude Desktop, Cursor, Antigravity, Windsurf, OpenCode</b>) directly to Krewire's official knowledge engine. Retrieve authoritative documentation, inspect the 6-Layer Pyramid Architecture rules, search 60+ clean, modern <code class="code-inline">.kiw</code> components, and enforce Three Pillars (3S) standards in real-time.
+        Connect your AI coding assistants (<b class="kui-text-fg">Claude Desktop, Cursor, Antigravity, Windsurf, OpenCode</b>) directly to Krewire's official knowledge engine. Retrieve authoritative documentation, inspect the 7-Layer Polyglot Pyramid Architecture rules, search 60+ clean, modern <code class="code-inline">.kiw</code> components, and enforce Three Pillars (3S) standards in real-time.
       </p>
 
       <!-- Connection Box -->
@@ -168,7 +168,7 @@ layout: Landing
             <span class="kui-font-mono kui-font-bold kui-text-primary">get_architecture_rules()</span>
             <span class="kui-text-xs kui-font-semibold kui-uppercase kui-text-muted">Quality Invariants</span>
           </div>
-          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Supplies the immutable architectural rules (6-Layer Pyramid, Three Pillars S1-S3, safePath guard, pure-Go invariant) to keep coding agents on track.</p>
+          <p class="kui-text-xs sm:kui-text-sm kui-text-muted kui-m-0">Supplies the immutable architectural rules (7-Layer Polyglot Pyramid, Three Pillars S1-S3, safePath guard, zero vendor lock-in) to keep coding agents on track.</p>
         </div>
       </div>
 

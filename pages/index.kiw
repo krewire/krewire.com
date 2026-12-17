@@ -153,7 +153,7 @@ layout: Landing
         <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Lean 10–30 MB RAM targets, single static CGO-free binaries with embedded assets, and modular packages where you pay only for what you import.</p>
       </Card>
       <Card title="S3 · Scalable Without Rewrite" badge="Additive">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Grow from static sites to modular monoliths and distributed meshes via reversible driver swaps (hub/*), API gateways, and zero lateral peer coupling.</p>
+        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Grow from static sites to modular monoliths and distributed services via reversible adapter swaps (<code class="code-inline">go/data/*</code>, <code class="code-inline">krewire</code>), API gateways, and zero lateral peer coupling.</p>
       </Card>
     </div>
   </div>

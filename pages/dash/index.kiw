@@ -682,7 +682,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
         Apex Layer 5: The Ecosystem's Single Studio
       </h2>
       <p class="text-sm sm:text-base md:text-lg text-muted dark:text-muted-dark leading-relaxed">
-        Dash occupies Apex Layer 5 in the Krewire 6-Layer Pyramid Architecture (ADR-E8P9D). It bridges developer workflows with Cloud PaaS hosting and Auth IAM without direct lateral code coupling.
+        Dash occupies Layer 5 in the Krewire 7-Layer Polyglot Pyramid Architecture, built on Krewire Framework. It bridges developer workflows with Cloud PaaS hosting and Auth IAM without direct lateral code coupling.
       </p>
     </div>
 
