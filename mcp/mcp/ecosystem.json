@@ -30,7 +30,7 @@
       "layer": 2,
       "role": "Foundational Go Monorepo & Domain Libraries",
       "description": "Core domain modules (35 modules without root go.mod): web, orm, cache, sec, runtime, storage, lifecycle, model, errs, version.",
-      "canonical_url": "https://github.com/krewire/krewire",
+      "canonical_url": "https://github.com/krewire/go",
       "visibility": "public",
       "status": "active",
       "modules": [
@@ -82,7 +82,7 @@
       "layer": 2,
       "role": "Port & Adapter Repository for Third-Party Integrations",
       "description": "Public integration hub isolating external database drivers (sqlite, postgres, mysql, redis) and frontend compilers (svelte, tailwind, vue).",
-      "canonical_url": "https://github.com/krewire/hub",
+      "canonical_url": "https://github.com/krewire/go",
       "visibility": "public",
       "status": "active",
       "modules": [
@@ -271,7 +271,7 @@
       "layer": 5,
       "role": "Official Website, Docs Portal & Remote MCP Server",
       "description": "Official documentation portal, workload showcases, and remote MCP server providing documentation retrieval and ecosystem metadata.",
-      "canonical_url": "https://github.com/krewire/krewire.com",
+      "canonical_url": "https://github.com/krewire/go.com",
       "visibility": "public",
       "status": "active",
       "modules": [
@@ -289,7 +289,7 @@
       "layer": 5,
       "role": "Community Front Door & Contributor Portal",
       "description": "Community portal providing onboarding pathways, contributor guidance, quality gates documentation, and sponsorship transparent information.",
-      "canonical_url": "https://github.com/krewire/krewire.github.io",
+      "canonical_url": "https://github.com/krewire/go.github.io",
       "visibility": "public",
       "status": "active",
       "modules": [],
@@ -406,7 +406,7 @@
       "id": "INV-006",
       "pillar": "S2: Sustainable",
       "title": "Third-Party Isolation Guard (Port & Adapter)",
-      "description": "Foundational Go monorepo (krewire) must remain 100% Go Standard Library. All third-party database drivers and frontend compilers enter exclusively via github.com/krewire/hub/*.",
+      "description": "Foundational Go monorepo (krewire) must remain 100% Go Standard Library. All third-party database drivers and frontend compilers enter exclusively via go.krewire.com/*.",
       "enforcement": "Enforced by import scanner in conformance tests."
     },
     {

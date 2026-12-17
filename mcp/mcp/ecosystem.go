@@ -404,8 +404,8 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew dev"
 		rec.BuildCmd = "krew build --target book"
 		rec.GoModules = []string{
-			"github.com/krewire/krewire/book",
-			"github.com/krewire/krewire/markdown",
+			"go.krewire.com/web/docs",
+			"go.krewire.com/web/markdown",
 		}
 		rec.DirectoryTip = "Put numbered Markdown chapters in content/ (or content/en/docs and content/id/docs for bilingual docs). Add pages/index.kiw to mount docs at /docs automatically."
 
@@ -419,7 +419,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 			"github.com/krewire/ui/kiw",
 			"github.com/krewire/ui/styles",
 			"github.com/krewire/ui/js",
-			"github.com/krewire/krewire/web",
+			"go.krewire.com/web/server",
 		}
 		rec.DirectoryTip = "Put routes in pages/*.kiw, shells in layouts/*.kiw, reusable blocks in components/*.kiw, and static files in public/."
 
@@ -431,7 +431,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.GoModules = []string{
 			"github.com/krewire/tui/core",
 			"github.com/krewire/tui/term",
-			"github.com/krewire/krewire/errs",
+			"go.krewire.com/core/errors",
 		}
 		rec.DirectoryTip = "Put CLI entrypoints in cmd/<name>/main.go and command handlers in internal/."
 
@@ -441,10 +441,10 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew worker --queue memory"
 		rec.BuildCmd = "krew build"
 		rec.GoModules = []string{
-			"github.com/krewire/krewire/lifecycle",
-			"github.com/krewire/krewire/resilience",
-			"github.com/krewire/krewire/log",
-			"github.com/krewire/hub/redis",
+			"go.krewire.com/core/lifecycle",
+			"go.krewire.com/async/resilience",
+			"go.krewire.com/core/log",
+			"go.krewire.com/data/redis",
 		}
 		rec.DirectoryTip = "Use lifecycle for graceful SIGINT/SIGTERM draining and resilience for exponential backoff and retries."
 
@@ -454,9 +454,9 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew gateway --port 8080 --routes '/api=http://127.0.0.1:8081'"
 		rec.BuildCmd = "krew build"
 		rec.GoModules = []string{
-			"github.com/krewire/krewire/web",
-			"github.com/krewire/krewire/resilience",
-			"github.com/krewire/krewire/sec",
+			"go.krewire.com/web/server",
+			"go.krewire.com/async/resilience",
+			"go.krewire.com/security/http",
 		}
 		rec.DirectoryTip = "Define reverse-proxy routes via krew gateway --port 8080 --routes '/api=http://127.0.0.1:8081'."
 
@@ -466,11 +466,11 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew dev"
 		rec.BuildCmd = "CGO_ENABLED=0 go build -ldflags=\"-s -w\" ./..."
 		rec.GoModules = []string{
-			"github.com/krewire/krewire/web",
-			"github.com/krewire/krewire/router",
-			"github.com/krewire/krewire/resilience",
-			"github.com/krewire/krewire/observe",
-			"github.com/krewire/krewire/sec",
+			"go.krewire.com/web/server",
+			"go.krewire.com/web/router",
+			"go.krewire.com/async/resilience",
+			"go.krewire.com/observability/telemetry",
+			"go.krewire.com/security/http",
 		}
 		rec.DirectoryTip = "Put HTTP handlers in internal/handler and domain logic in internal/service; wire hub/* drivers as needed."
 
@@ -480,27 +480,27 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew dev"
 		rec.BuildCmd = "krew build"
 		rec.GoModules = []string{
-			"github.com/krewire/krewire/app",
-			"github.com/krewire/krewire/web",
-			"github.com/krewire/krewire/orm",
-			"github.com/krewire/krewire/sec",
+			"go.krewire.com/core/app",
+			"go.krewire.com/web/server",
+			"go.krewire.com/data/orm",
+			"go.krewire.com/security/http",
 			"github.com/krewire/ui/components",
-			"github.com/krewire/hub/sqlite",
+			"go.krewire.com/data/sqlite",
 		}
 		rec.DirectoryTip = "Put Go entrypoints in cmd/ or main.go, .kiw views in pages/ and components/, and domain code in internal/."
 	}
 
 	if strings.Contains(g, "postgres") || strings.Contains(g, "pg") {
-		rec.GoModules = append(rec.GoModules, "github.com/krewire/hub/postgres")
+		rec.GoModules = append(rec.GoModules, "go.krewire.com/data/postgres")
 	}
 	if strings.Contains(g, "mysql") {
-		rec.GoModules = append(rec.GoModules, "github.com/krewire/hub/mysql")
+		rec.GoModules = append(rec.GoModules, "go.krewire.com/data/mysql")
 	}
 	if strings.Contains(g, "redis") || strings.Contains(g, "cache") {
-		rec.GoModules = append(rec.GoModules, "github.com/krewire/krewire/cache", "github.com/krewire/hub/redis")
+		rec.GoModules = append(rec.GoModules, "go.krewire.com/data/cache", "go.krewire.com/data/redis")
 	}
 	if strings.Contains(g, "tailwind") {
-		rec.GoModules = append(rec.GoModules, "github.com/krewire/hub/tailwind")
+		rec.GoModules = append(rec.GoModules, "go.krewire.com/web/tailwind")
 	}
 	return rec
 }
@@ -514,8 +514,8 @@ func GenerateMigrationTemplate(tableName, migrationName string) string {
 
 import (
 	"context"
-	"github.com/krewire/krewire/orm/migrate"
-	"github.com/krewire/krewire/orm/schema"
+	"go.krewire.com/data/orm/migrate"
+	"go.krewire.com/data/orm/schema"
 )
 
 func init() {

@@ -1,4 +1,4 @@
-module github.com/krewire/krewire.com/mcp
+module github.com/krewire/go.com/mcp
 
 go 1.27.3
 
