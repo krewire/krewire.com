@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/krewire/go.com/mcp/mcp"
+	"github.com/krewire/krewire.com/mcp/mcp"
 )
 
 func main() {

@@ -36,7 +36,7 @@
 ### Running and Testing the Todo App
 
 ```bash
-cd https://github.com/krewire/go.com/examples/todo-app
+cd https://github.com/krewire/krewire.com/examples/todo-app
 
 # Run tests
 CGO_ENABLED=0 go test -v ./...
@@ -53,7 +53,7 @@ TODO_DB=/tmp/my-todo.db APP_ADDR=:9090 CGO_ENABLED=0 go run .
 ## Verification
 
 ```bash
-cd https://github.com/krewire/go.com/examples/todo-app
+cd https://github.com/krewire/krewire.com/examples/todo-app
 gofmt -l .
 go vet ./...
 CGO_ENABLED=0 go test -v ./...

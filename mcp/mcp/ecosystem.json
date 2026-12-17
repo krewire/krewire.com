@@ -271,7 +271,7 @@
       "layer": 5,
       "role": "Official Website, Docs Portal & Remote MCP Server",
       "description": "Official documentation portal, workload showcases, and remote MCP server providing documentation retrieval and ecosystem metadata.",
-      "canonical_url": "https://github.com/krewire/go.com",
+      "canonical_url": "https://github.com/krewire/krewire.com",
       "visibility": "public",
       "status": "active",
       "modules": [
