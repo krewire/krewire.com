@@ -79,7 +79,7 @@ server {
 To run a Krewire binary directly as a managed system daemon:
 
 ```ini
-# /etc/systemd/system/krewire-app.service
+# /etc/systemd/system/krewire-web.service
 [Unit]
 Description=Krewire Production Web Application
 After=network.target
@@ -107,7 +107,7 @@ Enable and start the service:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now krewire-app
+sudo systemctl enable --now krewire-web
 ```
 
 ---

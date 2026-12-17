@@ -79,7 +79,7 @@ server {
 Untuk menjalankan binary Krewire secara langsung sebagai daemon sistem terkelola:
 
 ```ini
-# /etc/systemd/system/krewire-app.service
+# /etc/systemd/system/krewire-web.service
 [Unit]
 Description=Aplikasi Web Produksi Krewire
 After=network.target
@@ -107,7 +107,7 @@ Aktifkan dan jalankan service:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now krewire-app
+sudo systemctl enable --now krewire-web
 ```
 
 ---
