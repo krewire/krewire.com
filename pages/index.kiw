@@ -16,7 +16,7 @@ layout: Landing
       <div class="kui-min-w-0 kui-w-full kui-flex kui-flex-col kui-items-start" data-kui-reveal="fade-up">
         <div class="kui-mb-5">
           <Badge Variant="primary" dot=true>
-            <span data-i18n="hero.eyebrow">UNIFIED POLYGLOT SDLC ECOSYSTEM · KREWIRE FRAMEWORK</span>
+            <span data-i18n="hero.eyebrow">GO-FIRST POLYGLOT SDLC ECOSYSTEM · 7-LAYER PYRAMID</span>
           </Badge>
         </div>
 
@@ -28,7 +28,7 @@ layout: Landing
 
         <p class="kui-w-full kui-text-sm sm:kui-text-base md:kui-text-lg kui-text-muted kui-leading-relaxed kui-mb-7"
            data-i18n-html="hero.lead_html">
-          Krewire is a Go-first <b class="kui-text-fg">polyglot SDLC ecosystem</b> spanning modular libraries in Go (<code class="code-inline">go.krewire.com</code>), TypeScript, Rust, PHP, and Python — unified by <b class="kui-text-fg">Krewire Framework</b> (Libraries + TUI + UI + Test) and one CLI <code class="code-inline">krew</code>, with <b class="kui-text-fg">zero vendor lock-in</b>.
+          Krewire is a Go-first <b class="kui-text-fg">polyglot digital SDLC ecosystem</b> spanning modular libraries, <b class="kui-text-fg">Krewire Framework</b>, <code class="code-inline">.kiw</code> UI &amp; TUI runtimes, testing, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class="code-inline">krew</code>, with <b class="kui-text-fg">zero vendor lock-in</b>.
         </p>
 
         <div class="kui-w-full kui-mb-8">
@@ -41,7 +41,7 @@ layout: Landing
           <Button Variant="outline" Size="lg" Href="https://open.krewire.com"><span data-i18n="hero.cta_contribute">Contribute →</span></Button>
         </div>
 
-        <p class="kui-text-xs kui-font-semibold kui-text-muted" data-i18n="hero.meta">Go 1.27+ · Polyglot (Go/TS/Rust/PHP/Python) · Krewire Framework · Zero Vendor Lock-in</p>
+        <p class="kui-text-xs kui-font-semibold kui-text-muted" data-i18n="hero.meta">Go 1.27+ · Polyglot Ecosystem · 7-Layer Pyramid · Zero Vendor Lock-in</p>
       </div>
 
       <!-- Hero Code Showcase -->
@@ -72,7 +72,7 @@ layout: Landing
 
     <!-- Live Ecosystem Metrics Strip using Krewire UI Stat -->
     <div class="kui-grid kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-4 sm:kui-gap-6 kui-mt-12 sm:kui-mt-14" data-kui-reveal="fade-up" data-kui-delay="140">
-      <Stat label="Krewire Framework" value="4 Pillars" subtitle="Libraries + TUI + UI + Test" positive=true change="Zero Lock-in" />
+      <Stat label="Architecture" value="7-Layer" subtitle="Downward-only polyglot DAG" positive=true change="Zero Lock-in" />
       <Stat label="Polyglot Libraries" value="Polyglot" subtitle="Multi-language modular libraries" positive=true change="Go-First Core" />
       <Stat label=".kiw UI &amp; TUI" value="Unified" subtitle="Composable .kiw UI &amp; terminal prompts" positive=true change="krew ui / tui" />
       <Stat label="Single Toolchain" value="krew" subtitle="dev, build, test, verify, mcp" positive=true change="krew test" />
@@ -86,7 +86,7 @@ layout: Landing
 <section class="kui-w-full kui-bg-subtle kui-py-7 kui-border-b kui-border-border-subtle">
   <div class="container-site">
     <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-between kui-gap-y-3 kui-gap-x-4" data-kui-reveal="fade-in">
-      <Badge Variant="primary" Class="kui-shrink-0"><span data-i18n="trust.label">100% Built with Krewire Framework</span></Badge>
+      <Badge Variant="primary" Class="kui-shrink-0"><span data-i18n="trust.label">7-Layer Polyglot Ecosystem</span></Badge>
       <div class="kui-flex kui-flex-wrap kui-items-center kui-text-xs sm:kui-text-sm kui-font-semibold kui-text-muted kui-gap-y-2 kui-gap-x-4">
         <span><b class="kui-text-fg">Zero</b> Vendor Lock-in</span>
         <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
@@ -155,14 +155,14 @@ layout: Landing
 </section>
 
 <!-- =====================================================================
-     UNIFIED KREWIRE FRAMEWORK & POLYGLOT ECOSYSTEM
+     7-LAYER POLYGLOT ECOSYSTEM
      ===================================================================== -->
 <section id="ecosystem" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
   <div class="container-site">
     <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">Unified Composite Framework · Zero Lock-in</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Krewire Framework: Libraries + TUI + UI + Test</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Use each library standalone or compose them through <code class="code-inline">github.com/krewire/krewire</code> and <code class="code-inline">@krewire/framework</code> — swap any adapter without rewriting your app.</p>
+      <Badge Variant="primary" Class="kui-mb-4">7-Layer Polyglot Pyramid · Zero Lock-in</Badge>
+      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">One Ecosystem. Modular by Design.</h2>
+      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Import standalone libraries, compose full apps with Krewire Framework, or run the entire SDLC with <code class="code-inline">krew</code>.</p>
     </div>
 
     <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5" data-kui-reveal="fade-up" data-kui-delay="80">
