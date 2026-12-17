@@ -99,8 +99,8 @@ use (
 	../go/core/version
 	../go/web/server
 	../go/runtime/workgraph
-	../tui/core
-	../tui/term
+	../go/tui/core
+	../go/tui/term
 	../ui/components
 	../ui/core
 	../ui/dsl

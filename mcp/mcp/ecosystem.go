@@ -429,8 +429,8 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew run"
 		rec.BuildCmd = "CGO_ENABLED=0 go build -ldflags=\"-s -w\" ./..."
 		rec.GoModules = []string{
-			"github.com/krewire/tui/core",
-			"github.com/krewire/tui/term",
+			"go.krewire.com/tui/core",
+			"go.krewire.com/tui/term",
 			"go.krewire.com/core/errors",
 		}
 		rec.DirectoryTip = "Put CLI entrypoints in cmd/<name>/main.go and command handlers in internal/."
