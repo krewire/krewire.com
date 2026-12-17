@@ -73,7 +73,7 @@ layout: Landing
     <!-- Live Ecosystem Metrics Strip using Krewire UI Stat -->
     <div class="kui-grid kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-4 sm:kui-gap-6 kui-mt-12 sm:kui-mt-14" data-kui-reveal="fade-up" data-kui-delay="140">
       <Stat label="Krewire Framework" value="4 Pillars" subtitle="Libraries + TUI + UI + Test" positive=true change="Zero Lock-in" />
-      <Stat label="Polyglot Libraries" value="5 Langs" subtitle="Go, TypeScript, Rust, PHP, Python" positive=true change="go.krewire.com" />
+      <Stat label="Polyglot Libraries" value="5 Langs" subtitle="Go, TypeScript, Rust, PHP, Python" positive=true change="go · @krewire · rs · php · py" />
       <Stat label=".kiw UI &amp; TUI" value="Unified" subtitle="Composable .kiw UI &amp; terminal prompts" positive=true change="krew ui / tui" />
       <Stat label="Single Toolchain" value="krew" subtitle="dev, build, test, verify, mcp" positive=true change="krew test" />
     </div>
