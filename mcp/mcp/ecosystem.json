@@ -162,7 +162,7 @@
         "widget"
       ],
       "invariants": [
-        "Distributed as standard importable Go packages (github.com/krewire/ui/components)",
+        "Distributed as standard importable Go packages (go.krewire.com/ui/components)",
         "Compiled natively via .kiw engine without mandatory Node.js runtime"
       ],
       "disclosure": "full"

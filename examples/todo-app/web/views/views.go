@@ -7,8 +7,8 @@ import (
 	"io/fs"
 	"strings"
 
-	"github.com/krewire/ui/core"
-	"github.com/krewire/ui/kiw"
+	"go.krewire.com/ui/core"
+	"go.krewire.com/ui/kiw"
 	"go.krewire.com/web/server"
 	"go.krewire.com/web/server/ssg"
 )

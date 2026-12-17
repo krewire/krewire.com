@@ -415,10 +415,10 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew dev"
 		rec.BuildCmd = "krew build --target site"
 		rec.GoModules = []string{
-			"github.com/krewire/ui/components",
-			"github.com/krewire/ui/kiw",
-			"github.com/krewire/ui/styles",
-			"github.com/krewire/ui/js",
+			"go.krewire.com/ui/components",
+			"go.krewire.com/ui/kiw",
+			"go.krewire.com/ui/styles",
+			"go.krewire.com/ui/js",
 			"go.krewire.com/web/server",
 		}
 		rec.DirectoryTip = "Put routes in pages/*.kiw, shells in layouts/*.kiw, reusable blocks in components/*.kiw, and static files in public/."
@@ -484,7 +484,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 			"go.krewire.com/web/server",
 			"go.krewire.com/data/orm",
 			"go.krewire.com/security/http",
-			"github.com/krewire/ui/components",
+			"go.krewire.com/ui/components",
 			"go.krewire.com/data/sqlite",
 		}
 		rec.DirectoryTip = "Put Go entrypoints in cmd/ or main.go, .kiw views in pages/ and components/, and domain code in internal/."

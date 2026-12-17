@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/krewire/ui/components"
+	"go.krewire.com/ui/components"
 )
 
 // ComponentDetail is one .kiw UI component from the authoritative krewire/ui catalog.

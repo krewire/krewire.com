@@ -2,4 +2,4 @@ module github.com/krewire/go.com/mcp
 
 go 1.27.3
 
-require github.com/krewire/ui/components v0.2.0
+require go.krewire.com/ui/components v0.2.0
