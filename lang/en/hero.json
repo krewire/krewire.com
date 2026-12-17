@@ -1,6 +1,6 @@
 {
   "eyebrow": "UNIFIED POLYGLOT SDLC ECOSYSTEM · KREWIRE FRAMEWORK",
-  "title_html": "The Unified Polyglot SDLC Ecosystem. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">Libraries + TUI + UI + Test.</span>",
+  "title_html": "The Unified Polyglot SDLC Ecosystem. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">One Ecosystem. Every Workload.</span>",
   "lead_html": "Krewire is a Go-first <b class=\"text-fg dark:text-fg-dark\">polyglot SDLC ecosystem</b> spanning modular libraries in Go, TypeScript, Rust, PHP, and Python — unified by <b class=\"text-fg dark:text-fg-dark\">Krewire Framework</b> (Libraries + TUI + UI + Test) and one CLI <code class=\"code-inline\">krew</code>, with <b class=\"text-fg dark:text-fg-dark\">zero vendor lock-in</b>.",
   "cta_start": "Get Started — 5 Min →",
   "cta_contribute": "Contribute →",

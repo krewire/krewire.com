@@ -1,6 +1,6 @@
 {
   "eyebrow": "EKOSISTEM SDLC POLIGLOT TERPADU · KREWIRE FRAMEWORK",
-  "title_html": "Ekosistem SDLC Poliglot Terpadu. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">Libraries + TUI + UI + Test.</span>",
+  "title_html": "Ekosistem SDLC Poliglot Terpadu. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">One Ecosystem. Every Workload.</span>",
   "lead_html": "Krewire adalah <b class=\"text-fg dark:text-fg-dark\">ekosistem SDLC poliglot berbasis Go</b> yang mencakup pustaka modular untuk Go, TypeScript, Rust, PHP, dan Python — disatukan oleh <b class=\"text-fg dark:text-fg-dark\">Krewire Framework</b> (Libraries + TUI + UI + Test) dan satu CLI <code class=\"code-inline\">krew</code>, tanpa <b class=\"text-fg dark:text-fg-dark\">vendor lock-in</b>.",
   "cta_start": "Mulai Sekarang — 5 Menit →",
   "cta_contribute": "Berkontribusi →",
