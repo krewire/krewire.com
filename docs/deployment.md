@@ -46,7 +46,7 @@ Docker Container: krewire-web (127.0.0.1:8090:80)
 Always rebuild the static site with `krew build` before rebuilding the Docker image:
 
 ```bash
-cd /home/krewire/workspace/krewire/krewire.com
+cd https://github.com/krewire/go.com
 krew build
 docker compose build
 docker compose up -d

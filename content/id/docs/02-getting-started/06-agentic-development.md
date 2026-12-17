@@ -145,7 +145,7 @@ krew test && krew vet
 Agen dilarang keras melaporkan suatu tugas selesai jika pengujian gagal atau masih terdapat kode yang belum diformat dengan rapi.
 
 ### 6. Ringkas (Summarize)
-Agen memberikan ringkasan perubahan yang ringkas dan dapat diverifikasi, sitasi berkas (`file:///...`), serta hasil verifikasi quality gate.
+Agen memberikan ringkasan perubahan yang ringkas dan dapat diverifikasi, sitasi berkas (`https://github.com/krewire/...`), serta hasil verifikasi quality gate.
 
 ---
 

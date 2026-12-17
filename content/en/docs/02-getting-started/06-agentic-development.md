@@ -145,7 +145,7 @@ krew test && krew vet
 An agent is forbidden from reporting a task complete if tests fail or unformatted code exists.
 
 ### 6. Summarize
-The agent delivers a concise, verifiable summary of changes, file citations (`file:///...`), and gate verification results.
+The agent delivers a concise, verifiable summary of changes, file citations (`https://github.com/krewire/...`), and gate verification results.
 
 ---
 

@@ -19,7 +19,7 @@ This guide walks you through setting up, running, and contributing to **`krewire
 
    - Or build locally from the `krew` repository:
      ```bash
-     cd /home/krewire/workspace/krewire/krew
+     cd https://github.com/krewire/krew
      go build -o ../bin/krew ./cmd/krew
      ```
 
