@@ -54,9 +54,16 @@ use (
 	../krew/version
 	./examples/todo-app
 	./mcp
-	../agent/core
-	../agent/version
-	../agent/conformance
+	../go/ai/agent
+	../go/ai/boost
+	../go/ai/core
+	../go/ai/memory
+	../go/ai/persona
+	../go/ai/providers
+	../go/ai/sdlc
+	../go/ai/tools
+	../go/mcp/transport
+	../go/ai/conformance
 	../go/api/contract
 	../go/core/app
 	../go/web/assets
