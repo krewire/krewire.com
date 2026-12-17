@@ -39,15 +39,15 @@ use (
 	../dash/session
 	../dash/terminal
 	../dash/version
-	../hub/mysql
-	../hub/plugin
-	../hub/postgres
-	../hub/redis
-	../hub/resolver
-	../hub/sqlite
-	../hub/svelte
-	../hub/tailwind
-	../hub/vue
+	../go/data/mysql
+	../go/core/plugin
+	../go/data/postgres
+	../go/data/redis
+	../go/core/resolver
+	../go/data/sqlite
+	../go/web/svelte
+	../go/web/tailwind
+	../go/web/vue
 	../krew/cli
 	../krew/conformance
 	../krew/core
@@ -57,41 +57,41 @@ use (
 	../agent/core
 	../agent/version
 	../agent/conformance
-	../krewire/apicontract
-	../krewire/app
-	../krewire/assets
-	../krewire/auth
-	../krewire/book
-	../krewire/cache
-	../krewire/cloud
-	../krewire/collab
-	../krewire/commerce
-	../krewire/config
-	../krewire/conformance
-	../krewire/env
-	../krewire/errs
-	../krewire/file
-	../krewire/fs
-	../krewire/functional
-	../krewire/i18n
-	../krewire/lifecycle
-	../krewire/log
-	../krewire/mail
-	../krewire/markdown
-	../krewire/model
-	../krewire/observe
-	../krewire/orm
-	../krewire/resilience
-	../krewire/router
-	../krewire/runtime
-	../krewire/sec
-	../krewire/storage
-	../krewire/testing
-	../krewire/toolchain
-	../krewire/validation
-	../krewire/version
-	../krewire/web
-	../krewire/workgraph
+	../go/api/contract
+	../go/core/app
+	../go/web/assets
+	../go/security/auth
+	../go/web/docs
+	../go/data/cache
+	../go/cloud
+	../go/messaging/collab
+	../go/api/commerce
+	../go/core/config
+	../go/devtools/conformance
+	../go/core/env
+	../go/core/errors
+	../go/data/file
+	../go/data/fs
+	../go/core/functional
+	../go/web/i18n
+	../go/core/lifecycle
+	../go/core/log
+	../go/messaging/mail
+	../go/web/markdown
+	../go/core/model
+	../go/observability/telemetry
+	../go/data/orm
+	../go/async/resilience
+	../go/web/router
+	../go/runtime/wasm
+	../go/security/http
+	../go/data/storage
+	../go/devtools/testing
+	../go/devtools/toolchain
+	../go/security/validation
+	../go/core/version
+	../go/web/server
+	../go/runtime/workgraph
 	../tui/core
 	../tui/term
 	../ui/components
