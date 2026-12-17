@@ -1,8 +1,8 @@
 {
-  "eyebrow": "GO-FIRST POLYGLOT SDLC ECOSYSTEM · 7-LAYER PYRAMID",
-  "title_html": "The Go-First Polyglot SDLC Ecosystem. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">One Ecosystem. Every Workload.</span>",
-  "lead_html": "Krewire is a Go-first <b class=\"text-fg dark:text-fg-dark\">polyglot digital SDLC ecosystem</b> spanning modular libraries, <b class=\"text-fg dark:text-fg-dark\">Krewire Framework</b>, <code class=\"code-inline\">.kiw</code> UI &amp; TUI runtimes, testing, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class=\"code-inline\">krew</code>, with <b class=\"text-fg dark:text-fg-dark\">zero vendor lock-in</b>.",
+  "eyebrow": "END-TO-END DIGITAL SDLC ECOSYSTEM",
+  "title_html": "Build, Own, and Scale Software. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">One Ecosystem. Every Workload.</span>",
+  "lead_html": "Krewire is an end-to-end <b class=\"text-fg dark:text-fg-dark\">digital SDLC ecosystem</b> engineered to cut financial cost, operational burden, and cognitive effort from specification to production — spanning modular libraries, Krewire Framework, UI/TUI, testing, AI-native workflows, IAM, and PaaS via one CLI <code class=\"code-inline\">krew</code>. <b class=\"text-fg dark:text-fg-dark\">Secure, sustainable, and scalable</b> with <b class=\"text-fg dark:text-fg-dark\">zero vendor lock-in</b>.",
   "cta_start": "Get Started — 5 Min →",
   "cta_contribute": "Contribute →",
-  "meta": "Go 1.27+ · Polyglot Ecosystem · 7-Layer Pyramid · Zero Vendor Lock-in"
+  "meta": "Spec to Production · Secure · Sustainable · Scalable · Zero Vendor Lock-in"
 }
