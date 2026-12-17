@@ -16,24 +16,24 @@ layout: Landing
       <div class="kui-min-w-0 kui-w-full kui-flex kui-flex-col kui-items-start" data-kui-reveal="fade-up">
         <div class="kui-mb-5">
           <Badge Variant="primary" dot=true>
-            <span data-i18n="hero.eyebrow">PURE-GO SDLC ECOSYSTEM · {#if version}{version}{:else}v0.2.3{/if}</span>
+            <span data-i18n="hero.eyebrow">UNIFIED POLYGLOT SDLC ECOSYSTEM · KREWIRE FRAMEWORK</span>
           </Badge>
         </div>
 
         <h1 class="kui-font-extrabold kui-tracking-tight kui-leading-tight kui-text-fg kui-break-words kui-mb-3"
             style="font-size:clamp(30px,6vw,54px); letter-spacing:-0.04em"
             data-i18n-html="hero.title_html">
-          The Pure-Go Software Engineering Ecosystem.
+          The Unified Polyglot SDLC Ecosystem.
         </h1>
 
         <p class="kui-w-full kui-text-xl sm:kui-text-2xl kui-font-bold kui-text-primary kui-tracking-tight kui-mb-4"
            data-i18n="hero.subtitle">
-          One Ecosystem. Every Workload.
+          Libraries + TUI + UI + Test — Zero Vendor Lock-in.
         </p>
 
         <p class="kui-w-full kui-text-sm sm:kui-text-base md:kui-text-lg kui-text-muted kui-leading-relaxed kui-mb-7"
            data-i18n-html="hero.lead_html">
-          Krewire is an end-to-end <b class="kui-text-fg">digital SDLC platform and application ecosystem</b> in Pure Go — spanning modular stdlib libraries, <code class="code-inline">.kiw</code> UI components, autonomous AI agents, enterprise IAM, hybrid PaaS, and virtual workspaces via one CLI <code class="code-inline">krew</code>. Built on three pillars: <b class="kui-text-fg">secure</b>, <b class="kui-text-fg">sustainable</b>, and <b class="kui-text-fg">scalable</b>.
+          Krewire is a Go-first <b class="kui-text-fg">polyglot SDLC ecosystem</b> spanning modular libraries in Go (<code class="code-inline">go.krewire.com</code>), TypeScript, Rust, PHP, and Python — unified by <b class="kui-text-fg">Krewire Framework</b> (Libraries + TUI + UI + Test) and one CLI <code class="code-inline">krew</code>, with <b class="kui-text-fg">zero vendor lock-in</b>.
         </p>
 
         <div class="kui-w-full kui-mb-8">
@@ -46,32 +46,30 @@ layout: Landing
           <Button Variant="outline" Size="lg" Href="https://open.krewire.com"><span data-i18n="hero.cta_contribute">Contribute →</span></Button>
         </div>
 
-        <p class="kui-text-xs kui-font-semibold kui-text-muted" data-i18n="hero.meta">Go 1.27.3+ · CGO_ENABLED=0 · 6-Layer Pyramid · Scoped .kiw UI · Progressive by design</p>
+        <p class="kui-text-xs kui-font-semibold kui-text-muted" data-i18n="hero.meta">Go 1.27+ · Polyglot (Go/TS/Rust/PHP/Python) · Krewire Framework · Zero Vendor Lock-in</p>
       </div>
 
       <!-- Hero Code Showcase -->
       <div class="kui-min-w-0 kui-w-full" data-kui-reveal="zoom-in" data-kui-delay="100">
         <CodeWindow title="main.go">
-<span class="c">// One Ecosystem. Every Workload.</span>
+<span class="c">// 100% Krewire Framework: Libraries + TUI + UI + Test</span>
 <span class="k">package</span> main
 
 <span class="k">import</span> (
-    <span class="s">"github.com/krewire/krewire/web"</span>
+    <span class="s">"context"</span>
+    <span class="s">"os"</span>
+    <span class="s">"github.com/krewire/krewire"</span>
+    <span class="s">"go.krewire.com/web/router"</span>
 )
 
 <span class="k">func</span> <span class="f">main</span>() {
-    app := web.New()
-
-    app.Get(<span class="s">"/"</span>, <span class="k">func</span>(c *web.Context) error {
-        <span class="k">return</span> c.JSON(<span class="n">200</span>, web.Map{
-            <span class="s">"ecosystem"</span>:    <span class="s">"Krewire"</span>,
-            <span class="s">"architecture"</span>: <span class="s">"6-Layer Pyramid"</span>,
-            <span class="s">"pillars"</span>:      []string{<span class="s">"secure"</span>, <span class="s">"sustainable"</span>, <span class="s">"scalable"</span>},
-            <span class="s">"runtime"</span>:      <span class="s">"CGO_ENABLED=0 · Pure Go"</span>,
-        })
+    app := krewire.New(krewire.Config{Name: <span class="s">"krewire.com"</span>, Addr: <span class="s">":8080"</span>})
+    app.Banner(os.Stdout, <span class="s">"Libraries + TUI + UI + Test · Zero Lock-in"</span>)
+    _, _ = app.MountSite(<span class="s">"."</span>)
+    app.Route(<span class="k">func</span>(r *router.Router) {
+        r.Get(<span class="s">"/api/health"</span>, krewire.JSONStatus)
     })
-
-    app.Run(<span class="s">":8080"</span>)
+    _ = app.Run(context.Background())
 }
         </CodeWindow>
       </div>
@@ -79,10 +77,10 @@ layout: Landing
 
     <!-- Live Ecosystem Metrics Strip using Krewire UI Stat -->
     <div class="kui-grid kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-4 sm:kui-gap-6 kui-mt-12 sm:kui-mt-14" data-kui-reveal="fade-up" data-kui-delay="140">
-      <Stat label="Repositories" value="12" subtitle="Coordinated multi-repo SDLC" positive=true change="Bottom-Up DAG" />
-      <Stat label="Core Modules" value="35" subtitle="100% Go stdlib, zero root go.mod" positive=true change="CGO_ENABLED=0" />
-      <Stat label=".kiw UI Catalog" value="66" subtitle="Composable components in embed.FS" positive=true change="@krewire/ui" />
-      <Stat label="Workloads" value="8" subtitle="site, book, app, service, worker, gw, infra, cli" positive=true change="1 CLI · krew" />
+      <Stat label="Krewire Framework" value="4 Pillars" subtitle="Libraries + TUI + UI + Test" positive=true change="Zero Lock-in" />
+      <Stat label="Polyglot Libraries" value="5 Langs" subtitle="Go, TypeScript, Rust, PHP, Python" positive=true change="go.krewire.com" />
+      <Stat label=".kiw UI &amp; TUI" value="Unified" subtitle="Composable .kiw UI &amp; terminal prompts" positive=true change="krew ui / tui" />
+      <Stat label="Single Toolchain" value="krew" subtitle="dev, build, test, verify, mcp" positive=true change="krew test" />
     </div>
   </div>
 </section>
@@ -93,13 +91,13 @@ layout: Landing
 <section class="kui-w-full kui-bg-subtle kui-py-7 kui-border-b kui-border-border-subtle">
   <div class="container-site">
     <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-between kui-gap-y-3 kui-gap-x-4" data-kui-reveal="fade-in">
-      <Badge Variant="primary" Class="kui-shrink-0"><span data-i18n="trust.label">Unified Go Toolchain</span></Badge>
+      <Badge Variant="primary" Class="kui-shrink-0"><span data-i18n="trust.label">100% Built with Krewire Framework</span></Badge>
       <div class="kui-flex kui-flex-wrap kui-items-center kui-text-xs sm:kui-text-sm kui-font-semibold kui-text-muted kui-gap-y-2 kui-gap-x-4">
-        <span><b class="kui-text-fg">Pure Go</b> CGO-Free</span>
+        <span><b class="kui-text-fg">Zero</b> Vendor Lock-in</span>
         <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
         <span><b class="kui-text-fg">1</b> CLI · <code class="code-inline">krew</code></span>
         <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
-        <span><b class="kui-text-fg">6-Layer</b> Pyramid</span>
+        <span><b class="kui-text-fg">Polyglot</b> Go · TS · Rust · PHP · Python</span>
         <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
         <a href="/docs/guides/open-core-and-licensing" class="kui-font-bold kui-text-fg hover:kui-text-primary kui-underline" data-i18n="trust.opensource">Open Source · MIT · Self-Hostable</a>
       </div>
@@ -162,34 +160,34 @@ layout: Landing
 </section>
 
 <!-- =====================================================================
-     12-REPOSITORY ECOSYSTEM & 6-LAYER PYRAMID
+     UNIFIED KREWIRE FRAMEWORK & POLYGLOT ECOSYSTEM
      ===================================================================== -->
 <section id="ecosystem" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
   <div class="container-site">
     <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">6-Layer Pyramid · 12 Repositories</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Strict Downward-Only Architecture</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Pure multi-module monorepos coordinated via <code class="code-inline">go.work</code> with zero root <code class="code-inline">go.mod</code> files.</p>
+      <Badge Variant="primary" Class="kui-mb-4">Unified Composite Framework · Zero Lock-in</Badge>
+      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Krewire Framework: Libraries + TUI + UI + Test</h2>
+      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Use each library standalone or compose them through <code class="code-inline">github.com/krewire/krewire</code> and <code class="code-inline">@krewire/framework</code> — swap any adapter without rewriting your app.</p>
     </div>
 
     <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5" data-kui-reveal="fade-up" data-kui-delay="80">
-      <Card title="Krewire Libs" badge="Layer 1–2" subtitle="Modular Go Libraries · 35 stdlib modules">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Foundational kernel (model, errs, lifecycle, version) and modular Go domain libraries (web, orm, cache, sec, router, workgraph).</p>
+      <Card title="Krewire Libraries" badge="Polyglot" subtitle="go.krewire.com · @krewire/* · rs · php · py">
+        <p class="kui-text-sm kui-text-muted kui-m-0">Independent domain modules across Go, TypeScript, Rust, PHP, and Python — including AI, MCP, ORM, Cache, Router, Security, and Data drivers.</p>
       </Card>
-      <Card title="Krewire Hub" badge="Layer 2" subtitle="9 integration adapters">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Port &amp; Adapter boundary for third-party drivers (sqlite, postgres, mysql, redis) and frontend compilers (tailwind, svelte, vue).</p>
+      <Card title="Krewire Framework" badge="Composite" subtitle="Libraries + TUI + UI + Test">
+        <p class="kui-text-sm kui-text-muted kui-m-0">Opinionated, swappable application container (<code class="code-inline">krewire.New</code>) uniting HTTP routing, .kiw SSG/SSR, TUI prompts, and BDD testkit with zero vendor lock-in.</p>
       </Card>
-      <Card title="Krewire UI &amp; TUI" badge="Layer 2" subtitle="11 UI + 2 TUI modules">
-        <p class="kui-text-sm kui-text-muted kui-m-0">66 composable .kiw components, scoped KrewireCSS &amp; KrewireJS, and zero-dependency ANSI terminal primitives.</p>
+      <Card title="Krewire UI &amp; TUI" badge="Interface" subtitle=".kiw DSL &amp; Terminal Primitives">
+        <p class="kui-text-sm kui-text-muted kui-m-0">Composable .kiw components, scoped KrewireCSS &amp; KrewireJS, and polyglot ANSI terminal UI primitives powered by <code class="code-inline">krew ui</code> &amp; <code class="code-inline">krew tui</code>.</p>
       </Card>
-      <Card title="Krewire Agent" badge="Layer 2" subtitle="3 AI runtime modules">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Autonomous ReAct agent engine, multi-provider LLM drivers (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance.</p>
+      <Card title="Krewire Test" badge="Quality" subtitle="PestPHP &amp; Vitest-style Testing">
+        <p class="kui-text-sm kui-text-muted kui-m-0">Expressive BDD suites (<code class="code-inline">Describe</code>, <code class="code-inline">It</code>, <code class="code-inline">Expect</code>) and HTTP assertions integrated into Krewire Framework and executed via <code class="code-inline">krew test</code>.</p>
       </Card>
-      <Card title="Krewire Krew" badge="Layer 3" subtitle="Unified developer CLI">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Scaffolding, live reload, hermetic builds, multi-repo orchestration (krew ws), verification ledger, and native MCP server.</p>
+      <Card title="Krew CLI" badge="Toolchain" subtitle="Single Developer Toolchain">
+        <p class="kui-text-sm kui-text-muted kui-m-0">One unified CLI for scaffolding, live reload, builds, tests (<code class="code-inline">krew test</code>), UI/TUI inspection, verification ledgers, and native MCP server.</p>
       </Card>
-      <Card title="Krewire Auth · Cloud · Dash" badge="Layer 4–5" subtitle="IAM · PaaS · Workspace">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, and bubblewrap-sandboxed web workspaces with zero peer coupling.</p>
+      <Card title="Krewire Auth · Cloud · Dash" badge="Platform" subtitle="IAM · PaaS · Workspace">
+        <p class="kui-text-sm kui-text-muted kui-m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, and sandboxed web workspaces built on the same open foundation.</p>
       </Card>
     </div>
   </div>

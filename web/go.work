@@ -1,0 +1,34 @@
+go 1.27.3
+
+use (
+	.
+	../../krewire
+	../../test
+	../../go/core/app
+	../../go/core/config
+	../../go/core/env
+	../../go/core/errors
+	../../go/core/lifecycle
+	../../go/core/log
+	../../go/core/model
+	../../go/data/fs
+	../../go/data/storage
+	../../go/observability/telemetry
+	../../go/runtime/wasm
+	../../go/security/auth
+	../../go/security/crypto
+	../../go/security/http
+	../../go/security/validation
+	../../go/tui/core
+	../../go/tui/term
+	../../go/ui/components
+	../../go/ui/core
+	../../go/ui/kiw
+	../../go/ui/node
+	../../go/ui/widget
+	../../go/web/assets
+	../../go/web/i18n
+	../../go/web/markdown
+	../../go/web/router
+	../../go/web/server
+)

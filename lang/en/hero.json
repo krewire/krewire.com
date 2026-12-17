@@ -1,8 +1,8 @@
 {
-  "eyebrow": "GO-FIRST SOFTWARE ENGINEERING ECOSYSTEM · v0.2.3",
-  "title_html": "The Go-First Software Engineering Ecosystem. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">One Ecosystem. Every Workload.</span>",
-  "lead_html": "Krewire is an end-to-end <b class=\"text-fg dark:text-fg-dark\">digital SDLC platform and application ecosystem</b> in Go — spanning the entire software lifecycle from specification, autonomous AI agents, enterprise SSO &amp; RBAC, hybrid PaaS, virtual dev workspaces, to production server operations. Far beyond modular Go libraries, Krewire delivers a cohesive, unified platform driven by a single CLI <code class=\"code-inline\">krew</code>. Built on three immutable pillars: <b class=\"text-fg dark:text-fg-dark\">secure</b>, <b class=\"text-fg dark:text-fg-dark\">sustainable</b>, and <b class=\"text-fg dark:text-fg-dark\">scalable</b>.",
+  "eyebrow": "UNIFIED POLYGLOT SDLC ECOSYSTEM · KREWIRE FRAMEWORK",
+  "title_html": "The Unified Polyglot SDLC Ecosystem. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">Libraries + TUI + UI + Test.</span>",
+  "lead_html": "Krewire is a Go-first <b class=\"text-fg dark:text-fg-dark\">polyglot SDLC ecosystem</b> spanning modular libraries in Go, TypeScript, Rust, PHP, and Python — unified by <b class=\"text-fg dark:text-fg-dark\">Krewire Framework</b> (Libraries + TUI + UI + Test) and one CLI <code class=\"code-inline\">krew</code>, with <b class=\"text-fg dark:text-fg-dark\">zero vendor lock-in</b>.",
   "cta_start": "Get Started — 5 Min →",
   "cta_contribute": "Contribute →",
-  "meta": "Go 1.27.1+ · Spec to Production · File-based routing · Scoped CSS · Progressive by design"
+  "meta": "Go 1.27+ · Polyglot (Go/TS/Rust/PHP/Python) · Krewire Framework · Zero Vendor Lock-in"
 }
