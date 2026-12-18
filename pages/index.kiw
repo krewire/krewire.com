@@ -238,7 +238,7 @@ layout: Landing
         </div>
 
         <div class="kui-space-y-3">
-          <Card title="app/modules/&lt;feature&gt;/" subtitle="Cohesive vertical slices">
+          <Card title="app/modules/:feature/" subtitle="Cohesive vertical slices">
             <p class="kui-text-sm kui-text-muted kui-m-0">Each domain owns its <code class="code-inline">module.go</code>, <code class="code-inline">model.go</code>, <code class="code-inline">store.go</code>, <code class="code-inline">service.go</code>, and <code class="code-inline">handler.go</code> — acyclic by construction.</p>
           </Card>
           <Card title="web/ &amp; database/" subtitle="Clear presentation &amp; schema roots">
