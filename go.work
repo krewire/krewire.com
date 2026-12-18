@@ -1,104 +1,78 @@
 go 1.27.3
 
 use (
-	../services/auth/audit
-	../services/auth/conformance
-	../services/auth/delegation
-	../services/auth/identity
-	../services/auth/middleware
-	../services/auth/rbac
-	../services/auth/server
-	../services/auth/sso
-	../services/auth/state
-	../services/auth/version
-	../services/auth/web
-	../services/auth/webauth
-	../services/cloud/agentruntime
-	../services/cloud/api
-	../services/cloud/billing
-	../services/cloud/compliance
-	../services/cloud/conformance
-	../services/cloud/controlplane
-	../services/cloud/gateway
-	../services/cloud/mtls
-	../services/cloud/runner
-	../services/cloud/secrets
-	../services/cloud/server
-	../services/cloud/supervisor
-	../services/cloud/version
-	../dash/api
-	../dash/audit
-	../dash/authn
-	../dash/authz
-	../dash/conformance
-	../dash/egress
-	../dash/fs
-	../dash/metrics
-	../dash/sandbox
-	../dash/server
-	../dash/session
-	../dash/terminal
-	../dash/version
-	../go/data/mysql
-	../go/core/plugin
-	../go/data/postgres
-	../go/data/redis
-	../go/core/resolver
-	../go/data/sqlite
-	../go/web/svelte
-	../go/web/tailwind
-	../go/web/vue
-	../krew/cli
-	../krew/conformance
-	../krew/core
-	../krew/version
-	./examples/todo-app
-	./mcp
+	../auth/audit
+	../auth/conformance
+	../auth/delegation
+	../auth/identity
+	../auth/middleware
+	../auth/rbac
+	../auth/server
+	../auth/sso
+	../auth/state
+	../auth/version
+	../auth/web
+	../auth/webauth
+	../cloud/agentruntime
+	../cloud/api
+	../cloud/billing
+	../cloud/cmd/cloud
+	../cloud/compliance
+	../cloud/conformance
+	../cloud/controlplane
+	../cloud/gateway
+	../cloud/mtls
+	../cloud/runner
+	../cloud/secrets
+	../cloud/supervisor
+	../cloud/version
+	../dash/cmd/dash
 	../go/ai/agent
 	../go/ai/boost
+	../go/ai/conformance
 	../go/ai/core
 	../go/ai/memory
 	../go/ai/persona
 	../go/ai/providers
 	../go/ai/sdlc
 	../go/ai/tools
-	../go/mcp/transport
-	../go/ai/conformance
-	../go/api/contract
-	../go/core/app
-	../go/web/assets
-	../go/security/auth
-	../go/web/docs
-	../go/data/cache
-	../go/cloud
-	../go/messaging/collab
 	../go/api/commerce
+	../go/api/contract
+	../go/async/resilience
+	../go/cloud
+	../go/core/app
 	../go/core/config
-	../go/devtools/conformance
 	../go/core/env
 	../go/core/errors
-	../go/data/file
-	../go/data/fs
 	../go/core/functional
-	../go/web/i18n
 	../go/core/lifecycle
 	../go/core/log
-	../go/messaging/mail
-	../go/web/markdown
 	../go/core/model
-	../go/observability/telemetry
+	../go/core/plugin
+	../go/core/resolver
+	../go/core/version
+	../go/data/cache
+	../go/data/file
+	../go/data/fs
+	../go/data/mysql
 	../go/data/orm
-	../go/async/resilience
-	../go/web/router
-	../go/runtime/wasm
-	../go/security/http
+	../go/data/postgres
+	../go/data/redis
+	../go/data/sqlite
 	../go/data/storage
+	../go/devtools/conformance
 	../go/devtools/testing
 	../go/devtools/toolchain
-	../go/security/validation
-	../go/core/version
-	../go/web/server
+	../go/mcp/transport
+	../go/messaging/collab
+	../go/messaging/mail
+	../go/observability/telemetry
+	../go/runtime/wasm
 	../go/runtime/workgraph
+	../go/security/auth
+	../go/security/crypto
+	../go/security/http
+	../go/security/validation
 	../go/tui/core
 	../go/tui/term
 	../go/ui/components
@@ -111,4 +85,19 @@ use (
 	../go/ui/panel
 	../go/ui/styles
 	../go/ui/widget
+	../go/web/assets
+	../go/web/docs
+	../go/web/i18n
+	../go/web/markdown
+	../go/web/router
+	../go/web/server
+	../go/web/svelte
+	../go/web/tailwind
+	../go/web/vue
+	../krew/cli
+	../krew/conformance
+	../krew/core
+	../krew/version
+	./examples/todo-app
+	./mcp
 )
