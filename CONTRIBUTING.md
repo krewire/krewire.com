@@ -7,8 +7,8 @@ Guidelines for contributing to **krewire.com** (`github.com/krewire/krewire.com`
 ## Invariants
 
 1. **Bilingual Parity**: Technical documentation updates must be maintained in both English (`content/en/docs/`) and Indonesian (`content/id/docs/`).
-2. **Pure Go & Zero CGO**: All Go code (`mcp`, `examples/todo-app`) must compile with `CGO_ENABLED=0`.
-3. **No Root go.mod**: Modules reside under `mcp/` and `examples/todo-app/`.
+2. **Pure Go & Zero CGO**: All Go code (`web`, `mcp`) must compile with `CGO_ENABLED=0`.
+3. **No Root go.mod**: Modules reside under `web/` and `mcp/`.
 
 ## Quality Gates
 
@@ -16,7 +16,7 @@ Target local Go modules explicitly (since `go.work` also links sibling `../` rep
 
 ```bash
 gofmt -l .
-go vet ./mcp/... ./examples/todo-app/...
-go test ./mcp/... ./examples/todo-app/...
-CGO_ENABLED=0 go build ./mcp/... ./examples/todo-app/...
+go vet ./web/... ./mcp/...
+go test ./web/... ./mcp/...
+CGO_ENABLED=0 go build ./web/... ./mcp/...
 ```

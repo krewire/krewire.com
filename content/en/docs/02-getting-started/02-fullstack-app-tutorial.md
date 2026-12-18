@@ -849,7 +849,7 @@ The complete, tested code of this tutorial lives in the krewire.com repository:
 
 ```bash
 git clone --depth 1 https://github.com/krewire/krewire.com
-cd krewire.com/examples/todo-app
+cd krewire/examples/todo-app
 go test ./...
 go run .
 ```

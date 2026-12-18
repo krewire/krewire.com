@@ -110,8 +110,8 @@
       "visibility": "public",
       "archived": false,
       "modules": [
-        "examples/todo-app",
-        "mcp"
+        "mcp",
+        "web"
       ]
     },
     {

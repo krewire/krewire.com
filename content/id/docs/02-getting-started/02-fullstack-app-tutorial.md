@@ -849,7 +849,7 @@ Kode lengkap dan teruji dari tutorial ini ada di repositori krewire.com:
 
 ```bash
 git clone --depth 1 https://github.com/krewire/krewire.com
-cd krewire.com/examples/todo-app
+cd krewire/examples/todo-app
 go test ./...
 go run .
 ```

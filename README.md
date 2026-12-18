@@ -5,22 +5,22 @@ Official public website and documentation portal for the Krewire digital SDLC ec
 Demonstrates real-world Static Site Generation (SSG), multi-language book compilation, scoped styling, and client-side search, built and served without Node.js/npm (the optional browser smoke test runs on Node).
 
 The repository operates as a **Pure Multi-Module Monorepo** comprising **2 independent Go modules** linked via `go.work`:
+- **`web` (`github.com/krewire/krewire.com/web`)**: Production portal runtime and HTTP server (`web/cmd/web`) built on Krewire Framework.
 - **`mcp` (`github.com/krewire/krewire.com/mcp`)**: Public Model Context Protocol server exposing Krewire documentation, component catalog, and ecosystem rules.
-- **`examples/todo-app` (`todo-app`)**: End-to-end reference monolith application demonstrating `.kiw` views, UI components, and SQLite storage via `github.com/krewire/hub/sqlite`.
 
 ## Repository Layout
 
 ```text
 krewire.com/
-├── go.work            # Go workspace linking mcp, examples/todo-app, and sibling checkouts
+├── go.work            # Go workspace linking web, mcp, and sibling checkouts
 ├── pages/             # .kiw page templates
 ├── components/        # Site-specific .kiw components
 ├── layouts/           # Shared page layouts
 ├── content/
 │   ├── en/docs/       # English documentation manuscript
 │   └── id/docs/       # Indonesian documentation manuscript (1:1 parity)
-├── mcp/               # Public MCP server module (github.com/krewire/krewire.com/mcp)
-└── examples/todo-app/ # Reference monolith application
+├── web/               # Portal runtime and HTTP server (web/cmd/web)
+└── mcp/               # Public MCP server module (github.com/krewire/krewire.com/mcp)
 ```
 
 ## Features
@@ -46,9 +46,9 @@ python3 scripts/py/site_smoke.py            # clean krew build + routes, links, 
 ./scripts/sh/mcp-gates.sh                    # remote MCP server gates
 node --experimental-websocket scripts/js/browser-smoke.mjs   # optional, needs Chromium
 gofmt -l .
-go vet ./mcp/... ./examples/todo-app/...
-go test ./mcp/... ./examples/todo-app/...
-CGO_ENABLED=0 go build ./mcp/... ./examples/todo-app/...
+go vet ./web/... ./mcp/...
+go test ./web/... ./mcp/...
+CGO_ENABLED=0 go build ./web/... ./mcp/...
 ```
 
 ## License

@@ -3,7 +3,7 @@
 Agent guide for AI agents working inside the `krewire.com` repository.
 
 `krewire.com` is the official public website and documentation portal for Krewire ([https://krewire.com](https://krewire.com)).
-It is 100% dogfooded using the ecosystem itself: `project.kind: site`, `.kiw` DSL,
+It is 100% dogfooded using the Krewire Framework: `.kiw` DSL,
 `pages/`, `components/`, `layouts/`, bilingual `content/{en,id}/docs/` (1:1 parity), and built with `krew build`.
 
 ## Deployment Invariant
@@ -12,8 +12,8 @@ It is 100% dogfooded using the ecosystem itself: `project.kind: site`, `.kiw` DS
 
 ## Multi-Module Layout
 
+- `web`: Portal HTTP server (`web/cmd/web`).
 - `mcp`: Public MCP server implementation and daemon (`github.com/krewire/krewire.com/mcp`).
-- `examples/todo-app`: Reference fullstack monolith application.
 - Coordinated via `go.work` without root `go.mod`.
 
 ## Language
@@ -51,9 +51,9 @@ Target local Go modules explicitly (since `go.work` also includes sibling `../` 
 
 ```bash
 gofmt -l .
-go vet ./web/... ./mcp/... ./examples/todo-app/...
-go test ./web/... ./mcp/... ./examples/todo-app/...
-CGO_ENABLED=0 go build ./web/... ./mcp/... ./examples/todo-app/...
+go vet ./web/... ./mcp/...
+go test ./web/... ./mcp/...
+CGO_ENABLED=0 go build ./web/... ./mcp/...
 ```
 
 Portal: `python3 scripts/py/site_smoke.py` (clean isolated `krew build`, route manifest in

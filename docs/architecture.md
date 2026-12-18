@@ -113,7 +113,6 @@ The official portal balances static site generation with production runtime daem
 3. **Platform Extensions**:
    - `cmd/krewire-mcp-server/`: Go daemon serving Model Context Protocol endpoints.
    - `internal/mcp/`: Private packages for the MCP server.
-   - `examples/todo-app/`: Isolated example with independent `go.mod`.
    - `.krewire/build/`: Transient compilation artifact output; excluded from source control.
 
 ---

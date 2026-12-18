@@ -275,8 +275,8 @@
       "visibility": "public",
       "status": "active",
       "modules": [
-        "examples/todo-app",
-        "mcp"
+        "mcp",
+        "web"
       ],
       "invariants": [
         "SSG site workload compiled via krew build",

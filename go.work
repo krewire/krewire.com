@@ -98,6 +98,6 @@ use (
 	../krew/conformance
 	../krew/core
 	../krew/version
-	./examples/todo-app
 	./mcp
+	./web
 )
