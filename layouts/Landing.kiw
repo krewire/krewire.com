@@ -34,6 +34,7 @@
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" version={version}>
     <a href="/docs/getting-started" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Get Started</a>
     <a href="/#ecosystem" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Ecosystem</a>
+    <a href="/modules" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Modules</a>
     <a href="/#pillars" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Pillars</a>
     <a href="/mcp" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">MCP</a>
     <a href="/dash" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-1.5 kui-rounded-md hover:kui-bg-subtle hover:kui-text-primary">Dash</a>
@@ -44,6 +45,7 @@
       <div class="kui-flex kui-flex-col kui-gap-2">
         <a href="/docs/getting-started" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Get Started</a>
         <a href="/#ecosystem" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Ecosystem</a>
+        <a href="/modules" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Modules</a>
         <a href="/#pillars" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Three Pillars</a>
         <a href="/mcp" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">MCP Server</a>
         <a href="/dash" class="kui-text-sm kui-font-semibold kui-text-fg kui-px-3 kui-py-2 kui-rounded-md hover:kui-bg-subtle">Krewire Dash</a>
