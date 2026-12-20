@@ -17,7 +17,7 @@ layout: Landing
 
       <div class="flex flex-wrap items-center gap-2 mb-4" id="module-lang-filters" role="group" aria-label="Filter modules by language">
         <button type="button" class="mod-filter-btn active" data-lang="all">All Languages</button>
-        <button type="button" class="mod-filter-btn" data-lang="go">Go (go.krewire.com)</button>
+        <button type="button" class="mod-filter-btn" data-lang="go">Go (pkg.krewire.com/go)</button>
         <button type="button" class="mod-filter-btn" data-lang="ts">TypeScript (@krewire/*)</button>
         <button type="button" class="mod-filter-btn" data-lang="rs">Rust</button>
         <button type="button" class="mod-filter-btn" data-lang="php">PHP</button>
@@ -49,42 +49,42 @@ layout: Landing
 
       <!-- GO MODULES -->
       <div class="module-card" data-lang="go" data-cat="core" data-tags="go core errors env config log lifecycle app model">
-        <Card title="go.krewire.com/core/*" badge="Go" subtitle="Kernel &amp; Contracts">
+        <Card title="pkg.krewire.com/go/core/*" badge="Go" subtitle="Kernel &amp; Contracts">
           <p class="text-sm text-muted mb-3">Pure-stdlib foundational primitives: <code class="code-inline">errors</code>, <code class="code-inline">env</code>, <code class="code-inline">config</code>, <code class="code-inline">log</code>, <code class="code-inline">lifecycle</code>, <code class="code-inline">app</code>, and <code class="code-inline">model</code>.</p>
-          <code class="code-inline">go get go.krewire.com/core/errors</code>
+          <code class="code-inline">go get pkg.krewire.com/go/core/errors</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="data" data-tags="go data orm sqlite postgres mysql cache redis storage file fs">
-        <Card title="go.krewire.com/data/*" badge="Go" subtitle="ORM, SQL &amp; Cache">
+        <Card title="pkg.krewire.com/go/data/*" badge="Go" subtitle="ORM, SQL &amp; Cache">
           <p class="text-sm text-muted mb-3">Prisma-style <code class="code-inline">orm</code> with CGO-free <code class="code-inline">sqlite</code>, <code class="code-inline">postgres</code>, <code class="code-inline">mysql</code>, <code class="code-inline">cache</code>, <code class="code-inline">redis</code>, and <code class="code-inline">storage</code>.</p>
-          <code class="code-inline">go get go.krewire.com/data/orm</code>
+          <code class="code-inline">go get pkg.krewire.com/go/data/orm</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="security" data-tags="go security http crypto auth validation ssrf safepath">
-        <Card title="go.krewire.com/security/*" badge="Go" subtitle="Defense-in-Depth">
+        <Card title="pkg.krewire.com/go/security/*" badge="Go" subtitle="Defense-in-Depth">
           <p class="text-sm text-muted mb-3">Traversal guards (<code class="code-inline">SafePath</code>), SSRF-safe <code class="code-inline">SafeHTTPClient</code>, <code class="code-inline">crypto</code>, <code class="code-inline">auth</code>, and <code class="code-inline">validation</code>.</p>
-          <code class="code-inline">go get go.krewire.com/security/http</code>
+          <code class="code-inline">go get pkg.krewire.com/go/security/http</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="ai" data-tags="go ai llm agent providers memory persona tools boost sdlc mcp">
-        <Card title="go.krewire.com/ai/* &amp; mcp/*" badge="Go" subtitle="AI &amp; MCP Engines">
+        <Card title="pkg.krewire.com/go/ai/* &amp; mcp/*" badge="Go" subtitle="AI &amp; MCP Engines">
           <p class="text-sm text-muted mb-3">Provider-agnostic LLM <code class="code-inline">core</code>, <code class="code-inline">providers</code> (OpenAI, Anthropic, Gemini, Ollama), <code class="code-inline">agent</code>, <code class="code-inline">memory</code>, <code class="code-inline">persona</code>, <code class="code-inline">tools</code>, and <code class="code-inline">mcp/transport</code>.</p>
-          <code class="code-inline">go get go.krewire.com/ai/agent</code>
+          <code class="code-inline">go get pkg.krewire.com/go/ai/agent</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="ui" data-tags="go web router server assets i18n markdown ui kiw styles components">
-        <Card title="go.krewire.com/web/* &amp; ui/*" badge="Go" subtitle="Web, .kiw &amp; UI">
+        <Card title="pkg.krewire.com/go/web/* &amp; ui/*" badge="Go" subtitle="Web, .kiw &amp; UI">
           <p class="text-sm text-muted mb-3">HTTP <code class="code-inline">router</code>, <code class="code-inline">server</code>, <code class="code-inline">i18n</code>, <code class="code-inline">markdown</code>, <code class="code-inline">ui/kiw</code> parser, <code class="code-inline">ui/styles</code>, and 85+ <code class="code-inline">ui/components</code>.</p>
-          <code class="code-inline">go get go.krewire.com/web/router</code>
+          <code class="code-inline">go get pkg.krewire.com/go/web/router</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="dx" data-tags="go tui term framework krewire test">
-        <Card title="go.krewire.com/tui/* · krewire · test" badge="Go" subtitle="TUI, Framework &amp; Test">
+        <Card title="pkg.krewire.com/go/tui/* · krewire · test" badge="Go" subtitle="TUI, Framework &amp; Test">
           <p class="text-sm text-muted mb-3">Terminal UI (<code class="code-inline">tui/core</code>, <code class="code-inline">tui/term</code>), composite <code class="code-inline">github.com/krewire/krewire</code>, and BDD <code class="code-inline">github.com/krewire/test</code>.</p>
           <code class="code-inline">go get github.com/krewire/krewire</code>
         </Card>

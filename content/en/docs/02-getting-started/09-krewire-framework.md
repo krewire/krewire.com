@@ -6,7 +6,7 @@ date: "2026-12-18"
 
 # Building Applications with Krewire Framework
 
-**Krewire Framework** (`github.com/krewire/krewire`) is the composite application framework of the Krewire ecosystem. It composes Krewire Libraries (`go.krewire.com/*`), `.kiw` UI, TUI, and BDD testing into a single cohesive application lifecycle with zero vendor lock-in.
+**Krewire Framework** (`github.com/krewire/krewire`) is the composite application framework of the Krewire ecosystem. It composes Krewire Libraries (`pkg.krewire.com/go/*`), `.kiw` UI, TUI, and BDD testing into a single cohesive application lifecycle with zero vendor lock-in.
 
 ---
 
@@ -125,8 +125,8 @@ func main() {
 
 When you are ready for persistent storage or server-rendered views:
 
-1. **Database (`go.krewire.com/data/orm` + `go.krewire.com/data/sqlite`)**: Open an isolated SQLite or Postgres connection via `sqlite.Open("/data/app.db")` and inject the `*orm.DB` into your module's `Store`.
-2. **Views (`web/layouts/` & `web/pages/`)**: Author `.kiw` templates and render them from your module handlers via `go.krewire.com/ui/kiw` and `go.krewire.com/ui/styles`.
+1. **Database (`pkg.krewire.com/go/data/orm` + `pkg.krewire.com/go/data/sqlite`)**: Open an isolated SQLite or Postgres connection via `sqlite.Open("/data/app.db")` and inject the `*orm.DB` into your module's `Store`.
+2. **Views (`web/layouts/` & `web/pages/`)**: Author `.kiw` templates and render them from your module handlers via `pkg.krewire.com/go/ui/kiw` and `pkg.krewire.com/go/ui/styles`.
 
 ---
 

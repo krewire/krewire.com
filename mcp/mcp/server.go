@@ -290,7 +290,7 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "Write a programmatic Go database migration using go.krewire.com/data/orm/migrate and orm/schema ('s.CreateTable(\"table\", func(t *schema.Table) { ... })'). Pair with go.krewire.com/data/sqlite, hub/postgres, or hub/mysql so the same domain logic works across databases.",
+						"text": "Write a programmatic Go database migration using pkg.krewire.com/go/data/orm/migrate and orm/schema ('s.CreateTable(\"table\", func(t *schema.Table) { ... })'). Pair with pkg.krewire.com/go/data/sqlite, hub/postgres, or hub/mysql so the same domain logic works across databases.",
 					},
 				},
 			},

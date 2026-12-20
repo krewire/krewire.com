@@ -6,7 +6,7 @@ date: "2026-12-18"
 
 # Membangun Aplikasi dengan Krewire Framework
 
-**Krewire Framework** (`github.com/krewire/krewire`) adalah framework aplikasi komposit di ekosistem Krewire. Framework ini menyatukan Krewire Libraries (`go.krewire.com/*`), `.kiw` UI, TUI, dan BDD testing ke dalam satu lifecycle aplikasi yang utuh tanpa *vendor lock-in*.
+**Krewire Framework** (`github.com/krewire/krewire`) adalah framework aplikasi komposit di ekosistem Krewire. Framework ini menyatukan Krewire Libraries (`pkg.krewire.com/go/*`), `.kiw` UI, TUI, dan BDD testing ke dalam satu lifecycle aplikasi yang utuh tanpa *vendor lock-in*.
 
 ---
 
@@ -125,8 +125,8 @@ func main() {
 
 Saat Anda siap menambahkan penyimpanan persisten atau tampilan server-rendered:
 
-1. **Database (`go.krewire.com/data/orm` + `go.krewire.com/data/sqlite`)**: Buka koneksi SQLite atau Postgres terisolasi melalui `sqlite.Open("/data/app.db")` dan inject `*orm.DB` ke dalam `Store` modul Anda.
-2. **Tampilan (`web/layouts/` & `web/pages/`)**: Tulis template `.kiw` dan render dari handler modul Anda menggunakan `go.krewire.com/ui/kiw` dan `go.krewire.com/ui/styles`.
+1. **Database (`pkg.krewire.com/go/data/orm` + `pkg.krewire.com/go/data/sqlite`)**: Buka koneksi SQLite atau Postgres terisolasi melalui `sqlite.Open("/data/app.db")` dan inject `*orm.DB` ke dalam `Store` modul Anda.
+2. **Tampilan (`web/layouts/` & `web/pages/`)**: Tulis template `.kiw` dan render dari handler modul Anda menggunakan `pkg.krewire.com/go/ui/kiw` dan `pkg.krewire.com/go/ui/styles`.
 
 ---
 

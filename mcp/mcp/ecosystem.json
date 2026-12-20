@@ -162,7 +162,7 @@
         "widget"
       ],
       "invariants": [
-        "Distributed as standard importable Go packages (go.krewire.com/ui/components)",
+        "Distributed as standard importable Go packages (pkg.krewire.com/go/ui/components)",
         "Compiled natively via .kiw engine without mandatory Node.js runtime"
       ],
       "disclosure": "full"
@@ -406,7 +406,7 @@
       "id": "INV-006",
       "pillar": "S2: Sustainable",
       "title": "Third-Party Isolation Guard (Port & Adapter)",
-      "description": "Foundational Go monorepo (krewire) must remain 100% Go Standard Library. All third-party database drivers and frontend compilers enter exclusively via go.krewire.com/*.",
+      "description": "Foundational Go monorepo (krewire) must remain 100% Go Standard Library. All third-party database drivers and frontend compilers enter exclusively via pkg.krewire.com/go/*.",
       "enforcement": "Enforced by import scanner in conformance tests."
     },
     {

@@ -10,7 +10,7 @@ import (
 	"sort"
 	"strings"
 
-	"go.krewire.com/ui/components"
+	"pkg.krewire.com/go/ui/components"
 )
 
 //go:generate go run ./internal/gencatalog -out components.lock.json -ui-dir ../../../ui
@@ -39,7 +39,7 @@ type LockedComponent struct {
 	Metadata bool   `json:"metadata"`
 }
 
-const componentSource = "go.krewire.com/ui/components"
+const componentSource = "pkg.krewire.com/go/ui/components"
 
 // sourceOnlyCategory is assigned to .kiw files that have no authored metadata.
 // They are listed with metadata_status "source_only" instead of being omitted.

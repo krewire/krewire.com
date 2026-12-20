@@ -6,7 +6,7 @@ import (
 	"os"
 
 	"github.com/krewire/krewire"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/web/router"
 )
 
 // New constructs the krewire.com web application powered 100% by Krewire Framework.

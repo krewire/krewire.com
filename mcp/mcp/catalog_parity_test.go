@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.krewire.com/ui/components"
+	"pkg.krewire.com/go/ui/components"
 )
 
 const regenerateHint = "regenerate with `go generate ./mcp/...` against the intended krewire/ui revision and review the diff"

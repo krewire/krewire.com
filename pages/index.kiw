@@ -54,7 +54,7 @@ layout: Landing
     <span class="s">"context"</span>
     <span class="s">"os"</span>
     <span class="s">"github.com/krewire/krewire"</span>
-    <span class="s">"go.krewire.com/web/router"</span>
+    <span class="s">"pkg.krewire.com/go/web/router"</span>
 )
 
 <span class="k">func</span> <span class="f">main</span>() {
@@ -166,7 +166,7 @@ layout: Landing
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="fade-up" data-delay="80">
-      <Card title="Krewire Libraries" badge="Polyglot" subtitle="go.krewire.com · @krewire/* · rs · php · py">
+      <Card title="Krewire Libraries" badge="Polyglot" subtitle="pkg.krewire.com/go · @krewire/* · rs · php · py">
         <p class="text-sm text-muted m-0">Independent domain modules across Go, TypeScript, Rust, PHP, and Python — including AI, MCP, ORM, Cache, Router, Security, and Data drivers.</p>
       </Card>
       <Card title="Krewire Framework" badge="Composite" subtitle="Libraries + TUI + UI + Test">
@@ -200,22 +200,22 @@ layout: Landing
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="fade-up" data-delay="80">
-      <Card title="Kernel &amp; Contracts" badge="Layer 1" subtitle="go.krewire.com/core/*">
+      <Card title="Kernel &amp; Contracts" badge="Layer 1" subtitle="pkg.krewire.com/go/core/*">
         <p class="text-sm text-muted m-0">Structured errors, typed env/config expansion, structured JSON logs, and graceful lifecycle primitives built purely on the standard library.</p>
       </Card>
-      <Card title="ORM, SQL &amp; Cache" badge="Data" subtitle="go.krewire.com/data/*">
+      <Card title="ORM, SQL &amp; Cache" badge="Data" subtitle="pkg.krewire.com/go/data/*">
         <p class="text-sm text-muted m-0">Prisma-inspired ORM with swappable SQLite (CGO-free), Postgres, MySQL, and Memory/Redis cache drivers behind unified ports.</p>
       </Card>
-      <Card title="Security &amp; Validation" badge="Hardened" subtitle="go.krewire.com/security/*">
+      <Card title="Security &amp; Validation" badge="Hardened" subtitle="pkg.krewire.com/go/security/*">
         <p class="text-sm text-muted m-0">Traversal-safe paths (<code class="code-inline">SafePath</code>), SSRF-guarded HTTP clients, cryptography, and schema validation enabled by default.</p>
       </Card>
-      <Card title="AI &amp; MCP Engines" badge="AI-Native" subtitle="go.krewire.com/ai/* · mcp/*">
+      <Card title="AI &amp; MCP Engines" badge="AI-Native" subtitle="pkg.krewire.com/go/ai/* · mcp/*">
         <p class="text-sm text-muted m-0">Provider-agnostic LLM clients (OpenAI, Anthropic, Gemini, Ollama), token memory, personas, tool reflection, and JSON-RPC 2.0 MCP.</p>
       </Card>
-      <Card title=".kiw UI &amp; Polyglot Web" badge="UI" subtitle="go.krewire.com/ui/* · @krewire/ui*">
+      <Card title=".kiw UI &amp; Polyglot Web" badge="UI" subtitle="pkg.krewire.com/go/ui/* · @krewire/ui*">
         <p class="text-sm text-muted m-0">Server-rendered <code class="code-inline">.kiw</code> components, scoped design tokens, and zero-dependency TypeScript reactive islands.</p>
       </Card>
-      <Card title="Terminal &amp; BDD Test" badge="DX" subtitle="go.krewire.com/tui/* · krewire/test">
+      <Card title="Terminal &amp; BDD Test" badge="DX" subtitle="pkg.krewire.com/go/tui/* · krewire/test">
         <p class="text-sm text-muted m-0">Interactive CLI prompts with ANSI sanitization alongside expressive PestPHP/Vitest-style assertions executed via <code class="code-inline">krew test</code>.</p>
       </Card>
     </div>
