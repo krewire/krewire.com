@@ -133,7 +133,7 @@ Layer 3: Universal Developer Driver & CLI
 Layer 2: Domain Libraries, UI, TUI, Agent & Adapters
          krewire (35 stdlib modules: web, orm, book, router, runtime, cache, sec, ...)
          hub     (9 port/adapters: sqlite, postgres, mysql, redis, svelte, tailwind, vue, plugin, resolver)
-         ui      (11 modules: 66 .kiw components, KrewireCSS styles, KrewireJS runtime, dsl, kiw, form)
+         ui      (11 modules: 66 .kiw components, KrewireCSS styles, KrewireTS runtime, dsl, kiw, form)
          tui     (2 modules: core, term)
          agent   (3 modules: core, conformance, version)
    ↓
@@ -163,7 +163,7 @@ Krewire is engineered around four guiding tenets:
 
 1. **Go as the Architectural Foundation:** Standard Go (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) powers every layer. Third-party drivers (`sqlite`, `postgres`, `mysql`, `redis`) and frontend bridges (`svelte`, `tailwind`, `vue`) are strictly isolated in `hub/*`, keeping `krewire/*` on the Go standard library (exception: `krewire/web` image and minification dependencies).
 2. **Modular at Every Scope (SRP & SoC):** Engineered using strict Single Responsibility and High Cohesion principles across five scopes (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Start with a simple modular monolith and extract services or workers as traffic scales — without rewriting business logic.
-3. **Zero JavaScript Toolchain Fatigue:** Build static sites, documentation portals, and fullstack apps with `.kiw` components, **KrewireCSS** (`kui-*` scoped styles and tokens), and **KrewireJS** (`data-kui-*` zero-dependency reactivity, enter/leave transitions, and scroll-reveal), or compile Go to WebAssembly (`runtime`) — all without Node.js, `npm`, or `node_modules`.
+3. **Zero JavaScript Toolchain Fatigue:** Build static sites, documentation portals, and fullstack apps with `.kiw` components, **KrewireCSS** (`kui-*` scoped styles and tokens), and **KrewireTS** (`data-kui-*` zero-dependency reactivity, enter/leave transitions, and scroll-reveal), or compile Go to WebAssembly (`runtime`) — all without Node.js, `npm`, or `node_modules`.
 4. **Zero-Configuration Developer Experience:** Manage your entire software lifecycle through **one CLI binary (`krew`)**. `krew` auto-detects your project shape (`pages/`, `content/`, `go.mod`, i18n locales) and infers sensible defaults automatically; zero-configuration conventions is completely optional and only needed for custom overrides.
 
 ---
@@ -179,7 +179,7 @@ Explore the comprehensive manual for the Krewire ecosystem:
 | **3.** | [**Workloads in Depth**](/workloads) | Detailed architecture and guides for all 8 workloads (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`). |
 | **4.** | [**Core & Foundation Libraries**](/core-libraries) | Fundamental domain model, kernel lifecycle supervisor, config, validation, resilience, and testing. |
 | **5.** | [**Web & UI Framework**](/web-ui) | Radix HTTP router, application container, WebAssembly runtime, and TUI toolkit. |
-| **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireJS, design tokens, and all 66 `.kiw` components with live previews. |
+| **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireTS, design tokens, and all 66 `.kiw` components with live previews. |
 | **7.** | [**Data, Storage & Services**](/data-services) | Multi-driver ORM (`hub/*` adapters), object storage, virtual filesystem, caching, transactional mail, and payments. |
 | **8.** | [**Security & Ecosystem Platforms**](/security-platforms) | Security controls, `auth` IAM platform, `cloud` hybrid PaaS, `agent` AI engine, and `dash` virtual workspace. |
 | **9.** | [**CLI Reference**](/cli-reference) | Complete `krew` command catalog, `krew` CLI flag schema, and task automation. |

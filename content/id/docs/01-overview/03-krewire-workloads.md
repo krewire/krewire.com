@@ -18,7 +18,7 @@ Alih-alih mewajibkan berkas manifes boilerplate, `krew` memeriksa struktur repos
 | :--- | :--- | :--- | :--- | :--- |
 | **Monolit Fullstack** | `app` | Aplikasi web, SSR, API JSON, sesi, akses database | `krew run`, `krew dev`, `krew build` | `web`, `app`, `orm`, `ui`, `hub/*` |
 | **CLI & TUI Terminal** | `cli` | Utilitas baris perintah, TUI pengembang interaktif | `krew run`, `krew new my-cli --cli` | `tui/core`, `tui/term`, `errs` |
-| **Situs Statis (SSG)** | `site` | Landing page, situs pemasaran, blog, portofolio | `krew build`, `krew dev` | `web/ssg`, `ui/kiw`, `ui/styles`, `ui/js` |
+| **Situs Statis (SSG)** | `site` | Landing page, situs pemasaran, blog, portofolio | `krew build`, `krew dev` | `web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts` |
 | **Buku Teknis & Dokumentasi** | `book` | Dokumentasi multi-bab, buku panduan, manual software | `krew build --target book`, `krew dev` | `book` |
 | **Worker Latar Belakang** | `worker` | Antrean tugas asinkron, jadwal cron, retry, DLQ | `krew worker` | `resilience`, `cloud` |
 | **Microservice** | `service` | API RPC/HTTP terdistribusi, registry layanan, tracing | `krew run`, `krew dash` | `cloud`, `resilience`, `observe` |
@@ -34,7 +34,7 @@ Workload `app` menghasilkan binary statis Go mandiri (`CGO_ENABLED=0`) yang meny
 ### Karakteristik
 
 - **Nol Dependensi Eksternal:** Dibangun di atas `net/http` dan `embed.FS` bawaan Go. Tidak memerlukan server web eksternal (seperti Apache atau Nginx) untuk pengembangan lokal maupun deployment binary tunggal.
-- **Engine Template Terpadu:** Server-Side Rendering (SSR) via `html/template` atau komponen `.kiw` terkompilasi bersama **KrewireCSS** dan **KrewireJS**.
+- **Engine Template Terpadu:** Server-Side Rendering (SSR) via `html/template` atau komponen `.kiw` terkompilasi bersama **KrewireCSS** dan **KrewireTS**.
 - **API REST & JSON:** Routing radix ekspresif (`router`) dengan group, pengikatan parameter, dan format standar RFC 7807 Problem Details.
 - **Persistensi Fleksibel:** Tulis query dengan `orm` lalu tukar SQLite, PostgreSQL, MySQL, atau Redis melalui adapter `hub/*` tanpa mengubah logika bisnis.
 
@@ -76,7 +76,7 @@ Workload `site` menyediakan generator situs statis super cepat yang ditenagai ol
 ### Karakteristik
 
 - **Routing Berbasis Berkas:** `pages/index.kiw` melayani `/`; `pages/about.kiw` melayani `/about`.
-- **Nol Beban Toolchain JS:** Menghasilkan HTML semantik, **KrewireCSS** ter-scope (`kui-*` token dan utilitas), serta **KrewireJS** opsional yang di-tree-shake (`data-kui-*` reaktivitas, transisi, dan scroll-reveal) tanpa memerlukan Node.js.
+- **Nol Beban Toolchain JS:** Menghasilkan HTML semantik, **KrewireCSS** ter-scope (`kui-*` token dan utilitas), serta **KrewireTS** opsional yang di-tree-shake (`data-kui-*` reaktivitas, transisi, dan scroll-reveal) tanpa memerlukan Node.js.
 - **Bridge Tailwind Opsional:** Menjembatani Tailwind CSS secara otomatis via `hub/tailwind` bila konfigurasi Tailwind tersedia.
 - **Build Inkremental:** Rebuild cepat selama `krew dev` dengan pemuatan ulang langsung ke `.krewire/build`.
 
@@ -191,7 +191,7 @@ krew gateway --port 8080 --routes "/api=user-service"
 ```
 
 > [!NOTE]
-> WebAssembly di sisi klien adalah sebuah **pustaka**, bukan tipe workload. `runtime` mengompilasi Go ke WASM di dalam proyek `app` atau `site` melalui `krew build --target wasm` — lihat [Web Runtime & WASM](/web-ui/web-runtime). Untuk interaktivitas DOM deklaratif yang ringan tanpa WASM, komponen `.kiw` menggunakan **KrewireJS** (`ui/js`).
+> WebAssembly di sisi klien adalah sebuah **pustaka**, bukan tipe workload. `runtime` mengompilasi Go ke WASM di dalam proyek `app` atau `site` melalui `krew build --target wasm` — lihat [Web Runtime & WASM](/web-ui/web-runtime). Untuk interaktivitas DOM deklaratif yang ringan tanpa WASM, komponen `.kiw` menggunakan **KrewireTS** (`ui/ts`).
 
 ---
 

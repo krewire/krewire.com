@@ -20,7 +20,7 @@ When zero-configuration conventions is absent, `krew` automatically infers your 
 2. **Build Output & Base URL:** Defaults to `.krewire/build` and `/` (override anytime with `--output` or `--base`).
 3. **Hybrid Site + Docs Mounting:** When both `pages/` and `content/` exist, `krew` automatically mounts the book at `/docs` with `book.toc: true`, while `pages/` owns `/`.
 4. **Multilingual i18n Discovery:** Localized directories under `content/<locale>/docs` (e.g. `content/en/docs`, `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
-5. **Scoped Asset Prefix:** KrewireCSS and KrewireJS default to the `kui-` prefix.
+5. **Scoped Asset Prefix:** KrewireCSS and KrewireTS default to the `kui-` prefix.
 6. **Decoupled Toolchain:** Go workloads compile cleanly with standard `go build` without needing zero-configuration conventions.
 
 ---

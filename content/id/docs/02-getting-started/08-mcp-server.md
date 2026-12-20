@@ -112,7 +112,7 @@ Semua tool bersifat hanya-baca. Panggilan yang berhasil mengembalikan `isError: 
 | Prompt | Fungsi |
 |---|---|
 | `krewire-architect` | Panduan membangun proyek dengan alur kerja zero-config dan paket Go modular Krewire |
-| `kiw-component-builder` | Panduan menulis komponen `.kiw` yang aksesibel dengan KrewireCSS dan KrewireJS |
+| `kiw-component-builder` | Panduan menulis komponen `.kiw` yang aksesibel dengan KrewireCSS dan KrewireTS |
 | `krewire-migrator` | Panduan migrasi Go code-first dengan `orm/migrate` |
 
 ### Asal data

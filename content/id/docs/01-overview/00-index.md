@@ -133,7 +133,7 @@ Layer 3: Driver Pengembang Universal & CLI
 Layer 2: Pustaka Domain, UI, TUI, Agen & Adapter
          krewire (35 modul stdlib: web, orm, book, router, runtime, cache, sec, ...)
          hub     (9 port/adapter: sqlite, postgres, mysql, redis, svelte, tailwind, vue, plugin, resolver)
-         ui      (11 modul: 66 komponen .kiw, KrewireCSS styles, KrewireJS runtime, dsl, kiw, form)
+         ui      (11 modul: 66 komponen .kiw, KrewireCSS styles, KrewireTS runtime, dsl, kiw, form)
          tui     (2 modul: core, term)
          agent   (3 modul: core, conformance, version)
    ↓
@@ -163,7 +163,7 @@ Krewire dibangun berlandaskan empat prinsip rekayasa utama:
 
 1. **Go sebagai Fondasi Arsitektural:** Standar Go (`net/http`, `html/template`, `embed`, `context`, `slog`, `flag`) mentenagai setiap lapisan. Driver pihak ketiga (`sqlite`, `postgres`, `mysql`, `redis`) dan bridge frontend (`svelte`, `tailwind`, `vue`) diisolasi ketat di `hub/*`, menjaga `krewire/*` tetap di pustaka standar Go (pengecualian: dependensi gambar dan minifikasi di `krewire/web`).
 2. **Modular di Setiap Cakupan (SRP & SoC):** Dirancang menggunakan prinsip Tanggung Jawab Tunggal (*Single Responsibility Principle*) dan Kohesi Tinggi di lima cakupan (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Mulailah dari monolit modular sederhana, lalu ekstrak worker atau microservice secara bersih saat lalu lintas meningkat — tanpa merombak logika bisnis.
-3. **Bebas Kelelahan Toolchain JavaScript:** Bangun situs statis, portal dokumentasi, dan aplikasi fullstack dengan komponen `.kiw`, **KrewireCSS** (gaya dan token ter-scope `kui-*`), serta **KrewireJS** (reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), atau kompilasi Go ke WebAssembly (`runtime`) — seluruhnya tanpa Node.js, `npm`, maupun `node_modules`.
+3. **Bebas Kelelahan Toolchain JavaScript:** Bangun situs statis, portal dokumentasi, dan aplikasi fullstack dengan komponen `.kiw`, **KrewireCSS** (gaya dan token ter-scope `kui-*`), serta **KrewireTS** (reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), atau kompilasi Go ke WebAssembly (`runtime`) — seluruhnya tanpa Node.js, `npm`, maupun `node_modules`.
 4. **Pengalaman Pengembang Zero-Configuration:** Kelola seluruh siklus hidup perangkat lunak melalui **satu binary CLI tunggal (`krew`)**. `krew` mendeteksi otomatis bentuk proyek Anda (`pages/`, `content/`, `go.mod`, lokal i18n) dan menyimpulkan nilai bawaan secara cerdas; konvensi *zero-configuration* sepenuhnya opsional dan hanya diperlukan untuk override khusus.
 
 ---
@@ -179,7 +179,7 @@ Pelajari panduan lengkap untuk ekosistem Krewire:
 | **3.** | [**Workload Mendalam**](/workloads) | Arsitektur rinci untuk 8 jenis workload (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`). |
 | **4.** | [**Pustaka Inti & Fondasi**](/core-libraries) | Model domain dasar, supervisor siklus hidup kernel, konfigurasi, validasi, resiliensi, dan pengujian. |
 | **5.** | [**Framework Web & UI**](/web-ui) | Router radix HTTP, wadah aplikasi monolit, runtime WebAssembly, dan toolkit TUI. |
-| **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireJS, design tokens, dan seluruh 66 komponen `.kiw` dengan pratinjau langsung. |
+| **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireTS, design tokens, dan seluruh 66 komponen `.kiw` dengan pratinjau langsung. |
 | **7.** | [**Data, Penyimpanan & Layanan**](/data-services) | ORM multi-driver (adapter `hub/*`), penyimpanan objek, sistem berkas virtual, caching, email transaksional, dan pembayaran. |
 | **8.** | [**Keamanan & Platform Ekosistem**](/security-platforms) | Kontrol keamanan, platform identitas `auth`, PaaS hybrid `cloud`, engine AI `agent`, dan workspace `dash`. |
 | **9.** | [**Referensi CLI**](/cli-reference) | Katalog perintah `krew`, skema flag CLI `krew`, dan otomasi tugas. |

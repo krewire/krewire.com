@@ -112,7 +112,7 @@ Every tool is read-only. A successful call returns `isError: false`, a typed obj
 | Prompt | Purpose |
 |---|---|
 | `krewire-architect` | Guidance for building projects with Krewire's zero-config workflow and modular Go packages |
-| `kiw-component-builder` | Guidance for writing accessible `.kiw` components with KrewireCSS and KrewireJS |
+| `kiw-component-builder` | Guidance for writing accessible `.kiw` components with KrewireCSS and KrewireTS |
 | `krewire-migrator` | Guidance for code-first Go migrations with `orm/migrate` |
 
 ### Where the data comes from

@@ -61,7 +61,7 @@ When you finish the track, keep the reference pages of this chapter at hand:
 | 2.4 | [Configuration](/getting-started/configuration) | understand zero-configuration defaults and `krew` CLI flags. |
 | 2.5 | [Directory Structure](/getting-started/directory-structure) | know where files go for each workload. |
 | 2.6 | [Agentic Development](/getting-started/agentic-development) | pair with AI coding agents on a Krewire project. |
-| 2.7 | [The `.kiw` DSL](/getting-started/dsl) | learn the full component syntax: props, slots, KrewireCSS, KrewireJS, scripts. |
+| 2.7 | [The `.kiw` DSL](/getting-started/dsl) | learn the full component syntax: props, slots, KrewireCSS, KrewireTS, scripts. |
 | 2.8 | [MCP Server](/getting-started/mcp-server) | connect AI coding assistants to `krew mcp` or `https://krewire.com/mcp`. |
 
 ---

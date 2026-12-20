@@ -41,7 +41,7 @@ Krewire menyatukan seluruh jenis workload ini di bawah payung **Go**, **`krew`**
 
 | Workload | Pendekatan Terfragmentasi Tradisional | Pendekatan Krewire |
 | :--- | :--- | :--- |
-| **Situs Statis** | Node.js + Astro / Hugo / Next.js | `krew build --target site` (`web/ssg`, `ui/kiw`, `ui/styles`, `ui/js`) |
+| **Situs Statis** | Node.js + Astro / Hugo / Next.js | `krew build --target site` (`web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts`) |
 | **Dokumentasi** | Docusaurus / GitBook / MkDocs | `krew build --target book` (engine markdown `book` + mount hybrid `/docs`) |
 | **Monolit Web** | Laravel / Django / Next.js + Node | `krew run` / `krew dev` (`app`, `web`, `orm`, `hub/*` single binary) |
 | **CLI & TUI** | Python Click / Node / Cobra | `krew run` (`tui/core`, `tui/term` antarmuka terminal reaktif) |
@@ -49,7 +49,7 @@ Krewire menyatukan seluruh jenis workload ini di bawah payung **Go**, **`krew`**
 | **Microservices** | Spring Boot / Express / Go kit | `krew run` (`cloud`, `resilience`, `observe` OTel) |
 | **Infrastruktur Cloud** | Terraform / HCL / CloudFormation | `krew deploy --target infra` (deklarasi Go IaC) |
 | **Gateway API** | Konfigurasi Nginx / Kong / Envoy | `krew gateway` (`web/gateway` reverse proxy deklaratif) |
-| **Interaktivitas Klien** | React / Vue / Angular + bundler | **KrewireJS** (`ui/js` reaktivitas ter-scope) atau `krew build --target wasm` (`runtime`) |
+| **Interaktivitas Klien** | React / Vue / Angular + bundler | **KrewireTS** (`ui/ts` reaktivitas ter-scope) atau `krew build --target wasm` (`runtime`) |
 
 ---
 
@@ -86,8 +86,8 @@ Di Krewire, ekspansi sistem adalah **peningkatan bertahap yang mulus**, bukan pe
 ```text
 [P0] Situs Statis / Buku Dokumentasi (site, book)
        │
-       ▼ (Tambahkan reaktivitas KrewireJS atau pulau WebAssembly)
-[P1] Statis Interaktif (ui/js & runtime WASM)
+       ▼ (Tambahkan reaktivitas KrewireTS atau pulau WebAssembly)
+[P1] Statis Interaktif (ui/ts & runtime WASM)
        │
        ▼ (Tambahkan rute server, database via hub/*, sesi auth)
 [P2] Monolit Web (Single Binary app)

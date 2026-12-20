@@ -58,7 +58,7 @@ Berkomitmen pada satu toolchain yang koheren mengubah eksplorasi yang terpecah m
 
 - **Zero-Configuration Pertama:** `krew` menyimpulkan identitas proyek, bentuk workload, mount hybrid `/docs`, pohon i18n `content/<locale>/docs`, dan output `.krewire/build` secara otomatis dari konvensi direktori. konvensi *zero-configuration* sepenuhnya opsional.
 - **Satu CLI:** `krew` menangani pembuatan proyek, pengembangan lokal, pengujian, gerbang mutu, kompilasi, alur agen AI, dan deployment di seluruh tipe workload.
-- **Satu Bahasa:** Go mentenagai seluruh tumpukan — dari layanan backend, komponen `.kiw`, kompilasi KrewireCSS/KrewireJS, dan antrean worker hingga runtime WebAssembly client-side.
+- **Satu Bahasa:** Go mentenagai seluruh tumpukan — dari layanan backend, komponen `.kiw`, kompilasi KrewireCSS/KrewireTS, dan antrean worker hingga runtime WebAssembly client-side.
 - **Model Mental Universal:** Delapan jenis workload berbagi semantik direktori dan fase siklus hidup yang identik.
 
 ### 4. Cukup Sederhana untuk Diajarkan, Cukup Kokoh untuk Dipercaya

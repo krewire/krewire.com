@@ -98,7 +98,7 @@ Saat konvensi *zero-configuration* tidak ada, `krew` menyimpulkan konfigurasi la
 - **Bentuk Workload:** Terdeteksi otomatis dari `pages/` (`site`), `content/` (`book`), atau `go.mod` + entrypoint Go (`app`, `cli`, dll.).
 - **Mounting Hybrid Site + Docs:** Jika `pages/` dan `content/` sama-sama ada, `krew` otomatis memasang buku dokumentasi di `/docs` dengan Daftar Isi (`TOC`) aktif sementara `pages/index.kiw` memegang `/`.
 - **i18n Multibahasa (`content/<locale>/docs`):** Subdirektori terlokalisasi di bawah `content/` (seperti `content/en/docs` dan `content/id/docs`) ditemukan otomatis, dengan memprioritaskan `en` sebagai lokal default/fallback.
-- **Prefiks Styling Ter-scope:** Default ke `kui-` untuk KrewireCSS dan KrewireJS.
+- **Prefiks Styling Ter-scope:** Default ke `kui-` untuk KrewireCSS dan KrewireTS.
 
 ### Kapan Tetap Menggunakan konvensi *zero-configuration* Opsional
 

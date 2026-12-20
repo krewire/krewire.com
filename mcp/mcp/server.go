@@ -270,13 +270,13 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 
 	case "kiw-component-builder":
 		return map[string]any{
-			"description": "Guidance on authoring .kiw components with KrewireCSS and KrewireJS",
+			"description": "Guidance on authoring .kiw components with KrewireCSS and KrewireTS",
 			"messages": []map[string]any{
 				{
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "Write a clean, modern .kiw component for a Krewire project. Use Go html/template syntax, scoped <style> blocks or KrewireCSS utility classes (kui-*), and KrewireJS data-kui-* attributes for declarative interactivity (toggles, tabs, modals, drawers, scroll-reveal) with zero Node.js or npm dependencies.",
+						"text": "Write a clean, modern .kiw component for a Krewire project. Use Go html/template syntax, scoped <style> blocks or KrewireCSS utility classes (kui-*), and KrewireTS data-kui-* attributes for declarative interactivity (toggles, tabs, modals, drawers, scroll-reveal) with zero Node.js or npm dependencies.",
 					},
 				},
 			},
@@ -346,7 +346,7 @@ func promptList() []map[string]any {
 		},
 		{
 			"name":        "kiw-component-builder",
-			"description": "Guidance on building accessible .kiw components with KrewireCSS (kui-*) and KrewireJS (data-kui-*).",
+			"description": "Guidance on building accessible .kiw components with KrewireCSS (kui-*) and KrewireTS (data-kui-*).",
 		},
 		{
 			"name":        "krewire-migrator",

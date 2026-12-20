@@ -18,7 +18,7 @@ Instead of requiring boilerplate manifest files, `krew` inspects your repository
 | :--- | :--- | :--- | :--- | :--- |
 | **Fullstack Monolith** | `app` | Web applications, SSR, JSON APIs, sessions, database access | `krew run`, `krew dev`, `krew build` | `web`, `app`, `orm`, `ui`, `hub/*` |
 | **Terminal CLI & TUI** | `cli` | Command-line utilities, interactive developer TUIs | `krew run`, `krew new my-cli --cli` | `tui/core`, `tui/term`, `errs` |
-| **Static Site (SSG)** | `site` | Landing pages, marketing websites, blogs, portfolios | `krew build`, `krew dev` | `web/ssg`, `ui/kiw`, `ui/styles`, `ui/js` |
+| **Static Site (SSG)** | `site` | Landing pages, marketing websites, blogs, portfolios | `krew build`, `krew dev` | `web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts` |
 | **Technical Book** | `book` | Multi-chapter documentation, books, software manuals | `krew build --target book`, `krew dev` | `book` |
 | **Background Worker** | `worker` | Asynchronous job queues, cron schedules, retries, DLQ | `krew worker` | `resilience`, `cloud` |
 | **Microservice** | `service` | Distributed RPC/HTTP APIs, service registry, tracing | `krew run`, `krew dash` | `cloud`, `resilience`, `observe` |
@@ -34,7 +34,7 @@ The `app` workload produces a single, self-contained static Go binary (`CGO_ENAB
 ### Characteristics
 
 - **Zero External Dependencies:** Built on Go's `net/http` and `embed.FS`. No external web servers (e.g., Apache, Nginx) required for local development or single-binary deployment.
-- **Integrated Template Engine:** Server-Side Rendering (SSR) via `html/template` or compiled `.kiw` components with **KrewireCSS** and **KrewireJS**.
+- **Integrated Template Engine:** Server-Side Rendering (SSR) via `html/template` or compiled `.kiw` components with **KrewireCSS** and **KrewireTS**.
 - **REST & JSON APIs:** Expressive radix routing (`router`) with groups, parameter binding, and RFC 7807 Problem Details.
 - **Pluggable Persistence:** Write queries with `orm` and swap SQLite, PostgreSQL, MySQL, or Redis via `hub/*` adapters without changing business logic.
 
@@ -76,7 +76,7 @@ The `site` workload provides an ultra-fast static site generator powered by the 
 ### Characteristics
 
 - **File-Based Routing:** `pages/index.kiw` serves `/`; `pages/about.kiw` serves `/about`.
-- **Zero Toolchain Overhead:** Emits semantic HTML, scoped **KrewireCSS** (`kui-*` tokens and utilities), and optional tree-shaken **KrewireJS** (`data-kui-*` reactivity, transitions, and scroll-reveal) with no Node.js required.
+- **Zero Toolchain Overhead:** Emits semantic HTML, scoped **KrewireCSS** (`kui-*` tokens and utilities), and optional tree-shaken **KrewireTS** (`data-kui-*` reactivity, transitions, and scroll-reveal) with no Node.js required.
 - **Optional Tailwind Bridge:** Automatically bridges Tailwind CSS via `hub/tailwind` when a Tailwind configuration is present.
 - **Incremental Builds:** Fast rebuilds during `krew dev` with live reload into `.krewire/build`.
 
@@ -191,7 +191,7 @@ krew gateway --port 8080 --routes "/api=user-service"
 ```
 
 > [!NOTE]
-> Client-side WebAssembly is a **library**, not a workload kind. `runtime` compiles Go to WASM inside an `app` or `site` project via `krew build --target wasm` — see [Web Runtime & WASM](/web-ui/web-runtime). For lightweight declarative DOM interactivity without WASM, `.kiw` components use **KrewireJS** (`ui/js`).
+> Client-side WebAssembly is a **library**, not a workload kind. `runtime` compiles Go to WASM inside an `app` or `site` project via `krew build --target wasm` — see [Web Runtime & WASM](/web-ui/web-runtime). For lightweight declarative DOM interactivity without WASM, `.kiw` components use **KrewireTS** (`ui/ts`).
 
 ---
 

@@ -41,7 +41,7 @@ Krewire unifies all of these workloads under **Go**, **`krew`**, and **zero-conf
 
 | Workload | Traditional Fragmented Approach | The Krewire Approach |
 | :--- | :--- | :--- |
-| **Static Site** | Node.js + Astro / Hugo / Next.js | `krew build --target site` (`web/ssg`, `ui/kiw`, `ui/styles`, `ui/js`) |
+| **Static Site** | Node.js + Astro / Hugo / Next.js | `krew build --target site` (`web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts`) |
 | **Documentation** | Docusaurus / GitBook / MkDocs | `krew build --target book` (`book` Markdown engine + hybrid `/docs`) |
 | **Web Monolith** | Laravel / Django / Next.js + Node | `krew run` / `krew dev` (`app`, `web`, `orm`, `hub/*` single binary) |
 | **CLI & TUI** | Python Click / Node / Cobra | `krew run` (`tui/core`, `tui/term` reactive terminal) |
@@ -49,7 +49,7 @@ Krewire unifies all of these workloads under **Go**, **`krew`**, and **zero-conf
 | **Microservices** | Spring Boot / Express / Go kit | `krew run` (`cloud`, `resilience`, `observe` OTel) |
 | **Cloud Infra** | Terraform / HCL / CloudFormation | `krew deploy --target infra` (Go IaC declarations) |
 | **API Gateway** | Nginx / Kong / Envoy config | `krew gateway` (`web/gateway` declarative reverse proxy) |
-| **Client Interactivity** | React / Vue / Angular + bundlers | **KrewireJS** (`ui/js` scoped reactivity) or `krew build --target wasm` (`runtime`) |
+| **Client Interactivity** | React / Vue / Angular + bundlers | **KrewireTS** (`ui/ts` scoped reactivity) or `krew build --target wasm` (`runtime`) |
 
 ---
 
@@ -86,8 +86,8 @@ In Krewire, system growth is an **incremental upgrade**, not a rewrite. Your pro
 ```text
 [P0] Static Site / Book (site, book)
        │
-       ▼ (Add KrewireJS reactivity or WebAssembly islands)
-[P1] Interactive Static (ui/js & runtime WASM)
+       ▼ (Add KrewireTS reactivity or WebAssembly islands)
+[P1] Interactive Static (ui/ts & runtime WASM)
        │
        ▼ (Add server routes, database via hub/*, session auth)
 [P2] Web Monolith (Single Binary app)

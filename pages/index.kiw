@@ -173,7 +173,7 @@ layout: Landing
         <p class="kui-text-sm kui-text-muted kui-m-0">Opinionated, swappable application container (<code class="code-inline">krewire.New</code>) uniting HTTP routing, .kiw SSG/SSR, TUI prompts, and BDD testkit with zero vendor lock-in.</p>
       </Card>
       <Card title="Krewire UI &amp; TUI" badge="Interface" subtitle=".kiw DSL &amp; Terminal Primitives">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Composable .kiw components, scoped KrewireCSS &amp; KrewireJS, and polyglot ANSI terminal UI primitives powered by <code class="code-inline">krew ui</code> &amp; <code class="code-inline">krew tui</code>.</p>
+        <p class="kui-text-sm kui-text-muted kui-m-0">Composable .kiw components, scoped KrewireCSS &amp; KrewireTS, and polyglot ANSI terminal UI primitives powered by <code class="code-inline">krew ui</code> &amp; <code class="code-inline">krew tui</code>.</p>
       </Card>
       <Card title="Krewire Test" badge="Quality" subtitle="PestPHP &amp; Vitest-style Testing">
         <p class="kui-text-sm kui-text-muted kui-m-0">Expressive BDD suites (<code class="code-inline">Describe</code>, <code class="code-inline">It</code>, <code class="code-inline">Expect</code>) and HTTP assertions integrated into Krewire Framework and executed via <code class="code-inline">krew test</code>.</p>

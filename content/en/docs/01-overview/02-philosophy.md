@@ -58,7 +58,7 @@ Committing to one coherent toolchain transforms fragmented exploration into comp
 
 - **Zero-Configuration First:** `krew` infers project identity, workload shape, hybrid `/docs` mounts, `content/<locale>/docs` i18n trees, and `.krewire/build` outputs automatically from directory convention. zero-configuration conventions is strictly optional.
 - **One CLI:** `krew` handles scaffolding, local development, testing, quality gates, compilation, AI agent workflows, and deployment across all workloads.
-- **One Language:** Go powers the entire stack — from backend services, `.kiw` components, KrewireCSS/KrewireJS compilation, and worker queues to client-side WebAssembly runtimes.
+- **One Language:** Go powers the entire stack — from backend services, `.kiw` components, KrewireCSS/KrewireTS compilation, and worker queues to client-side WebAssembly runtimes.
 - **Universal Mental Model:** Eight workload kinds share identical directory semantics and lifecycle phases.
 
 ### 4. Simple Enough to Teach, Boring Enough to Trust

@@ -98,7 +98,7 @@ When zero-configuration conventions is absent, `krew` infers your configuration 
 - **Workload Shape:** Detected automatically from `pages/` (`site`), `content/` (`book`), or `go.mod` + Go entrypoints (`app`, `cli`, etc.).
 - **Hybrid Site + Docs Mounting:** If both `pages/` and `content/` exist, `krew` automatically mounts the documentation book at `/docs` with Table of Contents (`TOC`) enabled while `pages/index.kiw` owns `/`.
 - **Multilingual i18n (`content/<locale>/docs`):** Localized subdirectories under `content/` (such as `content/en/docs` and `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
-- **Scoped Styling Prefix:** Defaults to `kui-` for KrewireCSS and KrewireJS.
+- **Scoped Styling Prefix:** Defaults to `kui-` for KrewireCSS and KrewireTS.
 
 ### When to Keep an Optional zero-configuration conventions
 

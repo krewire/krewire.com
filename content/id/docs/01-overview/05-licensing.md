@@ -18,7 +18,7 @@ Berdasarkan berkas `LICENSE` yang terdapat pada masing-masing repositori:
 | :--- | :--- | :--- | :--- |
 | `krewire` | Layer 1–2 | MIT License | 35 modul pustaka standar Go fondasional (`Copyright (c) 2026 Krewire Contributors`) |
 | `hub` | Layer 2 | MIT License | 9 modul port & adapter (driver database & bridge kompiler frontend) |
-| `ui` | Layer 2 | MIT License | 11 modul UI (komponen `.kiw`, KrewireCSS, KrewireJS) |
+| `ui` | Layer 2 | MIT License | 11 modul UI (komponen `.kiw`, KrewireCSS, KrewireTS) |
 | `tui` | Layer 2 | MIT License | 2 modul UI terminal (`core`, `term`) |
 | `agent` | Layer 2 | MIT License | Engine agen AI otonom dan runtime tata kelola SDLC |
 | `krew` | Layer 3 | MIT License | Toolchain CLI terpadu (`cli`, `core`, `conformance`, `version`) |

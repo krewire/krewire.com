@@ -418,7 +418,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 			"go.krewire.com/ui/components",
 			"go.krewire.com/ui/kiw",
 			"go.krewire.com/ui/styles",
-			"go.krewire.com/ui/js",
+			"go.krewire.com/ui/ts",
 			"go.krewire.com/web/server",
 		}
 		rec.DirectoryTip = "Put routes in pages/*.kiw, shells in layouts/*.kiw, reusable blocks in components/*.kiw, and static files in public/."

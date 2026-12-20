@@ -18,7 +18,7 @@ Based on the `LICENSE` files present in each repository:
 | :--- | :--- | :--- | :--- |
 | `krewire` | Layer 1–2 | MIT License | 35 foundational Go standard-library modules (`Copyright (c) 2026 Krewire Contributors`) |
 | `hub` | Layer 2 | MIT License | 9 port & adapter modules (database drivers & frontend compiler bridges) |
-| `ui` | Layer 2 | MIT License | 11 UI modules (`.kiw` components, KrewireCSS, KrewireJS) |
+| `ui` | Layer 2 | MIT License | 11 UI modules (`.kiw` components, KrewireCSS, KrewireTS) |
 | `tui` | Layer 2 | MIT License | 2 terminal UI modules (`core`, `term`) |
 | `agent` | Layer 2 | MIT License | Autonomous AI agent engine and SDLC governance runtime |
 | `krew` | Layer 3 | MIT License | Unified CLI toolchain (`cli`, `core`, `conformance`, `version`) |
