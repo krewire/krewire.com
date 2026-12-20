@@ -7,45 +7,45 @@ layout: Landing
 <!-- =====================================================================
      HERO
      ===================================================================== -->
-<section class="kui-relative kui-overflow-hidden kui-w-full kui-bg-bg section-py-lg kui-border-b kui-border-border-subtle">
-  <div aria-hidden="true" class="kui-pointer-events-none kui-absolute kui-inset-0" style="background:radial-gradient(ellipse 65% 50% at 15% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%), radial-gradient(ellipse 55% 45% at 85% 15%, color-mix(in srgb, var(--secondary) 7%, transparent), transparent 70%);"></div>
-  <div class="container-site kui-relative">
-    <div class="kui-flex kui-flex-col lg:kui-grid lg:kui-grid-cols-2 lg:kui-items-center kui-gap-10 lg:kui-gap-16">
+<section class="relative overflow-hidden w-full bg-bg section-py-lg border-b border-border-subtle">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 65% 50% at 15% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%), radial-gradient(ellipse 55% 45% at 85% 15%, color-mix(in srgb, var(--secondary) 7%, transparent), transparent 70%);"></div>
+  <div class="container-site relative">
+    <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-10 lg:gap-16">
 
       <!-- Hero Copy -->
-      <div class="kui-min-w-0 kui-w-full kui-flex kui-flex-col kui-items-start" data-kui-reveal="fade-up">
-        <div class="kui-mb-5">
+      <div class="min-w-0 w-full flex flex-col items-start" data-reveal="fade-up">
+        <div class="mb-5">
           <Badge Variant="primary" dot=true>
             <span data-i18n="hero.eyebrow">END-TO-END DIGITAL SDLC ECOSYSTEM</span>
           </Badge>
         </div>
 
-        <h1 class="kui-font-extrabold kui-tracking-tight kui-leading-tight kui-text-fg kui-break-words kui-mb-4"
+        <h1 class="font-extrabold tracking-tight leading-tight text-fg break-words mb-4"
             style="font-size:clamp(30px,6vw,54px); letter-spacing:-0.04em"
             data-i18n-html="hero.title_html">
-          Build, Own, and Scale Software.<br class="kui-hidden sm:kui-inline"><span class="kui-text-primary">One Ecosystem. Every Workload.</span>
+          Build, Own, and Scale Software.<br class="hidden sm:inline"><span class="text-primary">One Ecosystem. Every Workload.</span>
         </h1>
 
-        <p class="kui-w-full kui-text-sm sm:kui-text-base md:kui-text-lg kui-text-muted kui-leading-relaxed kui-mb-7"
+        <p class="w-full text-sm sm:text-base md:text-lg text-muted leading-relaxed mb-7"
            data-i18n-html="hero.lead_html">
-          Krewire is an end-to-end <b class="kui-text-fg">digital SDLC ecosystem</b> engineered to cut financial cost, operational burden, and cognitive effort from specification to production — spanning modular libraries, Krewire Framework, UI/TUI, testing, AI-native workflows, IAM, and PaaS via one CLI <code class="code-inline">krew</code>. <b class="kui-text-fg">Secure, sustainable, and scalable</b> with <b class="kui-text-fg">zero vendor lock-in</b>.
+          Krewire is an end-to-end <b class="text-fg">digital SDLC ecosystem</b> engineered to cut financial cost, operational burden, and cognitive effort from specification to production — spanning modular libraries, Krewire Framework, UI/TUI, testing, AI-native workflows, IAM, and PaaS via one CLI <code class="code-inline">krew</code>. <b class="text-fg">Secure, sustainable, and scalable</b> with <b class="text-fg">zero vendor lock-in</b>.
         </p>
 
-        <div class="kui-w-full kui-mb-8">
-          <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="kui-w-full" />
+        <div class="w-full mb-8">
+          <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
         </div>
 
-        <div class="kui-w-full sm:kui-w-auto kui-flex kui-flex-wrap kui-items-center kui-gap-4 kui-mb-5">
+        <div class="w-full sm:w-auto flex flex-wrap items-center gap-4 mb-5">
           <Button Variant="primary" Size="lg" Href="/docs/getting-started"><span data-i18n="hero.cta_start">Get Started — 5 Min →</span></Button>
           <Button Variant="outline" Size="lg" Href="https://auth.krewire.com/login"><span>Login →</span></Button>
           <Button Variant="outline" Size="lg" Href="https://open.krewire.com"><span data-i18n="hero.cta_contribute">Contribute →</span></Button>
         </div>
 
-        <p class="kui-text-xs kui-font-semibold kui-text-muted" data-i18n="hero.meta">Spec to Production · Secure · Sustainable · Scalable · Zero Vendor Lock-in</p>
+        <p class="text-xs font-semibold text-muted" data-i18n="hero.meta">Spec to Production · Secure · Sustainable · Scalable · Zero Vendor Lock-in</p>
       </div>
 
       <!-- Hero Code Showcase -->
-      <div class="kui-min-w-0 kui-w-full" data-kui-reveal="zoom-in" data-kui-delay="100">
+      <div class="min-w-0 w-full" data-reveal="zoom-in" data-delay="100">
         <CodeWindow title="main.go">
 <span class="c">// 100% Krewire Framework: Libraries + TUI + UI + Test</span>
 <span class="k">package</span> main
@@ -71,7 +71,7 @@ layout: Landing
     </div>
 
     <!-- Live Ecosystem Metrics Strip using Krewire UI Stat -->
-    <div class="kui-grid kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-4 sm:kui-gap-6 kui-mt-12 sm:kui-mt-14" data-kui-reveal="fade-up" data-kui-delay="140">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 sm:mt-14" data-reveal="fade-up" data-delay="140">
       <Stat label="Three Pillars" value="Secure · Fast" subtitle="Sustainable &amp; scalable by design" positive=true change="Zero Bloat" />
       <Stat label="Ownership" value="MIT Core" subtitle="Self-hostable, swappable adapters" positive=true change="Zero Lock-in" />
       <Stat label="Interfaces" value="UI &amp; TUI" subtitle="Composable .kiw UI &amp; terminal prompts" positive=true change="krew ui / tui" />
@@ -83,18 +83,18 @@ layout: Landing
 <!-- =====================================================================
      TRUST BAR
      ===================================================================== -->
-<section class="kui-w-full kui-bg-subtle kui-py-7 kui-border-b kui-border-border-subtle">
+<section class="w-full bg-subtle py-7 border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-between kui-gap-y-3 kui-gap-x-4" data-kui-reveal="fade-in">
-      <Badge Variant="primary" Class="kui-shrink-0"><span data-i18n="trust.label">Secure · Sustainable · Scalable</span></Badge>
-      <div class="kui-flex kui-flex-wrap kui-items-center kui-text-xs sm:kui-text-sm kui-font-semibold kui-text-muted kui-gap-y-2 kui-gap-x-4">
-        <span><b class="kui-text-fg">Zero</b> Vendor Lock-in</span>
-        <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
-        <span><b class="kui-text-fg">1</b> CLI · <code class="code-inline">krew</code></span>
-        <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
-        <span><b class="kui-text-fg">Polyglot</b> Go · TS · Rust · PHP · Python</span>
-        <span class="kui-hidden sm:kui-inline kui-opacity-40">·</span>
-        <a href="/docs/guides/open-core-and-licensing" class="kui-font-bold kui-text-fg hover:kui-text-primary kui-underline" data-i18n="trust.opensource">Open Source · MIT · Self-Hostable</a>
+    <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-4" data-reveal="fade-in">
+      <Badge Variant="primary" Class="shrink-0"><span data-i18n="trust.label">Secure · Sustainable · Scalable</span></Badge>
+      <div class="flex flex-wrap items-center text-xs sm:text-sm font-semibold text-muted gap-y-2 gap-x-4">
+        <span><b class="text-fg">Zero</b> Vendor Lock-in</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <span><b class="text-fg">1</b> CLI · <code class="code-inline">krew</code></span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <span><b class="text-fg">Polyglot</b> Go · TS · Rust · PHP · Python</span>
+        <span class="hidden sm:inline opacity-40">·</span>
+        <a href="/docs/guides/open-core-and-licensing" class="font-bold text-fg hover:text-primary underline" data-i18n="trust.opensource">Open Source · MIT · Self-Hostable</a>
       </div>
     </div>
   </div>
@@ -103,27 +103,27 @@ layout: Landing
 <!-- =====================================================================
      MISSION
      ===================================================================== -->
-<section id="mission" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
+<section id="mission" class="w-full bg-bg section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4"><span data-i18n="mission.badge">Our Mission</span></Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl lg:kui-text-5xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg" data-i18n="mission.title">Impact First. Sustainable by Design.</h2>
-      <p class="kui-text-base sm:kui-text-lg kui-text-muted kui-leading-relaxed kui-font-medium" data-i18n="mission.statement">Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</p>
+    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4"><span data-i18n="mission.badge">Our Mission</span></Badge>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 text-fg" data-i18n="mission.title">Impact First. Sustainable by Design.</h2>
+      <p class="text-base sm:text-lg text-muted leading-relaxed font-medium" data-i18n="mission.statement">Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6" data-kui-reveal="fade-up" data-kui-delay="80">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal="fade-up" data-delay="80">
       <Card title="Who it serves" subtitle="Builders &amp; teams">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0" data-i18n="mission.who_desc">Independent developers and small engineering teams first. Learners and educators, open-source maintainers, and organizations benefit from the same open foundation.</p>
+        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.who_desc">Independent developers and small engineering teams first. Learners and educators, open-source maintainers, and organizations benefit from the same open foundation.</p>
       </Card>
       <Card title="Impact is the measure" subtitle="Permanent MIT core">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0" data-i18n="mission.impact_desc">Success is long-term impact on how software is built, not revenue. The open-source core needs no account, license key, or Krewire-hosted service.</p>
+        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.impact_desc">Success is long-term impact on how software is built, not revenue. The open-source core needs no account, license key, or Krewire-hosted service.</p>
       </Card>
       <Card title="Sustainability serves the mission" subtitle="Zero paywalls on core">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0" data-i18n="mission.sustain_desc">Optional platform services may be offered commercially in the future to fund maintenance. Not every service must be free — but the core tooling is never paywalled.</p>
+        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.sustain_desc">Optional platform services may be offered commercially in the future to fund maintenance. Not every service must be free — but the core tooling is never paywalled.</p>
       </Card>
     </div>
 
-    <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-center kui-gap-4 kui-mt-10">
+    <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
       <Button Variant="outline" Size="md" Href="/docs/overview/why-krewire"><span data-i18n="mission.cta_about">About Krewire →</span></Button>
     </div>
   </div>
@@ -132,23 +132,23 @@ layout: Landing
 <!-- =====================================================================
      THREE PILLARS (3S)
      ===================================================================== -->
-<section id="pillars" class="kui-w-full kui-bg-subtle section-py kui-border-b kui-border-border-subtle">
+<section id="pillars" class="w-full bg-subtle section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">The Three Pillars (3S)</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Secure. Sustainable. Scalable.</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Every module, CLI command, and runtime in Krewire is verified against the 3S operational filter.</p>
+    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4">The Three Pillars (3S)</Badge>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Secure. Sustainable. Scalable.</h2>
+      <p class="text-base text-muted leading-relaxed">Every module, CLI command, and runtime in Krewire is verified against the 3S operational filter.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6" data-kui-reveal="fade-up" data-kui-delay="80">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal="fade-up" data-delay="80">
       <Card title="S1 · Secure by Default" badge="Safety">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Stdlib-first supply chain, SafePath traversal guards, PBKDF2 hashing, SafeHTTPClient SSRF defense, contextual auto-escaping, and zero committed secrets.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Stdlib-first supply chain, SafePath traversal guards, PBKDF2 hashing, SafeHTTPClient SSRF defense, contextual auto-escaping, and zero committed secrets.</p>
       </Card>
       <Card title="S2 · Sustainable Footprint" badge="Efficiency">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Lean 10–30 MB RAM targets, single static CGO-free binaries with embedded assets, and modular packages where you pay only for what you import.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Lean 10–30 MB RAM targets, single static CGO-free binaries with embedded assets, and modular packages where you pay only for what you import.</p>
       </Card>
       <Card title="S3 · Scalable Without Rewrite" badge="Additive">
-        <p class="kui-text-sm kui-text-muted kui-leading-relaxed kui-m-0">Grow from static sites to modular monoliths and distributed services via reversible adapter swaps (<code class="code-inline">go/data/*</code>, <code class="code-inline">krewire</code>), API gateways, and zero lateral peer coupling.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Grow from static sites to modular monoliths and distributed services via reversible adapter swaps (<code class="code-inline">go/data/*</code>, <code class="code-inline">krewire</code>), API gateways, and zero lateral peer coupling.</p>
       </Card>
     </div>
   </div>
@@ -157,32 +157,32 @@ layout: Landing
 <!-- =====================================================================
      7-LAYER POLYGLOT ECOSYSTEM
      ===================================================================== -->
-<section id="ecosystem" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
+<section id="ecosystem" class="w-full bg-bg section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">Spec to Production · Zero Lock-in</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">One Ecosystem. Modular by Design.</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Import standalone libraries, compose full apps with Krewire Framework, or run the entire SDLC with <code class="code-inline">krew</code>.</p>
+    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4">Spec to Production · Zero Lock-in</Badge>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">One Ecosystem. Modular by Design.</h2>
+      <p class="text-base text-muted leading-relaxed">Import standalone libraries, compose full apps with Krewire Framework, or run the entire SDLC with <code class="code-inline">krew</code>.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5" data-kui-reveal="fade-up" data-kui-delay="80">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="fade-up" data-delay="80">
       <Card title="Krewire Libraries" badge="Polyglot" subtitle="go.krewire.com · @krewire/* · rs · php · py">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Independent domain modules across Go, TypeScript, Rust, PHP, and Python — including AI, MCP, ORM, Cache, Router, Security, and Data drivers.</p>
+        <p class="text-sm text-muted m-0">Independent domain modules across Go, TypeScript, Rust, PHP, and Python — including AI, MCP, ORM, Cache, Router, Security, and Data drivers.</p>
       </Card>
       <Card title="Krewire Framework" badge="Composite" subtitle="Libraries + TUI + UI + Test">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Opinionated, swappable application container (<code class="code-inline">krewire.New</code>) uniting HTTP routing, .kiw SSG/SSR, TUI prompts, and BDD testkit with zero vendor lock-in.</p>
+        <p class="text-sm text-muted m-0">Opinionated, swappable application container (<code class="code-inline">krewire.New</code>) uniting HTTP routing, .kiw SSG/SSR, TUI prompts, and BDD testkit with zero vendor lock-in.</p>
       </Card>
       <Card title="Krewire UI &amp; TUI" badge="Interface" subtitle=".kiw DSL &amp; Terminal Primitives">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Composable .kiw components, scoped KrewireCSS &amp; KrewireTS, and polyglot ANSI terminal UI primitives powered by <code class="code-inline">krew ui</code> &amp; <code class="code-inline">krew tui</code>.</p>
+        <p class="text-sm text-muted m-0">Composable .kiw components, scoped KrewireCSS &amp; KrewireTS, and polyglot ANSI terminal UI primitives powered by <code class="code-inline">krew ui</code> &amp; <code class="code-inline">krew tui</code>.</p>
       </Card>
       <Card title="Krewire Test" badge="Quality" subtitle="PestPHP &amp; Vitest-style Testing">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Expressive BDD suites (<code class="code-inline">Describe</code>, <code class="code-inline">It</code>, <code class="code-inline">Expect</code>) and HTTP assertions integrated into Krewire Framework and executed via <code class="code-inline">krew test</code>.</p>
+        <p class="text-sm text-muted m-0">Expressive BDD suites (<code class="code-inline">Describe</code>, <code class="code-inline">It</code>, <code class="code-inline">Expect</code>) and HTTP assertions integrated into Krewire Framework and executed via <code class="code-inline">krew test</code>.</p>
       </Card>
       <Card title="Krew CLI" badge="Toolchain" subtitle="Single Developer Toolchain">
-        <p class="kui-text-sm kui-text-muted kui-m-0">One unified CLI for scaffolding, live reload, builds, tests (<code class="code-inline">krew test</code>), UI/TUI inspection, verification ledgers, and native MCP server.</p>
+        <p class="text-sm text-muted m-0">One unified CLI for scaffolding, live reload, builds, tests (<code class="code-inline">krew test</code>), UI/TUI inspection, verification ledgers, and native MCP server.</p>
       </Card>
       <Card title="Krewire Auth · Cloud · Dash · Agent" badge="Platform" subtitle="IAM · PaaS · Workspace · AI">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, sandboxed workspaces, and Business &amp; Coding AI Assistant built on the same open foundation.</p>
+        <p class="text-sm text-muted m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, sandboxed workspaces, and Business &amp; Coding AI Assistant built on the same open foundation.</p>
       </Card>
     </div>
   </div>
@@ -191,32 +191,32 @@ layout: Landing
 <!-- =====================================================================
      OPEN FOUNDATIONS & COMPOSABLE MODULES
      ===================================================================== -->
-<section id="foundations" class="kui-w-full kui-bg-subtle section-py kui-border-b kui-border-border-subtle">
+<section id="foundations" class="w-full bg-subtle section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">Open Foundations · Zero Lock-in</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Stdlib First. Composable All the Way Down.</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Every capability is an independent module behind clean port interfaces — adopt one package or compose the whole stack without proprietary runtime lock-in.</p>
+    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4">Open Foundations · Zero Lock-in</Badge>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Stdlib First. Composable All the Way Down.</h2>
+      <p class="text-base text-muted leading-relaxed">Every capability is an independent module behind clean port interfaces — adopt one package or compose the whole stack without proprietary runtime lock-in.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5" data-kui-reveal="fade-up" data-kui-delay="80">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="fade-up" data-delay="80">
       <Card title="Kernel &amp; Contracts" badge="Layer 1" subtitle="go.krewire.com/core/*">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Structured errors, typed env/config expansion, structured JSON logs, and graceful lifecycle primitives built purely on the standard library.</p>
+        <p class="text-sm text-muted m-0">Structured errors, typed env/config expansion, structured JSON logs, and graceful lifecycle primitives built purely on the standard library.</p>
       </Card>
       <Card title="ORM, SQL &amp; Cache" badge="Data" subtitle="go.krewire.com/data/*">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Prisma-inspired ORM with swappable SQLite (CGO-free), Postgres, MySQL, and Memory/Redis cache drivers behind unified ports.</p>
+        <p class="text-sm text-muted m-0">Prisma-inspired ORM with swappable SQLite (CGO-free), Postgres, MySQL, and Memory/Redis cache drivers behind unified ports.</p>
       </Card>
       <Card title="Security &amp; Validation" badge="Hardened" subtitle="go.krewire.com/security/*">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Traversal-safe paths (<code class="code-inline">SafePath</code>), SSRF-guarded HTTP clients, cryptography, and schema validation enabled by default.</p>
+        <p class="text-sm text-muted m-0">Traversal-safe paths (<code class="code-inline">SafePath</code>), SSRF-guarded HTTP clients, cryptography, and schema validation enabled by default.</p>
       </Card>
       <Card title="AI &amp; MCP Engines" badge="AI-Native" subtitle="go.krewire.com/ai/* · mcp/*">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Provider-agnostic LLM clients (OpenAI, Anthropic, Gemini, Ollama), token memory, personas, tool reflection, and JSON-RPC 2.0 MCP.</p>
+        <p class="text-sm text-muted m-0">Provider-agnostic LLM clients (OpenAI, Anthropic, Gemini, Ollama), token memory, personas, tool reflection, and JSON-RPC 2.0 MCP.</p>
       </Card>
       <Card title=".kiw UI &amp; Polyglot Web" badge="UI" subtitle="go.krewire.com/ui/* · @krewire/ui*">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Server-rendered <code class="code-inline">.kiw</code> components, scoped design tokens, and zero-dependency TypeScript reactive islands.</p>
+        <p class="text-sm text-muted m-0">Server-rendered <code class="code-inline">.kiw</code> components, scoped design tokens, and zero-dependency TypeScript reactive islands.</p>
       </Card>
       <Card title="Terminal &amp; BDD Test" badge="DX" subtitle="go.krewire.com/tui/* · krewire/test">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Interactive CLI prompts with ANSI sanitization alongside expressive PestPHP/Vitest-style assertions executed via <code class="code-inline">krew test</code>.</p>
+        <p class="text-sm text-muted m-0">Interactive CLI prompts with ANSI sanitization alongside expressive PestPHP/Vitest-style assertions executed via <code class="code-inline">krew test</code>.</p>
       </Card>
     </div>
   </div>
@@ -225,29 +225,29 @@ layout: Landing
 <!-- =====================================================================
      PRAGMATIC MODULAR MONOLITH (DX)
      ===================================================================== -->
-<section id="dx" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
+<section id="dx" class="w-full bg-bg section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-grid kui-grid-cols-1 lg:kui-grid-cols-2 kui-items-center kui-gap-10 lg:kui-gap-14">
-      <div data-kui-reveal="fade-up">
-        <Badge Variant="primary" Class="kui-mb-4">Developer Experience · ADR-009</Badge>
-        <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">One Convention. From MVP to Platform.</h2>
-        <p class="kui-text-base kui-text-muted kui-leading-relaxed kui-mb-6">Scaffold a feature vertical slice with <code class="code-inline">krew make module</code>, register it via <code class="code-inline">krewire.Module</code>, and keep business logic decoupled from database or AI vendors.</p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14">
+      <div data-reveal="fade-up">
+        <Badge Variant="primary" Class="mb-4">Developer Experience · ADR-009</Badge>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">One Convention. From MVP to Platform.</h2>
+        <p class="text-base text-muted leading-relaxed mb-6">Scaffold a feature vertical slice with <code class="code-inline">krew make module</code>, register it via <code class="code-inline">krewire.Module</code>, and keep business logic decoupled from database or AI vendors.</p>
 
-        <div class="kui-mb-6">
-          <Terminal Command="krew new myapp &amp;&amp; krew make module orders" Class="kui-w-full" />
+        <div class="mb-6">
+          <Terminal Command="krew new myapp &amp;&amp; krew make module orders" Class="w-full" />
         </div>
 
-        <div class="kui-space-y-3">
+        <div class="space-y-3">
           <Card title="app/modules/:feature/" subtitle="Cohesive vertical slices">
-            <p class="kui-text-sm kui-text-muted kui-m-0">Each domain owns its <code class="code-inline">module.go</code>, <code class="code-inline">model.go</code>, <code class="code-inline">store.go</code>, <code class="code-inline">service.go</code>, and <code class="code-inline">handler.go</code> — acyclic by construction.</p>
+            <p class="text-sm text-muted m-0">Each domain owns its <code class="code-inline">module.go</code>, <code class="code-inline">model.go</code>, <code class="code-inline">store.go</code>, <code class="code-inline">service.go</code>, and <code class="code-inline">handler.go</code> — acyclic by construction.</p>
           </Card>
           <Card title="web/ &amp; database/" subtitle="Clear presentation &amp; schema roots">
-            <p class="kui-text-sm kui-text-muted kui-m-0">Keep <code class="code-inline">.kiw</code> views in <code class="code-inline">web/</code> and SQL/ORM migrations in <code class="code-inline">database/migrations/</code> with zero boilerplate.</p>
+            <p class="text-sm text-muted m-0">Keep <code class="code-inline">.kiw</code> views in <code class="code-inline">web/</code> and SQL/ORM migrations in <code class="code-inline">database/migrations/</code> with zero boilerplate.</p>
           </Card>
         </div>
       </div>
 
-      <div data-kui-reveal="zoom-in" data-kui-delay="80">
+      <div data-reveal="zoom-in" data-delay="80">
         <CodeWindow title="app/modules/orders/module.go">
 <span class="k">package</span> orders
 
@@ -279,30 +279,30 @@ layout: Landing
 <!-- =====================================================================
      DOGFOODED IN PRODUCTION
      ===================================================================== -->
-<section id="products" class="kui-w-full kui-bg-subtle section-py kui-border-b kui-border-border-subtle">
+<section id="products" class="w-full bg-subtle section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12 sm:kui-mb-14" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">Dogfooded in Production</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Everything We Ship Runs on Krewire.</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Our own identity, cloud, workspace, and AI assistant platforms are built with the exact same Krewire Framework and libraries you install.</p>
+    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4">Dogfooded in Production</Badge>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Everything We Ship Runs on Krewire.</h2>
+      <p class="text-base text-muted leading-relaxed">Our own identity, cloud, workspace, and AI assistant platforms are built with the exact same Krewire Framework and libraries you install.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-4 kui-gap-5" data-kui-reveal="fade-up" data-kui-delay="80">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal="fade-up" data-delay="80">
       <Card title="Krewire Auth" badge="IAM" subtitle="auth.krewire.com">
-        <p class="kui-text-sm kui-text-muted kui-mb-3">Enterprise SSO, MFA, RBAC, delegation, and tamper-evident audit ledger.</p>
-        <a href="https://auth.krewire.com" class="kui-text-xs kui-font-bold kui-text-primary hover:kui-underline">Open Auth →</a>
+        <p class="text-sm text-muted mb-3">Enterprise SSO, MFA, RBAC, delegation, and tamper-evident audit ledger.</p>
+        <a href="https://auth.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Auth →</a>
       </Card>
       <Card title="Krewire Cloud" badge="PaaS" subtitle="cloud.krewire.com">
-        <p class="kui-text-sm kui-text-muted kui-mb-3">Hybrid PaaS engine, container supervision, mTLS gateway, and rolling deploys.</p>
-        <a href="https://cloud.krewire.com" class="kui-text-xs kui-font-bold kui-text-primary hover:kui-underline">Open Cloud →</a>
+        <p class="text-sm text-muted mb-3">Hybrid PaaS engine, container supervision, mTLS gateway, and rolling deploys.</p>
+        <a href="https://cloud.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Cloud →</a>
       </Card>
       <Card title="Krewire Dash" badge="Workspace" subtitle="dash.krewire.com">
-        <p class="kui-text-sm kui-text-muted kui-mb-3">AI-native virtual workspace and collaboration console with isolated storage.</p>
-        <a href="https://dash.krewire.com" class="kui-text-xs kui-font-bold kui-text-primary hover:kui-underline">Open Dash →</a>
+        <p class="text-sm text-muted mb-3">AI-native virtual workspace and collaboration console with isolated storage.</p>
+        <a href="https://dash.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Dash →</a>
       </Card>
       <Card title="Krewire Agent" badge="Assistant" subtitle="agent.krewire.com">
-        <p class="kui-text-sm kui-text-muted kui-mb-3">Dual-mode Business &amp; Coding Assistant accessible via Web, Dash, Cloud, and <code class="code-inline">krew agent</code>.</p>
-        <a href="https://agent.krewire.com" class="kui-text-xs kui-font-bold kui-text-primary hover:kui-underline">Open Agent →</a>
+        <p class="text-sm text-muted mb-3">Dual-mode Business &amp; Coding Assistant accessible via Web, Dash, Cloud, and <code class="code-inline">krew agent</code>.</p>
+        <a href="https://agent.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Agent →</a>
       </Card>
     </div>
   </div>
@@ -311,23 +311,23 @@ layout: Landing
 <!-- =====================================================================
      SOVEREIGN DEPLOYMENT
      ===================================================================== -->
-<section id="deploy" class="kui-w-full kui-bg-bg section-py kui-border-b kui-border-border-subtle">
+<section id="deploy" class="w-full bg-bg section-py border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl kui-mx-auto kui-text-center kui-mb-12" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">Sovereign Deployment</Badge>
-      <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Compile Once. Run Where You Own.</h2>
-      <p class="kui-text-base kui-text-muted kui-leading-relaxed">Zero CGO, zero runtime lock-in, and isolated per-service persistence — ship to bare metal, containers, or Krewire Cloud without rewriting your stack.</p>
+    <div class="max-w-3xl mx-auto text-center mb-12" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4">Sovereign Deployment</Badge>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Compile Once. Run Where You Own.</h2>
+      <p class="text-base text-muted leading-relaxed">Zero CGO, zero runtime lock-in, and isolated per-service persistence — ship to bare metal, containers, or Krewire Cloud without rewriting your stack.</p>
     </div>
 
-    <div class="kui-grid kui-grid-cols-1 md:kui-grid-cols-3 kui-gap-6 kui-mb-10" data-kui-reveal="fade-up" data-kui-delay="80">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10" data-reveal="fade-up" data-delay="80">
       <Card title="Single Static Binary" badge="CGO_ENABLED=0">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Embed <code class="code-inline">.kiw</code> views, static assets, and SQLite migrations into one portable executable targeting 10–30 MB RAM.</p>
+        <p class="text-sm text-muted m-0">Embed <code class="code-inline">.kiw</code> views, static assets, and SQLite migrations into one portable executable targeting 10–30 MB RAM.</p>
       </Card>
       <Card title="Container &amp; Edge Ready" badge="Modular DB">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Run minimal Alpine containers with isolated <code class="code-inline">/data/*.db</code> volumes or swap to external Postgres/Redis via environment config.</p>
+        <p class="text-sm text-muted m-0">Run minimal Alpine containers with isolated <code class="code-inline">/data/*.db</code> volumes or swap to external Postgres/Redis via environment config.</p>
       </Card>
       <Card title="Krewire Cloud &amp; CLI" badge="krew deploy">
-        <p class="kui-text-sm kui-text-muted kui-m-0">Ship zero-downtime rolling updates to your own VPS or Krewire Cloud control plane with <code class="code-inline">krew deploy</code>.</p>
+        <p class="text-sm text-muted m-0">Ship zero-downtime rolling updates to your own VPS or Krewire Cloud control plane with <code class="code-inline">krew deploy</code>.</p>
       </Card>
     </div>
 
@@ -340,11 +340,11 @@ layout: Landing
 <!-- =====================================================================
      FINAL CTA
      ===================================================================== -->
-<section class="kui-w-full kui-bg-bg section-py">
-  <div class="container-site kui-text-center kui-max-w-2xl kui-mx-auto" data-kui-reveal="fade-up">
-    <h2 class="kui-text-3xl sm:kui-text-4xl kui-font-extrabold kui-tracking-tight kui-mb-4 kui-text-fg">Build Software That Lasts a Decade.</h2>
-    <p class="kui-text-base kui-text-muted kui-mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
-    <div class="kui-flex kui-flex-wrap kui-items-center kui-justify-center kui-gap-4">
+<section class="w-full bg-bg section-py">
+  <div class="container-site text-center max-w-2xl mx-auto" data-reveal="fade-up">
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Build Software That Lasts a Decade.</h2>
+    <p class="text-base text-muted mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
       <Button Variant="primary" Size="lg" Href="/docs/getting-started">Read the Docs →</Button>
       <Button Variant="outline" Size="lg" Href="/mcp">Explore MCP Server</Button>
     </div>

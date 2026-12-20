@@ -4,18 +4,18 @@ description: "Explore modular, zero-lock-in Krewire packages across Go, TypeScri
 layout: Landing
 ---
 
-<section class="kui-w-full kui-bg-bg section-py-lg kui-border-b kui-border-border-subtle">
+<section class="w-full bg-bg section-py-lg border-b border-border-subtle">
   <div class="container-site">
-    <div class="kui-max-w-3xl" data-kui-reveal="fade-up">
-      <Badge Variant="primary" Class="kui-mb-4">Polyglot Module Registry</Badge>
-      <h1 class="kui-text-4xl sm:kui-text-5xl kui-font-extrabold kui-tracking-tight kui-text-fg kui-mb-4">
+    <div class="max-w-3xl" data-reveal="fade-up">
+      <Badge Variant="primary" Class="mb-4">Polyglot Module Registry</Badge>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-fg mb-4">
         Extend Krewire Across Every Language.
       </h1>
-      <p class="kui-text-base sm:kui-text-lg kui-text-muted kui-leading-relaxed kui-mb-8">
+      <p class="text-base sm:text-lg text-muted leading-relaxed mb-8">
         Composable, zero-lock-in domain modules engineered under the Three Pillars (Secure, Sustainable, Scalable) — available for Go, TypeScript, Rust, PHP, and Python.
       </p>
 
-      <div class="kui-flex kui-flex-wrap kui-items-center kui-gap-2 kui-mb-4" id="module-lang-filters" role="group" aria-label="Filter modules by language">
+      <div class="flex flex-wrap items-center gap-2 mb-4" id="module-lang-filters" role="group" aria-label="Filter modules by language">
         <button type="button" class="mod-filter-btn active" data-lang="all">All Languages</button>
         <button type="button" class="mod-filter-btn" data-lang="go">Go (go.krewire.com)</button>
         <button type="button" class="mod-filter-btn" data-lang="ts">TypeScript (@krewire/*)</button>
@@ -24,11 +24,11 @@ layout: Landing
         <button type="button" class="mod-filter-btn" data-lang="py">Python</button>
       </div>
 
-      <div class="kui-flex kui-flex-wrap kui-items-center kui-gap-3">
-        <div class="kui-flex-1 kui-min-w-[240px] kui-max-w-md">
-          <input id="module-search" type="search" placeholder="Search modules (e.g. orm, ai, mcp, security, ui)..." class="kui-w-full kui-border kui-border-border-subtle kui-rounded-md kui-px-3 kui-py-2 kui-text-sm kui-bg-subtle kui-text-fg" />
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex-1 min-w-[240px] max-w-md">
+          <input id="module-search" type="search" placeholder="Search modules (e.g. orm, ai, mcp, security, ui)..." class="w-full border border-border-subtle rounded-md px-3 py-2 text-sm bg-subtle text-fg" />
         </div>
-        <select id="module-category" aria-label="Filter by category" class="kui-border kui-border-border-subtle kui-rounded-md kui-px-3 kui-py-2 kui-text-sm kui-bg-subtle kui-text-fg">
+        <select id="module-category" aria-label="Filter by category" class="border border-border-subtle rounded-md px-3 py-2 text-sm bg-subtle text-fg">
           <option value="all">All Categories</option>
           <option value="core">Core &amp; Kernel</option>
           <option value="data">Data &amp; ORM</option>
@@ -37,55 +37,55 @@ layout: Landing
           <option value="ui">Web &amp; UI</option>
           <option value="dx">TUI, Framework &amp; Test</option>
         </select>
-        <span id="module-count" class="kui-text-xs kui-font-semibold kui-text-muted">Showing 13 module groups</span>
+        <span id="module-count" class="text-xs font-semibold text-muted">Showing 13 module groups</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="kui-w-full kui-bg-subtle section-py">
+<section class="w-full bg-subtle section-py">
   <div class="container-site">
-    <div id="modules-grid" class="kui-grid kui-grid-cols-1 sm:kui-grid-cols-2 lg:kui-grid-cols-3 kui-gap-5">
+    <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
       <!-- GO MODULES -->
       <div class="module-card" data-lang="go" data-cat="core" data-tags="go core errors env config log lifecycle app model">
         <Card title="go.krewire.com/core/*" badge="Go" subtitle="Kernel &amp; Contracts">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Pure-stdlib foundational primitives: <code class="code-inline">errors</code>, <code class="code-inline">env</code>, <code class="code-inline">config</code>, <code class="code-inline">log</code>, <code class="code-inline">lifecycle</code>, <code class="code-inline">app</code>, and <code class="code-inline">model</code>.</p>
+          <p class="text-sm text-muted mb-3">Pure-stdlib foundational primitives: <code class="code-inline">errors</code>, <code class="code-inline">env</code>, <code class="code-inline">config</code>, <code class="code-inline">log</code>, <code class="code-inline">lifecycle</code>, <code class="code-inline">app</code>, and <code class="code-inline">model</code>.</p>
           <code class="code-inline">go get go.krewire.com/core/errors</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="data" data-tags="go data orm sqlite postgres mysql cache redis storage file fs">
         <Card title="go.krewire.com/data/*" badge="Go" subtitle="ORM, SQL &amp; Cache">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Prisma-style <code class="code-inline">orm</code> with CGO-free <code class="code-inline">sqlite</code>, <code class="code-inline">postgres</code>, <code class="code-inline">mysql</code>, <code class="code-inline">cache</code>, <code class="code-inline">redis</code>, and <code class="code-inline">storage</code>.</p>
+          <p class="text-sm text-muted mb-3">Prisma-style <code class="code-inline">orm</code> with CGO-free <code class="code-inline">sqlite</code>, <code class="code-inline">postgres</code>, <code class="code-inline">mysql</code>, <code class="code-inline">cache</code>, <code class="code-inline">redis</code>, and <code class="code-inline">storage</code>.</p>
           <code class="code-inline">go get go.krewire.com/data/orm</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="security" data-tags="go security http crypto auth validation ssrf safepath">
         <Card title="go.krewire.com/security/*" badge="Go" subtitle="Defense-in-Depth">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Traversal guards (<code class="code-inline">SafePath</code>), SSRF-safe <code class="code-inline">SafeHTTPClient</code>, <code class="code-inline">crypto</code>, <code class="code-inline">auth</code>, and <code class="code-inline">validation</code>.</p>
+          <p class="text-sm text-muted mb-3">Traversal guards (<code class="code-inline">SafePath</code>), SSRF-safe <code class="code-inline">SafeHTTPClient</code>, <code class="code-inline">crypto</code>, <code class="code-inline">auth</code>, and <code class="code-inline">validation</code>.</p>
           <code class="code-inline">go get go.krewire.com/security/http</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="ai" data-tags="go ai llm agent providers memory persona tools boost sdlc mcp">
         <Card title="go.krewire.com/ai/* &amp; mcp/*" badge="Go" subtitle="AI &amp; MCP Engines">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Provider-agnostic LLM <code class="code-inline">core</code>, <code class="code-inline">providers</code> (OpenAI, Anthropic, Gemini, Ollama), <code class="code-inline">agent</code>, <code class="code-inline">memory</code>, <code class="code-inline">persona</code>, <code class="code-inline">tools</code>, and <code class="code-inline">mcp/transport</code>.</p>
+          <p class="text-sm text-muted mb-3">Provider-agnostic LLM <code class="code-inline">core</code>, <code class="code-inline">providers</code> (OpenAI, Anthropic, Gemini, Ollama), <code class="code-inline">agent</code>, <code class="code-inline">memory</code>, <code class="code-inline">persona</code>, <code class="code-inline">tools</code>, and <code class="code-inline">mcp/transport</code>.</p>
           <code class="code-inline">go get go.krewire.com/ai/agent</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="ui" data-tags="go web router server assets i18n markdown ui kiw styles components">
         <Card title="go.krewire.com/web/* &amp; ui/*" badge="Go" subtitle="Web, .kiw &amp; UI">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">HTTP <code class="code-inline">router</code>, <code class="code-inline">server</code>, <code class="code-inline">i18n</code>, <code class="code-inline">markdown</code>, <code class="code-inline">ui/kiw</code> parser, <code class="code-inline">ui/styles</code>, and 85+ <code class="code-inline">ui/components</code>.</p>
+          <p class="text-sm text-muted mb-3">HTTP <code class="code-inline">router</code>, <code class="code-inline">server</code>, <code class="code-inline">i18n</code>, <code class="code-inline">markdown</code>, <code class="code-inline">ui/kiw</code> parser, <code class="code-inline">ui/styles</code>, and 85+ <code class="code-inline">ui/components</code>.</p>
           <code class="code-inline">go get go.krewire.com/web/router</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="go" data-cat="dx" data-tags="go tui term framework krewire test">
         <Card title="go.krewire.com/tui/* · krewire · test" badge="Go" subtitle="TUI, Framework &amp; Test">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Terminal UI (<code class="code-inline">tui/core</code>, <code class="code-inline">tui/term</code>), composite <code class="code-inline">github.com/krewire/krewire</code>, and BDD <code class="code-inline">github.com/krewire/test</code>.</p>
+          <p class="text-sm text-muted mb-3">Terminal UI (<code class="code-inline">tui/core</code>, <code class="code-inline">tui/term</code>), composite <code class="code-inline">github.com/krewire/krewire</code>, and BDD <code class="code-inline">github.com/krewire/test</code>.</p>
           <code class="code-inline">go get github.com/krewire/krewire</code>
         </Card>
       </div>
@@ -93,28 +93,28 @@ layout: Landing
       <!-- TYPESCRIPT MODULES -->
       <div class="module-card" data-lang="ts" data-cat="core" data-tags="ts typescript core config errors env log">
         <Card title="@krewire/core" badge="TypeScript" subtitle="config · errors · env · log">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Zero-runtime-dependency ESM packages: <code class="code-inline">@krewire/config</code>, <code class="code-inline">@krewire/errors</code>, <code class="code-inline">@krewire/env</code>, and <code class="code-inline">@krewire/log</code>.</p>
+          <p class="text-sm text-muted mb-3">Zero-runtime-dependency ESM packages: <code class="code-inline">@krewire/config</code>, <code class="code-inline">@krewire/errors</code>, <code class="code-inline">@krewire/env</code>, and <code class="code-inline">@krewire/log</code>.</p>
           <code class="code-inline">npm i @krewire/errors @krewire/env</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="ts" data-cat="security" data-tags="ts typescript security validation http fetch ssrf">
         <Card title="@krewire/security &amp; @krewire/http" badge="TypeScript" subtitle="security · validation · http">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Browser &amp; Node.js guards (<code class="code-inline">safePath</code>, <code class="code-inline">safeUrl</code>), schema <code class="code-inline">@krewire/validation</code>, and typed <code class="code-inline">@krewire/http</code>.</p>
+          <p class="text-sm text-muted mb-3">Browser &amp; Node.js guards (<code class="code-inline">safePath</code>, <code class="code-inline">safeUrl</code>), schema <code class="code-inline">@krewire/validation</code>, and typed <code class="code-inline">@krewire/http</code>.</p>
           <code class="code-inline">npm i @krewire/security @krewire/http</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="ts" data-cat="ai" data-tags="ts typescript ai mcp client sse">
         <Card title="@krewire/ai &amp; @krewire/mcp" badge="TypeScript" subtitle="ai · mcp">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Provider-agnostic LLM types + SSE stream parser (<code class="code-inline">@krewire/ai</code>) and JSON-RPC 2.0 client (<code class="code-inline">@krewire/mcp</code>).</p>
+          <p class="text-sm text-muted mb-3">Provider-agnostic LLM types + SSE stream parser (<code class="code-inline">@krewire/ai</code>) and JSON-RPC 2.0 client (<code class="code-inline">@krewire/mcp</code>).</p>
           <code class="code-inline">npm i @krewire/ai @krewire/mcp</code>
         </Card>
       </div>
 
       <div class="module-card" data-lang="ts" data-cat="ui" data-tags="ts typescript ui runtime styles tui term test">
         <Card title="@krewire/ui* · tui* · test" badge="TypeScript" subtitle="ui · ui-runtime · tui · test">
-          <p class="kui-text-sm kui-text-muted kui-mb-3"><code class="code-inline">@krewire/ui</code>, <code class="code-inline">@krewire/ui-runtime</code>, <code class="code-inline">@krewire/ui-styles</code>, <code class="code-inline">@krewire/tui</code>, <code class="code-inline">@krewire/tui-term</code>, and <code class="code-inline">@krewire/test</code>.</p>
+          <p class="text-sm text-muted mb-3"><code class="code-inline">@krewire/ui</code>, <code class="code-inline">@krewire/ui-runtime</code>, <code class="code-inline">@krewire/ui-styles</code>, <code class="code-inline">@krewire/tui</code>, <code class="code-inline">@krewire/tui-term</code>, and <code class="code-inline">@krewire/test</code>.</p>
           <code class="code-inline">npm i @krewire/ui @krewire/ui-runtime</code>
         </Card>
       </div>
@@ -122,7 +122,7 @@ layout: Landing
       <!-- RUST MODULES -->
       <div class="module-card" data-lang="rs" data-cat="core" data-tags="rs rust core env errors security http">
         <Card title="krewire-errors · krewire-env · krewire-security" badge="Rust" subtitle="github.com/krewire/rs">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Zero-dependency Cargo workspace crates for structured errors, typed env resolution, and path/SSRF security guards.</p>
+          <p class="text-sm text-muted mb-3">Zero-dependency Cargo workspace crates for structured errors, typed env resolution, and path/SSRF security guards.</p>
           <code class="code-inline">cargo add krewire-errors krewire-security</code>
         </Card>
       </div>
@@ -130,7 +130,7 @@ layout: Landing
       <!-- PHP MODULES -->
       <div class="module-card" data-lang="php" data-cat="core" data-tags="php composer core env errors log security">
         <Card title="Krewire\Core\* &amp; Krewire\Security" badge="PHP" subtitle="github.com/krewire/php">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Zero-dependency PHP 8.2+ PSR-4 library providing <code class="code-inline">Core\Errors</code>, <code class="code-inline">Core\Env</code>, <code class="code-inline">Core\Log</code>, and <code class="code-inline">Security</code>.</p>
+          <p class="text-sm text-muted mb-3">Zero-dependency PHP 8.2+ PSR-4 library providing <code class="code-inline">Core\Errors</code>, <code class="code-inline">Core\Env</code>, <code class="code-inline">Core\Log</code>, and <code class="code-inline">Security</code>.</p>
           <code class="code-inline">composer require krewire/php</code>
         </Card>
       </div>
@@ -138,7 +138,7 @@ layout: Landing
       <!-- PYTHON MODULES -->
       <div class="module-card" data-lang="py" data-cat="core" data-tags="py python env errors log security">
         <Card title="krewire (env · errors · log · security)" badge="Python" subtitle="github.com/krewire/py">
-          <p class="kui-text-sm kui-text-muted kui-mb-3">Stdlib-only Python package mirroring Krewire's structured errors, typed env secrets, JSON logging, and security guards.</p>
+          <p class="text-sm text-muted mb-3">Stdlib-only Python package mirroring Krewire's structured errors, typed env secrets, JSON logging, and security guards.</p>
           <code class="code-inline">pip install krewire</code>
         </Card>
       </div>
