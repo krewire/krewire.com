@@ -4,7 +4,7 @@ Generate the Krewire UI live-preview pages used by the component playground.
 
 For every component in SPEC this script writes `pages/ui/preview/<slug>.kiw`.
 Each page renders the *real* kui component once per variant/size combination
-at build time (`kiw build` resolves the tags against the kui catalog), next to
+at build time (`krew build` resolves the tags against the kui catalog), next to
 the exact usage snippet that produced it. `public/assets/ui-playground.js`
 loads these pages in light/dark iframes and switches between the prebuilt
 combinations, so the playground needs no network access and no client-side
@@ -12,8 +12,8 @@ template engine.
 
 With `--kui <path-to-krewire/ui checkout>` the script also copies the raw
 component sources to `public/ui/source/<Name>.kiw.txt`, which back the
-"Copy .kiw Component" button. Use the same kui revision that the `kiw`
-binary building the site was compiled against (CI builds kiw with ui@main).
+"Copy .kiw Component" button. Use the same kui revision that the `krew`
+binary building the site was compiled against (CI builds krew with ui@main).
 
 Usage:
     python3 scripts/gen-ui-previews.py                 # regenerate pages

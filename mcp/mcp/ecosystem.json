@@ -4,7 +4,7 @@
   "source_revision": "v0.2.0",
   "inventory_source": "GitHub organization krewire: repository list and go.mod locations on each default branch (scripts/py/ecosystem-inventory.py)",
   "disclosure_policy": "Public endpoint shows full entries only for disclosure \"full\". Entries with disclosure \"summary\" expose name, layer, role, canonical_url, visibility and status; description, modules and invariants are withheld. Private repositories default to \"summary\" unless public disclosure is explicitly approved.",
-  "architecture_layer_count": 6,
+  "architecture_layer_count": 7,
   "repositories": [
     {
       "name": "agent",
@@ -144,7 +144,7 @@
       "name": "ui",
       "layer": 2,
       "role": "Clean, Modern .kiw Design System & Component Catalog",
-      "description": "clean, modern .kiw component catalog (66 components, Model C package distribution via Go modules, pure Go & Tailwind CSS tokens).",
+      "description": "clean, modern .kiw component catalog (101 components, Model C package distribution via Go modules, pure Go & Tailwind CSS tokens).",
       "canonical_url": "https://github.com/krewire/ui",
       "visibility": "public",
       "status": "active",

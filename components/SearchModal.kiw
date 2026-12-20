@@ -7,7 +7,7 @@
       <kbd class="search-esc-kbd" onclick="closeSearchModal()">ESC</kbd>
     </div>
     <div id="searchResults" class="search-results-list" role="listbox">
-      <div class="search-hint">Type a keyword (e.g. <code>kiw deploy</code>, <code>workloads</code>, <code>auth</code>) to search.</div>
+      <div class="search-hint">Type a keyword (e.g. <code>krew deploy</code>, <code>workloads</code>, <code>auth</code>) to search.</div>
     </div>
   </div>
 </dialog>
