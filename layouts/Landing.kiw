@@ -28,7 +28,7 @@
   <meta name="twitter:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
 
 </head>
-<body class="w-full min-w-0 flex flex-col min-h-screen">
+<body class="w-full min-w-0 flex flex-col min-h-screen kui-futuristic">
 
   <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" version={version}>
@@ -95,6 +95,17 @@
       <span>Built with Pure Go &amp; Krewire UI</span>
     </div>
   </Footer>
+  <script>
+    (function () {
+      document.addEventListener("pointermove", function (e) {
+        var card = e.target.closest && e.target.closest("#main .card, #main .metric-card, #main .stat-card");
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
 
