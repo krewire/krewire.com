@@ -31,9 +31,9 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 # Copy MCP server binary from builder
 COPY --from=builder /bin/krewire-mcp-server /usr/local/bin/krewire-mcp-server
 
-# Copy compiled static site artifacts and content tree
+# Copy compiled static site artifacts and docs content from canonical krewire/ repo
 COPY krewire.com/.krewire/build /usr/share/nginx/html
-COPY krewire.com/content /usr/share/nginx/html/content
+COPY krewire/content /usr/share/nginx/html/content
 
 EXPOSE 80
 
