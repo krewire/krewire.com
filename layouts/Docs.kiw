@@ -49,7 +49,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-            <a href="https://docs.krewire.com/docs/security-platforms/virtual-workspace" class="dropdown-product-card block p-4 rounded-xl no-underline group">
+            <a href="https://docs.krewire.com/security-platforms/virtual-workspace" class="dropdown-product-card block p-4 rounded-xl no-underline group">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-black">⚡</span>
                 <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_ai">AI</span>
@@ -63,7 +63,7 @@
               <span class="text-[11px] font-bold text-primary flex items-center gap-1">dash.krewire.com ↗</span>
             </a>
 
-            <a href="https://docs.krewire.com/docs/security-platforms/cloud-paas" class="dropdown-product-card block p-4 rounded-xl no-underline group">
+            <a href="https://docs.krewire.com/security-platforms/cloud-paas" class="dropdown-product-card block p-4 rounded-xl no-underline group">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-black">◈</span>
                 <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_paas">PaaS</span>
@@ -77,7 +77,7 @@
               <span class="text-[11px] font-bold text-primary flex items-center gap-1">cloud.krewire.com ↗</span>
             </a>
 
-            <a href="https://docs.krewire.com/docs/security-platforms/identity-and-auth" class="dropdown-product-card block p-4 rounded-xl no-underline group">
+            <a href="https://docs.krewire.com/security-platforms/identity-and-auth" class="dropdown-product-card block p-4 rounded-xl no-underline group">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-bold">🛡</span>
                 <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_id">ID</span>
@@ -97,9 +97,9 @@
           <div class="pt-3.5 mt-2 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-xs text-left">
             <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-muted dark:text-muted-dark font-medium">
               <span class="font-bold text-fg dark:text-fg-dark">Core Drivers:</span>
-              <a href="https://docs.krewire.com/docs/getting-started" class="hover:text-primary transition-colors">CLI (<code class="code-inline">kiw</code>)</a>
+              <a href="https://docs.krewire.com/getting-started" class="hover:text-primary transition-colors">CLI (<code class="code-inline">kiw</code>)</a>
               <span>·</span>
-              <a href="https://docs.krewire.com/docs/getting-started/dsl" class="hover:text-primary transition-colors">Component DSL (<code class="code-inline">.kiw</code>)</a>
+              <a href="https://docs.krewire.com/getting-started/dsl" class="hover:text-primary transition-colors">Component DSL (<code class="code-inline">.kiw</code>)</a>
               <span>·</span>
               <a href="/#workloads" class="hover:text-primary transition-colors">8 Workloads</a>
               <span>·</span>
@@ -113,7 +113,7 @@
       </div>
     </details>
 
-    <a class="nav-link font-bold text-primary" href="https://docs.krewire.com/docs">Docs</a>
+    <a class="nav-link font-bold text-primary" href="https://docs.krewire.com">Docs</a>
     <a class="nav-link font-bold" href="https://open.krewire.com" data-i18n="nav.contribute">Contribute</a>
 
     <div slot="drawer">
@@ -127,7 +127,7 @@
         <span class="text-primary font-mono text-[10px]">4 Platforms</span>
       </div>
       <div class="flex flex-col gap-1.5 mb-2">
-        <a href="https://docs.krewire.com/docs/security-platforms/virtual-workspace" class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
+        <a href="https://docs.krewire.com/security-platforms/virtual-workspace" class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">⚡</span>
             <div class="min-w-0">
@@ -137,7 +137,7 @@
           </div>
           <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_ai">AI</span>
         </a>
-        <a href="https://docs.krewire.com/docs/security-platforms/cloud-paas" class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
+        <a href="https://docs.krewire.com/security-platforms/cloud-paas" class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">◈</span>
             <div class="min-w-0">
@@ -147,7 +147,7 @@
           </div>
           <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_paas">PaaS</span>
         </a>
-        <a href="https://docs.krewire.com/docs/security-platforms/identity-and-auth" class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
+        <a href="https://docs.krewire.com/security-platforms/identity-and-auth" class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">🛡</span>
             <div class="min-w-0">
@@ -159,7 +159,7 @@
         </a>
 
       </div>
-      <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all text-primary" href="https://docs.krewire.com/docs">Documentation</a>
+      <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all text-primary" href="https://docs.krewire.com">Documentation</a>
       <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all" href="https://open.krewire.com" data-i18n="nav.contribute">Contribute</a>
       <hr class="my-2" style="border-color:var(--border); border-width:1px">
       <a class="mobile-link gh-mobile flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all" href="https://github.com/krewire/krewire" target="_blank" rel="noopener">
@@ -178,122 +178,122 @@
       <nav class="toc" id="sidebar-toc">
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/overview" class="toc-link">Overview</a>
+            <a href="https://docs.krewire.com/overview" class="toc-link">Overview</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/overview/why-krewire" class="toc-sub">Why Krewire</a>
-            <a href="https://docs.krewire.com/docs/overview/philosophy" class="toc-sub">Philosophy</a>
-            <a href="https://docs.krewire.com/docs/overview/krewire-workloads" class="toc-sub">8 Workloads</a>
+            <a href="https://docs.krewire.com/overview/why-krewire" class="toc-sub">Why Krewire</a>
+            <a href="https://docs.krewire.com/overview/philosophy" class="toc-sub">Philosophy</a>
+            <a href="https://docs.krewire.com/overview/krewire-workloads" class="toc-sub">8 Workloads</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/getting-started" class="toc-link">Getting Started</a>
+            <a href="https://docs.krewire.com/getting-started" class="toc-link">Getting Started</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/getting-started/installation" class="toc-sub">Installation</a>
-            <a href="https://docs.krewire.com/docs/getting-started/configuration" class="toc-sub">Configuration</a>
-            <a href="https://docs.krewire.com/docs/getting-started/directory-structure" class="toc-sub">Directory Structure</a>
-            <a href="https://docs.krewire.com/docs/getting-started/dsl" class="toc-sub">.kiw DSL</a>
-            <a href="https://docs.krewire.com/docs/getting-started/agentic-development" class="toc-sub">Agentic Development</a>
+            <a href="https://docs.krewire.com/getting-started/installation" class="toc-sub">Installation</a>
+            <a href="https://docs.krewire.com/getting-started/configuration" class="toc-sub">Configuration</a>
+            <a href="https://docs.krewire.com/getting-started/directory-structure" class="toc-sub">Directory Structure</a>
+            <a href="https://docs.krewire.com/getting-started/dsl" class="toc-sub">.kiw DSL</a>
+            <a href="https://docs.krewire.com/getting-started/agentic-development" class="toc-sub">Agentic Development</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/workloads" class="toc-link">Workloads</a>
+            <a href="https://docs.krewire.com/workloads" class="toc-link">Workloads</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/workloads/app" class="toc-sub">App</a>
-            <a href="https://docs.krewire.com/docs/workloads/cli" class="toc-sub">CLI</a>
-            <a href="https://docs.krewire.com/docs/workloads/site" class="toc-sub">Site</a>
-            <a href="https://docs.krewire.com/docs/workloads/book" class="toc-sub">Book</a>
-            <a href="https://docs.krewire.com/docs/workloads/worker" class="toc-sub">Worker</a>
-            <a href="https://docs.krewire.com/docs/workloads/service" class="toc-sub">Service</a>
-            <a href="https://docs.krewire.com/docs/workloads/gateway" class="toc-sub">Gateway</a>
-            <a href="https://docs.krewire.com/docs/workloads/infra" class="toc-sub">Infra</a>
+            <a href="https://docs.krewire.com/workloads/app" class="toc-sub">App</a>
+            <a href="https://docs.krewire.com/workloads/cli" class="toc-sub">CLI</a>
+            <a href="https://docs.krewire.com/workloads/site" class="toc-sub">Site</a>
+            <a href="https://docs.krewire.com/workloads/book" class="toc-sub">Book</a>
+            <a href="https://docs.krewire.com/workloads/worker" class="toc-sub">Worker</a>
+            <a href="https://docs.krewire.com/workloads/service" class="toc-sub">Service</a>
+            <a href="https://docs.krewire.com/workloads/gateway" class="toc-sub">Gateway</a>
+            <a href="https://docs.krewire.com/workloads/infra" class="toc-sub">Infra</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/core-libraries" class="toc-link">Core & Foundations</a>
+            <a href="https://docs.krewire.com/core-libraries" class="toc-link">Core & Foundations</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/core-libraries/model" class="toc-sub">Model & Primitives</a>
-            <a href="https://docs.krewire.com/docs/core-libraries/lifecycle" class="toc-sub">Lifecycle Kernel</a>
-            <a href="https://docs.krewire.com/docs/core-libraries/config" class="toc-sub">Configuration</a>
-            <a href="https://docs.krewire.com/docs/core-libraries/validation" class="toc-sub">Validation</a>
-            <a href="https://docs.krewire.com/docs/core-libraries/resilience" class="toc-sub">Resilience</a>
-            <a href="https://docs.krewire.com/docs/core-libraries/testing" class="toc-sub">Testing Harness</a>
+            <a href="https://docs.krewire.com/core-libraries/model" class="toc-sub">Model & Primitives</a>
+            <a href="https://docs.krewire.com/core-libraries/lifecycle" class="toc-sub">Lifecycle Kernel</a>
+            <a href="https://docs.krewire.com/core-libraries/config" class="toc-sub">Configuration</a>
+            <a href="https://docs.krewire.com/core-libraries/validation" class="toc-sub">Validation</a>
+            <a href="https://docs.krewire.com/core-libraries/resilience" class="toc-sub">Resilience</a>
+            <a href="https://docs.krewire.com/core-libraries/testing" class="toc-sub">Testing Harness</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/web-ui" class="toc-link">Web & UI Framework</a>
+            <a href="https://docs.krewire.com/web-ui" class="toc-link">Web & UI Framework</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/web-ui/web" class="toc-sub">Web Engine</a>
-            <a href="https://docs.krewire.com/docs/web-ui/app" class="toc-sub">Application Monolith</a>
-            <a href="https://docs.krewire.com/docs/web-ui/web-runtime" class="toc-sub">Web Runtime & WASM</a>
-            <a href="https://docs.krewire.com/docs/web-ui/ui" class="toc-sub">UI Components</a>
-            <a href="https://docs.krewire.com/docs/web-ui/tui" class="toc-sub">Terminal UI</a>
+            <a href="https://docs.krewire.com/web-ui/web" class="toc-sub">Web Engine</a>
+            <a href="https://docs.krewire.com/web-ui/app" class="toc-sub">Application Monolith</a>
+            <a href="https://docs.krewire.com/web-ui/web-runtime" class="toc-sub">Web Runtime & WASM</a>
+            <a href="https://docs.krewire.com/web-ui/ui" class="toc-sub">UI Components</a>
+            <a href="https://docs.krewire.com/web-ui/tui" class="toc-sub">Terminal UI</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/data-services" class="toc-link">Data & Services</a>
+            <a href="https://docs.krewire.com/data-services" class="toc-link">Data & Services</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/data-services/database-and-orm" class="toc-sub">Database & ORM</a>
-            <a href="https://docs.krewire.com/docs/data-services/storage" class="toc-sub">Object Storage</a>
-            <a href="https://docs.krewire.com/docs/data-services/filesystem" class="toc-sub">Virtual Filesystem</a>
-            <a href="https://docs.krewire.com/docs/data-services/caching" class="toc-sub">Caching</a>
-            <a href="https://docs.krewire.com/docs/data-services/mail" class="toc-sub">Transactional Mail</a>
-            <a href="https://docs.krewire.com/docs/data-services/commerce-and-payments" class="toc-sub">Commerce & Payments</a>
+            <a href="https://docs.krewire.com/data-services/database-and-orm" class="toc-sub">Database & ORM</a>
+            <a href="https://docs.krewire.com/data-services/storage" class="toc-sub">Object Storage</a>
+            <a href="https://docs.krewire.com/data-services/filesystem" class="toc-sub">Virtual Filesystem</a>
+            <a href="https://docs.krewire.com/data-services/caching" class="toc-sub">Caching</a>
+            <a href="https://docs.krewire.com/data-services/mail" class="toc-sub">Transactional Mail</a>
+            <a href="https://docs.krewire.com/data-services/commerce-and-payments" class="toc-sub">Commerce & Payments</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/security-platforms" class="toc-link">Security & Platforms</a>
+            <a href="https://docs.krewire.com/security-platforms" class="toc-link">Security & Platforms</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/security-platforms/security" class="toc-sub">Security Controls</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/auth" class="toc-sub">Authentication</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/identity-and-auth" class="toc-sub">Identity & SSO</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/cloud-distributed" class="toc-sub">Distributed Systems</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/cloud-paas" class="toc-sub">Hybrid PaaS</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/ai-and-agents" class="toc-sub">AI Orchestration</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/autonomous-agent" class="toc-sub">Autonomous Agents</a>
-            <a href="https://docs.krewire.com/docs/security-platforms/virtual-workspace" class="toc-sub">Virtual Workspace</a>
+            <a href="https://docs.krewire.com/security-platforms/security" class="toc-sub">Security Controls</a>
+            <a href="https://docs.krewire.com/security-platforms/auth" class="toc-sub">Authentication</a>
+            <a href="https://docs.krewire.com/security-platforms/identity-and-auth" class="toc-sub">Identity & SSO</a>
+            <a href="https://docs.krewire.com/security-platforms/cloud-distributed" class="toc-sub">Distributed Systems</a>
+            <a href="https://docs.krewire.com/security-platforms/cloud-paas" class="toc-sub">Hybrid PaaS</a>
+            <a href="https://docs.krewire.com/security-platforms/ai-and-agents" class="toc-sub">AI Orchestration</a>
+            <a href="https://docs.krewire.com/security-platforms/autonomous-agent" class="toc-sub">Autonomous Agents</a>
+            <a href="https://docs.krewire.com/security-platforms/virtual-workspace" class="toc-sub">Virtual Workspace</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/cli-reference" class="toc-link">CLI Reference</a>
+            <a href="https://docs.krewire.com/cli-reference" class="toc-link">CLI Reference</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/cli-reference/commands" class="toc-sub">Commands</a>
-            <a href="https://docs.krewire.com/docs/cli-reference/configuration" class="toc-sub">Configuration</a>
-            <a href="https://docs.krewire.com/docs/cli-reference/scripting" class="toc-sub">Scripting & CI/CD</a>
+            <a href="https://docs.krewire.com/cli-reference/commands" class="toc-sub">Commands</a>
+            <a href="https://docs.krewire.com/cli-reference/configuration" class="toc-sub">Configuration</a>
+            <a href="https://docs.krewire.com/cli-reference/scripting" class="toc-sub">Scripting & CI/CD</a>
           </div>
         </div>
 
         <div class="toc-group open" data-group>
           <div class="toc-parent-row">
-            <a href="https://docs.krewire.com/docs/guides" class="toc-link">Guides & Architecture</a>
+            <a href="https://docs.krewire.com/guides" class="toc-link">Guides & Architecture</a>
           </div>
           <div class="toc-subs">
-            <a href="https://docs.krewire.com/docs/architecture" class="toc-sub">Architecture Deep-Dive</a>
-            <a href="https://docs.krewire.com/docs/guides/agentic-development" class="toc-sub">Agentic Development</a>
-            <a href="https://docs.krewire.com/docs/guides/deployment-and-operations" class="toc-sub">Deployment & Operations</a>
-            <a href="https://docs.krewire.com/docs/guides/hybrid-paas-and-cloud" class="toc-sub">Hybrid PaaS & Cloud</a>
-            <a href="https://docs.krewire.com/docs/guides/open-core-and-licensing" class="toc-sub">Open Core & Licensing</a>
+            <a href="https://docs.krewire.com/architecture" class="toc-sub">Architecture Deep-Dive</a>
+            <a href="https://docs.krewire.com/guides/agentic-development" class="toc-sub">Agentic Development</a>
+            <a href="https://docs.krewire.com/guides/deployment-and-operations" class="toc-sub">Deployment & Operations</a>
+            <a href="https://docs.krewire.com/guides/hybrid-paas-and-cloud" class="toc-sub">Hybrid PaaS & Cloud</a>
+            <a href="https://docs.krewire.com/guides/open-core-and-licensing" class="toc-sub">Open Core & Licensing</a>
           </div>
         </div>
       </nav>
@@ -303,7 +303,7 @@
     <!-- MAIN ARTICLE CONTENT -->
     <main class="docs-main">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span class="sep">/</span> <a href="https://docs.krewire.com/docs">Docs</a> <span class="sep">/</span> <span class="current">{title || "Documentation"}</span>
+        <a href="/">Home</a> <span class="sep">/</span> <a href="https://docs.krewire.com">Docs</a> <span class="sep">/</span> <span class="current">{title || "Documentation"}</span>
       </nav>
 
       <article class="chapter" id="docContent">
@@ -311,8 +311,8 @@
       </article>
 
       <nav class="pager">
-        <a class="prev" id="pagerPrev" href="https://docs.krewire.com/docs" style="display:none">&larr; Previous</a>
-        <a class="next" id="pagerNext" href="https://docs.krewire.com/docs/getting-started" style="display:none">Next &rarr;</a>
+        <a class="prev" id="pagerPrev" href="https://docs.krewire.com" style="display:none">&larr; Previous</a>
+        <a class="next" id="pagerNext" href="https://docs.krewire.com/getting-started" style="display:none">Next &rarr;</a>
       </nav>
     </main>
 

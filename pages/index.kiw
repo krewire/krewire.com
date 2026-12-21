@@ -21,8 +21,8 @@ layout: Landing
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/docs/getting-started">Get Started</Button>
-          <Button Variant="secondary" Size="lg" Href="https://docs.krewire.com/docs">Documentation</Button>
+          <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/getting-started">Get Started</Button>
+          <Button Variant="secondary" Size="lg" Href="https://docs.krewire.com">Documentation</Button>
         </div>
       </div>
 
@@ -197,7 +197,7 @@ layout: Landing
     <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Own Your Entire Stack — From First Commit to Production</h2>
     <p class="text-sm md:text-base text-muted mb-8">MIT licensed, self-hostable, and engineered to outlast framework churn.</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/docs/getting-started">Get Started</Button>
+      <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/getting-started">Get Started</Button>
       <Button Variant="secondary" Size="lg" Href="https://open.krewire.com">Open Source</Button>
     </div>
   </div>
