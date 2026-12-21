@@ -29,7 +29,6 @@ jobs:
         working-directory: krewire.com
         run: |
           test -z "$(gofmt -l .)"
-          for p in web/... mcp/...; do
-            go vet "./$p"
-            CGO_ENABLED=0 go build "./$p"
+          for p in web mcp; do
+            (cd "$p" && go vet ./... && CGO_ENABLED=0 go build ./...)
           done
