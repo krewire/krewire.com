@@ -10,7 +10,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/krewire/krewire.com/mcp/mcp"
+	"pkg.krewire.com/go/app.com/mcp/mcp"
 )
 
 func main() {

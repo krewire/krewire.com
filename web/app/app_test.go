@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/krewire/krewire.com/web/app"
-	"github.com/krewire/krewire/testkit"
+	"pkg.krewire.com/go/app.com/web/app"
+	"pkg.krewire.com/go/app/testkit"
 	krewtest "pkg.krewire.com/go/devtools/krewtest"
 )
 

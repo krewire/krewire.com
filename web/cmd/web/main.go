@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/krewire/krewire"
-	"github.com/krewire/krewire.com/web/app"
+	"pkg.krewire.com/go/app"
+	"pkg.krewire.com/go/app.com/web/app"
 )
 
 func main() {
