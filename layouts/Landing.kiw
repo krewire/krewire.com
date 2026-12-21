@@ -34,7 +34,7 @@
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" version={version}>
     <a href="/docs/getting-started" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Get Started</a>
     <a href="/#ecosystem" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Ecosystem</a>
-    <a href="/modules" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Modules</a>
+    <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
     <a href="/#pillars" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Pillars</a>
     <a href="/mcp" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">MCP</a>
     <a href="/dash" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Dash</a>
@@ -45,7 +45,7 @@
       <div class="flex flex-col gap-2">
         <a href="/docs/getting-started" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Get Started</a>
         <a href="/#ecosystem" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Ecosystem</a>
-        <a href="/modules" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Modules</a>
+        <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
         <a href="/#pillars" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Three Pillars</a>
         <a href="/mcp" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">MCP Server</a>
         <a href="/dash" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
