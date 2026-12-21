@@ -151,11 +151,11 @@ layout: Landing
         <text x="709" y="133" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 4</text>
 
         <!-- Layer 3: Krew CLI -->
-        <rect x="30" y="182" width="760" height="60" rx="12" fill="rgba(57,211,83,0.08)" stroke="#39D353" stroke-width="1.5"/>
+        <rect x="30" y="182" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
         <text x="58" y="208" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krew CLI (DevTools)</text>
         <text x="58" y="227" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">krew new · build · test · ui · tui · mcp</text>
-        <rect x="650" y="198" width="118" height="28" rx="999" fill="#39D353"/>
-        <text x="709" y="217" text-anchor="middle" fill="#06130B" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 3</text>
+        <rect x="650" y="198" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
+        <text x="709" y="217" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 3</text>
 
         <!-- Layer 2: Krewire Framework -->
         <rect x="30" y="266" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
@@ -164,9 +164,9 @@ layout: Landing
         <rect x="650" y="282" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
         <text x="709" y="301" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 2</text>
 
-        <!-- Layer 1: Polyglot Libraries -->
+        <!-- Layer 1: Krewire Libraries -->
         <rect x="30" y="350" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="376" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Polyglot Libraries</text>
+        <text x="58" y="376" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Libraries</text>
         <text x="58" y="395" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">go/ · ts/ · rs/ · php/ · py/</text>
         <rect x="650" y="366" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
         <text x="709" y="385" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 1</text>

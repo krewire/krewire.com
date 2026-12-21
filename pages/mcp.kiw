@@ -1,201 +1,128 @@
 ---
-title: "Krewire MCP Server — Official Model Context Protocol for AI Coding Agents"
-description: "Connect Claude Desktop, Cursor, Antigravity, and Windsurf to Krewire's official MCP server for real-time documentation search, component catalog, and architectural rules."
+title: "Krewire MCP Server — Native AI Context for Your Stack"
+description: "Give every AI agent and IDE live access to Krewire architecture rules, docs search, UI components, and CLI scaffolding over JSON-RPC 2.0."
 layout: Landing
 ---
 
-<section class="w-full bg-bg section-py-lg border-b border-border-subtle">
-  <div class="container max-w-5xl mx-auto">
-    <div class="flex flex-col items-start w-full">
-      <!-- Eyebrow -->
-      <div class="mb-4">
-        <span class="badge badge-primary">
-          <span class="inline-block w-2 h-2 rounded-full bg-success animate-pulse"></span>
-          LIVE REMOTE MCP SERVER · PROTOCOL 2025-06-18 / 2025-03-26 / 2024-11-05
-        </span>
-      </div>
-
-      <!-- Title -->
-      <h1 class="font-extrabold tracking-tight leading-tight text-fg break-words mb-4" style="font-size:clamp(28px,5vw,48px); letter-spacing:-0.03em">
-        Official Krewire <span class="text-primary">MCP Server</span>
-      </h1>
-
-      <!-- Lead -->
-      <p class="text-base sm:text-lg text-muted leading-relaxed max-w-3xl mb-8">
-        Connect your AI coding assistants (<b class="text-fg">Claude Desktop, Cursor, Antigravity, Windsurf, OpenCode</b>) directly to Krewire's official knowledge engine. Retrieve authoritative documentation, inspect the 7-Layer Polyglot Pyramid Architecture rules, search 60+ clean, modern <code class="code-inline">.kiw</code> components, and enforce Three Pillars (3S) standards in real-time.
-      </p>
-
-      <!-- Connection Box -->
-      <div class="card w-full mb-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle mb-4">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-muted">Production SSE Endpoint</div>
-            <div class="text-lg sm:text-xl font-mono font-bold text-primary break-all">https://krewire.com/mcp/sse</div>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="badge badge-green">SSE + JSON-RPC 2.0</span>
-            <span class="badge badge-primary">CORS Enabled</span>
-          </div>
-        </div>
-        <p class="text-xs sm:text-sm text-muted m-0">
-          Stateless JSON-RPC messages can also be posted directly to <code class="code-inline">https://krewire.com/mcp/message</code> or queried locally via <code class="code-inline">krew mcp --stdio</code>.
+<!-- 1. HERO -->
+<section class="relative overflow-hidden w-full py-16 md:py-24 border-b border-border-subtle">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 60% 50% at 20% 0%, rgba(57, 211, 83, 0.08), transparent 70%);"></div>
+  <div class="container relative">
+    <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-12 lg:gap-16">
+      <div class="min-w-0 flex flex-col items-start gap-6">
+        <Badge Variant="primary" dot=true>MODEL CONTEXT PROTOCOL · JSON-RPC 2.0</Badge>
+        <h1 class="font-extrabold tracking-tight leading-tight text-fg m-0" style="font-size:clamp(32px, 5vw, 52px); letter-spacing:-0.035em;">
+          Krewire MCP Server.<br><span class="text-primary">AI-Native Context.</span>
+        </h1>
+        <p class="text-base md:text-lg text-muted leading-relaxed m-0 max-w-xl">
+          Connect any coding agent or IDE directly to Krewire architecture rules, live documentation search, 102+ UI components, and CLI scaffolding.
         </p>
-      </div>
-
-      <!-- Quick Setup Tabs -->
-      <h2 class="text-2xl font-bold tracking-tight text-fg mb-4">Instant IDE Integration</h2>
-
-      <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-        <!-- Cursor -->
-        <div class="card flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-lg text-fg m-0">Cursor</h3>
-              <span class="text-xs font-mono text-muted">.cursor/mcp.json</span>
-            </div>
-            <p class="text-xs text-muted mb-3">Add Krewire to your project's Cursor MCP configuration:</p>
-            <pre class="bg-bg-2 p-3 text-xs font-mono rounded-lg border border-border-subtle overflow-x-auto m-0"><code>{
-  "mcpServers": {
-    "krewire": {
-      "url": "https://krewire.com/mcp/sse"
-    }
-  }
-}</code></pre>
-          </div>
+        <div class="w-full max-w-lg">
+          <Terminal Command="krew mcp serve" Class="w-full" />
         </div>
-
-        <!-- Claude Desktop -->
-        <div class="card flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-lg text-fg m-0">Claude Desktop</h3>
-              <span class="text-xs font-mono text-muted">claude_desktop_config.json</span>
-            </div>
-            <p class="text-xs text-muted mb-3">Add to your global Claude Desktop config:</p>
-            <pre class="bg-bg-2 p-3 text-xs font-mono rounded-lg border border-border-subtle overflow-x-auto m-0"><code>{
-  "mcpServers": {
-    "krewire": {
-      "url": "https://krewire.com/mcp/sse"
-    }
-  }
-}</code></pre>
-          </div>
-        </div>
-
-        <!-- Local CLI / Stdio -->
-        <div class="card flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-lg text-fg m-0">Local Stdio (Offline)</h3>
-              <span class="text-xs font-mono text-muted">krew mcp --stdio</span>
-            </div>
-            <p class="text-xs text-muted mb-3">Run the built-in MCP server locally via the unified devtool:</p>
-            <pre class="bg-bg-2 p-3 text-xs font-mono rounded-lg border border-border-subtle overflow-x-auto m-0"><code>{
-  "mcpServers": {
-    "krewire-local": {
-      "command": "krew",
-      "args": ["mcp", "--stdio"]
-    }
-  }
-}</code></pre>
-          </div>
-        </div>
-
-        <!-- OpenCode -->
-        <div class="card flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-bold text-lg text-fg m-0">OpenCode</h3>
-              <span class="text-xs font-mono text-muted">opencode.json</span>
-            </div>
-            <p class="text-xs text-muted mb-3">Attach the remote Krewire server to OpenCode agents:</p>
-            <pre class="bg-bg-2 p-3 text-xs font-mono rounded-lg border border-border-subtle overflow-x-auto m-0"><code>{
-  "mcp": {
-    "krewire": {
-      "url": "https://krewire.com/mcp/sse"
-    }
-  }
-}</code></pre>
-          </div>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <Button Variant="primary" Size="lg" Href="/docs/getting-started">Get Started</Button>
+          <Button Variant="secondary" Size="lg" Href="/docs">Documentation</Button>
         </div>
       </div>
 
-      <!-- Tools Catalog -->
-      <h2 class="text-2xl font-bold tracking-tight text-fg mb-4">Available MCP Tools</h2>
-      <div class="w-full flex flex-col gap-3 mb-12">
-        <div class="card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-            <span class="font-mono font-bold text-primary">search_docs(query, locale, limit)</span>
-            <span class="text-xs font-semibold uppercase text-muted">Documentation Search</span>
-          </div>
-          <p class="text-xs sm:text-sm text-muted m-0">Lexical keyword search (field-weighted, exact phrases, no embeddings) across the English and Indonesian documentation, returning titles, paths, bounded excerpts, and URLs.</p>
-        </div>
-
-        <div class="card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-            <span class="font-mono font-bold text-primary">get_doc(path, locale)</span>
-            <span class="text-xs font-semibold uppercase text-muted">Doc Content Fetcher</span>
-          </div>
-          <p class="text-xs sm:text-sm text-muted m-0">Retrieves the complete, uncompressed markdown content of any documentation guide directly into the agent's context window.</p>
-        </div>
-
-        <div class="card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-            <span class="font-mono font-bold text-primary">list_components(category)</span>
-            <span class="text-xs font-semibold uppercase text-muted">UI Catalog</span>
-          </div>
-          <p class="text-xs sm:text-sm text-muted m-0">Lists the 66 .kiw components generated from a pinned krewire/ui revision (Button, Card, Modal, Input, Badge, etc.) with categories, props, and catalog provenance.</p>
-        </div>
-
-        <div class="card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-            <span class="font-mono font-bold text-primary">get_component(name)</span>
-            <span class="text-xs font-semibold uppercase text-muted">Component Specs</span>
-          </div>
-          <p class="text-xs sm:text-sm text-muted m-0">Returns full property specifications, style variants, and copy-paste ready .kiw templates for a component.</p>
-        </div>
-
-        <div class="card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-            <span class="font-mono font-bold text-primary">get_ecosystem()</span>
-            <span class="text-xs font-semibold uppercase text-muted">Ecosystem Matrix</span>
-          </div>
-          <p class="text-xs sm:text-sm text-muted m-0">Returns the versioned ecosystem manifest: repositories, layers (0–5), lifecycle status, public package scopes, and last-verified provenance.</p>
-        </div>
-
-        <div class="card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
-            <span class="font-mono font-bold text-primary">get_architecture_rules()</span>
-            <span class="text-xs font-semibold uppercase text-muted">Quality Invariants</span>
-          </div>
-          <p class="text-xs sm:text-sm text-muted m-0">Supplies the immutable architectural rules (7-Layer Polyglot Pyramid, Three Pillars S1-S3, safePath guard, zero vendor lock-in) to keep coding agents on track.</p>
-        </div>
+      <div class="min-w-0 w-full">
+        <CodeWindow title="mcp.json">
+{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"krewire"</span>: {
+      <span class="s">"url"</span>: <span class="s">"https://krewire.com/mcp"</span>
+    }
+  }
+}
+        </CodeWindow>
       </div>
+    </div>
 
-      <p class="text-xs sm:text-sm text-muted mb-12">Also available: <span class="font-mono text-primary">list_docs</span>, <span class="font-mono text-primary">check_layering_rule</span>, <span class="font-mono text-primary">recommend_packages</span>, <span class="font-mono text-primary">generate_migration</span>, <span class="font-mono text-primary">scaffold_project_config</span>, and <span class="font-mono text-primary">get_cli_commands</span>. Every tool returns typed <span class="font-mono">structuredContent</span>; see the <a href="/docs/getting-started/mcp-server" class="text-primary">full MCP reference</a> for arguments, results, and error categories.</p>
-
-      <!-- Resources & Prompts -->
-      <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-        <div class="card">
-          <h3 class="font-bold text-lg text-fg mb-3 m-0">MCP Resources</h3>
-          <ul class="text-xs sm:text-sm flex flex-col gap-2 text-muted font-mono list-none p-0 m-0">
-            <li>• <span class="text-primary font-bold">krewire://docs/toc</span> — Full TOC</li>
-            <li>• <span class="text-primary font-bold">krewire://ecosystem</span> — Repositories &amp; Layers</li>
-            <li>• <span class="text-primary font-bold">krewire://components</span> — UI component catalog</li>
-            <li>• <span class="text-primary font-bold">krewire://architecture-rules</span> (alias <span class="text-primary font-bold">krewire://rules</span>) — 3S Filter &amp; Invariants</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3 class="font-bold text-lg text-fg mb-3 m-0">MCP Prompts</h3>
-          <ul class="text-xs sm:text-sm flex flex-col gap-2 text-muted font-mono list-none p-0 m-0">
-            <li>• <span class="text-primary font-bold">krewire-architect</span> — Pyramid SDLC guide</li>
-            <li>• <span class="text-primary font-bold">kiw-component-builder</span> — .kiw UI authoring</li>
-            <li>• <span class="text-primary font-bold">krewire-migrator</span> — Laravel-style Go migrations</li>
-          </ul>
-        </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-14 pt-10 border-t border-border-subtle">
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">JSON-RPC 2.0</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Standard MCP transport</div>
       </div>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">Zero Auth</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Instant public read access</div>
+      </div>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">102+ UI Docs</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Component specs &amp; tokens</div>
+      </div>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">Live CLI</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Scaffold directly via krew</div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- 2. CAPABILITIES -->
+<section class="w-full bg-subtle py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="mb-3"><Badge Variant="primary">CORE TOOLS</Badge></div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Grounded Answers, Zero Hallucinations</h2>
+      <p class="text-sm md:text-base text-muted m-0">Your AI assistant reads real Krewire conventions instead of guessing.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div class="card p-6 md:p-8 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-fg m-0">Architecture Rules</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Query the 6-layer dependency invariant, naming rules, and module boundaries before generating code.</p>
+      </div>
+      <div class="card p-6 md:p-8 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-fg m-0">Live Docs Search</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Full-text search across guides, API references, and configuration schemas in real time.</p>
+      </div>
+      <div class="card p-6 md:p-8 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-fg m-0">UI &amp; CLI Scaffolding</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Inspect exact `.kiw` component props and generate canonical Krewire templates in one step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MCP FLOW DIAGRAM -->
+<section class="w-full py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="max-w-4xl mx-auto p-6 md:p-10 rounded-xl bg-surface border border-border">
+      <svg viewBox="0 0 820 140" class="w-full h-auto" role="img" aria-label="Krewire MCP Flow Diagram">
+        <line x1="240" y1="70" x2="290" y2="70" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="530" y1="70" x2="580" y2="70" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+        <rect x="20" y="30" width="220" height="80" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="130" y="64" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">AI Agent / IDE</text>
+        <text x="130" y="86" text-anchor="middle" fill="var(--fg-muted)" font-size="11" font-family="Fira Code, monospace">Antigravity · Cursor · Claude</text>
+        <rect x="290" y="30" width="240" height="80" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="410" y="64" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire MCP</text>
+        <text x="410" y="86" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">JSON-RPC 2.0</text>
+        <rect x="580" y="30" width="220" height="80" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="690" y="64" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Ecosystem Context</text>
+        <text x="690" y="86" text-anchor="middle" fill="var(--fg-muted)" font-size="11" font-family="Fira Code, monospace">Rules · Docs · UI · CLI</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FINAL CTA -->
+<section class="w-full py-16 md:py-24">
+  <div class="container text-center max-w-2xl mx-auto">
+    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Connect Your Workflow in Seconds</h2>
+    <p class="text-sm md:text-base text-muted mb-8">Zero setup overhead. Works with every MCP-compatible client.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <Button Variant="primary" Size="lg" Href="/docs/getting-started">Get Started</Button>
+      <Button Variant="secondary" Size="lg" Href="https://open.krewire.com">Open Source</Button>
     </div>
   </div>
 </section>
