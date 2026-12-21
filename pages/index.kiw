@@ -15,7 +15,7 @@ layout: Landing
           One Ecosystem.<br><span class="text-primary">Every Workload.</span>
         </h1>
         <p class="text-base md:text-lg text-muted leading-relaxed m-0 max-w-xl">
-          Cut cloud spend, operational overhead, and cognitive load from first commit to production. Libraries, <code class="code-inline">go/app</code>, UI, IAM, and hosting unified under one CLI: <code class="code-inline">krew</code>.
+          Cut cloud spend, operational overhead, and cognitive load from first commit to production. Libraries, <Code>go/app</Code>, UI, IAM, and hosting unified under one CLI: <Code>krew</Code>.
         </p>
         <div class="w-full max-w-lg">
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
@@ -133,7 +133,7 @@ layout: Landing
         <h3 class="text-lg font-bold text-fg m-0">Scaffold Instantly</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Start an API, web portal, worker, or CLI in seconds with sensible defaults, typed config, and built-in auth hooks.</p>
         <div class="mt-auto pt-3 border-t border-border-subtle">
-          <code class="text-xs font-mono text-fg">krew new my-app</code>
+          <Code>krew new my-app</Code>
         </div>
       </div>
 
@@ -142,7 +142,7 @@ layout: Landing
         <h3 class="text-lg font-bold text-fg m-0">Verify Locally</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Compile static Pure-Go binaries, tree-shake UI assets, and run formatting, vet, and unit tests in a single command.</p>
         <div class="mt-auto pt-3 border-t border-border-subtle">
-          <code class="text-xs font-mono text-fg">krew build &amp;&amp; krew test</code>
+          <Code>krew build &amp;&amp; krew test</Code>
         </div>
       </div>
 
@@ -151,7 +151,7 @@ layout: Landing
         <h3 class="text-lg font-bold text-fg m-0">Run Anywhere</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Ship a tiny container or standalone binary to your own VPS, Kubernetes cluster, or Krewire Cloud with zero lock-in.</p>
         <div class="mt-auto pt-3 border-t border-border-subtle">
-          <code class="text-xs font-mono text-fg">krew deploy --env prod</code>
+          <Code>krew deploy --env prod</Code>
         </div>
       </div>
     </div>
