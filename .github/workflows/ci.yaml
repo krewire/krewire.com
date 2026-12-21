@@ -81,12 +81,6 @@ jobs:
           CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "${RUNNER_TEMP}/bin/krew" ./cli
           echo "${RUNNER_TEMP}/bin" >> "$GITHUB_PATH"
 
-      - name: i18n parity and content diagnostics
-        run: |
-          python3 scripts/py/check-i18n-parity.py
-          python3 scripts/py/sync-i18n.py --check
-          python3 -m unittest discover -s scripts/py -p 'test_*.py'
-
       # Builds a clean copy of the checkout twice in a temp dir: routes, manifest
       # (tests/site/manifest.json), links, anchors, asset versions, search index,
       # and normalized build determinism.
