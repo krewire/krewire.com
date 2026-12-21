@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/krewire.css">
   <script src="/assets/krewire.js" defer></script>
 </head>
-<body class="relative docs-body">
+<body class="relative">
 
   <!-- NAVBAR (Krewire UI) -->
   <Navbar BrandName="Krewire" BrandBadge="Docs" showSidebarToggle=true showLangToggle=true gitHubURL="https://github.com/krewire/krewire">

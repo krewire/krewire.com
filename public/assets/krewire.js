@@ -810,7 +810,7 @@ return p.indexOf('/docs') !== -1 || p.startsWith('/en/docs') || p.startsWith('/i
 }
 function initI18n() {
 var path = window.location.pathname;
-var inDocs = isDocsRoute(path) || !!document.querySelector('.docs-reader, .chapter, #sidebar-toc');
+var inDocs = isDocsRoute(path) || !!document.querySelector('.chapter, #sidebar-toc');
 var currentLang = 'en';
 try {
 if (inDocs) {
@@ -877,7 +877,7 @@ var btn = e.target && e.target.closest ? e.target.closest('[data-lang-toggle], .
 if (btn) {
 e.preventDefault();
 var p = window.location.pathname;
-var isDocs = isDocsRoute(p) || !!document.querySelector('.docs-reader, .chapter, #sidebar-toc');
+var isDocs = isDocsRoute(p) || !!document.querySelector('.chapter, #sidebar-toc');
 
 if (isDocs) {
 // Mechanism 2: Docs URL Path-based routing for markdown content
@@ -1004,7 +1004,7 @@ if (next && next.href) window.location.href = next.href;
 }
 function initDocsLangSwitch() {
 var path = window.location.pathname;
-var isDocs = (typeof isDocsRoute === 'function' ? isDocsRoute(path) : path.indexOf('/docs') !== -1) || !!document.querySelector('.docs-reader, .chapter, #sidebar-toc');
+var isDocs = (typeof isDocsRoute === 'function' ? isDocsRoute(path) : path.indexOf('/docs') !== -1) || !!document.querySelector('.chapter, #sidebar-toc');
 if (!isDocs) {
 return;
 }
