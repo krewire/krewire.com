@@ -753,7 +753,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
           </p>
         </div>
       </div>
-      <Button variant="outline" size="sm" href="/docs">Read Architectural Specs →</Button>
+      <Button variant="outline" size="sm" href="https://docs.krewire.com/docs">Read Architectural Specs →</Button>
     </div>
   </div>
 </section>
@@ -842,7 +842,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
         <div class="flex flex-wrap items-center justify-center gap-4">
           <Button variant="primary" size="lg" href="https://dash.krewire.com/">Open Krewire Dash →</Button>
           <Button variant="outline" size="lg" href="https://github.com/krewire/dash" target="_blank"><span>★</span> Star on GitHub</Button>
-          <Button variant="outline" size="lg" href="/docs">Read Documentation →</Button>
+          <Button variant="outline" size="lg" href="https://docs.krewire.com/docs">Read Documentation →</Button>
         </div>
         <div class="w-full max-w-md sm:max-w-lg md:max-w-xl mx-auto text-left mt-6 sm:mt-8">
           <Terminal command="krew ws create my-workspace && krew ws open my-workspace" class="bg-bg dark:bg-bg-dark" />
