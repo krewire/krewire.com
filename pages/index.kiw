@@ -118,66 +118,42 @@ layout: Landing
   </div>
 </section>
 
-<!-- 3. 6-LAYER ARCHITECTURE DIAGRAM (LAYER 0 -> LAYER 5) -->
-<section id="architecture" class="w-full py-16 md:py-24 border-b border-border-subtle">
+<!-- 3. SHIP IN THREE STEPS (USER-FOCUSED WORKFLOW) -->
+<section id="workflow" class="w-full py-16 md:py-24 border-b border-border-subtle">
   <div class="container">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="mb-3"><Badge Variant="primary">STRICT DOWNWARD DEPENDENCIES</Badge></div>
-      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Six Layers. Zero Circular Coupling.</h2>
-      <p class="text-sm md:text-base text-muted m-0">Higher layers compose lower layers without duplication — keeping every module independently testable and replaceable.</p>
+      <div class="mb-3"><Badge Variant="primary">FROM IDEA TO PRODUCTION</Badge></div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Ship in Three Simple Steps</h2>
+      <p class="text-sm md:text-base text-muted m-0">No config sprawl, no bundler gymnastics — one workflow takes you from an empty directory to live production.</p>
     </div>
 
-    <div class="max-w-4xl mx-auto p-6 md:p-10 rounded-xl bg-surface border border-border">
-      <svg viewBox="0 0 820 508" class="w-full h-auto" role="img" aria-label="Krewire 6-Layer Architecture Diagram (Layer 1 to Layer 6)">
-        <!-- Connectors -->
-        <line x1="410" y1="74" x2="410" y2="96" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
-        <line x1="410" y1="158" x2="410" y2="180" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
-        <line x1="410" y1="242" x2="410" y2="264" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
-        <line x1="410" y1="326" x2="410" y2="348" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
-        <line x1="410" y1="410" x2="410" y2="432" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div class="card p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">STEP 01 · CREATE</span>
+        <h3 class="text-lg font-bold text-fg m-0">Scaffold Instantly</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Start an API, web portal, worker, or CLI in seconds with sensible defaults, typed config, and built-in auth hooks.</p>
+        <div class="mt-auto pt-3 border-t border-border-subtle">
+          <code class="text-xs font-mono text-fg">krew new my-app</code>
+        </div>
+      </div>
 
-        <!-- Layer 6: User Applications -->
-        <rect x="30" y="14" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="40" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">User Applications</text>
-        <text x="58" y="59" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Custom Apps · APIs · Sites · Workers</text>
-        <rect x="650" y="30" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="49" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 6</text>
+      <div class="card p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">STEP 02 · BUILD &amp; TEST</span>
+        <h3 class="text-lg font-bold text-fg m-0">Verify Locally</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Compile static Pure-Go binaries, tree-shake UI assets, and run formatting, vet, and unit tests in a single command.</p>
+        <div class="mt-auto pt-3 border-t border-border-subtle">
+          <code class="text-xs font-mono text-fg">krew build &amp;&amp; krew test</code>
+        </div>
+      </div>
 
-        <!-- Layer 5: Krewire Docs & Portals -->
-        <rect x="30" y="98" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="124" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Docs &amp; Portals</text>
-        <text x="58" y="143" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">krewire-docs (docs.krewire.com) · krewire.com · open.krewire.com</text>
-        <rect x="650" y="114" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="133" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 5</text>
-
-        <!-- Layer 4: Krewire Products -->
-        <rect x="30" y="182" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="208" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Products</text>
-        <text x="58" y="227" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Cloud · Dash · Auth · Course · Agent</text>
-        <rect x="650" y="198" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="217" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 4</text>
-
-        <!-- Layer 3: Krew CLI -->
-        <rect x="30" y="266" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="292" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krew CLI (DevTools)</text>
-        <text x="58" y="311" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">krew new · build · test · ui · tui · mcp</text>
-        <rect x="650" y="282" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="301" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 3</text>
-
-        <!-- Layer 2: Krewire Libraries -->
-        <rect x="30" y="350" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="376" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Libraries</text>
-        <text x="58" y="395" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">go/ (incl. go/app) · ts/ (incl. ts/app) · rs/ · php/ · py/</text>
-        <rect x="650" y="366" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="385" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 2</text>
-
-        <!-- Layer 1: Standard Libraries & Runtimes -->
-        <rect x="30" y="434" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="460" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Standard Libraries &amp; Runtimes</text>
-        <text x="58" y="479" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">Go stdlib (CGO=0) · Node/Web · Rust · PHP · Python · WASM</text>
-        <rect x="650" y="450" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="469" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 1</text>
-      </svg>
+      <div class="card p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">STEP 03 · DEPLOY</span>
+        <h3 class="text-lg font-bold text-fg m-0">Run Anywhere</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Ship a tiny container or standalone binary to your own VPS, Kubernetes cluster, or Krewire Cloud with zero lock-in.</p>
+        <div class="mt-auto pt-3 border-t border-border-subtle">
+          <code class="text-xs font-mono text-fg">krew deploy --env prod</code>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -192,22 +168,22 @@ layout: Landing
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <a href="https://docs.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">LAYER 2 · LIBRARIES</span>
+        <span class="text-xs font-mono font-bold text-primary">LIBRARIES</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Libs</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Zero-dependency app runtime (`go/app`, `ts/app`), ORM, router, UI/TUI, security, and messaging across 5 languages.</p>
       </a>
       <a href="/cloud" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">LAYER 4 · PAAS</span>
+        <span class="text-xs font-mono font-bold text-primary">HOSTING</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Self-hosted cloud console, deployments, and custom-domain email hosting.</p>
       </a>
       <a href="/dash" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">LAYER 4 · CONSOLE</span>
+        <span class="text-xs font-mono font-bold text-primary">WORKSPACE</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Unified workspace, media library, and operations console for your team.</p>
       </a>
       <a href="https://auth.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">LAYER 4 · IDENTITY</span>
+        <span class="text-xs font-mono font-bold text-primary">IDENTITY</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Centralized SSO, OIDC provider, RBAC, and account lifecycle management.</p>
       </a>

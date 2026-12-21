@@ -32,15 +32,15 @@
 
   <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref="https://auth.krewire.com/login" actionLabel="Sign In" version={version}>
-    <a href="/docs" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
-    <a href="/#architecture" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Architecture</a>
+    <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
+    <a href="/#workflow" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Workflow</a>
     <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
     <a href="/cloud" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Cloud</a>
     <a href="/dash" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Dash</a>
     <template slot="drawerBody">
       <div class="flex flex-col gap-2">
-        <a href="/docs" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
-        <a href="/#architecture" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Architecture</a>
+        <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
+        <a href="/#workflow" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Workflow</a>
         <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
         <a href="/cloud" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Cloud</a>
         <a href="/dash" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Dash</a>
