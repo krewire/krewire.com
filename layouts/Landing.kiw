@@ -13,7 +13,7 @@
   <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0B1F3B">
+  <meta name="theme-color" content="#090C0A">
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
@@ -31,27 +31,19 @@
 <body class="relative w-full min-w-0 flex flex-col min-h-screen">
 
   <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
-  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" version={version}>
-    <a href="/docs/getting-started" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Get Started</a>
-    <a href="/#ecosystem" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Ecosystem</a>
-    <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
-    <a href="/#pillars" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Pillars</a>
-    <a href="/mcp" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">MCP</a>
-    <a href="/dash" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Dash</a>
-    <a href="/ui/playground" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">UI</a>
+  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref="https://auth.krewire.com/login" actionLabel="Sign In" version={version}>
     <a href="/docs" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
-    <a href="https://auth.krewire.com/login" class="text-sm font-semibold text-primary px-3 py-1.5 rounded-md hover:bg-subtle">Login</a>
+    <a href="/#architecture" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Architecture</a>
+    <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
+    <a href="/cloud" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Cloud</a>
+    <a href="/dash" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Dash</a>
     <template slot="drawerBody">
       <div class="flex flex-col gap-2">
-        <a href="/docs/getting-started" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Get Started</a>
-        <a href="/#ecosystem" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Ecosystem</a>
-        <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
-        <a href="/#pillars" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Three Pillars</a>
-        <a href="/mcp" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">MCP Server</a>
-        <a href="/dash" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
-        <a href="/ui/playground" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">UI Playground</a>
         <a href="/docs" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
-        <a href="https://auth.krewire.com/login" class="text-sm font-semibold text-primary px-3 py-2 rounded-md hover:bg-subtle">Login</a>
+        <a href="/#architecture" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Architecture</a>
+        <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
+        <a href="/cloud" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Cloud</a>
+        <a href="/dash" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Dash</a>
       </div>
     </template>
   </Navbar>

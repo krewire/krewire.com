@@ -1,66 +1,43 @@
 ---
-title: "Krewire — The Pure-Go Software Engineering Ecosystem · One Ecosystem. Every Workload."
-description: "End-to-end digital SDLC ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, zero configuration, every workload."
+title: "Krewire — One Ecosystem. Every Workload."
+description: "Pure-Go digital SDLC ecosystem. Secure, sustainable, and scalable. One CLI krew, zero configuration."
 layout: Landing
 ---
 
-<!-- =====================================================================
-     HERO
-     ===================================================================== -->
-<section class="relative overflow-hidden w-full section-py-lg border-b border-border-subtle">
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 65% 50% at 15% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%), radial-gradient(ellipse 55% 45% at 85% 15%, color-mix(in srgb, var(--secondary) 7%, transparent), transparent 70%);"></div>
+<!-- 1. HERO -->
+<section class="relative overflow-hidden w-full py-16 md:py-24 border-b border-border-subtle">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 60% 50% at 20% 0%, rgba(57, 211, 83, 0.08), transparent 70%);"></div>
   <div class="container relative">
-    <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-10 lg:gap-16">
-
-      <!-- Hero Copy -->
-      <div class="min-w-0 w-full flex flex-col items-start" data-reveal="fade-up">
-        <div class="mb-5">
-          <Badge Variant="primary" dot=true>
-            <span data-i18n="hero.eyebrow">END-TO-END DIGITAL SDLC ECOSYSTEM</span>
-          </Badge>
-        </div>
-
-        <h1 class="font-extrabold tracking-tight leading-tight text-fg break-words mb-4"
-            style="font-size:clamp(30px,6vw,54px); letter-spacing:-0.04em"
-            data-i18n-html="hero.title_html">
-          Build, Own, and Scale Software.<br class="hidden sm:inline"><span class="text-primary">One Ecosystem. Every Workload.</span>
+    <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-12 lg:gap-16">
+      <div class="min-w-0 flex flex-col items-start gap-6">
+        <Badge Variant="primary" dot=true>Pure-Go Digital SDLC</Badge>
+        <h1 class="font-extrabold tracking-tight leading-tight text-fg m-0" style="font-size:clamp(32px, 5vw, 52px); letter-spacing:-0.035em;">
+          Build and Scale Software.<br><span class="text-primary">One Ecosystem.</span>
         </h1>
-
-        <p class="w-full text-sm sm:text-base md:text-lg text-muted leading-relaxed mb-7"
-           data-i18n-html="hero.lead_html">
-          Krewire is an end-to-end <b class="text-fg">digital SDLC ecosystem</b> engineered to cut financial cost, operational burden, and cognitive effort from specification to production — spanning modular libraries, Krewire Framework, UI/TUI, testing, AI-native workflows, IAM, and PaaS via one CLI <code class="code-inline">krew</code>. <b class="text-fg">Secure, sustainable, and scalable</b> with <b class="text-fg">zero vendor lock-in</b>.
+        <p class="text-base md:text-lg text-muted leading-relaxed m-0 max-w-xl">
+          From modular libraries to web UI, CLI, IAM, and cloud hosting — everything runs in Pure Go with zero vendor lock-in.
         </p>
-
-        <div class="w-full mb-8">
+        <div class="w-full max-w-lg">
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
         </div>
-
-        <div class="w-full sm:w-auto flex flex-wrap items-center gap-4 mb-5">
-          <Button Variant="primary" Size="lg" Href="/docs/getting-started"><span data-i18n="hero.cta_start">Get Started — 5 Min →</span></Button>
-          <Button Variant="secondary" Size="lg" Href="https://auth.krewire.com/login"><span>Login →</span></Button>
-          <Button Variant="secondary" Size="lg" Href="https://open.krewire.com"><span data-i18n="hero.cta_contribute">Contribute →</span></Button>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <Button Variant="primary" Size="lg" Href="/docs/getting-started">Get Started</Button>
+          <Button Variant="secondary" Size="lg" Href="/docs">Documentation</Button>
         </div>
-
-        <p class="text-xs font-semibold text-muted" data-i18n="hero.meta">Spec to Production · Secure · Sustainable · Scalable · Zero Vendor Lock-in</p>
       </div>
 
-      <!-- Hero Code Showcase -->
-      <div class="min-w-0 w-full" data-reveal="zoom-in" data-delay="100">
+      <div class="min-w-0 w-full">
         <CodeWindow title="main.go">
-<span class="c">// 100% Krewire Framework: Libraries + TUI + UI + Test</span>
 <span class="k">package</span> main
 
 <span class="k">import</span> (
     <span class="s">"context"</span>
-    <span class="s">"os"</span>
     <span class="s">"github.com/krewire/krewire"</span>
     <span class="s">"pkg.krewire.com/go/web/router"</span>
 )
 
 <span class="k">func</span> <span class="f">main</span>() {
-    app := krewire.New(krewire.Config{Name: <span class="s">"krewire.com"</span>, Addr: <span class="s">":8080"</span>})
-    app.Banner(os.Stdout, <span class="s">"Libraries + TUI + UI + Test · Zero Lock-in"</span>)
-    _, _ = app.MountSite(<span class="s">"."</span>)
+    app := krewire.New(krewire.Config{Name: <span class="s">"app"</span>, Addr: <span class="s">":8080"</span>})
     app.Route(<span class="k">func</span>(r *router.Router) {
         r.Get(<span class="s">"/api/health"</span>, krewire.JSONStatus)
     })
@@ -69,284 +46,125 @@ layout: Landing
         </CodeWindow>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Live Ecosystem Metrics Strip using Krewire UI Stat -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 sm:mt-14" data-reveal="fade-up" data-delay="140">
-      <Stat label="Three Pillars" value="Secure · Fast" subtitle="Sustainable &amp; scalable by design" positive=true change="Zero Bloat" />
-      <Stat label="Ownership" value="MIT Core" subtitle="Self-hostable, swappable adapters" positive=true change="Zero Lock-in" />
-      <Stat label="Interfaces" value="UI &amp; TUI" subtitle="Composable .kiw UI &amp; terminal prompts" positive=true change="krew ui / tui" />
-      <Stat label="Toolchain" value="1 CLI · krew" subtitle="Spec, dev, build, test, verify, deploy" positive=true change="krew test" />
+<!-- 2. VISUAL ARCHITECTURE DIAGRAM -->
+<section id="architecture" class="w-full bg-subtle py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Clean Layered Architecture</h2>
+      <p class="text-sm md:text-base text-muted m-0">Every module depends strictly downward — zero circular imports, zero bloat.</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto p-6 md:p-10 rounded-xl bg-surface border border-border">
+      <svg viewBox="0 0 820 340" class="w-full h-auto" role="img" aria-label="Krewire 4-Layer Architecture Diagram">
+        <!-- Connectors -->
+        <line x1="410" y1="74" x2="410" y2="96" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="410" y1="158" x2="410" y2="180" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="410" y1="242" x2="410" y2="264" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+
+        <!-- Layer 1: Products -->
+        <rect x="30" y="14" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="58" y="40" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Products &amp; Apps</text>
+        <text x="58" y="59" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Cloud · Dash · Auth · Course · Your Apps</text>
+        <rect x="650" y="30" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
+        <text x="709" y="49" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 1-2</text>
+
+        <!-- Layer 2: CLI -->
+        <rect x="30" y="98" width="760" height="60" rx="12" fill="rgba(57,211,83,0.08)" stroke="#39D353" stroke-width="1.5"/>
+        <text x="58" y="124" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krew CLI (Single Toolchain)</text>
+        <text x="58" y="143" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">krew new · krew build · krew test · krew ui · krew mcp</text>
+        <rect x="650" y="114" width="118" height="28" rx="999" fill="#39D353"/>
+        <text x="709" y="133" text-anchor="middle" fill="#06130B" font-size="11" font-weight="700" font-family="Fira Code, monospace">DEVTOOLS</text>
+
+        <!-- Layer 3: Framework -->
+        <rect x="30" y="182" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="58" y="208" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Framework</text>
+        <text x="58" y="227" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Container · Config · HTTP · Data · UI · TUI · Testkit</text>
+        <rect x="650" y="198" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
+        <text x="709" y="217" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">COMPOSITE</text>
+
+        <!-- Layer 4: Libraries -->
+        <rect x="30" y="266" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="58" y="292" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Polyglot Libraries</text>
+        <text x="58" y="311" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">go/ · ts/ · rs/ · php/ · py/</text>
+        <rect x="650" y="282" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
+        <text x="709" y="301" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">MODULAR</text>
+      </svg>
     </div>
   </div>
 </section>
 
-<!-- =====================================================================
-     TRUST BAR
-     ===================================================================== -->
-<section class="w-full bg-subtle py-7 border-b border-border-subtle">
+<!-- 3. THREE PILLARS -->
+<section id="pillars" class="w-full py-16 md:py-24 border-b border-border-subtle">
   <div class="container">
-    <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-4" data-reveal="fade-in">
-      <Badge Variant="primary" Class="shrink-0"><span data-i18n="trust.label">Secure · Sustainable · Scalable</span></Badge>
-      <div class="flex flex-wrap items-center text-xs sm:text-sm font-semibold text-muted gap-y-2 gap-x-4">
-        <span><b class="text-fg">Zero</b> Vendor Lock-in</span>
-        <span class="hidden sm:inline opacity-40">·</span>
-        <span><b class="text-fg">1</b> CLI · <code class="code-inline">krew</code></span>
-        <span class="hidden sm:inline opacity-40">·</span>
-        <span><b class="text-fg">Polyglot</b> Go · TS · Rust · PHP · Python</span>
-        <span class="hidden sm:inline opacity-40">·</span>
-        <a href="/docs/guides/open-core-and-licensing" class="font-bold text-fg hover:text-primary underline" data-i18n="trust.opensource">Open Source · MIT · Self-Hostable</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     MISSION
-     ===================================================================== -->
-<section id="mission" class="w-full section-py border-b border-border-subtle">
-  <div class="container">
-    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
-      <Badge Variant="primary" Class="mb-4"><span data-i18n="mission.badge">Our Mission</span></Badge>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 text-fg" data-i18n="mission.title">Impact First. Sustainable by Design.</h2>
-      <p class="text-base sm:text-lg text-muted leading-relaxed font-medium" data-i18n="mission.statement">Krewire's mission is to make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal="fade-up" data-delay="80">
-      <Card title="Who it serves" subtitle="Builders &amp; teams">
-        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.who_desc">Independent developers and small engineering teams first. Learners and educators, open-source maintainers, and organizations benefit from the same open foundation.</p>
-      </Card>
-      <Card title="Impact is the measure" subtitle="Permanent MIT core">
-        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.impact_desc">Success is long-term impact on how software is built, not revenue. The open-source core needs no account, license key, or Krewire-hosted service.</p>
-      </Card>
-      <Card title="Sustainability serves the mission" subtitle="Zero paywalls on core">
-        <p class="text-sm text-muted leading-relaxed m-0" data-i18n="mission.sustain_desc">Optional platform services may be offered commercially in the future to fund maintenance. Not every service must be free — but the core tooling is never paywalled.</p>
-      </Card>
-    </div>
-
-    <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
-      <Button Variant="secondary" Size="md" Href="/docs/overview/why-krewire"><span data-i18n="mission.cta_about">About Krewire →</span></Button>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     THREE PILLARS (3S)
-     ===================================================================== -->
-<section id="pillars" class="w-full bg-subtle section-py border-b border-border-subtle">
-  <div class="container">
-    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
-      <Badge Variant="primary" Class="mb-4">The Three Pillars (3S)</Badge>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Secure. Sustainable. Scalable.</h2>
-      <p class="text-base text-muted leading-relaxed">Every module, CLI command, and runtime in Krewire is verified against the 3S operational filter.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal="fade-up" data-delay="80">
-      <Card title="S1 · Secure by Default" badge="Safety">
-        <p class="text-sm text-muted leading-relaxed m-0">Stdlib-first supply chain, SafePath traversal guards, PBKDF2 hashing, SafeHTTPClient SSRF defense, contextual auto-escaping, and zero committed secrets.</p>
-      </Card>
-      <Card title="S2 · Sustainable Footprint" badge="Efficiency">
-        <p class="text-sm text-muted leading-relaxed m-0">Lean 10–30 MB RAM targets, single static CGO-free binaries with embedded assets, and modular packages where you pay only for what you import.</p>
-      </Card>
-      <Card title="S3 · Scalable Without Rewrite" badge="Additive">
-        <p class="text-sm text-muted leading-relaxed m-0">Grow from static sites to modular monoliths and distributed services via reversible adapter swaps (<code class="code-inline">go/data/*</code>, <code class="code-inline">krewire</code>), API gateways, and zero lateral peer coupling.</p>
-      </Card>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     7-LAYER POLYGLOT ECOSYSTEM
-     ===================================================================== -->
-<section id="ecosystem" class="w-full section-py border-b border-border-subtle">
-  <div class="container">
-    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
-      <Badge Variant="primary" Class="mb-4">Spec to Production · Zero Lock-in</Badge>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">One Ecosystem. Modular by Design.</h2>
-      <p class="text-base text-muted leading-relaxed">Import standalone libraries, compose full apps with Krewire Framework, or run the entire SDLC with <code class="code-inline">krew</code>.</p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="fade-up" data-delay="80">
-      <Card title="Krewire Libraries" badge="Polyglot" subtitle="pkg.krewire.com/go · @krewire/* · rs · php · py">
-        <p class="text-sm text-muted m-0">Independent domain modules across Go, TypeScript, Rust, PHP, and Python — including AI, MCP, ORM, Cache, Router, Security, and Data drivers.</p>
-      </Card>
-      <Card title="Krewire Framework" badge="Composite" subtitle="Libraries + TUI + UI + Test">
-        <p class="text-sm text-muted m-0">Opinionated, swappable application container (<code class="code-inline">krewire.New</code>) uniting HTTP routing, .kiw SSG/SSR, TUI prompts, and BDD testkit with zero vendor lock-in.</p>
-      </Card>
-      <Card title="Krewire UI &amp; TUI" badge="Interface" subtitle=".kiw DSL &amp; Terminal Primitives">
-        <p class="text-sm text-muted m-0">Composable .kiw components, scoped KrewireCSS &amp; KrewireTS, and polyglot ANSI terminal UI primitives powered by <code class="code-inline">krew ui</code> &amp; <code class="code-inline">krew tui</code>.</p>
-      </Card>
-      <Card title="Krewire Test" badge="Quality" subtitle="PestPHP &amp; Vitest-style Testing">
-        <p class="text-sm text-muted m-0">Expressive BDD suites (<code class="code-inline">Describe</code>, <code class="code-inline">It</code>, <code class="code-inline">Expect</code>) and HTTP assertions integrated into Krewire Framework and executed via <code class="code-inline">krew test</code>.</p>
-      </Card>
-      <Card title="Krew CLI" badge="Toolchain" subtitle="Single Developer Toolchain">
-        <p class="text-sm text-muted m-0">One unified CLI for scaffolding, live reload, builds, tests (<code class="code-inline">krew test</code>), UI/TUI inspection, verification ledgers, and native MCP server.</p>
-      </Card>
-      <Card title="Krewire Auth · Cloud · Dash · Agent" badge="Platform" subtitle="IAM · PaaS · Workspace · AI">
-        <p class="text-sm text-muted m-0">Enterprise SSO/MFA/RBAC, multi-tenant PaaS control plane, sandboxed workspaces, and Business &amp; Coding AI Assistant built on the same open foundation.</p>
-      </Card>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     OPEN FOUNDATIONS & COMPOSABLE MODULES
-     ===================================================================== -->
-<section id="foundations" class="w-full bg-subtle section-py border-b border-border-subtle">
-  <div class="container">
-    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
-      <Badge Variant="primary" Class="mb-4">Open Foundations · Zero Lock-in</Badge>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Stdlib First. Composable All the Way Down.</h2>
-      <p class="text-base text-muted leading-relaxed">Every capability is an independent module behind clean port interfaces — adopt one package or compose the whole stack without proprietary runtime lock-in.</p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-reveal="fade-up" data-delay="80">
-      <Card title="Kernel &amp; Contracts" badge="Layer 1" subtitle="pkg.krewire.com/go/core/*">
-        <p class="text-sm text-muted m-0">Structured errors, typed env/config expansion, structured JSON logs, and graceful lifecycle primitives built purely on the standard library.</p>
-      </Card>
-      <Card title="ORM, SQL &amp; Cache" badge="Data" subtitle="pkg.krewire.com/go/data/*">
-        <p class="text-sm text-muted m-0">Prisma-inspired ORM with swappable SQLite (CGO-free), Postgres, MySQL, and Memory/Redis cache drivers behind unified ports.</p>
-      </Card>
-      <Card title="Security &amp; Validation" badge="Hardened" subtitle="pkg.krewire.com/go/security/*">
-        <p class="text-sm text-muted m-0">Traversal-safe paths (<code class="code-inline">SafePath</code>), SSRF-guarded HTTP clients, cryptography, and schema validation enabled by default.</p>
-      </Card>
-      <Card title="AI &amp; MCP Engines" badge="AI-Native" subtitle="pkg.krewire.com/go/ai/* · mcp/*">
-        <p class="text-sm text-muted m-0">Provider-agnostic LLM clients (OpenAI, Anthropic, Gemini, Ollama), token memory, personas, tool reflection, and JSON-RPC 2.0 MCP.</p>
-      </Card>
-      <Card title=".kiw UI &amp; Polyglot Web" badge="UI" subtitle="pkg.krewire.com/go/ui/* · @krewire/ui*">
-        <p class="text-sm text-muted m-0">Server-rendered <code class="code-inline">.kiw</code> components, scoped design tokens, and zero-dependency TypeScript reactive islands.</p>
-      </Card>
-      <Card title="Terminal &amp; BDD Test" badge="DX" subtitle="pkg.krewire.com/go/tui/* · krewire/test">
-        <p class="text-sm text-muted m-0">Interactive CLI prompts with ANSI sanitization alongside expressive PestPHP/Vitest-style assertions executed via <code class="code-inline">krew test</code>.</p>
-      </Card>
-    </div>
-  </div>
-</section>
-
-<!-- =====================================================================
-     PRAGMATIC MODULAR MONOLITH (DX)
-     ===================================================================== -->
-<section id="dx" class="w-full section-py border-b border-border-subtle">
-  <div class="container">
-    <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14">
-      <div data-reveal="fade-up">
-        <Badge Variant="primary" Class="mb-4">Developer Experience · ADR-009</Badge>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">One Convention. From MVP to Platform.</h2>
-        <p class="text-base text-muted leading-relaxed mb-6">Scaffold a feature vertical slice with <code class="code-inline">krew make module</code>, register it via <code class="code-inline">krewire.Module</code>, and keep business logic decoupled from database or AI vendors.</p>
-
-        <div class="mb-6">
-          <Terminal Command="krew new myapp &amp;&amp; krew make module orders" Class="w-full" />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div class="card p-6 md:p-8 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-
-        <div class="space-y-3">
-          <Card title="app/modules/:feature/" subtitle="Cohesive vertical slices">
-            <p class="text-sm text-muted m-0">Each domain owns its <code class="code-inline">module.go</code>, <code class="code-inline">model.go</code>, <code class="code-inline">store.go</code>, <code class="code-inline">service.go</code>, and <code class="code-inline">handler.go</code> — acyclic by construction.</p>
-          </Card>
-          <Card title="web/ &amp; database/" subtitle="Clear presentation &amp; schema roots">
-            <p class="text-sm text-muted m-0">Keep <code class="code-inline">.kiw</code> views in <code class="code-inline">web/</code> and SQL/ORM migrations in <code class="code-inline">database/migrations/</code> with zero boilerplate.</p>
-          </Card>
+        <h3 class="text-lg font-bold text-fg m-0">Secure</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Static Pure-Go binaries with zero CGO, built-in OIDC/IAM, and strict input boundaries.</p>
+      </div>
+      <div class="card p-6 md:p-8 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
         </div>
+        <h3 class="text-lg font-bold text-fg m-0">Sustainable</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">One CLI, modular source files, and tree-shaken assets keep maintenance effortless.</p>
       </div>
-
-      <div data-reveal="zoom-in" data-delay="80">
-        <CodeWindow title="app/modules/orders/module.go">
-<span class="k">package</span> orders
-
-<span class="k">import</span> (
-    <span class="s">"context"</span>
-    <span class="s">"github.com/krewire/krewire"</span>
-)
-
-<span class="k">type</span> Module <span class="k">struct</span> {
-    service *Service
-    handler *Handler
-}
-
-<span class="k">func</span> (m *Module) <span class="f">Name</span>() <span class="k">string</span> { <span class="k">return</span> <span class="s">"orders"</span> }
-
-<span class="k">func</span> (m *Module) <span class="f">Register</span>(app *krewire.Application) <span class="k">error</span> {
-    m.handler.<span class="f">RegisterRoutes</span>(app)
-    <span class="k">return</span> <span class="k">nil</span>
-}
-
-<span class="k">func</span> (m *Module) <span class="f">Boot</span>(ctx context.Context, _ *krewire.Application) <span class="k">error</span>     { <span class="k">return</span> <span class="k">nil</span> }
-<span class="k">func</span> (m *Module) <span class="f">Shutdown</span>(ctx context.Context) <span class="k">error</span>                    { <span class="k">return</span> <span class="k">nil</span> }
-        </CodeWindow>
+      <div class="card p-6 md:p-8 flex flex-col gap-3">
+        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-fg m-0">Scalable</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Deploy APIs, SSR sites, workers, and containers from a single machine to a cluster.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- =====================================================================
-     DOGFOODED IN PRODUCTION
-     ===================================================================== -->
-<section id="products" class="w-full bg-subtle section-py border-b border-border-subtle">
+<!-- 4. PLATFORM ECOSYSTEM -->
+<section id="ecosystem" class="w-full bg-subtle py-16 md:py-24 border-b border-border-subtle">
   <div class="container">
-    <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
-      <Badge Variant="primary" Class="mb-4">Dogfooded in Production</Badge>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Everything We Ship Runs on Krewire.</h2>
-      <p class="text-base text-muted leading-relaxed">Our own identity, cloud, workspace, and AI assistant platforms are built with the exact same Krewire Framework and libraries you install.</p>
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Platform Ecosystem</h2>
+      <p class="text-sm md:text-base text-muted m-0">Focused tools built to work together seamlessly.</p>
     </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal="fade-up" data-delay="80">
-      <Card title="Krewire Auth" badge="IAM" subtitle="auth.krewire.com">
-        <p class="text-sm text-muted mb-3">Enterprise SSO, MFA, RBAC, delegation, and tamper-evident audit ledger.</p>
-        <a href="https://auth.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Auth →</a>
-      </Card>
-      <Card title="Krewire Cloud" badge="PaaS" subtitle="cloud.krewire.com">
-        <p class="text-sm text-muted mb-3">Hybrid PaaS engine, container supervision, mTLS gateway, and rolling deploys.</p>
-        <a href="https://cloud.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Cloud →</a>
-      </Card>
-      <Card title="Krewire Dash" badge="Workspace" subtitle="dash.krewire.com">
-        <p class="text-sm text-muted mb-3">AI-native virtual workspace and collaboration console with isolated storage.</p>
-        <a href="https://dash.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Dash →</a>
-      </Card>
-      <Card title="Krewire Agent" badge="Assistant" subtitle="agent.krewire.com">
-        <p class="text-sm text-muted mb-3">Dual-mode Business &amp; Coding Assistant accessible via Web, Dash, Cloud, and <code class="code-inline">krew agent</code>.</p>
-        <a href="https://agent.krewire.com" class="text-xs font-bold text-primary hover:underline">Open Agent →</a>
-      </Card>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <a href="/docs" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">FRAMEWORK</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Libs</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Modular Go, TS, Rust, PHP, and Python libraries.</p>
+      </a>
+      <a href="/cloud" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">PAAS</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Self-hosted cloud console and mail hosting.</p>
+      </a>
+      <a href="/dash" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">CONSOLE</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Unified workspace and admin dashboard.</p>
+      </a>
+      <a href="https://auth.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">IDENTITY</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Single sign-on, OIDC, and account management.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- =====================================================================
-     SOVEREIGN DEPLOYMENT
-     ===================================================================== -->
-<section id="deploy" class="w-full section-py border-b border-border-subtle">
-  <div class="container">
-    <div class="max-w-3xl mx-auto text-center mb-12" data-reveal="fade-up">
-      <Badge Variant="primary" Class="mb-4">Sovereign Deployment</Badge>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Compile Once. Run Where You Own.</h2>
-      <p class="text-base text-muted leading-relaxed">Zero CGO, zero runtime lock-in, and isolated per-service persistence — ship to bare metal, containers, or Krewire Cloud without rewriting your stack.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10" data-reveal="fade-up" data-delay="80">
-      <Card title="Single Static Binary" badge="CGO_ENABLED=0">
-        <p class="text-sm text-muted m-0">Embed <code class="code-inline">.kiw</code> views, static assets, and SQLite migrations into one portable executable targeting 10–30 MB RAM.</p>
-      </Card>
-      <Card title="Container &amp; Edge Ready" badge="Modular DB">
-        <p class="text-sm text-muted m-0">Run minimal Alpine containers with isolated <code class="code-inline">/data/*.db</code> volumes or swap to external Postgres/Redis via environment config.</p>
-      </Card>
-      <Card title="Krewire Cloud &amp; CLI" badge="krew deploy">
-        <p class="text-sm text-muted m-0">Ship zero-downtime rolling updates to your own VPS or Krewire Cloud control plane with <code class="code-inline">krew deploy</code>.</p>
-      </Card>
-    </div>
-
-    <Callout variant="info" title="AI-Native Engineering with MCP &amp; Krewire Agent">
-      Run <code class="code-inline">krew mcp</code> to expose live ecosystem topology and architecture rules to AI IDEs, or invoke <code class="code-inline">krew agent</code> for Business &amp; Coding assistance from your terminal.
-    </Callout>
-  </div>
-</section>
-
-<!-- =====================================================================
-     FINAL CTA
-     ===================================================================== -->
-<section class="w-full section-py">
-  <div class="container text-center max-w-2xl mx-auto" data-reveal="fade-up">
-    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Build Software That Lasts a Decade.</h2>
-    <p class="text-base text-muted mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
-    <div class="flex flex-wrap items-center justify-center gap-4">
-      <Button Variant="primary" Size="lg" Href="/docs/getting-started">Read the Docs →</Button>
-      <Button Variant="secondary" Size="lg" Href="/mcp">Explore MCP Server</Button>
+<!-- 5. FINAL CTA -->
+<section class="w-full py-16 md:py-24">
+  <div class="container text-center max-w-2xl mx-auto">
+    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Ready to build with Krewire?</h2>
+    <p class="text-sm md:text-base text-muted mb-8">Open source, MIT licensed, and built to stay simple.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <Button Variant="primary" Size="lg" Href="/docs/getting-started">Get Started</Button>
+      <Button Variant="secondary" Size="lg" Href="https://open.krewire.com">Open Source</Button>
     </div>
   </div>
 </section>
