@@ -58,39 +58,47 @@ layout: Landing
     </div>
 
     <div class="max-w-4xl mx-auto p-6 md:p-10 rounded-xl bg-surface border border-border">
-      <svg viewBox="0 0 820 340" class="w-full h-auto" role="img" aria-label="Krewire 4-Layer Architecture Diagram">
+      <svg viewBox="0 0 820 424" class="w-full h-auto" role="img" aria-label="Krewire 5-Layer Architecture Diagram (Layer 0 to Layer 4)">
         <!-- Connectors -->
         <line x1="410" y1="74" x2="410" y2="96" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
         <line x1="410" y1="158" x2="410" y2="180" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
         <line x1="410" y1="242" x2="410" y2="264" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
+        <line x1="410" y1="326" x2="410" y2="348" stroke="#39D353" stroke-width="2" stroke-dasharray="4 4"/>
 
-        <!-- Layer 1: Products -->
+        <!-- Layer 4: User Applications -->
         <rect x="30" y="14" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="40" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Products &amp; Apps</text>
-        <text x="58" y="59" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Cloud · Dash · Auth · Course · Your Apps</text>
+        <text x="58" y="40" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">User Applications</text>
+        <text x="58" y="59" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Custom Apps · APIs · Sites · Workers</text>
         <rect x="650" y="30" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="49" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 1-2</text>
+        <text x="709" y="49" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 4</text>
 
-        <!-- Layer 2: CLI -->
-        <rect x="30" y="98" width="760" height="60" rx="12" fill="rgba(57,211,83,0.08)" stroke="#39D353" stroke-width="1.5"/>
-        <text x="58" y="124" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krew CLI (Single Toolchain)</text>
-        <text x="58" y="143" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">krew new · krew build · krew test · krew ui · krew mcp</text>
-        <rect x="650" y="114" width="118" height="28" rx="999" fill="#39D353"/>
-        <text x="709" y="133" text-anchor="middle" fill="#06130B" font-size="11" font-weight="700" font-family="Fira Code, monospace">DEVTOOLS</text>
+        <!-- Layer 3: Krewire Products -->
+        <rect x="30" y="98" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="58" y="124" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Products</text>
+        <text x="58" y="143" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Cloud · Dash · Auth · Course</text>
+        <rect x="650" y="114" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
+        <text x="709" y="133" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 3</text>
 
-        <!-- Layer 3: Framework -->
-        <rect x="30" y="182" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="208" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Framework</text>
-        <text x="58" y="227" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Container · Config · HTTP · Data · UI · TUI · Testkit</text>
-        <rect x="650" y="198" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="217" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">COMPOSITE</text>
+        <!-- Layer 2: Krew CLI -->
+        <rect x="30" y="182" width="760" height="60" rx="12" fill="rgba(57,211,83,0.08)" stroke="#39D353" stroke-width="1.5"/>
+        <text x="58" y="208" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krew CLI (Single Toolchain)</text>
+        <text x="58" y="227" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">krew new · krew build · krew test · krew ui · krew mcp</text>
+        <rect x="650" y="198" width="118" height="28" rx="999" fill="#39D353"/>
+        <text x="709" y="217" text-anchor="middle" fill="#06130B" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 2</text>
 
-        <!-- Layer 4: Libraries -->
+        <!-- Layer 1: Krewire Framework -->
         <rect x="30" y="266" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="58" y="292" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Polyglot Libraries</text>
-        <text x="58" y="311" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">go/ · ts/ · rs/ · php/ · py/</text>
+        <text x="58" y="292" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Krewire Framework</text>
+        <text x="58" y="311" fill="var(--fg-muted)" font-size="12" font-family="Inter, system-ui, sans-serif">Container · Config · HTTP · Data · UI · TUI · Testkit</text>
         <rect x="650" y="282" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
-        <text x="709" y="301" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">MODULAR</text>
+        <text x="709" y="301" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 1</text>
+
+        <!-- Layer 0: Polyglot Libraries -->
+        <rect x="30" y="350" width="760" height="60" rx="12" fill="var(--bg-2)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="58" y="376" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif">Polyglot Libraries</text>
+        <text x="58" y="395" fill="var(--fg-muted)" font-size="12" font-family="Fira Code, monospace">go/ · ts/ · rs/ · php/ · py/</text>
+        <rect x="650" y="366" width="118" height="28" rx="999" fill="rgba(57,211,83,0.14)"/>
+        <text x="709" y="385" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700" font-family="Fira Code, monospace">LAYER 0</text>
       </svg>
     </div>
   </div>
