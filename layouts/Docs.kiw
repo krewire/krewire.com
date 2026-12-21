@@ -168,7 +168,7 @@
     </div>
   </Navbar>
 
-  <div class="docs-layout">
+  <div class="layout">
     <!-- LEFT SIDEBAR: HIERARCHICAL NAVIGATION -->
     <aside class="sidebar" id="sidebar" aria-label="Documentation Sidebar">
       <div class="sidebar-head">
@@ -301,7 +301,7 @@
     <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true" onclick="document.documentElement.classList.remove('sidebar-open')"></div>
 
     <!-- MAIN ARTICLE CONTENT -->
-    <main class="docs-main">
+    <main>
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> <span class="sep">/</span> <a href="https://docs.krewire.com">Docs</a> <span class="sep">/</span> <span class="current">{title || "Documentation"}</span>
       </nav>

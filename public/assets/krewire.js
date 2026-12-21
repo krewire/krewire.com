@@ -928,7 +928,7 @@ return window.krewireI18n.t('docs_reader.copied_button') || '✓ Copied!';
 return '✓ Copied!';
 }
 function initCodeBlocks() {
-document.querySelectorAll('.chapter pre, article pre, .docs-main pre').forEach(function (pre) {
+document.querySelectorAll('.chapter pre, article pre, .layout main pre').forEach(function (pre) {
 if (pre.closest('.terminal') || pre.closest('.code-window') || pre.closest('.code-block-wrapper')) return;
 if (pre.querySelector('.code-copy-btn')) return;
 
