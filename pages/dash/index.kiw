@@ -8,7 +8,7 @@ layout: Landing
      HERO SECTION
      ===================================================================== -->
 <section class="w-full bg-bg dark:bg-bg-dark bg-dots py-12 sm:py-16 md:py-20 lg:py-22 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-10 lg:gap-14 xl:gap-16">
 
       <!-- Copy -->
@@ -119,7 +119,7 @@ layout: Landing
      TRUST BAR
      ===================================================================== -->
 <section class="w-full bg-bg-2 dark:bg-bg-dark-2 py-6 sm:py-7 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-4">
       <Badge variant="primary" class="shrink-0">
         <span>Autonomous Sandbox Engine</span>
@@ -145,7 +145,7 @@ layout: Landing
      CORE CAPABILITIES
      ===================================================================== -->
 <section id="features" class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
       <Badge variant="primary" class="mb-3 sm:mb-4">
         <span>Core Capabilities</span>
@@ -288,7 +288,7 @@ layout: Landing
      SANDBOXES & ISOLATION DEEP-DIVE
      ===================================================================== -->
 <section id="sandboxes" class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
 
       <!-- Left Column: Metrics & Sandbox Boundary (5 cols) -->
@@ -361,7 +361,7 @@ layout: Landing
      AI AGENT PAIR-PROGRAMMING
      ===================================================================== -->
 <section id="agents" class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
       <Badge variant="primary" class="mb-3 sm:mb-4">
         <span>Autonomous AI Engineering</span>
@@ -517,7 +517,7 @@ layout: Landing
      BROWSER PTY & TERMINAL
      ===================================================================== -->
 <section class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 xl:gap-16 items-center">
 
       <!-- Left Column: Copy -->
@@ -589,7 +589,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
      4 STEPS WORKFLOW
      ===================================================================== -->
 <section id="workflow" class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
       <Badge variant="primary" class="mb-3 sm:mb-4">
         <span>Developer Workflow</span>
@@ -673,7 +673,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
      ARCHITECTURE & ECOSYSTEM SYNERGY
      ===================================================================== -->
 <section id="architecture" class="w-full bg-bg-2 dark:bg-bg-dark-2 bg-dots py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
       <Badge variant="primary" class="mb-3 sm:mb-4">
         <span>Pyramid Architecture</span>
@@ -762,7 +762,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
      COMPARISON MATRIX
      ===================================================================== -->
 <section class="w-full bg-bg dark:bg-bg-dark py-12 sm:py-14 md:py-16 lg:py-20 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
       <Badge variant="primary" class="mb-3 sm:mb-4">
         <span>Stack Comparison</span>
@@ -825,7 +825,7 @@ ok  	github.com/krewire/services/auth/auth	0.018s
      FINAL CALL TO ACTION
      ===================================================================== -->
 <section class="w-full bg-bg dark:bg-bg-dark bg-dots py-10 sm:py-12 md:py-14 lg:py-16 border-b-2 border-border">
-  <div class="container-site">
+  <div class="container">
     <div class="rounded-2xl text-center bg-bg-2 dark:bg-bg-dark-2 bg-dots px-6 py-8 sm:px-10 sm:py-10 md:px-14 md:py-12 flex flex-col items-center justify-center w-full"
          style="border:var(--pop-border); box-shadow:var(--pop-shadow-lg)">
       <div class="flex flex-col items-center gap-4 w-full max-w-2xl mx-auto">

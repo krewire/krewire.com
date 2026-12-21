@@ -5,7 +5,7 @@ layout: Landing
 ---
 
 <section class="w-full bg-bg section-py-lg border-b border-border-subtle">
-  <div class="container-site max-w-5xl mx-auto">
+  <div class="container max-w-5xl mx-auto">
     <div class="flex flex-col items-start w-full">
       <!-- Eyebrow -->
       <div class="mb-4">
