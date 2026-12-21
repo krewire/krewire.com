@@ -7,7 +7,7 @@ layout: Landing
 <!-- =====================================================================
      HERO
      ===================================================================== -->
-<section class="relative overflow-hidden w-full bg-bg section-py-lg border-b border-border-subtle">
+<section class="relative overflow-hidden w-full section-py-lg border-b border-border-subtle">
   <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 65% 50% at 15% 0%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%), radial-gradient(ellipse 55% 45% at 85% 15%, color-mix(in srgb, var(--secondary) 7%, transparent), transparent 70%);"></div>
   <div class="container relative">
     <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-10 lg:gap-16">
@@ -103,7 +103,7 @@ layout: Landing
 <!-- =====================================================================
      MISSION
      ===================================================================== -->
-<section id="mission" class="w-full bg-bg section-py border-b border-border-subtle">
+<section id="mission" class="w-full section-py border-b border-border-subtle">
   <div class="container">
     <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
       <Badge Variant="primary" Class="mb-4"><span data-i18n="mission.badge">Our Mission</span></Badge>
@@ -157,7 +157,7 @@ layout: Landing
 <!-- =====================================================================
      7-LAYER POLYGLOT ECOSYSTEM
      ===================================================================== -->
-<section id="ecosystem" class="w-full bg-bg section-py border-b border-border-subtle">
+<section id="ecosystem" class="w-full section-py border-b border-border-subtle">
   <div class="container">
     <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal="fade-up">
       <Badge Variant="primary" Class="mb-4">Spec to Production · Zero Lock-in</Badge>
@@ -225,7 +225,7 @@ layout: Landing
 <!-- =====================================================================
      PRAGMATIC MODULAR MONOLITH (DX)
      ===================================================================== -->
-<section id="dx" class="w-full bg-bg section-py border-b border-border-subtle">
+<section id="dx" class="w-full section-py border-b border-border-subtle">
   <div class="container">
     <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-14">
       <div data-reveal="fade-up">
@@ -311,7 +311,7 @@ layout: Landing
 <!-- =====================================================================
      SOVEREIGN DEPLOYMENT
      ===================================================================== -->
-<section id="deploy" class="w-full bg-bg section-py border-b border-border-subtle">
+<section id="deploy" class="w-full section-py border-b border-border-subtle">
   <div class="container">
     <div class="max-w-3xl mx-auto text-center mb-12" data-reveal="fade-up">
       <Badge Variant="primary" Class="mb-4">Sovereign Deployment</Badge>
@@ -340,7 +340,7 @@ layout: Landing
 <!-- =====================================================================
      FINAL CTA
      ===================================================================== -->
-<section class="w-full bg-bg section-py">
+<section class="w-full section-py">
   <div class="container text-center max-w-2xl mx-auto" data-reveal="fade-up">
     <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-fg">Build Software That Lasts a Decade.</h2>
     <p class="text-base text-muted mb-8">Start with a single static binary or scale to a multi-repo platform — without rewriting your stack.</p>
