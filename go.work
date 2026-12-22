@@ -1,34 +1,12 @@
 go 1.27.3
 
 use (
-	../auth/audit
-	../auth/conformance
-	../auth/delegation
-	../auth/identity
-	../auth/middleware
-	../auth/rbac
-	../auth/server
-	../auth/sso
-	../auth/state
-	../auth/version
-	../auth/web
-	../auth/webauth
-	../cloud/agentruntime
-	../cloud/api
-	../cloud/billing
-	../cloud/cmd/cloud
-	../cloud/compliance
-	../cloud/conformance
-	../cloud/controlplane
-	../cloud/gateway
-	../cloud/mtls
-	../cloud/runner
-	../cloud/secrets
-	../cloud/supervisor
-	../cloud/version
-	../dash/cmd/dash
+	../auth
+	../cloud
+	../dash
 	../go/ai
 	../go/api
+	../go/app
 	../go/async
 	../go/cloud
 	../go/core
@@ -39,6 +17,7 @@ use (
 	../go/observability
 	../go/runtime
 	../go/security
+	../go/testing
 	../go/tui
 	../go/ui
 	../go/web
