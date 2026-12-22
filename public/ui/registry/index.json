@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "name": "button",
+      "type": "krewire:ui",
+      "title": "Button",
+      "href": "/ui/registry/button.json"
+    },
+    {
+      "name": "badge",
+      "type": "krewire:ui",
+      "title": "Badge",
+      "href": "/ui/registry/badge.json"
+    },
+    {
+      "name": "input",
+      "type": "krewire:ui",
+      "title": "Input",
+      "href": "/ui/registry/input.json"
+    },
+    {
+      "name": "card",
+      "type": "krewire:ui",
+      "title": "Card",
+      "href": "/ui/registry/card.json"
+    },
+    {
+      "name": "alert",
+      "type": "krewire:ui",
+      "title": "Alert",
+      "href": "/ui/registry/alert.json"
+    },
+    {
+      "name": "modal",
+      "type": "krewire:ui",
+      "title": "Modal",
+      "href": "/ui/registry/modal.json"
+    },
+    {
+      "name": "tabs",
+      "type": "krewire:ui",
+      "title": "Tabs",
+      "href": "/ui/registry/tabs.json"
+    }
+  ]
+}

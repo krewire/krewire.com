@@ -245,14 +245,16 @@
       });
     });
 
-    var srcURL = base + 'ui/source/components.json';
+    var slug = name.toLowerCase();
+    var srcURL = base + 'ui/registry/' + slug + '.json';
     function loadSource() {
       if (source !== null) return Promise.resolve(source);
       return fetch(srcURL).then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
-      }).then(function (map) {
-        var text = map && typeof map[name] === 'string' ? map[name] : '';
+      }).then(function (item) {
+        var file = item && Array.isArray(item.files) ? item.files[0] : null;
+        var text = file && typeof file.content === 'string' ? file.content : '';
         if (!text) throw new Error('missing');
         source = text;
         return text;
