@@ -191,7 +191,39 @@ layout: Landing
   </div>
 </section>
 
-<!-- 5. FINAL CTA -->
+<!-- 5. KREWIRE COURSE -->
+<section id="course" class="w-full py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="mb-3"><Badge Variant="primary">LEARNING PLATFORM</Badge></div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Learn Krewire by Building</h2>
+      <p class="text-sm md:text-base text-muted m-0">Structured, bilingual (EN/ID) hands-on courses covering Krewire Libraries, clean Go architecture, testing, and production deployments.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <a href="https://course.krewire.com/courses/krewire-fundamentals" class="card p-6 flex flex-col gap-3 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">BEGINNER · 9 LESSONS</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Fundamentals</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">From toolchain setup to routing, validation, lifecycle, dependency injection, testing, and static binary builds.</p>
+      </a>
+      <a href="https://course.krewire.com/courses/go-clean-architecture" class="card p-6 flex flex-col gap-3 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">INTERMEDIATE · ARCHITECTURE</span>
+        <h3 class="text-base font-bold text-fg m-0">Go Clean Architecture</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Design maintainable, downward-only modular Go services with clear contracts and zero vendor lock-in.</p>
+      </a>
+      <a href="https://course.krewire.com/search" class="card p-6 flex flex-col gap-3 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">INTERACTIVE · EN &amp; ID</span>
+        <h3 class="text-base font-bold text-fg m-0">Quizzes, Search &amp; Progress</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Track progress across lessons, search every guide instantly, and verify understanding with built-in quizzes.</p>
+      </a>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <Button Variant="primary" Size="lg" Href="https://course.krewire.com">Explore Courses</Button>
+      <Button Variant="secondary" Size="lg" Href="https://course.krewire.com/id">Mulai dalam Bahasa Indonesia</Button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FINAL CTA -->
 <section class="w-full py-16 md:py-24">
   <div class="container text-center max-w-2xl mx-auto">
     <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Own Your Entire Stack — From First Commit to Production</h2>

@@ -33,6 +33,7 @@
   <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref="https://auth.krewire.com/login" actionLabel="Sign In" version={version}>
     <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
+    <a href="https://course.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Course</a>
     <a href="/#workflow" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Workflow</a>
     <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
     <a href="https://cloud.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Cloud</a>
@@ -40,6 +41,7 @@
     <template slot="drawerBody">
       <div class="flex flex-col gap-2">
         <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
+        <a href="https://course.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Course</a>
         <a href="/#workflow" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Workflow</a>
         <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
         <a href="https://cloud.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Cloud</a>
@@ -62,6 +64,7 @@
       </div>
       <div class="flex flex-col gap-2">
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
+        <a href="https://course.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
         <a href="https://dash.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
         <a href="https://cloud.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
         <a href="https://auth.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
