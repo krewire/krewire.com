@@ -25,3 +25,7 @@ python3 scripts/py/site_smoke.py
 
 - After changing MCP tools/resources/prompts: `go test ./mcp/ -run TestGoldenContract -update`.
 - After moving the UI pin in `mcp/mcp/components.lock.json`: `go generate ./mcp/...`.
+
+## Closing Replies
+
+- End every task reply with a concise, actionable **Next Steps** recommendation (1–3 concrete follow-ups relevant to the completed work).
