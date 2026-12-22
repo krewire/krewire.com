@@ -131,7 +131,10 @@ window.uiDrawer.close(id);
 function bindDrawerEvents() {
 document.addEventListener('click', function (e) {
 var toggleBtn = e.target.closest('[data-drawer-toggle], .nav-toggler, [aria-controls]');
-if (toggleBtn) {
+// Krewire UI components (Navbar hamburger) carry data-kui-drawer-toggle and are
+// toggled by the Krewire UI runtime; toggling them here as well would open and
+// immediately close the drawer.
+if (toggleBtn && !toggleBtn.hasAttribute('data-kui-drawer-toggle')) {
 var id = toggleBtn.getAttribute('data-drawer-toggle') || toggleBtn.getAttribute('aria-controls');
 if (id && (document.getElementById(id) || document.querySelector('.' + id))) {
 e.preventDefault();
@@ -172,16 +175,9 @@ window.uiDrawer.close(d.id);
 });
 }
 });
-if (!window._krewireThemeBound) {
-window._krewireThemeBound = true;
-document.addEventListener('click', function (e) {
-var btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
-if (btn && window.krewireTheme && window.krewireTheme.toggle) {
-e.preventDefault();
-window.krewireTheme.toggle();
-}
-});
-}
+// [data-theme-toggle] clicks are bound by the Krewire UI runtime (reader
+// behavior), which calls window.krewireTheme.toggle(). A second, delegated
+// listener here toggled the theme twice per click, i.e. not at all.
 }
 if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', bindDrawerEvents);

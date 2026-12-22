@@ -177,7 +177,7 @@ jobs:
         run: |
           krew build
 
-      - name: Site route, link, and search smoke (blocks release on missing routes or assets)
+      - name: Site route, link, locale, and sitemap smoke (blocks release on missing routes or assets)
         run: python3 scripts/py/site_smoke.py --build-dir .krewire/build
 
       - name: Verify asset injection

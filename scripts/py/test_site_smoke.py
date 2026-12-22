@@ -1,4 +1,4 @@
-"""Invalid-content fixtures must produce actionable diagnostics (run: python3 -m unittest discover -s scripts/py)."""
+"""Invalid build fixtures must produce actionable diagnostics (run: python3 -m unittest discover -s scripts/py)."""
 import os
 import sys
 import tempfile
@@ -7,7 +7,16 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_smoke as s  # noqa: E402
 
-GOOD = "---\ntitle: \"T\"\ndescription: \"D\"\n---\n# T\n"
+NGINX_OK = """
+    location ~ ^/id(?:/(mcp|cloud|dash|ui/playground))?/?$ {
+        return 302 /$1;
+    }
+"""
+NGINX_OLD = """
+    location ~ ^/id/(mcp|ui/playground)/?$ {
+        return 302 /$1;
+    }
+"""
 
 
 def write(root, rel, text):
@@ -17,59 +26,17 @@ def write(root, rel, text):
         f.write(text)
 
 
-class ContentLint(unittest.TestCase):
-    def lint(self, files):
+def portal(b, switch='<button data-lang-toggle=""></button>'):
+    for rel in ("index.html", "mcp.html", "cloud.html", "dash.html", "ui/playground.html"):
+        write(b, rel, switch)
+
+
+class Sources(unittest.TestCase):
+    def test_source_routes_follow_file_based_routing(self):
         with tempfile.TemporaryDirectory() as d:
-            for rel, text in files.items():
-                write(d, rel, text)
-            os.makedirs(os.path.join(d, "public"), exist_ok=True)
-            rep = s.Report()
-            s.lint_content(os.path.join(d, "content"), os.path.join(d, "public"), rep)
-            return "\n".join(rep.errors)
-
-    def base(self):
-        return {"content/en/docs/00-index.md": GOOD, "content/id/docs/00-index.md": GOOD}
-
-    def test_clean_tree_has_no_diagnostics(self):
-        self.assertEqual(self.lint(self.base()), "")
-
-    def test_missing_frontmatter(self):
-        f = self.base() | {"content/en/docs/01-a.md": "# no frontmatter", "content/id/docs/01-a.md": GOOD}
-        self.assertIn("content/en/docs/01-a.md: missing or malformed frontmatter", self.lint(f))
-
-    def test_malformed_frontmatter_fields(self):
-        f = self.base() | {"content/en/docs/01-a.md": "---\ntitle: \"\"\n---\nx", "content/id/docs/01-a.md": GOOD}
-        out = self.lint(f)
-        self.assertIn("lacks a non-empty title", out)
-        self.assertIn("lacks a non-empty description", out)
-
-    def test_duplicate_route(self):
-        f = self.base() | {"content/en/docs/01-a.md": GOOD, "content/en/docs/02-a.md": GOOD,
-                           "content/id/docs/01-a.md": GOOD, "content/id/docs/02-a.md": GOOD}
-        self.assertIn("duplicate route /a", self.lint(f))
-
-    def test_missing_and_orphan_translation(self):
-        f = self.base() | {"content/en/docs/01-a.md": GOOD, "content/id/docs/02-b.md": GOOD}
-        out = self.lint(f)
-        self.assertIn("missing Indonesian translation content/id/docs/01-a.md", out)
-        self.assertIn("orphan translation without content/en/docs/02-b.md", out)
-
-    def test_broken_link_and_missing_asset(self):
-        body = GOOD + "See [x](/docs/nope) and ![img](/images/missing.png).\n```\n[ignored](/docs/in-code)\n```\n"
-        f = self.base() | {"content/en/docs/01-a.md": body, "content/id/docs/01-a.md": GOOD}
-        out = self.lint(f)
-        self.assertIn("broken internal link /docs/nope", out)
-        self.assertIn("missing asset /images/missing.png", out)
-        self.assertNotIn("in-code", out)
-
-
-    def test_stale_krew_command(self):
-        body = GOOD + "```bash\nkrew build\nkrew teleport --now\n```\n```text\nkrew v0.2.3\n```\n"
-        f = self.base() | {"content/en/docs/01-a.md": body, "content/id/docs/01-a.md": GOOD}
-        out = self.lint(f)
-        self.assertIn("stale command `krew teleport`", out)
-        self.assertNotIn("krew build`", out)
-        self.assertNotIn("krew v`", out)
+            for rel in ("index.kiw", "mcp.kiw", "dash/index.kiw", "ui/preview/button.kiw", "ui/notes.txt"):
+                write(d, rel, "")
+            self.assertEqual(s.source_routes(d), {"/", "/mcp", "/dash", "/ui/preview/button"})
 
 
 class OutputChecks(unittest.TestCase):
@@ -78,10 +45,11 @@ class OutputChecks(unittest.TestCase):
             write(b, "assets/a.css", "body{}")
             write(b, "404.html", '<script src="/404-redirect.js"></script>')
             write(b, "404-redirect.js", "")
-            write(b, "docs/x.html", '<h2 id="here">x</h2>')
+            write(b, "mcp.html", '<h2 id="here">x</h2>')
             write(b, "index.html", '<link rel="canonical" href="https://krewire.com/">'
-                  '<link href="/assets/a.css?v=deadbeef"><a href="/docs/x#here">ok</a>'
-                  '<a href="/docs/x#gone">bad frag</a><a href="/missing">bad</a><img src="/img/none.png">')
+                  '<link href="/assets/a.css?v=deadbeef"><a href="/mcp#here">ok</a>'
+                  '<a href="/mcp#gone">bad frag</a><a href="/missing">bad</a><img src="/img/none.png">'
+                  '<a href="/id/docs/workloads/app">moved</a><a href="/id/mcp">fallback</a>')
             rep = s.Report()
             s.check_links(b, s.scan_pages(b), rep)
             out = "\n".join(rep.errors)
@@ -89,23 +57,78 @@ class OutputChecks(unittest.TestCase):
             self.assertIn('src="/img/none.png"> does not resolve', out)
             self.assertIn("fragment #gone not found", out)
             self.assertIn("version does not match the content hash", out)
+            self.assertIn("documentation moved: use https://docs.krewire.com/id/workloads/app", out)
             self.assertNotIn("#here", out)
+            self.assertNotIn('"/id/mcp"', out)
+
+    def test_canonical_must_match_route(self):
+        with tempfile.TemporaryDirectory() as b:
+            write(b, "404.html", '<script src="/404-redirect.js"></script>')
+            write(b, "404-redirect.js", "")
+            write(b, "dash.html", '<link rel="canonical" href="https://krewire.com/">'
+                  '<meta property="og:url" content="https://krewire.com/dash">')
+            rep = s.Report()
+            s.check_links(b, s.scan_pages(b), rep)
+            out = "\n".join(rep.errors)
+            self.assertIn("dash.html: canonical https://krewire.com/ does not match route /dash", out)
+            self.assertNotIn("og:url", out)
 
     def test_missing_route_is_reported(self):
         with tempfile.TemporaryDirectory() as b:
             write(b, "index.html", "")
             rep = s.Report()
-            s.check_routes(b, {"en": {"a"}, "id": {"a"}}, s.scan_pages(b), rep)
-            out = "\n".join(rep.errors)
-            self.assertIn("expected route /docs/a was not generated", out)
-            self.assertIn("expected route /mcp was not generated", out)
+            s.check_routes(b, {"/", "/mcp"}, s.scan_pages(b), rep)
+            self.assertIn("expected route /mcp was not generated", "\n".join(rep.errors))
 
-    def test_reference_search(self):
-        idx = {"docs": [{"id": "1", "path": "/docs/q", "title": "Quickstart", "tokens": ["quickstart"], "headings": []},
-                        {"id": "2", "path": "/docs/q#install", "title": "Install", "tokens": ["quickstart", "install"], "headings": []}]}
-        self.assertEqual(s.search(idx, "quick")[0]["path"], "/docs/q")
-        self.assertEqual(s.search(idx, "  ?!  "), [])
-        self.assertEqual(s.search(idx, "nothing"), [])
+
+class Locales(unittest.TestCase):
+    def test_current_fallbacks_pass(self):
+        with tempfile.TemporaryDirectory() as b:
+            portal(b)
+            rep = s.Report()
+            s.check_locales(b, s.scan_pages(b), rep, conf=NGINX_OK)
+            self.assertEqual(rep.errors, [])
+
+    def test_missing_nginx_redirect_is_reported(self):
+        with tempfile.TemporaryDirectory() as b:
+            portal(b)
+            rep = s.Report()
+            s.check_locales(b, s.scan_pages(b), rep, conf=NGINX_OLD)
+            out = "\n".join(rep.errors)
+            self.assertIn("redirects /id/dash to None, want /dash", out)
+            self.assertIn("redirects /id to None, want /", out)
+            self.assertNotIn("/id/mcp to", out)
+
+    def test_language_switch_without_fallback_is_reported(self):
+        with tempfile.TemporaryDirectory() as b:
+            portal(b)
+            write(b, "pricing.html", '<button data-lang-toggle=""></button>')
+            rep = s.Report()
+            s.check_locales(b, s.scan_pages(b), rep, conf=NGINX_OK)
+            self.assertIn("pricing.html: the language switch navigates to /id/pricing", "\n".join(rep.errors))
+
+    def test_nginx_redirect_substitutes_groups(self):
+        self.assertEqual(s.nginx_redirect(NGINX_OK, "/id/ui/playground/"), "/ui/playground")
+        self.assertEqual(s.nginx_redirect(NGINX_OK, "/id"), "/")
+        self.assertIsNone(s.nginx_redirect(NGINX_OK, "/id/docs/quickstart"))
+
+
+class Sitemap(unittest.TestCase):
+    def test_unresolvable_and_unlisted_routes(self):
+        with tempfile.TemporaryDirectory() as b:
+            write(b, "index.html", "")
+            write(b, "mcp.html", "")
+            write(b, "404.html", "")
+            write(b, "sitemap.xml", '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                  "<url><loc>https://krewire.com/</loc></url>"
+                  "<url><loc>https://krewire.com/docs/cli-reference</loc></url></urlset>")
+            rep = s.Report()
+            s.check_sitemap(b, {"/", "/mcp", "/404"}, rep)
+            out = "\n".join(rep.errors)
+            self.assertIn("https://krewire.com/docs/cli-reference does not resolve "
+                          "(documentation moved: https://docs.krewire.com/cli-reference)", out)
+            self.assertIn("route /mcp is not listed in sitemap.xml", out)
+            self.assertNotIn("/404", out)
 
 
 if __name__ == "__main__":

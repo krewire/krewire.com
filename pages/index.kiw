@@ -2,6 +2,7 @@
 title: "Krewire — One Ecosystem. Every Workload."
 description: "End-to-end Pure-Go digital SDLC ecosystem. Secure, sustainable, and scalable. One CLI krew, zero configuration, zero vendor lock-in."
 layout: Landing
+Canonical: "/"
 ---
 
 <!-- 1. HERO -->

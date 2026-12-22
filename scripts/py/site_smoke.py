@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""Deterministic build, route, link, and search smoke tests for the krewire.com portal.
+"""Deterministic build, route, link, locale, and sitemap smoke tests for the krewire.com portal.
 
 Usage:
   scripts/py/site_smoke.py                      # copy the checkout to a temp dir, `krew build`, check
   scripts/py/site_smoke.py --build-dir DIR      # check an existing build output
   scripts/py/site_smoke.py --determinism        # also build twice and compare normalized outputs
   scripts/py/site_smoke.py --update-manifest    # rewrite tests/site/manifest.json after review
-  scripts/py/site_smoke.py --content-only       # only lint content/ (no build)
 
-Checks (stdlib only):
-  content  frontmatter title/description, duplicate routes, missing/orphan translations,
-           broken internal Markdown links and images
-  routes   every documentation page of every locale plus /, /mcp, /404, /ui/playground is
-           generated; route and asset manifest matches tests/site/manifest.json
-  links    every internal href/src resolves like nginx try_files ($uri $uri.html $uri/index.html),
-           every #fragment exists in its target, versioned assets carry their sha256 prefix,
-           canonical/og:url values match the page route, 404.html loads the clean-URL fallback
-  search   docs search indexes have unique ids, resolvable paths and anchors, full page coverage,
-           and answer exact, partial, punctuation-heavy, empty, and no-result queries correctly
+The documentation (and its English/Indonesian routes and search index) moved to
+https://docs.krewire.com, built from content/ of krewire/krewire; this repository
+only builds the portal pages under pages/. Checks (stdlib only):
+  routes   every page source in pages/ is generated; route and asset manifest matches
+           tests/site/manifest.json
+  links    every internal href/src resolves like nginx try_files ($uri $uri.html $uri/index.html)
+           plus the locale redirects of docker/nginx.conf, every #fragment exists in its target,
+           versioned assets carry their sha256 prefix, canonical/og:url values match the page
+           route, 404.html loads the clean-URL fallback; links into the retired /docs and
+           /id/docs trees are reported with their docs.krewire.com replacement
+  locales  every page with a language switch has an /id<route> redirect in docker/nginx.conf that
+           lands on a generated page (the Krewire UI switch navigates to /id<route>)
+  sitemap  every sitemap.xml URL resolves and every indexable portal route is listed
 Exit status is non-zero when any check fails; every failure is printed as one diagnostic line.
 """
 import argparse
 import hashlib
-import html
 import html.parser
 import json
 import os
@@ -31,24 +32,24 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MANIFEST = os.path.join(ROOT, "tests", "site", "manifest.json")
+PAGES = os.path.join(ROOT, "pages")
 SITE = "https://krewire.com"
-LOCALES = {"en": "/docs", "id": "/id/docs"}
-STATIC_ROUTES = ["/", "/mcp", "/404", "/ui/playground"]
+DOCS_SITE = "https://docs.krewire.com"
 NGINX_CONF = os.path.join(ROOT, "docker", "nginx.conf")
-# Redirects served by docker/nginx.conf for pages that exist in one language only.
-LOCALE_FALLBACKS = {"/id/mcp": "/mcp", "/id/ui/playground": "/ui/playground"}
+# Pages that are not indexed (sitemap) and need no locale redirect.
+UNLISTED = {"/404"}
+UNLISTED_PREFIXES = ("/ui/preview/",)
+# Redirects served by docker/nginx.conf for portal pages that exist in one language only and
+# are translated client-side. Keep in sync with docker/nginx.conf and scripts/js/browser-smoke.mjs.
+LOCALE_FALLBACKS = {"/id": "/", "/id/mcp": "/mcp", "/id/cloud": "/cloud", "/id/dash": "/dash",
+                    "/id/ui/playground": "/ui/playground"}
 # Accepted, documented deviations. Each entry is (check, substring of the diagnostic, reason).
 # Anything not listed fails the run, so new regressions are never hidden.
-KNOWN_ISSUES = [
-    ("links", "mcp.html: canonical https://krewire.com/ does not match route /mcp",
-     "layouts/Landing.kiw hard-codes the canonical URL; krew passes no page path or page data to .kiw layouts"),
-    ("links", "mcp.html: og:url https://krewire.com/ does not match route /mcp", "same as above"),
-    ("links", "ui/playground.html: canonical https://krewire.com/ does not match route /ui/playground", "same as above"),
-    ("links", "ui/playground.html: og:url https://krewire.com/ does not match route /ui/playground", "same as above"),
-]
+KNOWN_ISSUES = []
 
 
 class Report:
@@ -67,111 +68,29 @@ class Report:
         return not self.errors
 
 
-# ── content lint ────────────────────────────────────────────────────────────
+# ── sources ─────────────────────────────────────────────────────────────────
 
-def frontmatter(text):
-    if not text.startswith("---"):
-        return None
-    parts = text.split("---", 2)
-    if len(parts) < 3:
-        return None
-    fm = {}
-    for line in parts[1].splitlines():
-        k, sep, v = line.partition(":")
-        if sep and not line.startswith((" ", "-")):
-            fm[k.strip()] = v.strip().strip("\"'")
-    return fm
+def route_of_source(rel):
+    """pages-relative .kiw path -> route, like the krew static site generator."""
+    rel = rel.replace(os.sep, "/")[: -len(".kiw")]
+    if rel == "index":
+        return "/"
+    if rel.endswith("/index"):
+        rel = rel[: -len("/index")]
+    return "/" + rel
 
 
-def clean_route(rel):
-    """content-relative doc path -> clean route suffix ('' for the root index)."""
-    parts = rel[:-3].split("/")
-    out = [re.sub(r"^\d+-", "", p) for p in parts]
-    if out[-1] == "index":
-        out = out[:-1]
-    return "/".join(out)
-
-
-def doc_files(content_dir, locale):
-    base = os.path.join(content_dir, locale, "docs")
-    files = []
-    for dirpath, _, names in os.walk(base):
+def source_routes(pages_dir=PAGES):
+    routes = set()
+    for dirpath, _, names in os.walk(pages_dir):
         for n in names:
-            if n.endswith(".md"):
-                files.append(os.path.relpath(os.path.join(dirpath, n), base).replace(os.sep, "/"))
-    return sorted(files)
-
-
-KREW_COMMANDS = os.path.join(ROOT, "tests", "site", "krew-commands.txt")
-KREW_LINE = re.compile(r"^\s*(?:\$\s+)?krew\s+([a-z][a-z-]*)")
-
-
-def known_krew_commands():
-    with open(KREW_COMMANDS, encoding="utf-8") as f:
-        return {l.strip() for l in f if l.strip() and not l.startswith("#")}
-
-
-MD_LINK = re.compile(r"(!?)\[[^\]]*\]\((/[^)\s#?]*)(?:[?#][^)\s]*)?\)")
-
-
-def lint_content(content_dir, public_dir, rep):
-    routes = {}
-    files = {}
-    for locale in LOCALES:
-        files[locale] = doc_files(content_dir, locale)
-        seen = {}
-        for rel in files[locale]:
-            path = os.path.join(content_dir, locale, "docs", rel)
-            with open(path, encoding="utf-8") as f:
-                text = f.read()
-            fm = frontmatter(text)
-            where = f"content/{locale}/docs/{rel}"
-            if fm is None:
-                rep.error("content", f"{where}: missing or malformed frontmatter (expected --- title/description ---)")
-            else:
-                for key in ("title", "description"):
-                    if not fm.get(key):
-                        rep.error("content", f"{where}: frontmatter lacks a non-empty {key}")
-            route = clean_route(rel)
-            if route in seen:
-                rep.error("content", f"{where}: duplicate route /{route} (also produced by {seen[route]})")
-            seen[route] = rel
-        routes[locale] = set(seen)
-    en, idl = set(files["en"]), set(files["id"])
-    for rel in sorted(en - idl):
-        rep.error("content", f"content/en/docs/{rel}: missing Indonesian translation content/id/docs/{rel}")
-    for rel in sorted(idl - en):
-        rep.error("content", f"content/id/docs/{rel}: orphan translation without content/en/docs/{rel}")
-
-    commands = known_krew_commands()
-    for locale in LOCALES:
-        for rel in files[locale]:
-            in_code, shell = False, False
-            for n, line in enumerate(open(os.path.join(content_dir, locale, "docs", rel), encoding="utf-8"), 1):
-                if line.startswith("```"):
-                    in_code = not in_code
-                    shell = in_code and line[3:].strip() in ("bash", "sh", "shell", "console", "zsh", "")
-                    continue
-                m = KREW_LINE.match(line) if in_code and shell else None
-                if m and m.group(1) not in commands:
-                    rep.error("content", f"content/{locale}/docs/{rel}:{n}: stale command `krew {m.group(1)}` (not a krew command in tests/site/krew-commands.txt)")
-
-    known = {"/" + r if r else "" for r in routes["en"]}
-    for locale, prefix in LOCALES.items():
-        for rel in files[locale]:
-            with open(os.path.join(content_dir, locale, "docs", rel), encoding="utf-8") as f:
-                text = re.sub(r"```.*?```", "", f.read(), flags=re.S)
-            for img, target in MD_LINK.findall(text):
-                where = f"content/{locale}/docs/{rel}"
-                if img or not target.startswith(("/docs", "/id/docs")):
-                    if img or target.startswith(("/images/", "/assets/")):
-                        if not os.path.exists(os.path.join(public_dir, target.lstrip("/"))):
-                            rep.error("content", f"{where}: missing asset {target}")
-                    continue
-                suffix = re.sub(r"^/(id/)?docs", "", target).rstrip("/")
-                if suffix not in known:
-                    rep.error("content", f"{where}: broken internal link {target}")
+            if n.endswith(".kiw"):
+                routes.add(route_of_source(os.path.relpath(os.path.join(dirpath, n), pages_dir)))
     return routes
+
+
+def indexable(route):
+    return route not in UNLISTED and not route.startswith(UNLISTED_PREFIXES)
 
 
 # ── build output ────────────────────────────────────────────────────────────
@@ -180,6 +99,7 @@ class PageParser(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.refs, self.ids, self.meta = [], set(), {}
+        self.lang_switch = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -189,6 +109,8 @@ class PageParser(html.parser.HTMLParser):
         for key in ("href", "src"):
             if a.get(key):
                 self.refs.append((tag, key, a[key]))
+        if "data-lang-toggle" in a:
+            self.lang_switch = True
         if tag == "link" and a.get("rel") == "canonical":
             self.meta["canonical"] = a.get("href")
         if tag == "meta" and a.get("property") == "og:url":
@@ -230,12 +152,8 @@ def scan_pages(build):
     return pages
 
 
-def check_routes(build, routes, pages, rep):
+def check_routes(build, expected, pages, rep):
     generated = {route_of(build, f) for f in pages}
-    expected = set(STATIC_ROUTES)
-    for locale, prefix in LOCALES.items():
-        for r in routes[locale]:
-            expected.add(prefix + ("/" + r if r else ""))
     for r in sorted(expected - generated):
         rep.error("routes", f"expected route {r} was not generated")
     return generated
@@ -272,10 +190,17 @@ def check_manifest(manifest, rep, update):
             rep.error("manifest", f"new {kind[:-1]} {x} is not in tests/site/manifest.json (review, then --update-manifest)")
 
 
+def docs_replacement(target):
+    """/docs/<path> or /id/docs/<path> -> the matching https://docs.krewire.com URL, else None."""
+    m = re.match(r"^/(id/)?docs(/.*)?$", target)
+    if not m:
+        return None
+    return DOCS_SITE + ("/id" if m.group(1) else "") + (m.group(2) or "")
+
+
 def check_links(build, pages, rep):
     ids_by_file = {f: p.ids for f, p in pages.items()}
     sha_cache = {}
-    broken = 0
     for f, p in sorted(pages.items()):
         page = os.path.relpath(f, build)
         route = route_of(build, f)
@@ -295,8 +220,9 @@ def check_links(build, pages, rep):
             else:
                 tfile = resolve(build, target)
                 if tfile is None:
-                    broken += 1
-                    rep.error("links", f"{page}: <{tag} {attr}=\"{ref}\"> does not resolve")
+                    hint = docs_replacement(target)
+                    hint = f" (documentation moved: use {hint})" if hint else ""
+                    rep.error("links", f"{page}: <{tag} {attr}=\"{ref}\"> does not resolve{hint}")
                     continue
             if frag and tfile.endswith(".html") and frag not in ids_by_file.get(tfile, set()):
                 rep.error("links", f"{page}: fragment #{frag} not found in {os.path.relpath(tfile, build)}")
@@ -307,10 +233,6 @@ def check_links(build, pages, rep):
                         sha_cache[tfile] = hashlib.sha256(fh.read()).hexdigest()
                 if not sha_cache[tfile].startswith(m.group(1)):
                     rep.error("links", f"{page}: {ref} version does not match the content hash of {os.path.relpath(tfile, build)}")
-    conf = open(NGINX_CONF, encoding="utf-8").read() if os.path.isfile(NGINX_CONF) else ""
-    for src in LOCALE_FALLBACKS:
-        if src.lstrip("/").split("/", 1)[1] not in conf:
-            rep.error("links", f"docker/nginx.conf has no locale fallback redirect for {src}")
     p404 = os.path.join(build, "404.html")
     if not os.path.isfile(p404):
         rep.error("links", "404.html is missing")
@@ -320,84 +242,65 @@ def check_links(build, pages, rep):
         rep.error("links", "404-redirect.js is missing")
 
 
-def tokens(s):
-    return [t for t in re.split(r"[^0-9a-zÀ-￿]+", s.lower()) if t]
+NGINX_REDIRECT = re.compile(r"location\s+~\s+(\S+)\s*\{\s*return\s+30[12]\s+(\S+?);\s*\}")
 
 
-def search(index, query, limit=5):
-    """Reference matcher for the generated index: every query token must prefix-match a
-    token, title word, or heading word of an entry. Page-level entries rank first."""
-    q = tokens(query)
-    if not q:
-        return []
-    hits = []
-    for e in index["docs"]:
-        words = set(e.get("tokens", [])) | set(tokens(e.get("title", ""))) | {w for h in e.get("headings", []) for w in tokens(h)}
-        title = set(tokens(e.get("title", "")))
-        if all(any(w.startswith(t) for w in words) for t in q):
-            score = sum(3 for t in q if any(w.startswith(t) for w in title)) + (2 if "#" not in e["path"] else 0)
-            hits.append((-score, e["path"], e))
-    hits.sort(key=lambda h: (h[0], h[1]))
-    return [h[2] for h in hits[:limit]]
+def nginx_redirect(conf, path):
+    """Target of the first regex `location ~ RE { return 302 TARGET; }` matching path, else None."""
+    for regex, target in NGINX_REDIRECT.findall(conf):
+        m = re.match(regex, path)
+        if m:
+            return re.sub(r"\$(\d)", lambda g: m.group(int(g.group(1))) or "", target)
+    return None
 
 
-SEARCH_CASES = [
-    # (locale, kind, query, expected top path or None for no results)
-    ("en", "exact", "quickstart", "/docs/getting-started/quickstart"),
-    ("en", "partial", "quickst", "/docs/getting-started/quickstart"),
-    ("en", "punctuation", "**MCP-server**?!", "/docs/getting-started/mcp-server"),
-    ("en", "empty", "   ", None),
-    ("en", "no-result", "zzqqxxjj", None),
-    ("id", "exact", "instalasi", "/id/docs/getting-started/installation"),
-    ("id", "partial", "lisens", ("/id/docs/overview/licensing", "/id/docs/guides/open-core-and-licensing")),
-    ("id", "no-result", "zzqqxxjj", None),
-]
+def check_locales(build, pages, rep, conf=None):
+    if conf is None:
+        conf = open(NGINX_CONF, encoding="utf-8").read() if os.path.isfile(NGINX_CONF) else ""
+    for src, dst in sorted(LOCALE_FALLBACKS.items()):
+        for variant in (src, src + "/"):
+            got = nginx_redirect(conf, variant)
+            if got != dst:
+                rep.error("locales", f"docker/nginx.conf redirects {variant} to {got}, want {dst}")
+        if resolve(build, dst) is None:
+            rep.error("locales", f"locale fallback {src} -> {dst} lands on a page that was not generated")
+    fallback_of = {dst: src for src, dst in LOCALE_FALLBACKS.items()}
+    for f, p in sorted(pages.items()):
+        route = route_of(build, f)
+        if p.lang_switch and route not in fallback_of:
+            want = "/id" + (route if route != "/" else "")
+            rep.error("locales", f"{os.path.relpath(f, build)}: the language switch navigates to {want}, "
+                                 f"which has no locale fallback (add it to docker/nginx.conf and LOCALE_FALLBACKS)")
 
 
-def check_search(build, routes, rep):
-    for locale, prefix in LOCALES.items():
-        path = os.path.join(build, prefix.lstrip("/"), "search-index.json")
-        if not os.path.isfile(path):
-            rep.error("search", f"{os.path.relpath(path, build)} is missing")
+def check_sitemap(build, generated, rep):
+    path = os.path.join(build, "sitemap.xml")
+    if not os.path.isfile(path):
+        rep.error("sitemap", "sitemap.xml is missing")
+        return
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError as e:
+        rep.error("sitemap", f"sitemap.xml is not well-formed XML: {e}")
+        return
+    locs = [el.text.strip() for el in root.iter() if el.tag.endswith("}loc") or el.tag == "loc"]
+    seen = set()
+    for loc in locs:
+        if loc in seen:
+            rep.error("sitemap", f"duplicate URL {loc}")
+        seen.add(loc)
+        if not loc.startswith(SITE + "/"):
+            rep.error("sitemap", f"{loc} is not a {SITE} URL")
             continue
-        with open(path) as f:
-            index = json.load(f)
-        ids = [e["id"] for e in index["docs"]]
-        if len(ids) != len(set(ids)):
-            rep.error("search", f"{locale}: duplicate search entry ids")
-        pages = {e["path"] for e in index["docs"] if "#" not in e["path"]}
-        expected = {prefix + ("/" + r if r else "") for r in routes[locale]}
-        for r in sorted(expected - pages - {prefix}):
-            rep.error("search", f"{locale}: page {r} is not in the search index")
-        anchors = {}
-        for e in index["docs"]:
-            target, _, frag = e["path"].partition("#")
-            f = resolve(build, target)
-            if f is None:
-                rep.error("search", f"{locale}: entry {e['path']} does not resolve to a page")
-                continue
-            if frag:
-                if f not in anchors:
-                    p = PageParser()
-                    p.feed(open(f, encoding="utf-8").read())
-                    anchors[f] = p.ids
-                if frag not in anchors[f]:
-                    rep.error("search", f"{locale}: entry {e['path']} points to a missing anchor")
-        for loc, kind, query, want in SEARCH_CASES:
-            if loc != locale:
-                continue
-            got = search(index, query)
-            if want is None:
-                if got:
-                    rep.error("search", f"{locale} {kind} query {query!r} returned {got[0]['path']}, want no results")
-                continue
-            wants = want if isinstance(want, tuple) else (want,)
-            if not got or got[0]["path"] not in wants:
-                rep.error("search", f"{locale} {kind} query {query!r} top result {got[0]['path'] if got else None}, want {wants}")
-                continue
-            f = resolve(build, got[0]["path"])
-            if f is None or got[0]["title"] not in html.unescape(open(f, encoding="utf-8").read()):
-                rep.error("search", f"{locale} {kind} query {query!r}: selecting the result does not open the matching document")
+        route = "/" + loc[len(SITE) + 1:]
+        target = route.rstrip("/") or "/"
+        if resolve(build, target) is None:
+            hint = docs_replacement(target)
+            rep.error("sitemap", f"{loc} does not resolve" + (f" (documentation moved: {hint})" if hint else ""))
+    listed = {("/" + l[len(SITE) + 1:]).rstrip("/") or "/" for l in locs if l.startswith(SITE + "/")}
+    for r in sorted(r for r in generated if indexable(r)):
+        if r not in listed:
+            rep.error("sitemap", f"route {r} is not listed in sitemap.xml")
 
 
 # ── build orchestration ─────────────────────────────────────────────────────
@@ -413,8 +316,7 @@ def clean_copy(dest):
 
 
 def krew_build(work):
-    # `krew build --output` does not redirect per-locale book output, so the build runs
-    # in an isolated copy of the checkout with the default output directory.
+    # Build in an isolated copy of the checkout so stale local output cannot leak in.
     clean_copy(work)
     r = subprocess.run(["krew", "build"], cwd=work, capture_output=True, text=True)
     if r.returncode != 0:
@@ -439,32 +341,28 @@ def normalized_digest(build):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build-dir")
-    ap.add_argument("--content", default=os.path.join(ROOT, "content"))
-    ap.add_argument("--public", default=os.path.join(ROOT, "public"))
     ap.add_argument("--determinism", action="store_true")
     ap.add_argument("--update-manifest", action="store_true")
-    ap.add_argument("--content-only", action="store_true")
     a = ap.parse_args()
 
     rep = Report()
-    routes = lint_content(a.content, a.public, rep)
     tmp = None
-    if not a.content_only:
-        build = a.build_dir
-        if not build:
-            tmp = tempfile.mkdtemp(prefix="krewire-site-")
-            build = krew_build(os.path.join(tmp, "a"))
-            print(f"▶ built clean checkout in {build}")
-        pages = scan_pages(build)
-        generated = check_routes(build, routes, pages, rep)
-        check_manifest(manifest_of(build, generated), rep, a.update_manifest)
-        check_links(build, pages, rep)
-        check_search(build, routes, rep)
-        if a.determinism:
-            other = krew_build(os.path.join(tmp or tempfile.mkdtemp(prefix="krewire-site-"), "b"))
-            if normalized_digest(build) != normalized_digest(other):
-                rep.error("determinism", "two clean builds differ after normalizing search-index generated_at")
-        print(f"▶ checked {len(pages)} pages, {len(generated)} routes")
+    build = a.build_dir
+    if not build:
+        tmp = tempfile.mkdtemp(prefix="krewire-site-")
+        build = krew_build(os.path.join(tmp, "a"))
+        print(f"▶ built clean checkout in {build}")
+    pages = scan_pages(build)
+    generated = check_routes(build, source_routes(), pages, rep)
+    check_manifest(manifest_of(build, generated), rep, a.update_manifest)
+    check_links(build, pages, rep)
+    check_locales(build, pages, rep)
+    check_sitemap(build, generated, rep)
+    if a.determinism:
+        other = krew_build(os.path.join(tmp or tempfile.mkdtemp(prefix="krewire-site-"), "b"))
+        if normalized_digest(build) != normalized_digest(other):
+            rep.error("determinism", "two clean builds differ after normalizing search-index generated_at")
+    print(f"▶ checked {len(pages)} pages, {len(generated)} routes, {len(LOCALE_FALLBACKS)} locale fallbacks")
     if tmp:
         shutil.rmtree(tmp, ignore_errors=True)
     for needle, reason in rep.known:

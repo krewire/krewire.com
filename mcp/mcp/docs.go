@@ -14,6 +14,9 @@ import (
 	"time"
 )
 
+// docsSiteURL is the public documentation site that DocPage.URL points to.
+const docsSiteURL = "https://docs.krewire.com"
+
 // IndexReadiness represents the operational readiness status of the documentation indexer.
 type IndexReadiness string
 
@@ -58,7 +61,7 @@ type DocPage struct {
 	Description string   `json:"description"`
 	Tags        []string `json:"tags,omitempty"`
 	Content     string   `json:"content"`
-	URL         string   `json:"url"` // e.g. "https://krewire.com/docs/getting-started/quickstart"
+	URL         string   `json:"url"` // e.g. "https://docs.krewire.com/getting-started/quickstart"
 }
 
 // DocSummary represents documentation chapter metadata without the full markdown body.
@@ -385,15 +388,14 @@ func parseDocPage(fullPath, raw string) DocPage {
 		desc = fallbackDescription(body)
 	}
 
-	canonicalURL := "https://krewire.com/docs"
-	if cleanPath != "" && cleanPath != "index" {
-		canonicalURL = "https://krewire.com/docs/" + cleanPath
-	}
+	// The documentation is published at docs.krewire.com (English at the root,
+	// Indonesian under /id); krewire.com/docs no longer exists.
+	canonicalURL := docsSiteURL
 	if locale == "id" {
-		canonicalURL = "https://krewire.com/id/docs"
-		if cleanPath != "" && cleanPath != "index" {
-			canonicalURL = "https://krewire.com/id/docs/" + cleanPath
-		}
+		canonicalURL += "/id"
+	}
+	if cleanPath != "" && cleanPath != "index" {
+		canonicalURL += "/" + cleanPath
 	}
 
 	return DocPage{

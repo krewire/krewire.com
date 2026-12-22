@@ -84,6 +84,13 @@ jobs:
           CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "${RUNNER_TEMP}/bin/krew" ./cli
           echo "${RUNNER_TEMP}/bin" >> "$GITHUB_PATH"
 
+      # Builds a clean copy of the checkout twice in a temp dir: routes, manifest
+      # (tests/site/manifest.json), links, canonical URLs, locale fallbacks,
+      # sitemap, and normalized build determinism. The documentation and its
+      # search index are built and checked by krewire/krewire (docs.krewire.com).
+      - name: Route, link, locale, and sitemap smoke (clean isolated build)
+        run: python3 scripts/py/site_smoke.py --determinism
+
       - name: Browser smoke (desktop + mobile, JS disabled/failed)
         env:
           REQUIRE_BROWSER: "1"

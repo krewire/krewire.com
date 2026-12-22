@@ -538,8 +538,8 @@ func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
 			"legacy_sse":     base + "/sse",
 			"legacy_message": base + "/message",
 		},
-		"documentation": "https://krewire.com/docs/getting-started/mcp-server",
-		"repository":    "https://pkg.krewire.com/go/app.com",
+		"documentation": docsSiteURL + "/getting-started/mcp-server",
+		"repository":    "https://github.com/krewire/krewire.com",
 	})
 }
 

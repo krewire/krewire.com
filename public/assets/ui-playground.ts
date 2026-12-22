@@ -152,8 +152,11 @@
     });
 
     var actions = el('div', { class: 'cpv-actions' });
-    var copySrc = el('button', { type: 'button', class: 'cpv-btn' }, t.copySource);
-    var copyUse = el('button', { type: 'button', class: 'cpv-btn cpv-btn-primary' }, t.copyUsage);
+    // 'type' is quoted on purpose: the krew TypeScript transpiler (pkg.krewire.com/go/ui/ts)
+    // mistakes a repeated unquoted `type: '...'` object key for a type annotation and
+    // emits `{ type, ... }`, a ReferenceError that stops every preview from hydrating.
+    var copySrc = el('button', { 'type': 'button', class: 'cpv-btn' }, t.copySource);
+    var copyUse = el('button', { 'type': 'button', class: 'cpv-btn cpv-btn-primary' }, t.copyUsage);
     actions.appendChild(copySrc);
     actions.appendChild(copyUse);
     if (!document.querySelector('.cpv-page')) {
@@ -224,7 +227,7 @@
         var group = el('div', { class: 'cpv-group', role: 'group', 'aria-label': axis });
         group.appendChild(el('span', { class: 'cpv-group-label' }, axis));
         values.forEach(function (v) {
-          var b = el('button', { type: 'button', class: 'cpv-toggle', 'data-axis': axis, 'data-value': v, 'aria-pressed': 'false' }, v);
+          var b = el('button', { 'type': 'button', class: 'cpv-toggle', 'data-axis': axis, 'data-value': v, 'aria-pressed': 'false' }, v);
           b.addEventListener('click', function () { state[axis] = v; render(); });
           group.appendChild(b);
         });

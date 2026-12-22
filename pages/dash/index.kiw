@@ -2,6 +2,7 @@
 title: "Krewire Dash — AI-Native Virtual Workspace & Execution Sandbox"
 description: "Sovereign, sandboxed cloud environments where human developers and autonomous Krew AI agents build, test, and collaborate inside the same execution boundary."
 layout: Landing
+Canonical: "/dash"
 ---
 
 <!-- =====================================================================

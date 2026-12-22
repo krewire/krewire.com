@@ -411,6 +411,7 @@ Krewire menyediakan dukungan MCP native.
 		"/docs/getting-started/mcp-server",
 		"https://krewire.com/docs/getting-started/mcp-server",
 		"http://localhost:8080/docs/getting-started/mcp-server",
+		"https://docs.krewire.com/getting-started/mcp-server",
 		"  getting-started/mcp-server  ",
 	}
 
@@ -429,6 +430,7 @@ Krewire menyediakan dukungan MCP native.
 		"id/getting-started/mcp-server",
 		"/id/docs/getting-started/mcp-server",
 		"https://krewire.com/id/docs/getting-started/mcp-server",
+		"https://docs.krewire.com/id/getting-started/mcp-server",
 	}
 	for _, v := range idVariants {
 		doc, err := idx.Get(v, "")
@@ -436,6 +438,25 @@ Krewire menyediakan dukungan MCP native.
 			t.Errorf("failed to retrieve ID variant %q: %v", v, err)
 		} else if doc.Locale != "id" {
 			t.Errorf("ID variant %q returned locale %q, expected 'id'", v, doc.Locale)
+		}
+	}
+
+	// Document URLs point to the published documentation site, and feeding
+	// them back to get_doc resolves the same page (krewire.com/docs is gone).
+	for locale, want := range map[string]string{
+		"en": "https://docs.krewire.com/getting-started/mcp-server",
+		"id": "https://docs.krewire.com/id/getting-started/mcp-server",
+	} {
+		doc, err := idx.Get("getting-started/mcp-server", locale)
+		if err != nil {
+			t.Fatalf("[%s] get mcp-server: %v", locale, err)
+		}
+		if doc.URL != want {
+			t.Errorf("[%s] doc.URL = %q, want %q", locale, doc.URL, want)
+		}
+		again, err := idx.Get(doc.URL, "")
+		if err != nil || again.Path != doc.Path || again.Locale != locale {
+			t.Errorf("[%s] get_doc(%q) did not round-trip: %+v %v", locale, doc.URL, again, err)
 		}
 	}
 

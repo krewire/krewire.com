@@ -2,6 +2,7 @@
 title: "Krewire MCP Server — Native AI Context for Your Stack"
 description: "Give every AI agent and IDE live access to Krewire architecture rules, docs search, UI components, and CLI scaffolding over JSON-RPC 2.0."
 layout: Landing
+Canonical: "/mcp"
 ---
 
 <!-- 1. HERO -->

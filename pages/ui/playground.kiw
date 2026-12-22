@@ -2,6 +2,7 @@
 title: "Krewire UI Playground — Live Component Previews"
 description: "Switch variants and sizes of real Krewire UI components, compare light and dark themes, and copy the .kiw source or a usage example."
 layout: Landing
+Canonical: "/ui/playground"
 ---
 
 <section class="w-full bg-bg dark:bg-bg-dark bg-dots py-12 sm:py-16 border-b-2 border-border">
@@ -27,13 +28,13 @@ layout: Landing
 
 <section class="w-full bg-bg dark:bg-bg-dark py-8 sm:py-12">
   <div class="container cpv-page">
-    <ComponentPreview name="Button" slug="button" docs="/docs/ui/components/button" i18n="playground.button_desc" description="Primary interactive element. Variants map to intent; sizes follow the sm / md / lg scale." />
-    <ComponentPreview name="Badge" slug="badge" docs="/docs/ui/components/badge" i18n="playground.badge_desc" description="Compact status or category label in seven semantic colours and two sizes." />
-    <ComponentPreview name="Input" slug="input" docs="/docs/ui/components/input" i18n="playground.input_desc" description="Labelled text field with help text, validation error, and disabled states." />
-    <ComponentPreview name="Card" slug="card" docs="/docs/ui/components/card" i18n="playground.card_desc" description="Surface container with a title block and a body slot, in four emphasis variants." />
-    <ComponentPreview name="Modal" slug="modal" docs="/docs/ui/components/modal" i18n="playground.modal_desc" description="Native dialog element. Press the button inside the preview to open it; Esc or the buttons close it." />
-    <ComponentPreview name="Tabs" slug="tabs" docs="/docs/ui/components/tabs" i18n="playground.tabs_desc" description="Accessible tab list. Click a tab inside the preview to move the active state." />
-    <ComponentPreview name="Alert" slug="alert" docs="/docs/ui/components/alert" i18n="playground.alert_desc" description="Inline feedback banner for info, success, warning, and error messages." />
+    <ComponentPreview name="Button" slug="button" docs="https://docs.krewire.com/ui/components/button" i18n="playground.button_desc" description="Primary interactive element. Variants map to intent; sizes follow the sm / md / lg scale." />
+    <ComponentPreview name="Badge" slug="badge" docs="https://docs.krewire.com/ui/components/badge" i18n="playground.badge_desc" description="Compact status or category label in seven semantic colours and two sizes." />
+    <ComponentPreview name="Input" slug="input" docs="https://docs.krewire.com/ui/components/input" i18n="playground.input_desc" description="Labelled text field with help text, validation error, and disabled states." />
+    <ComponentPreview name="Card" slug="card" docs="https://docs.krewire.com/ui/components/card" i18n="playground.card_desc" description="Surface container with a title block and a body slot, in four emphasis variants." />
+    <ComponentPreview name="Modal" slug="modal" docs="https://docs.krewire.com/ui/components/modal" i18n="playground.modal_desc" description="Native dialog element. Press the button inside the preview to open it; Esc or the buttons close it." />
+    <ComponentPreview name="Tabs" slug="tabs" docs="https://docs.krewire.com/ui/components/tabs" i18n="playground.tabs_desc" description="Accessible tab list. Click a tab inside the preview to move the active state." />
+    <ComponentPreview name="Alert" slug="alert" docs="https://docs.krewire.com/ui/components/alert" i18n="playground.alert_desc" description="Inline feedback banner for info, success, warning, and error messages." />
   </div>
 </section>
 

@@ -42,7 +42,7 @@ Before submitting changes (target local Go modules explicitly since `go.work` al
 python3 scripts/py/check-i18n-parity.py
 python3 scripts/py/sync-i18n.py --check
 python3 -m unittest discover -s scripts/py -p 'test_*.py'
-python3 scripts/py/site_smoke.py            # clean krew build + routes, links, search
+python3 scripts/py/site_smoke.py            # clean krew build + routes, links, locales, sitemap
 ./scripts/sh/mcp-gates.sh                    # remote MCP server gates
 node --experimental-websocket scripts/js/browser-smoke.mjs   # optional, needs Chromium
 gofmt -l .

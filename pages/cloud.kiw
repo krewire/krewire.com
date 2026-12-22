@@ -2,6 +2,7 @@
 title: "Krewire Cloud — Pure-Go PaaS"
 description: "Deploy pure-Go Krewire apps, static .kiw sites, and services with zero-config simplicity."
 layout: Landing
+Canonical: "/cloud"
 ---
 
 <section class="py-16">
