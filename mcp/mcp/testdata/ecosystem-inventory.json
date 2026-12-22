@@ -3,16 +3,6 @@
   "generated_at": "2026-12-11T07:09:19Z",
   "repositories": [
     {
-      "name": "agent",
-      "visibility": "public",
-      "archived": false,
-      "modules": [
-        "conformance",
-        "core",
-        "version"
-      ]
-    },
-    {
       "name": "auth",
       "visibility": "private",
       "archived": false,

@@ -544,7 +544,7 @@ func TestRecommendPackages(t *testing.T) {
 		t.Errorf("workload = %q, want app", sc.Workload)
 	}
 	joined := fmtJSON(sc.GoModules)
-	for _, want := range []string{"hub/postgres", "hub/redis", "krewire/orm"} {
+	for _, want := range []string{"go/data/postgres", "go/data/redis", "go/data/orm"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("expected module %q in %s", want, joined)
 		}

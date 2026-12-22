@@ -4,6 +4,17 @@ name: Nightly Pipeline
 # Krewire.com Official Portal Nightly Build Pipeline (ADR-R7P3K)
 # Automated daily bundle of official portal static assets
 # Triggered daily on schedule from branch 'main' or via manual dispatch
+#
+# Gate policy (krewire.com#51):
+#   mcp-catalog-drift          REQUIRED (release-blocking). build-site and
+#                              publish both `need` it, so a failed, cancelled,
+#                              or skipped catalog check skips the bundle and
+#                              the release, and the run concludes as failed.
+#   ecosystem-inventory-drift  ADVISORY. The live organization comparison needs
+#                              the optional KREWIRE_INVENTORY_TOKEN; the
+#                              reviewed snapshot is enforced by mcp-gates in CI
+#                              on every push. It is not a publish dependency;
+#                              a failure still marks the run as failed.
 # ─────────────────────────────────────────────────────────────────────────────
 
 on:
@@ -43,7 +54,8 @@ jobs:
           echo "Generated Portal Nightly Version: ${VER}"
 
   mcp-catalog-drift:
-    name: MCP component catalog drift vs krewire/ui main
+    # REQUIRED gate: see the policy in the header.
+    name: MCP component catalog drift vs krewire/go main
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,15 +69,17 @@ jobs:
           go-version-file: mcp/go.mod
           cache: false
 
-      # Fails when krewire/ui main has added, removed, or changed components
-      # since the pinned lock: regenerate with `go generate ./mcp/...`.
-      - name: Run MCP gates against krewire/ui main
+      # Fails when ui/components on krewire/go main (formerly krewire/ui) has
+      # added, removed, or changed components since the pinned lock: regenerate
+      # with `go generate ./mcp/...`.
+      - name: Run MCP gates against krewire/go main
         env:
-          UI_REF: origin/main
+          GO_REF: origin/main
         run: ./scripts/sh/mcp-gates.sh
 
   ecosystem-inventory-drift:
-    name: MCP ecosystem manifest drift vs GitHub organization
+    # ADVISORY check: see the policy in the header.
+    name: MCP ecosystem manifest drift vs GitHub organization (advisory)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -92,11 +106,12 @@ jobs:
           fi
           python3 scripts/py/ecosystem-inventory.py -o "${RUNNER_TEMP}/inventory.json"
           export KREWIRE_INVENTORY="${RUNNER_TEMP}/inventory.json"
-          UI_DIR="" ./scripts/sh/mcp-gates.sh
+          GO_DIR="" ./scripts/sh/mcp-gates.sh
 
   build-site:
     name: Build Portal Static Artifacts (Nightly)
-    needs: [classify]
+    # The required catalog gate must pass before anything is built.
+    needs: [classify, mcp-catalog-drift]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -146,11 +161,18 @@ jobs:
 
   publish:
     name: Publish Nightly Release Assets
-    needs: [classify, build-site]
+    # Listed explicitly (not only through build-site) so publication can never
+    # be decoupled from the required gate by a future change to build-site.
+    needs: [classify, mcp-catalog-drift, build-site]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    if: inputs.dry_run != true
+    # success() is implicit, but spell the required results out so a skipped
+    # or cancelled gate can never satisfy this condition.
+    if: >-
+      inputs.dry_run != true &&
+      needs.mcp-catalog-drift.result == 'success' &&
+      needs.build-site.result == 'success'
     steps:
       - name: Checkout Code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -184,6 +206,7 @@ jobs:
             - **Commit**: `${{ github.sha }}`
             - **Build Date**: `$(date -u +"%Y-%m-%d %H:%M:%S UTC")`
             - **Distribution**: Standalone Static SSG Assets (`krew build`)
+            - **Required gates**: MCP component catalog drift vs krewire/go main (passed)
             
             #### Checksums (SHA-256)
             ```

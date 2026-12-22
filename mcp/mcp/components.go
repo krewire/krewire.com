@@ -9,7 +9,7 @@ import (
 	"pkg.krewire.com/go/ui/components"
 )
 
-// ComponentDetail is one .kiw UI component from the authoritative krewire/ui catalog.
+// ComponentDetail is one .kiw UI component from the authoritative pkg.krewire.com/go/ui catalog.
 //
 // list_components returns the canonical metadata fields. get_component returns
 // the same fields plus implementation guidance (Template, Install, Usage,
@@ -34,7 +34,7 @@ type ComponentDetail struct {
 	RequiredComponents []string `json:"required_components,omitempty"`
 }
 
-// CatalogInfo records which krewire/ui source the catalog was built from and
+// CatalogInfo records which pkg.krewire.com/go/ui source the catalog was built from and
 // whether it matches the pinned lock (components.lock.json).
 type CatalogInfo struct {
 	Source          string   `json:"source"`
@@ -47,14 +47,14 @@ type CatalogInfo struct {
 	Drift           []string `json:"drift,omitempty"`
 }
 
-// ComponentCatalog is the in-memory catalog generated from krewire/ui at build time.
+// ComponentCatalog is the in-memory catalog generated from pkg.krewire.com/go/ui at build time.
 type ComponentCatalog struct {
 	mu         sync.RWMutex
 	info       CatalogInfo
 	components map[string]ComponentDetail
 }
 
-// NewComponentCatalog builds the catalog from the linked krewire/ui module.
+// NewComponentCatalog builds the catalog from the linked pkg.krewire.com/go/ui module.
 // Every embedded .kiw file is included; files without authored metadata are
 // listed with metadata_status "source_only" rather than silently omitted.
 func NewComponentCatalog() *ComponentCatalog {
@@ -72,7 +72,7 @@ func (c *ComponentCatalog) load() {
 			continue // metadata without source cannot be used
 		}
 		d := ComponentDetail{Name: lc.Name, Category: lc.Category, File: lc.File, MetadataStatus: "source_only",
-			Description: "No authored metadata in krewire/ui; read the template via get_component."}
+			Description: "No authored metadata in pkg.krewire.com/go/ui; read the template via get_component."}
 		if meta, ok := components.Registry[lc.Name]; ok {
 			d = ComponentDetail{
 				Name:           meta.Name,

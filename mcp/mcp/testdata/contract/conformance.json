@@ -845,11 +845,11 @@
       "expect": {
         "is_error": false,
         "structured_equals": {
-          "count": 66,
-          "total": 66
+          "count": 102,
+          "total": 102
         },
         "min_items": {
-          "components": 66
+          "components": 102
         }
       }
     },
@@ -869,7 +869,7 @@
       "expect": {
         "is_error": false,
         "structured_equals": {
-          "total": 66
+          "total": 102
         },
         "min_items": {
           "components": 1

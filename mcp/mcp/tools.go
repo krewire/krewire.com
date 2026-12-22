@@ -226,7 +226,7 @@ var toolRegistry = []toolDef{
 }
 
 // componentsSummary describes catalog coverage, claiming completeness only
-// when the parity check against the pinned krewire/ui revision passes.
+// when the parity check against the pinned krewire/go revision passes.
 func componentsSummary(s *Server) string {
 	info := s.components.Info()
 	rev := info.UIRevision
@@ -234,9 +234,9 @@ func componentsSummary(s *Server) string {
 		rev = rev[:12]
 	}
 	if info.ParityVerified {
-		return fmt.Sprintf("Lists all %d .kiw UI components of krewire/ui %s (revision %s), generated from the UI source.", info.Components, info.UIVersion, rev)
+		return fmt.Sprintf("Lists all %d .kiw UI components of pkg.krewire.com/go/ui %s (krewire/go revision %s), generated from the UI source.", info.Components, info.UIVersion, rev)
 	}
-	return fmt.Sprintf("Lists %d .kiw UI components from krewire/ui %s; parity with the pinned revision %s is NOT verified (%d drift findings).", info.Components, info.UIVersion, rev, len(info.Drift))
+	return fmt.Sprintf("Lists %d .kiw UI components from pkg.krewire.com/go/ui %s; parity with the pinned krewire/go revision %s is NOT verified (%d drift findings).", info.Components, info.UIVersion, rev, len(info.Drift))
 }
 
 var workloads = []string{"app", "site", "book", "cli", "worker", "service", "gateway", "infra"}

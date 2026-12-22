@@ -14,10 +14,15 @@ type relevanceCase struct {
 	Relevant []string `json:"relevant"`
 }
 
-// loadContentIndex indexes the repository's real content tree.
+// loadContentIndex indexes the real documentation tree: $KREWIRE_CONTENT_DIR
+// (content/ of krewire/krewire, set by scripts/sh/mcp-gates.sh) or, for older
+// checkouts, ../../content.
 func loadContentIndex(t *testing.T) *DocIndexer {
 	t.Helper()
-	dir := filepath.Join("..", "..", "content")
+	dir := os.Getenv("KREWIRE_CONTENT_DIR")
+	if dir == "" {
+		dir = filepath.Join("..", "..", "content")
+	}
 	if _, err := os.Stat(dir); err != nil {
 		t.Skipf("content tree not available at %s: %v", dir, err)
 	}
