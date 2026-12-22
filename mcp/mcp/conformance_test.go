@@ -9,16 +9,16 @@ import (
 	"testing/fstest"
 )
 
-func TestComponents_66CatalogParity(t *testing.T) {
+func TestComponents_102CatalogParity(t *testing.T) {
 	cat := NewComponentCatalog()
 	count := cat.Count()
-	if count != 66 {
-		t.Fatalf("expected 66 components in authoritative catalog, got %d", count)
+	if count != 102 {
+		t.Fatalf("expected 102 components in authoritative catalog, got %d", count)
 	}
 
 	allComps := cat.List("")
-	if len(allComps) != 66 {
-		t.Fatalf("expected List(\"\") to return 66 components, got %d", len(allComps))
+	if len(allComps) != 102 {
+		t.Fatalf("expected List(\"\") to return 102 components, got %d", len(allComps))
 	}
 
 	// Verify key components exist

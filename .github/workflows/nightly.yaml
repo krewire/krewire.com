@@ -43,7 +43,7 @@ jobs:
           echo "Generated Portal Nightly Version: ${VER}"
 
   mcp-catalog-drift:
-    name: MCP component catalog drift vs krewire/ui main
+    name: MCP component catalog drift vs krewire/go main
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,11 +57,12 @@ jobs:
           go-version-file: mcp/go.mod
           cache: false
 
-      # Fails when krewire/ui main has added, removed, or changed components
-      # since the pinned lock: regenerate with `go generate ./mcp/...`.
-      - name: Run MCP gates against krewire/ui main
+      # Fails when ui/components on krewire/go main (formerly krewire/ui) has
+      # added, removed, or changed components since the pinned lock: regenerate
+      # with `go generate ./mcp/...`.
+      - name: Run MCP gates against krewire/go main
         env:
-          UI_REF: origin/main
+          GO_REF: origin/main
         run: ./scripts/sh/mcp-gates.sh
 
   ecosystem-inventory-drift:
@@ -92,7 +93,7 @@ jobs:
           fi
           python3 scripts/py/ecosystem-inventory.py -o "${RUNNER_TEMP}/inventory.json"
           export KREWIRE_INVENTORY="${RUNNER_TEMP}/inventory.json"
-          UI_DIR="" ./scripts/sh/mcp-gates.sh
+          GO_DIR="" ./scripts/sh/mcp-gates.sh
 
   build-site:
     name: Build Portal Static Artifacts (Nightly)

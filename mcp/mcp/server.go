@@ -161,7 +161,7 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 				"name":    "krewire",
 				"version": ServerVersion,
 			},
-			"instructions": fmt.Sprintf("Model Context Protocol (MCP) server for developers building projects with the Krewire ecosystem. Provides lexical documentation search, the %d-component .kiw UI catalog generated from krewire/ui, Go package recommendations, zero-config CLI workflows, and ORM migration scaffolding.", s.components.Count()),
+			"instructions": fmt.Sprintf("Model Context Protocol (MCP) server for developers building projects with the Krewire ecosystem. Provides lexical documentation search, the %d-component .kiw UI catalog generated from pkg.krewire.com/go/ui (krewire/go), Go package recommendations, zero-config CLI workflows, and ORM migration scaffolding.", s.components.Count()),
 		}, nil
 
 	case "ping":

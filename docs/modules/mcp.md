@@ -15,7 +15,7 @@ The public contract (tools, arguments, results, error categories, endpoints, lim
   - `tools.go` — tool registry (single source for `tools/list` and `tools/call`), typed result DTOs.
   - `contract.go` — protocol versions, error categories (`invalid_arguments`, `not_found`, `unavailable`, `resource_limit`, `internal`), reflection-derived `outputSchema`.
   - `docs.go`, `search.go` — documentation index with readiness/provenance (`IndexInfo`) and lexical, field-weighted search with bounded excerpts.
-  - `components.go`, `catalog_lock.go`, `components.lock.json` — UI catalog compiled from `github.com/krewire/ui/components` and pinned to an upstream revision (`go generate ./mcp/...`).
+  - `components.go`, `catalog_lock.go`, `components.lock.json` — UI catalog compiled from `pkg.krewire.com/go/ui/components` (`ui/components` of `krewire/go`, formerly `krewire/ui`) and pinned to a `krewire/go` revision (`go generate ./mcp/...`).
   - `ecosystem.go`, `ecosystem.json` — versioned ecosystem manifest, disclosure policy, inventory drift checks, manifest-driven layering rules.
   - `http.go`, `stdio.go` — transports (bounded sessions, queues, bodies; `/mcp/health` liveness, `/mcp/ready` readiness).
   - `testdata/contract/` — protocol conformance fixture (run over direct, stdio, HTTP, and SSE) and golden contract snapshot.

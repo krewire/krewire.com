@@ -9,7 +9,7 @@ import (
 	"pkg.krewire.com/go/ui/components"
 )
 
-const regenerateHint = "regenerate with `go generate ./mcp/...` against the intended krewire/ui revision and review the diff"
+const regenerateHint = "regenerate with `go generate ./mcp/...` against the intended krewire/go revision and review the diff"
 
 func TestCatalogParity_PinnedLockMatchesUISource(t *testing.T) {
 	pinned, err := PinnedComponentLock()
@@ -21,7 +21,7 @@ func TestCatalogParity_PinnedLockMatchesUISource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if drift := DiffComponentLock(pinned, live); len(drift) > 0 {
-		t.Fatalf("component catalog drift against krewire/ui %s:\n  %s\n%s", pinned.UIRevision, strings.Join(drift, "\n  "), regenerateHint)
+		t.Fatalf("component catalog drift against krewire/go %s:\n  %s\n%s", pinned.UIRevision, strings.Join(drift, "\n  "), regenerateHint)
 	}
 	if len(pinned.UIRevision) != 40 {
 		t.Errorf("lock must pin a full git revision, got %q", pinned.UIRevision)
@@ -30,8 +30,8 @@ func TestCatalogParity_PinnedLockMatchesUISource(t *testing.T) {
 
 func TestCatalogParity_EverySourceFileIsRepresented(t *testing.T) {
 	files, _ := fs.Glob(components.FS, "*.kiw")
-	if len(files) != 66 {
-		t.Errorf("krewire/ui ships %d .kiw files; the catalog contract documents 66 — update this test and the docs together", len(files))
+	if len(files) != 102 {
+		t.Errorf("krewire/go ui/components ships %d .kiw files; the catalog contract documents 102 — update this test and the docs together", len(files))
 	}
 	cat := NewComponentCatalog()
 	if cat.Count() != len(files) {
@@ -121,7 +121,7 @@ func TestCatalog_CategoryFilterKeepsGlobalCatalog(t *testing.T) {
 
 func TestCatalog_DescriptionClaimsCompletenessOnlyWhenVerified(t *testing.T) {
 	srv := NewServer(createTestIndexer())
-	if !strings.HasPrefix(componentsSummary(srv), "Lists all 66 ") {
+	if !strings.HasPrefix(componentsSummary(srv), "Lists all 102 ") {
 		t.Fatalf("verified catalog summary = %q", componentsSummary(srv))
 	}
 	srv.components.info.ParityVerified = false

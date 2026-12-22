@@ -88,20 +88,20 @@
     },
     {
       "id": "C-UI-66",
-      "claim": "Krewire UI ships 66 .kiw components.",
+      "claim": "Krewire UI ships 102 .kiw components.",
       "category": "compatibility",
       "status": "implemented-verified",
       "pages": [
         "content/en/docs/00-index.md",
         "pages/mcp.kiw"
       ],
-      "scope": "krewire/ui components module at the revision pinned in mcp/mcp/components.lock.json.",
-      "verification": "TestCatalogParity_* (CI) and the nightly drift job against krewire/ui main",
+      "scope": "ui/components of krewire/go (module pkg.krewire.com/go/ui, formerly krewire/ui) at the revision pinned in mcp/mcp/components.lock.json.",
+      "verification": "TestCatalogParity_* (CI) and the nightly drift job against krewire/go main",
       "evidence": [
         "mcp/mcp/catalog_parity_test.go",
         "mcp/mcp/components.lock.json"
       ],
-      "limitations": "Counts the pinned revision; krewire/ui main may move ahead until the lock is regenerated.",
+      "limitations": "Counts the pinned revision; krewire/go main may move ahead until the lock is regenerated.",
       "last_verified": "2026-12-11",
       "tested_revision": "krewire.com fino (pre-merge)"
     },

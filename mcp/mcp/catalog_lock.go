@@ -13,14 +13,15 @@ import (
 	"pkg.krewire.com/go/ui/components"
 )
 
-//go:generate go run ./internal/gencatalog -out components.lock.json -ui-dir ../../../ui
+//go:generate go run ./internal/gencatalog -out components.lock.json -go-dir ../../../go
 
 //go:embed components.lock.json
 var componentLockData []byte
 
-// ComponentLock pins the krewire/ui component catalog this server was reviewed
-// against. It is generated from the authoritative UI source by
-// `go generate ./mcp/...` and checked in CI by the catalog parity tests.
+// ComponentLock pins the UI component catalog (ui/components of krewire/go,
+// formerly krewire/ui) this server was reviewed against. It is generated from
+// the authoritative UI source by `go generate ./mcp/...` and checked in CI by
+// the catalog parity tests.
 type ComponentLock struct {
 	Source          string            `json:"source"`
 	UIVersion       string            `json:"ui_version"`
@@ -45,7 +46,7 @@ const componentSource = "pkg.krewire.com/go/ui/components"
 // They are listed with metadata_status "source_only" instead of being omitted.
 const sourceOnlyCategory = "Uncategorized"
 
-// BuildComponentLock derives the lock from the linked krewire/ui module: every
+// BuildComponentLock derives the lock from the linked pkg.krewire.com/go/ui module: every
 // embedded .kiw file, whether or not it has catalog metadata.
 func BuildComponentLock(uiRevision string) (ComponentLock, error) {
 	m, err := components.LoadManifest()
@@ -129,7 +130,7 @@ func DiffComponentLock(pinned, live ComponentLock) []string {
 			drift = append(drift, fmt.Sprintf("unknown: %q exists in the source but not in the lock", lc.Name))
 		}
 		if !lc.Metadata {
-			drift = append(drift, fmt.Sprintf("source_only: %q has no authored metadata in krewire/ui", lc.Name))
+			drift = append(drift, fmt.Sprintf("source_only: %q has no authored metadata in pkg.krewire.com/go/ui", lc.Name))
 		}
 	}
 	if pinned.Count != len(pinned.Components) {

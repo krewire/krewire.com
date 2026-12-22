@@ -51,8 +51,11 @@ jobs:
           go-version-file: mcp/go.mod
           cache: false
 
-      # Clones krewire/ui at the revision pinned in mcp/mcp/components.lock.json,
-      # so catalog parity is checked against a fixed, reviewable source.
+      # Clones krewire/go (which absorbed krewire/ui; the catalog is ui/components
+      # of module pkg.krewire.com/go/ui) at the revision pinned in
+      # mcp/mcp/components.lock.json, so catalog parity is checked against a
+      # fixed, reviewable source, plus the krewire/krewire content tree for the
+      # end-to-end smoke test.
       - name: gofmt, vet, race tests, CGO-free build
         run: ./scripts/sh/mcp-gates.sh
 

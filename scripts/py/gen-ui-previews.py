@@ -10,14 +10,15 @@ loads these pages in light/dark iframes and switches between the prebuilt
 combinations, so the playground needs no network access and no client-side
 template engine.
 
-With `--kui <path-to-krewire/ui checkout>` the script also copies the raw
-component sources to `public/ui/source/<Name>.kiw.txt`, which back the
-"Copy .kiw Component" button. Use the same kui revision that the `krew`
-binary building the site was compiled against (CI builds krew with ui@main).
+With `--kui <path to ui/ of a krewire/go checkout>` (krewire/go absorbed the
+former krewire/ui repository) the script also copies the raw component sources
+to `public/ui/source/<Name>.kiw.txt`, which back the "Copy .kiw Component"
+button. Use the same revision that the `krew` binary building the site was
+compiled against (CI builds krew with krewire/go@main).
 
 Usage:
     python3 scripts/gen-ui-previews.py                 # regenerate pages
-    python3 scripts/gen-ui-previews.py --kui ../ui     # pages + sources
+    python3 scripts/gen-ui-previews.py --kui ../go/ui  # pages + sources
     python3 scripts/gen-ui-previews.py --check         # exit 1 if pages are stale
 """
 

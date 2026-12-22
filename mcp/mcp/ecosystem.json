@@ -30,7 +30,7 @@
       "layer": 2,
       "role": "Foundational Go Monorepo & Domain Libraries",
       "description": "Core domain modules (35 modules without root go.mod): web, orm, cache, sec, runtime, storage, lifecycle, model, errs, version.",
-      "canonical_url": "https://github.com/krewire/go",
+      "canonical_url": "https://github.com/krewire/krewire",
       "visibility": "public",
       "status": "active",
       "modules": [
@@ -82,7 +82,7 @@
       "layer": 2,
       "role": "Port & Adapter Repository for Third-Party Integrations",
       "description": "Public integration hub isolating external database drivers (sqlite, postgres, mysql, redis) and frontend compilers (svelte, tailwind, vue).",
-      "canonical_url": "https://github.com/krewire/go",
+      "canonical_url": "https://github.com/krewire/hub",
       "visibility": "public",
       "status": "active",
       "modules": [
@@ -289,7 +289,7 @@
       "layer": 5,
       "role": "Community Front Door & Contributor Portal",
       "description": "Community portal providing onboarding pathways, contributor guidance, quality gates documentation, and sponsorship transparent information.",
-      "canonical_url": "https://github.com/krewire/go.github.io",
+      "canonical_url": "https://github.com/krewire/krewire.github.io",
       "visibility": "public",
       "status": "active",
       "modules": [],

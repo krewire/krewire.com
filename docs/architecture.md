@@ -71,7 +71,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Fast, client-side modal search with keyboard shortcuts (`Cmd/Ctrl + K`) supporting both English and Indonesian documents.
 
 ### 5. UI Component Previews & Playground
-- Contains 66 single-file `.kiw` components in the Krewire UI design system.
+- Contains 102 single-file `.kiw` components in the Krewire UI design system (`ui/components` of `krewire/go`, module `pkg.krewire.com/go/ui`).
 - Interactive live previews for core components (`Button`, `Badge`, `Input`, `Card`, `Modal`, `Tabs`, `Alert`) are statically generated via `scripts/py/gen-ui-previews.py`.
 - Previews feature live light/dark theme toggles and one-click copyable `.kiw` component and usage snippets.
 - Accessible at `/ui/playground` and embedded directly in component documentation pages.
@@ -91,7 +91,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Exposes structured tools:
   - `docs_search`: Multilingual keyword and topic search across English and Indonesian documentation manuscripts.
   - `docs_get`: Retrieves complete markdown content for a given document chapter or path.
-  - `components_list`: Catalogs all 66 clean, modern `.kiw` design system components and starter packs.
+  - `components_list`: Catalogs all 102 clean, modern `.kiw` design system components and starter packs.
   - `components_get`: Retrieves component source templates and prop definitions.
   - `ecosystem_info`: Inspects cross-repository architecture, licensing, and package layers.
 

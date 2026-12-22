@@ -13,7 +13,7 @@ var update = flag.Bool("update", false, "rewrite golden contract fixtures")
 
 // contractSnapshot is the stable public surface: names, schemas, and URIs.
 // Descriptions are excluded because they carry catalog provenance that
-// legitimately changes when the krewire/ui pin moves.
+// legitimately changes when the krewire/go UI pin moves.
 func contractSnapshot(t *testing.T) []byte {
 	t.Helper()
 	srv := NewServer(createTestIndexer())
