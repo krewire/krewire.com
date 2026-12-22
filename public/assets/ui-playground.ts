@@ -245,13 +245,18 @@
       });
     });
 
-    var srcURL = base + 'ui/source/' + name + '.kiw.txt';
+    var srcURL = base + 'ui/source/components.json';
     function loadSource() {
       if (source !== null) return Promise.resolve(source);
       return fetch(srcURL).then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
-        return r.text();
-      }).then(function (text) { source = text; return text; });
+        return r.json();
+      }).then(function (map) {
+        var text = map && typeof map[name] === 'string' ? map[name] : '';
+        if (!text) throw new Error('missing');
+        source = text;
+        return text;
+      });
     }
     if (window.fetch) loadSource().catch(function () {});
 

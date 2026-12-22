@@ -187,9 +187,19 @@ def main():
 
     if kui:
         os.makedirs(SOURCES, exist_ok=True)
+        catalog = {}
         for spec in SPEC:
             src = os.path.join(kui, "components", spec["name"] + ".kiw")
-            shutil.copyfile(src, os.path.join(SOURCES, spec["name"] + ".kiw.txt"))
+            with open(src, encoding="utf-8") as sf:
+                catalog[spec["name"]] = sf.read()
+        out_json = os.path.join(SOURCES, "components.json")
+        body = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+        current = open(out_json, encoding="utf-8").read() if os.path.exists(out_json) else None
+        if current != body:
+            stale.append(os.path.relpath(out_json, ROOT))
+            if not check:
+                with open(out_json, "w", encoding="utf-8") as out:
+                    out.write(body)
 
     if check and stale:
         for p in stale:
