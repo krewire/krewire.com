@@ -73,7 +73,7 @@ func TestEcosystem_ManifestProvenance(t *testing.T) {
 	if manifest.LastVerified == "" {
 		t.Error("expected non-empty LastVerified")
 	}
-	if len(manifest.Repositories) != 12 {
+	if len(manifest.Repositories) != 11 {
 		t.Fatalf("expected 11 ecosystem repositories, got %d", len(manifest.Repositories))
 	}
 
@@ -88,9 +88,9 @@ func TestEcosystem_ManifestProvenance(t *testing.T) {
 		}
 	}
 
-	// Verify all 12 canonical repositories
+	// Verify all 11 canonical repositories
 	expectedRepos := []string{
-		"agent", "krewire", "hub", "krew", "tui", "ui", "cloud", "auth", "dash", "internal", "krewire.com", "krewire.github.io",
+		"krewire", "hub", "krew", "tui", "ui", "cloud", "auth", "dash", "internal", "krewire.com", "krewire.github.io",
 	}
 	for _, name := range expectedRepos {
 		if _, ok := repoMap[name]; !ok {

@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "315d1b1821b278fb03ac1fdd101cf774f3531eaa",
+  "ui_revision": "c5c5fe6ba32dcf6fd43463dfaf923659852196fa",
   "manifest_version": 1,
   "count": 102,
   "components": [
@@ -345,14 +345,14 @@
       "name": "NavMenu",
       "category": "Navigation",
       "file": "NavMenu.kiw",
-      "sha256": "2c15ab47e67c59f710925d28dbb67f1409dad0e207f0d7495a090fa569f5a68a",
+      "sha256": "13c3befb3768ab899f36d2ef7d3f551368ab0770f8febc67af870ae402d545f6",
       "metadata": true
     },
     {
       "name": "Navbar",
       "category": "Navigation",
       "file": "Navbar.kiw",
-      "sha256": "c72fafd4cbec8c758f969471ac28800c4578eb7e999378ac11ac8dcfab4051b5",
+      "sha256": "4300e935ecf22a997fb4e98c8d5abf0d9add8a29f434b28e6a642a74962ddf5f",
       "metadata": true
     },
     {
