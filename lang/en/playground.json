@@ -1,7 +1,7 @@
 {
   "eyebrow": "KREWIRE UI · LIVE PREVIEW",
   "title": "Component Playground",
-  "lead_html": "Every preview below is a real <code class=\"code-inline\">.kiw</code> component from <code class=\"code-inline\">github.com/krewire/ui</code>, rendered by <code class=\"code-inline\">krew build</code> for each variant and size. Toggle the options, compare the light and dark themes side by side, then copy the component source or the exact usage snippet. Nothing is fetched from the network.",
+  "lead_html": "Every preview below is a real <code class=\"code-inline\">.kiw</code> component from <code class=\"code-inline\">pkg.krewire.com/go/ui</code>, rendered by <code class=\"code-inline\">krew build</code> for each variant and size. Toggle the options, compare the light and dark themes side by side, then copy the component source or the exact usage snippet. Nothing is fetched from the network.",
   "docs_link": "Component docs →",
   "noscript_html": "The live preview needs JavaScript. You can still open the static preview page linked from the component docs.",
   "button_desc": "Primary interactive element. Variants map to intent; sizes follow the sm / md / lg scale.",

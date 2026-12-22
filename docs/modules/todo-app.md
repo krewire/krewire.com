@@ -2,14 +2,14 @@
 
 ## Purpose & Workspace Role
 
-`todo-app` is the companion full-stack Go tutorial application in `krewire.com/examples/todo-app/`. It demonstrates how a production-structured Krewire `app` workload combines `app.Container` dependency injection, pure-Go SQLite persistence via `krewire/orm` and `hub/sqlite`, embedded SQL migrations, server-side `.kiw` rendering, and CSRF-protected HTML form workflows into a single static binary.
+`todo-app` is the companion full-stack Go tutorial application in `krewire.com/examples/todo-app/`. It demonstrates how a production-structured Krewire `app` workload combines `app.Container` dependency injection, pure-Go SQLite persistence via `data/orm` and `data/sqlite` (both in the `data` module of `krewire/go`), embedded SQL migrations, server-side `.kiw` rendering, and CSRF-protected HTML form workflows into a single static binary.
 
 ---
 
 ## Architectural Position
 
-- **Ecosystem Layer**: Layer 5 example consuming Layer 2 libraries (`github.com/krewire/krewire/app`, `config`, `orm`, `validation`, `web`, `web/ssg`, `github.com/krewire/hub/sqlite`, and `github.com/krewire/ui/core`, `kiw`).
-- **Pure-Go Invariant**: Uses `github.com/krewire/hub/sqlite` (pure-Go SQLite driver) so the entire application compiles with `CGO_ENABLED=0`.
+- **Ecosystem Layer**: Layer 5 example consuming Layer 2 libraries (`pkg.krewire.com/go/app`, `config`, `orm`, `validation`, `web`, `web/ssg`, `pkg.krewire.com/go/data/sqlite`, and `pkg.krewire.com/go/ui/core`, `kiw`, all from [`krewire/go`](https://github.com/krewire/go)).
+- **Pure-Go Invariant**: Uses `pkg.krewire.com/go/data/sqlite` (pure-Go SQLite driver) so the entire application compiles with `CGO_ENABLED=0`.
 - **Package Structure**:
   - `main.go` — Thin entrypoint loading zero-configuration conventions via `config.LoadMetadata` and calling `app.New(meta).Run(meta.Addr())`.
   - `internal/config/` — Typed `Metadata` (`Project`, `Dev`) with `rconfig.Load`, `rconfig.Override`, and `validation.Struct`.

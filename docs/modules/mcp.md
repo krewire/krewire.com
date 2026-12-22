@@ -69,7 +69,7 @@ go run ./krewire-mcp-server --host 127.0.0.1 --port 8088 --docs ../content
 ## Verification
 
 ```bash
-./scripts/sh/mcp-gates.sh          # isolated workspace, krewire/ui at the pinned revision, race tests, smoke test
-UI_DIR=../ui ./scripts/sh/mcp-gates.sh
+./scripts/sh/mcp-gates.sh          # isolated workspace, krewire/go ui/ module at the pinned revision, race tests, smoke test
+GO_DIR=../go ./scripts/sh/mcp-gates.sh
 python3 scripts/py/mcp-smoke.py --url https://krewire.com/mcp   # deployed endpoint (release smoke)
 ```

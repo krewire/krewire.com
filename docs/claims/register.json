@@ -149,11 +149,10 @@
       "pages": [
         "content/en/docs/02-getting-started/07-dsl.md"
       ],
-      "scope": "external:krewire/ui kiw and dsl modules",
-      "verification": "ui/kiw/go.mod and ui/dsl/go.mod require only krewire modules (2026-12-11).",
+      "scope": "external:krewire/go ui module (packages ui/kiw and ui/dsl; formerly the krewire/ui repository)",
+      "verification": "ui/go.mod of krewire/go (module pkg.krewire.com/go/ui) declares no requirements, so ui/kiw and ui/dsl build from the standard library only (2026-12-22).",
       "evidence": [
-        "external:krewire/ui/kiw/go.mod",
-        "external:krewire/ui/dsl/go.mod"
+        "external:krewire/go/ui/go.mod"
       ],
       "limitations": "Point-in-time inspection; not yet automated.",
       "last_verified": "2026-12-11",

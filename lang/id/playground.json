@@ -1,7 +1,7 @@
 {
   "eyebrow": "KREWIRE UI · PRATINJAU LANGSUNG",
   "title": "Playground Komponen",
-  "lead_html": "Setiap pratinjau di bawah adalah komponen <code class=\"code-inline\">.kiw</code> asli dari <code class=\"code-inline\">github.com/krewire/ui</code> yang di-render oleh <code class=\"code-inline\">krew build</code> untuk setiap varian dan ukuran. Ganti opsi, bandingkan tema terang dan gelap berdampingan, lalu salin kode sumber komponen atau contoh penggunaannya. Tidak ada yang diambil dari jaringan.",
+  "lead_html": "Setiap pratinjau di bawah adalah komponen <code class=\"code-inline\">.kiw</code> asli dari <code class=\"code-inline\">pkg.krewire.com/go/ui</code> yang di-render oleh <code class=\"code-inline\">krew build</code> untuk setiap varian dan ukuran. Ganti opsi, bandingkan tema terang dan gelap berdampingan, lalu salin kode sumber komponen atau contoh penggunaannya. Tidak ada yang diambil dari jaringan.",
   "docs_link": "Dokumentasi komponen →",
   "noscript_html": "Pratinjau langsung membutuhkan JavaScript. Anda tetap dapat membuka halaman pratinjau statis yang ditautkan dari dokumentasi komponen.",
   "button_desc": "Elemen interaktif utama. Varian menunjukkan maksud aksi; ukuran mengikuti skala sm / md / lg.",
