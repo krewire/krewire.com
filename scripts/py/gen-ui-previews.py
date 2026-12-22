@@ -12,7 +12,7 @@ template engine.
 
 With `--kui <path to ui/ of a krewire/go checkout>` (krewire/go absorbed the
 former krewire/ui repository) the script also copies the raw component sources
-to `public/ui/source/<Name>.kiw.txt`, which back the "Copy .kiw Component"
+to `public/ui/source/components.json`, which back the "Copy .kiw Component"
 button. Use the same revision that the `krew` binary building the site was
 compiled against (CI builds krew with krewire/go@main).
 
@@ -23,8 +23,8 @@ Usage:
 """
 
 import html
+import json
 import os
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
