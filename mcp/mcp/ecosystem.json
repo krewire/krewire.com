@@ -7,25 +7,6 @@
   "architecture_layer_count": 7,
   "repositories": [
     {
-      "name": "agent",
-      "layer": 3,
-      "role": "Autonomous AI Agent Engine & SDLC Governance Runtime",
-      "description": "Public autonomous AI agent engine with multi-provider LLM integrations (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance runtime.",
-      "canonical_url": "https://github.com/krewire/agent",
-      "visibility": "public",
-      "status": "active",
-      "modules": [
-        "conformance",
-        "core",
-        "version"
-      ],
-      "invariants": [
-        "Pure Go stdlib runtime with zero CGO dependencies",
-        "Provides foundational agent engine consumed by krew CLI"
-      ],
-      "disclosure": "full"
-    },
-    {
       "name": "krewire",
       "layer": 2,
       "role": "Foundational Go Monorepo & Domain Libraries",
@@ -371,7 +352,7 @@
       "id": "INV-001",
       "pillar": "S1: Secure",
       "title": "Strict Downward-Only Layering",
-      "description": "Dependencies may flow only downward (Layer N → Layer < N). Higher layers must never be imported by lower layers. model (Layer 1) depends only on stdlib and errs.",
+      "description": "Dependencies may flow only downward (Layer N \u2192 Layer < N). Higher layers must never be imported by lower layers. model (Layer 1) depends only on stdlib and errs.",
       "enforcement": "Enforced by conformance layering tests (layering_test.go) across all repositories."
     },
     {
