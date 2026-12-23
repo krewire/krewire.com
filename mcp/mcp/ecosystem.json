@@ -106,8 +106,8 @@
     {
       "name": "tui",
       "layer": 2,
-      "role": "Pure-Go Terminal User Interface Primitives",
-      "description": "Lightweight, pure-Go TUI framework and terminal design primitives with zero external dependencies.",
+      "role": "Go-First Terminal User Interface Primitives",
+      "description": "Lightweight, Go-first TUI framework and terminal design primitives with minimal dependencies.",
       "canonical_url": "https://github.com/krewire/tui",
       "visibility": "public",
       "status": "active",
@@ -125,7 +125,7 @@
       "name": "ui",
       "layer": 2,
       "role": "Clean, Modern .kiw Design System & Component Catalog",
-      "description": "clean, modern .kiw component catalog (101 components, Model C package distribution via Go modules, pure Go & Tailwind CSS tokens).",
+      "description": "clean, modern .kiw component catalog (101 components, Model C package distribution via Go modules, Go-first & Tailwind CSS tokens).",
       "canonical_url": "https://github.com/krewire/ui",
       "visibility": "public",
       "status": "active",
@@ -379,7 +379,7 @@
     {
       "id": "INV-005",
       "pillar": "S2: Sustainable",
-      "title": "Pure-Go & CGO-Free Invariant",
+      "title": "Go-First & CGO-Free Invariant",
       "description": "All Go code must compile cleanly with CGO_ENABLED=0. Never introduce C dependencies or native shared library linkages.",
       "enforcement": "Enforced by CI compilation gate: CGO_ENABLED=0 go build ./..."
     },

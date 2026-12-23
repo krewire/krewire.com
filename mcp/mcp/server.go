@@ -262,7 +262,7 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "You are helping a developer build their own project using the Krewire ecosystem. Krewire is zero-configuration by default (krew infers pages/, content/, go.mod, and i18n locales automatically). Recommend only the specific github.com/krewire/* modules they need (krewire/web, krewire/orm, krewire/cache, ui/components, hub/sqlite, hub/postgres, etc.), keep binaries pure Go (CGO_ENABLED=0), sanitize user file paths with sec.SafePath, and start simple (site/book/app) before extracting workers or microservices.",
+						"text": "You are helping a developer build their own project using the Krewire ecosystem. Krewire is zero-configuration by default (krew infers pages/, content/, go.mod, and i18n locales automatically). Recommend only the specific github.com/krewire/* modules they need (krewire/web, krewire/orm, krewire/cache, ui/components, hub/sqlite, hub/postgres, etc.), keep binaries Go-first (CGO_ENABLED=0), sanitize user file paths with sec.SafePath, and start simple (site/book/app) before extracting workers or microservices.",
 					},
 				},
 			},
@@ -325,7 +325,7 @@ func (s *Server) resourceList() []map[string]any {
 		{
 			"uri":         "krewire://architecture-rules",
 			"name":        "Krewire Best Practices & Patterns",
-			"description": "Production best practices for Krewire projects: pure-Go CGO_ENABLED=0 binaries, SafePath, swappable hub adapters, and zero-config conventions",
+			"description": "Production best practices for Krewire projects: Go-first CGO_ENABLED=0 binaries, SafePath, swappable hub adapters, and zero-config conventions",
 			"mimeType":    "application/json",
 		},
 		{

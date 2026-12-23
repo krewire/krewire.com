@@ -8,7 +8,7 @@ Usage:
   scripts/py/site_smoke.py --update-manifest    # rewrite tests/site/manifest.json after review
   scripts/py/site_smoke.py --content-only       # only lint content/ (no build)
 
-Checks (stdlib only):
+Checks (minimal dependency):
   content  frontmatter title/description, duplicate routes, missing/orphan translations,
            broken internal Markdown links and images
   routes   every documentation page of every locale plus /, /mcp, /404, /ui/playground is

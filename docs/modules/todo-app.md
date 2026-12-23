@@ -2,14 +2,14 @@
 
 ## Purpose & Workspace Role
 
-`todo-app` is the companion full-stack Go tutorial application in `krewire.com/examples/todo-app/`. It demonstrates how a production-structured Krewire `app` workload combines `app.Container` dependency injection, pure-Go SQLite persistence via `krewire/orm` and `hub/sqlite`, embedded SQL migrations, server-side `.kiw` rendering, and CSRF-protected HTML form workflows into a single static binary.
+`todo-app` is the companion full-stack Go tutorial application in `krewire.com/examples/todo-app/`. It demonstrates how a production-structured Krewire `app` workload combines `app.Container` dependency injection, Go-first SQLite persistence via `krewire/orm` and `hub/sqlite`, embedded SQL migrations, server-side `.kiw` rendering, and CSRF-protected HTML form workflows into a single static binary.
 
 ---
 
 ## Architectural Position
 
 - **Ecosystem Layer**: Layer 5 example consuming Layer 2 libraries (`github.com/krewire/krewire/app`, `config`, `orm`, `validation`, `web`, `web/ssg`, `github.com/krewire/hub/sqlite`, and `github.com/krewire/ui/core`, `kiw`).
-- **Pure-Go Invariant**: Uses `github.com/krewire/hub/sqlite` (pure-Go SQLite driver) so the entire application compiles with `CGO_ENABLED=0`.
+- **Go-First Invariant**: Uses `github.com/krewire/hub/sqlite` (Go-first SQLite driver) so the entire application compiles with `CGO_ENABLED=0`.
 - **Package Structure**:
   - `main.go` — Thin entrypoint loading zero-configuration conventions via `config.LoadMetadata` and calling `app.New(meta).Run(meta.Addr())`.
   - `internal/config/` — Typed `Metadata` (`Project`, `Dev`) with `rconfig.Load`, `rconfig.Override`, and `validation.Struct`.

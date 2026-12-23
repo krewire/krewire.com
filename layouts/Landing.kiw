@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{title}</title>
-  <meta name="description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
+  <meta name="description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go-First — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
   <link rel="canonical" href={url('web')}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -17,7 +17,7 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
-  <meta property="og:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
+  <meta property="og:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go-First — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
   <meta property="og:image" content={url('web', '/assets/images/krewire-with-mark-h-dark.png')}>
   <meta property="og:url" content={url('web')}>
   <meta property="og:site_name" content="Krewire">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
+  <meta name="twitter:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go-First — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
 
 </head>
 <body class="relative w-full min-w-0 flex flex-col min-h-screen">
@@ -79,7 +79,7 @@
         <div class="mb-2.5">
           <Brand name="Krewire" href="/" hide-badge=true />
         </div>
-        <p class="text-sm text-muted leading-relaxed m-0">The Sovereign, Pure-Go Digital SDLC Ecosystem. Secure, sustainable, and scalable.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">The Sovereign, Go-First Digital SDLC Ecosystem. Secure, sustainable, and scalable.</p>
       </div>
       <div class="flex flex-col gap-2">
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
@@ -105,7 +105,7 @@
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
       <span>© 2026 Krewire Contributors · MIT License</span>
-      <span>Built with Pure Go &amp; Krewire UI</span>
+      <span>Built with Go-First &amp; Krewire UI</span>
     </div>
   </Footer>
 </body>

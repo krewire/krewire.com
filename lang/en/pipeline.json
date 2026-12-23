@@ -7,7 +7,7 @@
   "p0_desc": "Marketing sites, landing pages, and technical books with zero runtime cost and instant edge hosting.",
   "p1_stage": "P1",
   "p1_title": "Dynamic Islands",
-  "p1_desc": "Hydrate interactive UI widgets with pure Go WebAssembly without Node.js or npm bloat.",
+  "p1_desc": "Hydrate interactive UI widgets with Go-first WebAssembly without Node.js or npm bloat.",
   "p2_stage": "P2",
   "p2_title": "Fullstack Monolith",
   "p2_desc": "Single Go binary combining HTTP routing, embedded templates, and lightweight database models.",

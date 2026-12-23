@@ -35,7 +35,7 @@ func validDocsFS() fstest.MapFS {
 	return fstest.MapFS{
 		"en/docs/00-index.md":           {Data: []byte("---\ntitle: Home\n---\nWelcome to the Krewire documentation portal.")},
 		"id/docs/00-index.md":           {Data: []byte("---\ntitle: Beranda\n---\nSelamat datang di portal dokumentasi Krewire.")},
-		"en/docs/01-overview/01-why.md": {Data: []byte("---\ntitle: Why\n---\nKrewire is a pure Go ecosystem for teams.")},
+		"en/docs/01-overview/01-why.md": {Data: []byte("---\ntitle: Why\n---\nKrewire is a Go-first ecosystem for teams.")},
 	}
 }
 

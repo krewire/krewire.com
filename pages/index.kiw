@@ -1,6 +1,6 @@
 ---
 title: "Krewire — One Ecosystem. Every Workload."
-description: "End-to-end Pure-Go digital SDLC ecosystem. Secure, sustainable, and scalable. One CLI krew, zero configuration, zero vendor lock-in."
+description: "End-to-end Go-First digital SDLC ecosystem. Secure, sustainable, and scalable. One CLI krew, zero configuration, zero vendor lock-in."
 layout: Landing
 ---
 
@@ -10,7 +10,7 @@ layout: Landing
   <div class="container relative">
     <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-12 lg:gap-16">
       <div class="min-w-0 flex flex-col items-start gap-6">
-        <Badge Variant="primary" dot=true>PURE-GO DIGITAL SDLC · ZERO VENDOR LOCK-IN</Badge>
+        <Badge Variant="primary" dot=true>GO-FIRST DIGITAL SDLC · ZERO VENDOR LOCK-IN</Badge>
         <h1 class="font-extrabold tracking-tight leading-tight text-fg m-0" style="font-size:clamp(34px, 5.2vw, 56px); letter-spacing:-0.035em;">
           One Ecosystem.<br><span class="text-primary">Every Workload.</span>
         </h1>
@@ -50,7 +50,7 @@ layout: Landing
     <!-- 4-Metric Proof Strip -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-14 pt-10 border-t border-border-subtle">
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">100% Pure Go</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">100% Go-First</div>
         <div class="text-xs md:text-sm text-muted mt-1">Static binaries · CGO_ENABLED=0</div>
       </div>
       <div>
@@ -140,7 +140,7 @@ layout: Landing
       <div class="card p-6 md:p-8 flex flex-col gap-4">
         <span class="text-xs font-mono font-bold text-primary">STEP 02 · BUILD &amp; TEST</span>
         <h3 class="text-lg font-bold text-fg m-0">Verify Locally</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Compile static Pure-Go binaries, tree-shake UI assets, and run formatting, vet, and unit tests in a single command.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Compile static Go-First binaries, tree-shake UI assets, and run formatting, vet, and unit tests in a single command.</p>
         <div class="mt-auto pt-3 border-t border-border-subtle">
           <Code>krew build &amp;&amp; krew test</Code>
         </div>

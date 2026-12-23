@@ -22,7 +22,7 @@ tags:
   - foundation
 ---
 # Why Krewire
-Krewire is an end-to-end digital SDLC ecosystem in pure Go.
+Krewire is an end-to-end digital SDLC ecosystem in Go-first.
 `),
 		},
 		"content/en/docs/02-getting-started/01-quickstart.md": &fstest.MapFile{

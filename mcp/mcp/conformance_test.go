@@ -116,7 +116,7 @@ tags:
   - foundation
 ---
 # Why Krewire
-Krewire is an end-to-end digital SDLC ecosystem in pure Go. It provides seamless fullstack engineering with zero CGO dependencies.
+Krewire is an end-to-end digital SDLC ecosystem in Go-first. It provides seamless fullstack engineering with zero CGO dependencies.
 This document has many lines of detailed explanations and tutorials that should not be transferred during a simple search operation.
 `),
 		},

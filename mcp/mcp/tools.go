@@ -167,7 +167,7 @@ var toolRegistry = []toolDef{
 	{
 		name:        "get_architecture_rules",
 		title:       "Get architecture rules",
-		description: staticDesc("Get the Krewire architecture rules (layering, pure-Go CGO_ENABLED=0 binaries, SafePath, swappable hub adapters, zero-config conventions)."),
+		description: staticDesc("Get the Krewire architecture rules (layering, Go-first CGO_ENABLED=0 binaries, SafePath, swappable hub adapters, zero-config conventions)."),
 		input:       objSchema(map[string]any{}),
 		output:      reflect.TypeOf(ArchitectureRulesResult{}),
 		handler:     toolGetArchitectureRules,
