@@ -12,15 +12,12 @@ This guide walks you through setting up, running, and contributing to **`krewire
      curl -fsSL https://krewire.com/scripts/install.sh | sh
      ```
 
-   - Or install via Go:
+   - Or build locally from the `krew` and `go` repositories (via `go.work`):
      ```bash
-     go install github.com/krewire/krew/cmd/krew@latest
-     ```
-
-   - Or build locally from the `krew` repository:
-     ```bash
-     cd https://github.com/krewire/krew
-     go build -o ../bin/krew ./cmd/krew
+     git clone https://github.com/krewire/go.git
+     git clone https://github.com/krewire/krew.git
+     cd krew
+     CGO_ENABLED=0 go build -o ../bin/krew ./cli
      ```
 
    - Verify installation:

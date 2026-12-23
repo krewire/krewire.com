@@ -4,6 +4,7 @@
 #
 # Usage:
 #   curl -fsSL https://krewire.com/scripts/install.sh | sh
+#   KREW_VERSION=v0.2.2 curl -fsSL https://krewire.com/scripts/install.sh | sh
 #
 # Supported:
 #   Linux   — amd64, arm64
@@ -11,20 +12,21 @@
 #
 # Security:
 #   - SHA256 checksum verified against release checksum manifest before install
-#   - Tag name format-validated (vX.Y.Z only) to prevent injection
-#   - Binary search depth limited (maxdepth 2) to prevent path traversal
-#   - Uses `install -m 755` instead of mv for atomic placement + perms
+#   - Tag name format-validated (vX.Y.Z[-suffix]) to prevent injection
+#   - Uses `install -m 755` for atomic placement + perms
 #   - Temp dir cleaned up on exit, interrupt, and termination
-#   - Go module sum database NOT bypassed in fallback path
 # ─────────────────────────────────────────────────────────────────────────────
 set -eu
 
 # Release assets are published from the krew repository.
-REPO="krewire/krew"
-MODULE="github.com/krewire/krew/cmd/krew"
+REPO="${KREW_REPO:-krewire/krew}"
+API_BASE="${KREW_API_BASE:-https://api.github.com}"
+DOWNLOAD_BASE="${KREW_DOWNLOAD_BASE:-https://github.com}"
+# Only stable (non-prerelease, non-draft) releases are ever installed.
+PINNED_TAG="${KREW_VERSION:-}"
 BINARY="krew"
-INSTALL_DIR="/usr/local/bin"
-FALLBACK_DIR="${HOME}/.local/bin"
+INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
+FALLBACK_DIR="${FALLBACK_DIR:-${HOME}/.local/bin}"
 
 # ── Colors ───────────────────────────────────────────────────────────────────
 RED='\033[0;31m'
@@ -74,6 +76,33 @@ fetch_stdout() {
   fi
 }
 
+check_url() {
+  # check_url <url> — true on HTTP 200 or redirect (302) to a release asset
+  _url="$1"
+  if [ "${FETCH_CMD}" = "curl" ]; then
+    _code="$(curl -s -o /dev/null -w "%{http_code}" -I --max-time 15 "${_url}" 2>/dev/null || true)"
+    [ "${_code}" = "200" ] || [ "${_code}" = "302" ]
+  else
+    wget --spider -q "${_url}" 2>/dev/null
+  fi
+}
+
+valid_tag() {
+  # Only accept vX.Y.Z with an optional safe prerelease suffix.
+  case "$1" in
+    v[0-9]*.[0-9]*.[0-9]*)
+      printf '%s\n' "$1" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$'
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+# tag_names <json> — extract tag_name values in order from compact or pretty JSON.
+tag_names() {
+  printf '%s\n' "$1" | tr '{},' '\n\n\n' \
+    | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p'
+}
+
 # ── Detect OS & Arch ─────────────────────────────────────────────────────────
 OS="$(uname -s)"
 case "${OS}" in
@@ -91,164 +120,142 @@ esac
 
 info "Platform detected: ${OS}/${ARCH}"
 
-# ── Query latest release (with tag format validation) ────────────────────────
-LATEST=""
-_api_resp="$(fetch_stdout "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null || true)"
-if [ -n "${_api_resp}" ]; then
-  _raw_tag="$(printf '%s' "${_api_resp}" \
-    | grep '"tag_name"' \
-    | head -1 \
-    | sed -E 's/.*"tag_name"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/' || true)"
-  # Validate: only accept vX.Y.Z[-prerelease] format — reject anything else
-  case "${_raw_tag}" in
-    v[0-9]*.[0-9]*.[0-9]*)
-      LATEST="${_raw_tag}"
-      info "Latest release: ${LATEST}"
-      ;;
-    *)
-      warn "Unexpected release tag format '${_raw_tag}' — will fall back to go install."
-      ;;
-  esac
+# ── Resolve latest stable release providing this platform's binary ───────────
+# GitHub's /releases/latest endpoint returns the newest non-prerelease release.
+SELECTED_TAG=""
+ASSET_NAME=""
+CHECKSUM_NAME=""
+IS_TARBALL=false
+
+probe_tag() {
+  _tag="$1"
+  _base="${DOWNLOAD_BASE}/${REPO}/releases/download/${_tag}"
+  _raw="krew-${OS}-${ARCH}"
+  _tgz="krew_${OS}_${ARCH}.tar.gz"
+  _sum="checksums.txt"
+  _legacy_sum="krew_checksums.txt"
+
+  if check_url "${_base}/${_raw}" && check_url "${_base}/${_sum}"; then
+    SELECTED_TAG="${_tag}"
+    ASSET_NAME="${_raw}"
+    CHECKSUM_NAME="${_sum}"
+    IS_TARBALL=false
+    return 0
+  fi
+  if check_url "${_base}/${_tgz}" && check_url "${_base}/${_legacy_sum}"; then
+    SELECTED_TAG="${_tag}"
+    ASSET_NAME="${_tgz}"
+    CHECKSUM_NAME="${_legacy_sum}"
+    IS_TARBALL=true
+    return 0
+  fi
+  return 1
+}
+
+TAGS=""
+if [ -n "${PINNED_TAG}" ]; then
+  valid_tag "${PINNED_TAG}" \
+    || die "Invalid KREW_VERSION '${PINNED_TAG}' (expected vX.Y.Z[-suffix])."
+  _rel="$(fetch_stdout "${API_BASE}/repos/${REPO}/releases/tags/${PINNED_TAG}")" \
+    || die "Could not query GitHub release '${PINNED_TAG}' for ${REPO}."
+  if printf '%s\n' "${_rel}" | tr '{},' '\n\n\n' \
+    | grep -Eq '"(prerelease|draft)"[[:space:]]*:[[:space:]]*true'; then
+    die "Release '${PINNED_TAG}' is not stable. Only stable releases are supported."
+  fi
+  TAGS="${PINNED_TAG}"
+else
+  _api_resp="$(fetch_stdout "${API_BASE}/repos/${REPO}/releases/latest")" \
+    || die "Could not query GitHub releases API for ${REPO}."
+  TAGS="$(tag_names "${_api_resp}" | head -1 || true)"
 fi
 
-TARGET_TAG="${LATEST:-latest}"
+[ -n "${TAGS}" ] || die "No stable release found for ${REPO}."
+
+while IFS= read -r _candidate; do
+  valid_tag "${_candidate}" || continue
+  if probe_tag "${_candidate}"; then
+    break
+  fi
+done <<EOF
+${TAGS}
+EOF
+
+[ -n "${SELECTED_TAG}" ] \
+  || die "No stable release of ${REPO} provides 'krew-${OS}-${ARCH}'. See https://github.com/${REPO}/releases"
+
+info "Release: ${SELECTED_TAG} (stable)"
 
 # ── Isolated temp dir with guaranteed cleanup ─────────────────────────────────
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "${TMP_DIR}"' EXIT INT TERM
 
-# ── Check for precompiled binary asset ───────────────────────────────────────
-TARBALL="${BINARY}_${OS}_${ARCH}.tar.gz"
-CHECKSUM_FILE="${BINARY}_checksums.txt"
-ASSET_EXISTS=false
+DOWNLOAD_URL="${DOWNLOAD_BASE}/${REPO}/releases/download/${SELECTED_TAG}/${ASSET_NAME}"
+CHECKSUM_URL="${DOWNLOAD_BASE}/${REPO}/releases/download/${SELECTED_TAG}/${CHECKSUM_NAME}"
 
-if [ -n "${LATEST}" ]; then
-  DOWNLOAD_URL="https://github.com/${REPO}/releases/download/${LATEST}/${TARBALL}"
-  CHECKSUM_URL="https://github.com/${REPO}/releases/download/${LATEST}/${CHECKSUM_FILE}"
+info "Downloading ${ASSET_NAME}..."
+fetch_url "${DOWNLOAD_URL}" "${TMP_DIR}/${ASSET_NAME}"
 
-  # HEAD-check asset existence before downloading
-  if [ "${FETCH_CMD}" = "curl" ]; then
-    _code="$(curl -s -o /dev/null -w "%{http_code}" -I --max-time 10 "${DOWNLOAD_URL}" 2>/dev/null || true)"
-    if [ "${_code}" = "200" ] || [ "${_code}" = "302" ]; then
-      ASSET_EXISTS=true
-    fi
-  else
-    if wget --spider -q "${DOWNLOAD_URL}" 2>/dev/null; then
-      ASSET_EXISTS=true
-    fi
-  fi
+# ── SHA256 checksum verification ──────────────────────────────────────────────
+info "Verifying SHA256 checksum..."
+if ! fetch_url "${CHECKSUM_URL}" "${TMP_DIR}/${CHECKSUM_NAME}" 2>/dev/null; then
+  die "Could not download ${CHECKSUM_NAME} for ${SELECTED_TAG}. Aborting — unverified binary."
 fi
 
-INSTALLED_AT=""
+EXPECTED="$(grep "  ${ASSET_NAME}$" "${TMP_DIR}/${CHECKSUM_NAME}" | awk '{print $1}' || true)"
+case "${EXPECTED}" in
+  *[!0-9a-fA-F]*)
+    die "Invalid checksum for '${ASSET_NAME}' in ${CHECKSUM_NAME}. Aborting."
+    ;;
+  '')
+    die "No checksum entry for '${ASSET_NAME}' in ${CHECKSUM_NAME}. Aborting — download may be tampered."
+    ;;
+esac
+[ "${#EXPECTED}" -eq 64 ] \
+  || die "Invalid checksum length for '${ASSET_NAME}' in ${CHECKSUM_NAME}. Aborting."
 
-if [ "${ASSET_EXISTS}" = "true" ]; then
-  # ── Path A: Precompiled binary ──────────────────────────────────────────────
-  info "Downloading ${TARBALL}..."
-  fetch_url "${DOWNLOAD_URL}" "${TMP_DIR}/${TARBALL}"
+if command -v sha256sum >/dev/null 2>&1; then
+  ACTUAL="$(sha256sum "${TMP_DIR}/${ASSET_NAME}" | awk '{print $1}')"
+elif command -v shasum >/dev/null 2>&1; then
+  ACTUAL="$(shasum -a 256 "${TMP_DIR}/${ASSET_NAME}" | awk '{print $1}')"
+else
+  die "sha256sum or shasum is required to verify the release checksum. Aborting."
+fi
 
-  # ── SHA256 checksum verification ────────────────────────────────────────────
-  info "Verifying SHA256 checksum..."
-  _sum_ok=false
-  if fetch_url "${CHECKSUM_URL}" "${TMP_DIR}/${CHECKSUM_FILE}" 2>/dev/null; then
-    # Locate the exact line for our tarball (trailing double-space before filename)
-    EXPECTED="$(grep "  ${TARBALL}$" "${TMP_DIR}/${CHECKSUM_FILE}" | awk '{print $1}' || true)"
-    if [ -z "${EXPECTED}" ]; then
-      die "No checksum entry for '${TARBALL}' in ${CHECKSUM_FILE}. Aborting — download may be tampered."
-    fi
-    if command -v sha256sum >/dev/null 2>&1; then
-      ACTUAL="$(sha256sum "${TMP_DIR}/${TARBALL}" | awk '{print $1}')"
-    elif command -v shasum >/dev/null 2>&1; then
-      ACTUAL="$(shasum -a 256 "${TMP_DIR}/${TARBALL}" | awk '{print $1}')"
-    else
-      warn "sha256sum/shasum not found — checksum verification skipped."
-      ACTUAL="${EXPECTED}"  # allow to proceed with warning
-    fi
-    if [ "${ACTUAL}" != "${EXPECTED}" ]; then
-      die "Checksum MISMATCH!\n  Expected: ${EXPECTED}\n  Got:      ${ACTUAL}\n  The download may be corrupted or tampered with. Aborting."
-    fi
-    success "Checksum verified (${EXPECTED:0:16}...)"
-    _sum_ok=true
-  else
-    warn "Could not fetch checksum file — proceeding without verification."
-    warn "For full security, verify manually: https://github.com/${REPO}/releases/tag/${LATEST}"
-  fi
+if [ "${ACTUAL}" != "${EXPECTED}" ]; then
+  die "Checksum MISMATCH!\n  Expected: ${EXPECTED}\n  Got:      ${ACTUAL}\n  The download may be corrupted or tampered with. Aborting."
+fi
+success "Checksum verified ($(printf '%s' "${EXPECTED}" | cut -c1-16)...)"
 
-  # ── Extract (depth-limited to prevent traversal) ────────────────────────────
+# ── Extract (if archive) and install ──────────────────────────────────────────
+if [ "${IS_TARBALL}" = "true" ]; then
   info "Extracting..."
-  tar -xzf "${TMP_DIR}/${TARBALL}" -C "${TMP_DIR}"
-
+  tar -xzf "${TMP_DIR}/${ASSET_NAME}" -C "${TMP_DIR}"
   BINARY_PATH="${TMP_DIR}/${BINARY}"
   if [ ! -f "${BINARY_PATH}" ]; then
     BINARY_PATH="$(find "${TMP_DIR}" -maxdepth 2 -type f -name "${BINARY}" | head -1 || true)"
   fi
   [ -n "${BINARY_PATH}" ] && [ -f "${BINARY_PATH}" ] \
     || die "Binary '${BINARY}' not found in release archive."
-
-  # ── Install ─────────────────────────────────────────────────────────────────
-  if [ -w "${INSTALL_DIR}" ]; then
-    install -m 755 "${BINARY_PATH}" "${INSTALL_DIR}/${BINARY}"
-    INSTALLED_AT="${INSTALL_DIR}/${BINARY}"
-  elif command -v sudo >/dev/null 2>&1; then
-    info "Installing to ${INSTALL_DIR} (sudo required)..."
-    sudo install -m 755 "${BINARY_PATH}" "${INSTALL_DIR}/${BINARY}"
-    INSTALLED_AT="${INSTALL_DIR}/${BINARY}"
-  else
-    mkdir -p "${FALLBACK_DIR}"
-    install -m 755 "${BINARY_PATH}" "${FALLBACK_DIR}/${BINARY}"
-    INSTALLED_AT="${FALLBACK_DIR}/${BINARY}"
-  fi
-
 else
-  # ── Path B: Install from source via Go toolchain ────────────────────────────
-  if ! command -v go >/dev/null 2>&1; then
-    printf "\n"
-    warn "No precompiled binary available for ${OS}/${ARCH}."
-    die "Go 1.27.1+ is required to install from source. Get it at https://go.dev/dl/ then re-run this script."
-  fi
+  BINARY_PATH="${TMP_DIR}/${ASSET_NAME}"
+fi
 
-  # Enforce minimum Go version 1.27+ (the module declares go 1.27.1;
-  # the go command fetches the exact patch toolchain itself when needed)
-  _go_ver="$(go version 2>/dev/null | grep -oE 'go[0-9]+\.[0-9]+' | head -1 || true)"
-  _go_minor="$(printf '%s' "${_go_ver}" | grep -oE '[0-9]+\.[0-9]+' | cut -d. -f2 || echo 0)"
-  _go_major="$(printf '%s' "${_go_ver}" | grep -oE '[0-9]+\.[0-9]+' | cut -d. -f1 || echo 0)"
-  if [ "${_go_major}" -lt 1 ] || { [ "${_go_major}" -eq 1 ] && [ "${_go_minor}" -lt 27 ]; }; then
-    die "Go 1.27.1+ required (found ${_go_ver:-unknown}). Upgrade at https://go.dev/dl/"
-  fi
+if [ ! -d "${INSTALL_DIR}" ] && [ -w "$(dirname "${INSTALL_DIR}")" ]; then
+  mkdir -p "${INSTALL_DIR}" 2>/dev/null || true
+fi
 
-  info "Found $(go version)"
-  info "Installing via: go install ${MODULE}@${TARGET_TAG}"
-  # NOTE: GONOSUMDB / GONOSUMCHECK not set — module sum database remains active.
-  # GOPROXY defaults to proxy.golang.org ensuring provenance.
-  go install "${MODULE}@${TARGET_TAG}"
-
-  GOPATH_BIN="$(go env GOPATH)/bin"
-  GOBIN_DIR="$(go env GOBIN 2>/dev/null || true)"
-  SRC_BIN=""
-
-  if [ -n "${GOBIN_DIR}" ] && [ -f "${GOBIN_DIR}/${BINARY}" ]; then
-    SRC_BIN="${GOBIN_DIR}/${BINARY}"
-  elif [ -f "${GOPATH_BIN}/${BINARY}" ]; then
-    SRC_BIN="${GOPATH_BIN}/${BINARY}"
-  elif command -v "${BINARY}" >/dev/null 2>&1; then
-    SRC_BIN="$(command -v "${BINARY}")"
-  else
-    die "go install succeeded but '${BINARY}' not found in ${GOPATH_BIN}."
-  fi
-
-  # Copy to /usr/local/bin if writable, else keep in GOPATH/bin
-  if [ -w "${INSTALL_DIR}" ]; then
-    install -m 755 "${SRC_BIN}" "${INSTALL_DIR}/${BINARY}"
-    INSTALLED_AT="${INSTALL_DIR}/${BINARY}"
-  elif command -v sudo >/dev/null 2>&1 && [ -t 0 ]; then
-    info "Copying to ${INSTALL_DIR} for global PATH (sudo required)..."
-    if sudo install -m 755 "${SRC_BIN}" "${INSTALL_DIR}/${BINARY}" 2>/dev/null; then
-      INSTALLED_AT="${INSTALL_DIR}/${BINARY}"
-    else
-      INSTALLED_AT="${SRC_BIN}"
-    fi
-  else
-    INSTALLED_AT="${SRC_BIN}"
-  fi
+if [ -w "${INSTALL_DIR}" ]; then
+  install -m 755 "${BINARY_PATH}" "${INSTALL_DIR}/${BINARY}"
+  INSTALLED_AT="${INSTALL_DIR}/${BINARY}"
+elif command -v sudo >/dev/null 2>&1; then
+  info "Installing to ${INSTALL_DIR} (sudo required)..."
+  sudo install -m 755 "${BINARY_PATH}" "${INSTALL_DIR}/${BINARY}" \
+    || die "Failed to install to ${INSTALL_DIR}."
+  INSTALLED_AT="${INSTALL_DIR}/${BINARY}"
+else
+  mkdir -p "${FALLBACK_DIR}"
+  install -m 755 "${BINARY_PATH}" "${FALLBACK_DIR}/${BINARY}"
+  INSTALLED_AT="${FALLBACK_DIR}/${BINARY}"
 fi
 
 # ── Verify installed binary (use explicit path, not PATH lookup) ───────────────
@@ -256,8 +263,9 @@ printf "\n"
 if [ -n "${INSTALLED_AT}" ] && [ -f "${INSTALLED_AT}" ] && [ -x "${INSTALLED_AT}" ]; then
   VER_TXT="$("${INSTALLED_AT}" version 2>/dev/null | head -1 || echo "(version unavailable)")"
   success "krew installed successfully!"
-  info "Binary:  ${INSTALLED_AT}"
-  info "Version: ${VER_TXT}"
+  info "Release:  ${SELECTED_TAG}"
+  info "Binary:   ${INSTALLED_AT}"
+  info "Version:  ${VER_TXT}"
 
   # Create kiw alias symlink in the same bin directory if possible
   _bin_dir="$(dirname "${INSTALLED_AT}")"
