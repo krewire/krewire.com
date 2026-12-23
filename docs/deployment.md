@@ -64,3 +64,8 @@ curl -sI -H "Host: krewire.com" http://127.0.0.1/
 curl -sI http://127.0.0.1:8090/
 curl -s http://127.0.0.1:8090/mcp/health
 ```
+
+## Server Logs (`/admin/logs/`)
+
+- `krewire-web` mounts the shared `krewire-logs` volume at `/app/storage/logs` (`KREWIRE_LOG_DIR=/app/storage/logs`), matching `krewire-auth` and other Krewire services.
+- Authenticated `superadmin` / `org_admin` users can browse and inspect `krewire_<timestamp>_<LogID>.log` files at `https://krewire.com/admin/logs/` (or `?format=json` with a `Bearer <KREWIRE_API_KEY>` token).

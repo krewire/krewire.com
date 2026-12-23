@@ -98,6 +98,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	mux := http.NewServeMux()
 	httpTransport := mcp.NewHTTPTransportWithLimits(srv, cfg.limits)
 	httpTransport.Mount(mux, "/mcp")
+	mountAdminLogs(mux)
 
 	ln, err := net.Listen("tcp", net.JoinHostPort(cfg.host, cfg.port))
 	if err != nil {

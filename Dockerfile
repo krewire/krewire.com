@@ -35,6 +35,9 @@ COPY --from=builder /bin/krewire-mcp-server /usr/local/bin/krewire-mcp-server
 COPY krewire.com/.krewire/build /usr/share/nginx/html
 COPY krewire/content /usr/share/nginx/html/content
 
+RUN mkdir -p /app/storage/logs
+ENV KREWIRE_LOG_DIR=/app/storage/logs
+
 EXPOSE 80
 
 # Readiness check: nginx serves the site AND the MCP documentation index is fully
