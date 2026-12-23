@@ -73,6 +73,6 @@ Each claim is classified into one of five maturity levels:
 
 ## 3. Maintenance & Verification Policy
 
-1. **Automated Parity Checks**: Every push to `main` executes `scripts/py/check-i18n-parity.py` and `scripts/sh/verify_portal.sh`.
+1. **Local Parity Checks**: Run `python3 scripts/py/check-i18n-parity.py` and `scripts/py/site_smoke.py` before publishing changes.
 2. **Review Requirement**: Any change in architecture, memory footprint, or security guarantees must be reflected here and in the corresponding ADR.
 3. **Audit Trail**: Every release must attach the generated route manifest and claim verification record.

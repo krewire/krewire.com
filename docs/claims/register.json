@@ -19,10 +19,10 @@
         "AGENTS.md"
       ],
       "scope": "content/{en,id}/docs: files, frontmatter title/description/tags, heading/code/table sequence, code block line counts, internal link targets.",
-      "verification": "python3 scripts/py/check-i18n-parity.py (CI job site-smoke)",
+      "verification": "python3 scripts/py/check-i18n-parity.py",
       "evidence": [
         "scripts/py/check-i18n-parity.py",
-        ".github/workflows/ci.yaml"
+        "scripts/py/site_smoke.py"
       ],
       "limitations": "Prose meaning is reviewed by humans; automation checks structure and code, not translation quality.",
       "last_verified": "2026-12-11",
@@ -37,10 +37,10 @@
         "README.md"
       ],
       "scope": "Production build (krew build) and runtime (nginx + Go MCP server).",
-      "verification": "Dockerfile and deploy workflow build with Go and krew only.",
+      "verification": "Dockerfile and docker-compose.yml build with Go and krew only.",
       "evidence": [
         "Dockerfile",
-        ".github/workflows/deploy.yaml"
+        "docker-compose.yml"
       ],
       "limitations": "The optional browser smoke test (scripts/js/browser-smoke.mjs) runs on Node; it is test tooling, not a build or runtime dependency.",
       "last_verified": "2026-12-11",

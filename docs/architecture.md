@@ -117,20 +117,15 @@ The official portal balances static site generation with production runtime daem
 
 ---
 
-## Dual Production Deployment Pathways
+## Production Deployment
 
-The repository employs two distinct deployment pathways:
+Build the static site with `krew build`, then rebuild the `krewire-web` container from the workspace root:
 
-1. **Standard Production Release (SemVer)**:
-   - Triggered exclusively by pushing stable SemVer Git tags (`vX.Y.Z` or `vX.Y.Z-lts*`) on `main`.
-   - Workflow: [`.github/workflows/deploy.yaml`](../.github/workflows/deploy.yaml).
-   - Generates production static build, verifies health checks, and deploys container.
+```bash
+docker compose up -d --build --quiet-pull
+```
 
-2. **Emergency Hotfix Deployment (Fast-Track Bypass)**:
-   - Bypasses tag requirements and standard multi-stage approval.
-   - Pushed directly to the dedicated `hotfix` branch (`git checkout hotfix && git merge main --ff-only && git push origin hotfix`).
-   - Workflow: [`.github/workflows/hotfix.yaml`](../.github/workflows/hotfix.yaml).
-   - **Automated Rollback Guarantee**: If container health checks or live smoke tests fail, the workflow immediately rolls back to the last known stable production image (`krewire-web:stable`).
+The container health check verifies that Nginx serves the site and the MCP documentation index is ready before the deployment is considered healthy.
 
 ---
 
