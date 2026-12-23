@@ -381,13 +381,13 @@
       }
     },
     {
-      "name": "prompts/get kiw-component-builder",
+      "name": "prompts/get kui-component-builder",
       "request": {
         "jsonrpc": "2.0",
         "method": "prompts/get",
         "id": 0,
         "params": {
-          "name": "kiw-component-builder"
+          "name": "kui-component-builder"
         }
       },
       "expect": {

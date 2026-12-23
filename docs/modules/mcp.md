@@ -2,7 +2,7 @@
 
 ## Purpose & Workspace Role
 
-The `mcp` module implements Krewire's public **remote documentation MCP server**, served at `https://krewire.com/mcp/*` (HTTP+SSE and stateless JSON-RPC) and runnable locally over `--stdio`. It negotiates MCP protocol versions `2025-06-18`, `2025-03-26`, and `2024-11-05`. It is distinct from the local developer MCP in `krewire/krew` (`krew mcp`, `kiw_*` tools); the two share no tools.
+The `mcp` module implements Krewire's public **remote documentation MCP server**, served at `https://krewire.com/mcp/*` (HTTP+SSE and stateless JSON-RPC) and runnable locally over `--stdio`. It negotiates MCP protocol versions `2025-06-18`, `2025-03-26`, and `2024-11-05`. It is distinct from the local developer MCP in `krewire/krew` (`krew mcp`, `krew_*` tools); the two share no tools.
 
 The public contract (tools, arguments, results, error categories, endpoints, limits) is documented in `content/{en,id}/docs/02-getting-started/08-mcp-server.md`; `guide_test.go` fails when that guide drifts from the advertised surface.
 
@@ -34,7 +34,7 @@ The public contract (tools, arguments, results, error categories, endpoints, lim
   - `krewire://ecosystem` — Authoritative repository & layer breakdown (`GetEcosystem`).
   - `krewire://components` — clean, modern `.kiw` component catalog.
   - `krewire://rules` — 6-Layer Pyramid and Three Pillars invariants (`GetArchitectureRules`).
-- **Prompts**: `krewire-architect`, `kiw-component-builder`, `krewire-migrator`.
+- **Prompts**: `krewire-architect`, `kui-component-builder`, `krewire-migrator`.
 - **Tools (11 total)**: `search_docs`, `get_doc`, `list_docs`, `list_components`, `get_component`, `get_ecosystem`, `get_architecture_rules`, `check_layering_rule`, `generate_migration`, `scaffold_project_config`, `get_cli_commands`.
 
 ### Documentation Indexer (`docs.go`)

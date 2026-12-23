@@ -6,7 +6,7 @@
   },
   "prompts": [
     "krewire-architect",
-    "kiw-component-builder",
+    "kui-component-builder",
     "krewire-migrator"
   ],
   "protocol_versions": [

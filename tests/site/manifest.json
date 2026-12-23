@@ -442,7 +442,7 @@
   "/ui/preview/tabs"
  ],
  "assets": [
-  ".kiw-build-manifest",
+  ".krw-build-manifest",
   "404-redirect.js",
   "android-chrome-192x192.png",
   "android-chrome-512x512.png",

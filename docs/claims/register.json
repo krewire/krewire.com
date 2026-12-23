@@ -142,7 +142,7 @@
       "tested_revision": "krewire.com fino (pre-merge)"
     },
     {
-      "id": "C-KIW-STDLIB",
+      "id": "C-KRW-STDLIB",
       "claim": "The .kiw engine is 100% Go standard library with zero npm dependencies.",
       "category": "zero-dependency",
       "status": "implemented-verified",

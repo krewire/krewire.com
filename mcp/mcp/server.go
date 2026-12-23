@@ -268,7 +268,7 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 			},
 		}, nil
 
-	case "kiw-component-builder":
+	case "kui-component-builder":
 		return map[string]any{
 			"description": "Guidance on authoring .kiw components with KrewireCSS and KrewireTS",
 			"messages": []map[string]any{
@@ -345,7 +345,7 @@ func promptList() []map[string]any {
 			"description": "Guidance for building apps, sites, docs, CLIs, and services with Krewire's zero-config workflow and modular Go packages.",
 		},
 		{
-			"name":        "kiw-component-builder",
+			"name":        "kui-component-builder",
 			"description": "Guidance on building accessible .kiw components with KrewireCSS (kui-*) and KrewireTS (data-kui-*).",
 		},
 		{

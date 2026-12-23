@@ -52,10 +52,10 @@
     window.addEventListener('load', applyForcedTheme);
     window.addEventListener('hashchange', selectFromHash);
     document.addEventListener('click', function (e) {
-      var tab = e.target && e.target.closest ? e.target.closest('.kiw-tab') : null;
-      var list = tab && tab.closest('.kiw-tabs-list');
+      var tab = e.target && e.target.closest ? e.target.closest('.kui-tab') : null;
+      var list = tab && tab.closest('.kui-tabs-list');
       if (!list) return;
-      list.querySelectorAll('.kiw-tab').forEach(function (t) {
+      list.querySelectorAll('.kui-tab').forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');

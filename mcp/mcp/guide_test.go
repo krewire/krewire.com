@@ -45,7 +45,7 @@ func TestMCPGuide_MatchesAdvertisedSurface(t *testing.T) {
 			delete(documented, name)
 		}
 		for name := range documented {
-			if strings.Contains(name, "_") && !strings.HasPrefix(name, "kiw_") {
+			if strings.Contains(name, "_") && !strings.HasPrefix(name, "krew_") {
 				t.Errorf("[%s] guide documents %s, which the server does not advertise", locale, name)
 			}
 		}
