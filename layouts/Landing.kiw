@@ -34,7 +34,15 @@
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>
     <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
 
-    <Dropdown label="Products">
+    <Dropdown>
+      <template slot="trigger">
+        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">
+          <span>Products</span>
+          <svg class="dropdown-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </span>
+      </template>
       <a href={url('dash')} class="dropdown-item">
         <span class="item-label font-semibold">Krewire Dash</span>
         <span class="badge badge-muted item-badge">Workspace</span>
