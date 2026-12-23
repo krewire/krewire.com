@@ -480,7 +480,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.DevCmd = "krew dev"
 		rec.BuildCmd = "krew build"
 		rec.GoModules = []string{
-			"pkg.krewire.com/go/app/core",
+			"pkg.krewire.com/go/app/kernel",
 			"pkg.krewire.com/go/web/server",
 			"pkg.krewire.com/go/data/orm",
 			"pkg.krewire.com/go/security/http",
