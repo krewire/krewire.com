@@ -220,7 +220,7 @@ async function run(cdp, base) {
 
     await p.goto(base + "/ui/playground");
     const previews = await p.eval("document.querySelectorAll('[data-component-preview]').length");
-    const rendered = await p.eval("[...document.querySelectorAll('[data-component-preview]')].filter(el => el.querySelector('iframe, [data-kiw-component], button, input, .card, .badge, .alert') ).length");
+    const rendered = await p.eval("[...document.querySelectorAll('[data-component-preview]')].filter(el => el.querySelector('iframe, [data-kui-component], button, input, .card, .badge, .alert') ).length");
     check(previews > 0 && rendered === previews, `${vp.name}: playground renders ${rendered}/${previews} interactive previews`);
     await p.goto(base + "/ui/preview/button");
     check(await p.eval("!!document.querySelector('button, .btn')"), `${vp.name}: standalone component preview renders`);

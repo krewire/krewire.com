@@ -62,7 +62,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 ### 3. Asset Injection & Bundling
 - Controlled by `auto_assets.bundle: true` via directory conventions or CLI flags.
 - All CSS and JS files in `public/assets/` are automatically bundled and injected into `<head>`:
-  - Scoped CSS rules prevent style leaks across components (`data-kiw-*`).
+  - Scoped CSS rules prevent style leaks across components (`data-kui-*`).
   - Cache-busting queries (`?v=<version>`) are automatically appended based on `project.version`.
 
 ### 4. Client Search Subsystem

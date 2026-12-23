@@ -70,7 +70,7 @@ By default, the server listens at `http://localhost:8080`. You can configure the
 Pages and layouts use Krewire's `.kiw` single-file component format:
 
 - **YAML Frontmatter**: Metadata declared at the top between `---` delimiters.
-- **Scoped Styling**: `<style>` tags are automatically scoped with unique `data-kiw-*` attributes.
+- **Scoped Styling**: `<style>` tags are automatically scoped with unique `data-kui-*` attributes.
 - **Components**: Reusable components in `components/` can be invoked using custom tags (e.g. `<SearchModal />`, `<Navbar />`, `<Footer />`).
 - **Markdown Blocks**: Embed markdown directly inside template files using `<markdown>...</markdown>`.
 
