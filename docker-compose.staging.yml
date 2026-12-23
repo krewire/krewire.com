@@ -5,6 +5,8 @@ services:
     build:
       context: ..
       dockerfile: krewire.com/Dockerfile
+      args:
+        BUILD_ENV: staging
     image: krewire-web:staging
     container_name: krewire-staging-web
     restart: unless-stopped

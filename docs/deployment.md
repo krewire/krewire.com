@@ -47,7 +47,7 @@ Always rebuild the static site with `krew build` before rebuilding the Docker im
 
 ```bash
 cd https://github.com/krewire/krewire.com
-krew build
+krew build --env production
 docker compose build
 docker compose up -d
 ```
