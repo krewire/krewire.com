@@ -84,7 +84,7 @@ class InstallerTest(unittest.TestCase):
         for tag, payload in self.payloads.items():
             MockReleases.assets[(tag, self.asset)] = payload
             entry = hashlib.sha256(payload).hexdigest() + "  " + self.asset
-            MockReleases.assets[(tag, "checksums.txt")] = (entry + "\n").encode()
+            MockReleases.assets[(tag, "SHA256SUMS")] = (entry + "\n").encode()
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         base = "http://127.0.0.1:%d" % self.server.server_address[1]
@@ -136,7 +136,7 @@ class InstallerTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.install_dir, "krew")))
 
     def test_checksum_mismatch_aborts(self):
-        MockReleases.assets[(self.stable_tag, "checksums.txt")] = (
+        MockReleases.assets[(self.stable_tag, "SHA256SUMS")] = (
             ("0" * 64) + "  " + self.asset + "\n"
         ).encode()
         res = self.run_installer()

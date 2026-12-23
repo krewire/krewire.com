@@ -132,20 +132,20 @@ probe_tag() {
   _base="${DOWNLOAD_BASE}/${REPO}/releases/download/${_tag}"
   _raw="krew-${OS}-${ARCH}"
   _tgz="krew_${OS}_${ARCH}.tar.gz"
-  _sum="checksums.txt"
-  _legacy_sum="krew_checksums.txt"
 
-  if check_url "${_base}/${_raw}" && check_url "${_base}/${_sum}"; then
-    SELECTED_TAG="${_tag}"
-    ASSET_NAME="${_raw}"
-    CHECKSUM_NAME="${_sum}"
-    IS_TARBALL=false
-    return 0
-  fi
-  if check_url "${_base}/${_tgz}" && check_url "${_base}/${_legacy_sum}"; then
+  for _sum in SHA256SUMS checksums.txt; do
+    if check_url "${_base}/${_raw}" && check_url "${_base}/${_sum}"; then
+      SELECTED_TAG="${_tag}"
+      ASSET_NAME="${_raw}"
+      CHECKSUM_NAME="${_sum}"
+      IS_TARBALL=false
+      return 0
+    fi
+  done
+  if check_url "${_base}/${_tgz}" && check_url "${_base}/krew_checksums.txt"; then
     SELECTED_TAG="${_tag}"
     ASSET_NAME="${_tgz}"
-    CHECKSUM_NAME="${_legacy_sum}"
+    CHECKSUM_NAME="krew_checksums.txt"
     IS_TARBALL=true
     return 0
   fi
