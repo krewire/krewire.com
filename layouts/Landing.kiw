@@ -34,38 +34,24 @@
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>
     <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
 
-    <details class="dropdown-container">
-      <summary class="dropdown-trigger flex items-center gap-1.5 text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary cursor-pointer list-none select-none" aria-haspopup="true">
-        <span>Products</span>
-        <svg class="dropdown-chevron transition-transform duration-150 shrink-0" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
-      </summary>
-      <div class="dropdown-menu-fullwidth">
-        <div class="container py-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-            <a href={url('dash')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="text-sm font-black text-fg group-hover:text-primary transition-colors">Krewire Dash</div>
-              <p class="text-xs text-muted leading-relaxed mt-1 mb-2">Virtual workspaces, sandboxes &amp; autonomous agents.</p>
-              <span class="text-[11px] font-bold text-primary">dash.krewire.com ↗</span>
-            </a>
-            <a href={url('cloud')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="text-sm font-black text-fg group-hover:text-primary transition-colors">Krewire Cloud</div>
-              <p class="text-xs text-muted leading-relaxed mt-1 mb-2">Hybrid PaaS control plane &amp; zero-downtime deployments.</p>
-              <span class="text-[11px] font-bold text-primary">cloud.krewire.com ↗</span>
-            </a>
-            <a href={url('auth')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="text-sm font-black text-fg group-hover:text-primary transition-colors">Krewire Auth</div>
-              <p class="text-xs text-muted leading-relaxed mt-1 mb-2">Enterprise SSO, MFA, OIDC &amp; RBAC identity platform.</p>
-              <span class="text-[11px] font-bold text-primary">auth.krewire.com ↗</span>
-            </a>
-            <a href={url('course')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="text-sm font-black text-fg group-hover:text-primary transition-colors">Krewire Course</div>
-              <p class="text-xs text-muted leading-relaxed mt-1 mb-2">Self-paced interactive learning portal &amp; labs.</p>
-              <span class="text-[11px] font-bold text-primary">course.krewire.com ↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </details>
+    <Dropdown label="Products">
+      <a href={url('dash')} class="dropdown-item">
+        <span class="item-label font-semibold">Krewire Dash</span>
+        <span class="badge badge-muted item-badge">Workspace</span>
+      </a>
+      <a href={url('cloud')} class="dropdown-item">
+        <span class="item-label font-semibold">Krewire Cloud</span>
+        <span class="badge badge-muted item-badge">PaaS</span>
+      </a>
+      <a href={url('auth')} class="dropdown-item">
+        <span class="item-label font-semibold">Krewire Auth</span>
+        <span class="badge badge-muted item-badge">IAM</span>
+      </a>
+      <a href={url('course')} class="dropdown-item">
+        <span class="item-label font-semibold">Krewire Course</span>
+        <span class="badge badge-muted item-badge">Learn</span>
+      </a>
+    </Dropdown>
 
     <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
 
