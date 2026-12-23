@@ -8,7 +8,7 @@
   "f4_html": "<b>Mode Terang & Gelap:</b> Pergantian token tema native melalui atribut <code class=\"code-inline\">data-theme</code>.",
   "scoping_badge": "Isolasi",
   "scoping_title": "Mengapa Scoped CSS di Go?",
-  "scoping_desc": "Setiap komponen <code class=\"code-inline\">.kiw</code> menerima hashing scope <code class=\"code-inline\">data-kui-component</code> otomatis saat build. Bebas tabrakan CSS, bebas penamaan rumit, tanpa biaya runtime.",
+  "scoping_desc": "Setiap komponen <code class=\"code-inline\">.kiw</code> menerima hashing scope <code class=\"code-inline\">data-component</code> otomatis saat build. Bebas tabrakan CSS, bebas penamaan rumit, tanpa biaya runtime.",
   "cta_explore": "Pelajari Sintaks DSL →",
   "cta_docs": "Baca Dokumentasi"
 }

@@ -1,4 +1,4 @@
-<section class="cpv-section {class}" id="{slug}" data-kui-component="ComponentPreview">
+<section class="cpv-section {class}" id="{slug}" data-component="ComponentPreview">
   <div class="cpv-head">
     <h2 class="cpv-title"><code>&lt;{name} /&gt;</code></h2>
     <if={description}><p class="cpv-desc" data-i18n?={i18n}>{description}</p></if>

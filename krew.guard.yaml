@@ -1,0 +1,19 @@
+rules:
+  - id: KUI-NO-UNCONFIGURED-PREFIX
+    description: Forbid kui- or data-kui- prefixes when styles.prefix is not configured in krewire.yaml
+    pattern: '(data-kui-|\bkui-)'
+    include:
+      - "*.kiw"
+      - "*.html"
+      - "*.css"
+      - "*.ts"
+      - "*.js"
+      - "*.mjs"
+      - "*.json"
+    exclude:
+      - "krew.guard.yaml"
+      - "krewire.yaml"
+      - "mcp/*"
+      - "docs/*"
+    severity: error
+    message: "Do not use kui- or data-kui- prefix when styles.prefix is not configured in krewire.yaml."

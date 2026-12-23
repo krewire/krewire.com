@@ -8,7 +8,7 @@
   "f4_html": "<b>Light & Dark Mode:</b> Native token switching via <code class=\"code-inline\">data-theme</code>.",
   "scoping_badge": "Scoping",
   "scoping_title": "Why Scoped CSS in Go?",
-  "scoping_desc": "Every <code class=\"code-inline\">.kiw</code> component receives automatic <code class=\"code-inline\">data-kui-component</code> scope hashing at build time. No CSS collisions, no naming gymnastics, zero runtime cost.",
+  "scoping_desc": "Every <code class=\"code-inline\">.kiw</code> component receives automatic <code class=\"code-inline\">data-component</code> scope hashing at build time. No CSS collisions, no naming gymnastics, zero runtime cost.",
   "cta_explore": "Explore DSL Syntax →",
   "cta_docs": "Read the Docs"
 }
