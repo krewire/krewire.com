@@ -1,7 +1,7 @@
 {
   "eyebrow": "EKOSISTEM SDLC DIGITAL TERPADU",
   "title_html": "Bangun, Miliki, dan Skalakan Software. <br class=\"kui-hidden sm:kui-inline\"><span class=\"kui-text-primary\">One Ecosystem. Every Workload.</span>",
-  "lead_html": "Krewire adalah <b class=\"text-fg dark:text-fg-dark\">ekosistem SDLC digital terpadu</b> yang dirancang untuk memangkas biaya, beban operasional, dan kompleksitas dari spesifikasi hingga produksi — mencakup pustaka modular, Krewire Framework, UI/TUI, pengujian, alur kerja AI-native, IAM, dan PaaS melalui satu CLI <code class=\"code-inline\">krew</code>. <b class=\"text-fg dark:text-fg-dark\">Secure, sustainable, dan scalable</b> tanpa <b class=\"text-fg dark:text-fg-dark\">vendor lock-in</b>.",
+  "lead_html": "Krewire adalah <b class=\"text-fg dark:text-fg-dark\">ekosistem SDLC digital terpadu</b> yang dirancang untuk memangkas biaya, beban operasional, dan kompleksitas dari spesifikasi hingga produksi — mencakup pustaka modular, Krewire App Runtime, UI/TUI, pengujian, alur kerja AI-native, IAM, dan PaaS melalui satu CLI <code class=\"code-inline\">krew</code>. <b class=\"text-fg dark:text-fg-dark\">Secure, sustainable, dan scalable</b> tanpa <b class=\"text-fg dark:text-fg-dark\">vendor lock-in</b>.",
   "cta_start": "Mulai Sekarang — 5 Menit →",
   "cta_contribute": "Berkontribusi →",
   "meta": "Dari Spek ke Produksi · Secure · Sustainable · Scalable · Tanpa Vendor Lock-in"

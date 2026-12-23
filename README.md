@@ -5,7 +5,7 @@ Official public website and documentation portal for the Krewire digital SDLC ec
 Demonstrates real-world Static Site Generation (SSG), multi-language book compilation, scoped styling, and client-side search, built and served without Node.js/npm (the optional browser smoke test runs on Node).
 
 The repository operates as a **Pure Multi-Module Monorepo** comprising **2 independent Go modules** linked via `go.work`:
-- **`web` (`github.com/krewire/krewire.com/web`)**: Production portal runtime and HTTP server (`web/cmd/web`) built on Krewire Framework.
+- **`web` (`github.com/krewire/krewire.com/web`)**: Production portal runtime and HTTP server (`web/cmd/web`) built on `pkg.krewire.com/go/app`.
 - **`mcp` (`github.com/krewire/krewire.com/mcp`)**: Public Model Context Protocol server exposing Krewire documentation, component catalog, and ecosystem rules.
 
 ## Repository Layout

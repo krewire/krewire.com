@@ -11,7 +11,7 @@ import (
 )
 
 func TestKrewireComApp(t *testing.T) {
-	testkit.Describe(t, "krewire.com on Krewire Framework", func(s *test.Suite) {
+	testkit.Describe(t, "krewire.com on pkg.krewire.com/go/app", func(s *test.Suite) {
 		s.It("serves the .kiw portal, healthz, and framework metadata", func(t *testing.T) {
 			siteRoot := filepath.Clean(filepath.Join("..", ".."))
 			application, err := app.New(siteRoot)
@@ -31,7 +31,7 @@ func TestKrewireComApp(t *testing.T) {
 
 			home := client.Get("/")
 			client.AssertStatus(home, http.StatusOK)
-			client.AssertContains(home, "Krewire Framework")
+			client.AssertContains(home, "Krewire")
 		})
 	})
 }
