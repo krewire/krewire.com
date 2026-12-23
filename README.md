@@ -17,16 +17,16 @@ krewire.com/
 ├── components/        # Site-specific .kiw components
 ├── layouts/           # Shared page layouts
 ├── content/
-│   ├── en/docs/       # English documentation manuscript
-│   └── id/docs/       # Indonesian documentation manuscript (1:1 parity)
+├── pages/             # Portal pages (.kiw)
+├── components/        # Reusable UI components (.kiw)
+├── layouts/           # Page layouts (.kiw)
 ├── web/               # Portal runtime and HTTP server (web/cmd/web)
 └── mcp/               # Public MCP server module (github.com/krewire/krewire.com/mcp)
 ```
 
 ## Features
 
-- **Unified Build Engine:** Built via `krew build`, powered by `.kiw` template engine, documentation manuscript engine, and static site generator.
-- **Bilingual Documentation:** 1:1 file, frontmatter, and structural parity (headings, code blocks, tables, links, tags) between English (`content/en/docs/`) and Indonesian (`content/id/docs/`), enforced in CI by `scripts/py/check-i18n-parity.py`; prose is reviewed by humans.
+- **Unified Build Engine:** Built via `krew build`, powered by `.kiw` template engine and static site generator.
 - **Public Claim Register:** measurable or assurance-related statements are tracked with evidence and status in [`docs/claims/register.json`](docs/claims/register.json).
 - **MCP Public Server:** Built-in SSE and stdio MCP server for IDEs.
 
@@ -39,10 +39,8 @@ krewire.com/
 
 Before submitting changes (target local Go modules explicitly since `go.work` also links sibling `../` repositories):
 ```bash
-python3 scripts/py/check-i18n-parity.py
 python3 scripts/py/sync-i18n.py --check
 python3 -m unittest discover -s scripts/py -p 'test_*.py'
-python3 scripts/py/site_smoke.py            # clean krew build + routes, links, search
 ./scripts/sh/mcp-gates.sh                    # remote MCP server gates
 node --experimental-websocket scripts/js/browser-smoke.mjs   # optional, needs Chromium
 gofmt -l .

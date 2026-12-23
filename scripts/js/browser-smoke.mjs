@@ -252,7 +252,7 @@ async function main() {
   }
   const bin = findBrowser();
   if (!bin) {
-    const msg = "SKIP: no Chromium-based browser found (set CHROME_BIN or install chrome-headless-shell); route and search smoke tests still run via scripts/py/site_smoke.py";
+    const msg = "SKIP: no Chromium-based browser found (set CHROME_BIN or install chrome-headless-shell)";
     if (process.env.REQUIRE_BROWSER === "1") { console.error("✗ " + msg); process.exit(1); }
     console.log(msg);
     return;
