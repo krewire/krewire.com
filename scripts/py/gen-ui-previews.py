@@ -110,10 +110,10 @@ SPEC = [
         "default": {"items": "three-tabs"},
         "usage": lambda c: (
             '<Tabs label="Project sections">\n'
-            + '  <button type="button" class="kui-tab is-active" role="tab" aria-selected="true">Overview</button>\n'
-            + '  <button type="button" class="kui-tab" role="tab" aria-selected="false">Deployments</button>\n'
+            + '  <button type="button" class="tab is-active" role="tab" aria-selected="true">Overview</button>\n'
+            + '  <button type="button" class="tab" role="tab" aria-selected="false">Deployments</button>\n'
             + (
-                '  <button type="button" class="kui-tab" role="tab" aria-selected="false">Settings</button>\n'
+                '  <button type="button" class="tab" role="tab" aria-selected="false">Settings</button>\n'
                 if c["items"] == "three-tabs"
                 else ""
             )

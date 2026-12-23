@@ -7,27 +7,27 @@ layout: Preview
 <div class="pv" data-pv data-items="three-tabs" data-default>
   <div class="pv-stage">
     <Tabs label="Project sections">
-      <button type="button" class="kui-tab is-active" role="tab" aria-selected="true">Overview</button>
-      <button type="button" class="kui-tab" role="tab" aria-selected="false">Deployments</button>
-      <button type="button" class="kui-tab" role="tab" aria-selected="false">Settings</button>
+      <button type="button" class="tab is-active" role="tab" aria-selected="true">Overview</button>
+      <button type="button" class="tab" role="tab" aria-selected="false">Deployments</button>
+      <button type="button" class="tab" role="tab" aria-selected="false">Settings</button>
     </Tabs>
   </div>
   <pre class="pv-usage" hidden>&lt;Tabs label="Project sections"&gt;
-  &lt;button type="button" class="kui-tab is-active" role="tab" aria-selected="true"&gt;Overview&lt;/button&gt;
-  &lt;button type="button" class="kui-tab" role="tab" aria-selected="false"&gt;Deployments&lt;/button&gt;
-  &lt;button type="button" class="kui-tab" role="tab" aria-selected="false"&gt;Settings&lt;/button&gt;
+  &lt;button type="button" class="tab is-active" role="tab" aria-selected="true"&gt;Overview&lt;/button&gt;
+  &lt;button type="button" class="tab" role="tab" aria-selected="false"&gt;Deployments&lt;/button&gt;
+  &lt;button type="button" class="tab" role="tab" aria-selected="false"&gt;Settings&lt;/button&gt;
 &lt;/Tabs&gt;</pre>
 </div>
 <div class="pv" data-pv data-items="two-tabs">
   <div class="pv-stage">
     <Tabs label="Project sections">
-      <button type="button" class="kui-tab is-active" role="tab" aria-selected="true">Overview</button>
-      <button type="button" class="kui-tab" role="tab" aria-selected="false">Deployments</button>
+      <button type="button" class="tab is-active" role="tab" aria-selected="true">Overview</button>
+      <button type="button" class="tab" role="tab" aria-selected="false">Deployments</button>
     </Tabs>
   </div>
   <pre class="pv-usage" hidden>&lt;Tabs label="Project sections"&gt;
-  &lt;button type="button" class="kui-tab is-active" role="tab" aria-selected="true"&gt;Overview&lt;/button&gt;
-  &lt;button type="button" class="kui-tab" role="tab" aria-selected="false"&gt;Deployments&lt;/button&gt;
+  &lt;button type="button" class="tab is-active" role="tab" aria-selected="true"&gt;Overview&lt;/button&gt;
+  &lt;button type="button" class="tab" role="tab" aria-selected="false"&gt;Deployments&lt;/button&gt;
 &lt;/Tabs&gt;</pre>
 </div>
 </div>
