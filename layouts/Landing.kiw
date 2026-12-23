@@ -72,7 +72,7 @@
     <template slot="drawerBody">
       <div class="flex flex-col gap-2">
         <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
-        <div class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Products</div>
+        <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Products</span>
         <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
         <a href={url('cloud')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Cloud</a>
         <a href={url('auth')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Auth</a>
