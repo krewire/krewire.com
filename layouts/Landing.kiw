@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>{title}</title>
   <meta name="description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
-  <link rel="canonical" href="https://krewire.com/">
+  <link rel="canonical" href={url('web')}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Pure Go — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
-  <meta property="og:image" content="https://krewire.com/assets/images/krewire-with-mark-h-dark.png">
-  <meta property="og:url" content="https://krewire.com/">
+  <meta property="og:image" content={url('web', '/assets/images/krewire-with-mark-h-dark.png')}>
+  <meta property="og:url" content={url('web')}>
   <meta property="og:site_name" content="Krewire">
 
   <!-- Twitter Card -->
@@ -31,21 +31,21 @@
 <body class="relative w-full min-w-0 flex flex-col min-h-screen">
 
   <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
-  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref="https://auth.krewire.com/login" actionLabel="Sign In" version={version}>
-    <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
-    <a href="https://course.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Course</a>
+  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>
+    <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
+    <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Course</a>
     <a href="/#workflow" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Workflow</a>
-    <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
-    <a href="https://cloud.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Cloud</a>
-    <a href="https://dash.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Dash</a>
+    <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
+    <a href={url('cloud')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Cloud</a>
+    <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Dash</a>
     <template slot="drawerBody">
       <div class="flex flex-col gap-2">
-        <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
-        <a href="https://course.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Course</a>
+        <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
+        <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Course</a>
         <a href="/#workflow" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Workflow</a>
-        <a href="https://pkg.krewire.com/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
-        <a href="https://cloud.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Cloud</a>
-        <a href="https://dash.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Dash</a>
+        <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
+        <a href={url('cloud')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Cloud</a>
+        <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Dash</a>
       </div>
     </template>
   </Navbar>
@@ -64,10 +64,10 @@
       </div>
       <div class="flex flex-col gap-2">
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
-        <a href="https://course.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
-        <a href="https://dash.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
-        <a href="https://cloud.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
-        <a href="https://auth.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
+        <a href={url('course')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
+        <a href={url('dash')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
+        <a href={url('cloud')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
+        <a href={url('auth')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
       </div>
       <div class="flex flex-col gap-2">
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Open Source</strong>
@@ -78,10 +78,10 @@
       </div>
       <div class="flex flex-col gap-2">
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Resources</strong>
-        <a href="https://docs.krewire.com" class="text-sm text-muted hover:text-primary">Documentation</a>
+        <a href={url('docs')} class="text-sm text-muted hover:text-primary">Documentation</a>
         <a href="/mcp" class="text-sm text-muted hover:text-primary">Public MCP</a>
         <a href="/ui/playground" class="text-sm text-muted hover:text-primary">UI Playground</a>
-        <a href="https://open.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Community Portal</a>
+        <a href={url('open')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Community Portal</a>
       </div>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">

@@ -21,8 +21,8 @@ layout: Landing
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/getting-started">Get Started</Button>
-          <Button Variant="secondary" Size="lg" Href="https://docs.krewire.com">Documentation</Button>
+          <Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button>
+          <Button Variant="secondary" Size="lg" Href={url('docs')}>Documentation</Button>
         </div>
       </div>
 
@@ -167,7 +167,7 @@ layout: Landing
       <p class="text-sm md:text-base text-muted m-0">Production-grade products built strictly on Krewire — zero third-party glue required.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <a href="https://docs.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+      <a href={url('docs')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">LIBRARIES</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Libs</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Zero-dependency app runtime (`go/app`, `ts/app`), ORM, router, UI/TUI, security, and messaging across 5 languages.</p>
@@ -182,7 +182,7 @@ layout: Landing
         <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Unified workspace, media library, and operations console for your team.</p>
       </a>
-      <a href="https://auth.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+      <a href={url('auth')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">IDENTITY</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Centralized SSO, OIDC provider, RBAC, and account lifecycle management.</p>
@@ -200,25 +200,25 @@ layout: Landing
       <p class="text-sm md:text-base text-muted m-0">Structured, bilingual (EN/ID) hands-on courses covering Krewire Libraries, clean Go architecture, testing, and production deployments.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-      <a href="https://course.krewire.com/courses/krewire-fundamentals" class="card p-6 flex flex-col gap-3 no-underline">
+      <a href={url('course', '/courses/krewire-fundamentals')} class="card p-6 flex flex-col gap-3 no-underline">
         <span class="text-xs font-mono font-bold text-primary">BEGINNER · 9 LESSONS</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Fundamentals</h3>
         <p class="text-sm text-muted leading-relaxed m-0">From toolchain setup to routing, validation, lifecycle, dependency injection, testing, and static binary builds.</p>
       </a>
-      <a href="https://course.krewire.com/courses/go-clean-architecture" class="card p-6 flex flex-col gap-3 no-underline">
+      <a href={url('course', '/courses/go-clean-architecture')} class="card p-6 flex flex-col gap-3 no-underline">
         <span class="text-xs font-mono font-bold text-primary">INTERMEDIATE · ARCHITECTURE</span>
         <h3 class="text-base font-bold text-fg m-0">Go Clean Architecture</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Design maintainable, downward-only modular Go services with clear contracts and zero vendor lock-in.</p>
       </a>
-      <a href="https://course.krewire.com/search" class="card p-6 flex flex-col gap-3 no-underline">
+      <a href={url('course', '/search')} class="card p-6 flex flex-col gap-3 no-underline">
         <span class="text-xs font-mono font-bold text-primary">INTERACTIVE · EN &amp; ID</span>
         <h3 class="text-base font-bold text-fg m-0">Quizzes, Search &amp; Progress</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Track progress across lessons, search every guide instantly, and verify understanding with built-in quizzes.</p>
       </a>
     </div>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button Variant="primary" Size="lg" Href="https://course.krewire.com">Explore Courses</Button>
-      <Button Variant="secondary" Size="lg" Href="https://course.krewire.com/id">Mulai dalam Bahasa Indonesia</Button>
+      <Button Variant="primary" Size="lg" Href={url('course')}>Explore Courses</Button>
+      <Button Variant="secondary" Size="lg" Href={url('course', '/id')}>Mulai dalam Bahasa Indonesia</Button>
     </div>
   </div>
 </section>
@@ -229,8 +229,8 @@ layout: Landing
     <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Own Your Entire Stack — From First Commit to Production</h2>
     <p class="text-sm md:text-base text-muted mb-8">MIT licensed, self-hostable, and engineered to outlast framework churn.</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/getting-started">Get Started</Button>
-      <Button Variant="secondary" Size="lg" Href="https://open.krewire.com">Open Source</Button>
+      <Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button>
+      <Button Variant="secondary" Size="lg" Href={url('open')}>Open Source</Button>
     </div>
   </div>
 </section>

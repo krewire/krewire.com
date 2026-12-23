@@ -21,8 +21,8 @@ layout: Landing
           <Terminal Command="krew mcp serve" Class="w-full" />
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/getting-started">Get Started</Button>
-          <Button Variant="secondary" Size="lg" Href="https://docs.krewire.com">Documentation</Button>
+          <Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button>
+          <Button Variant="secondary" Size="lg" Href={url('docs')}>Documentation</Button>
         </div>
       </div>
 
@@ -121,8 +121,8 @@ layout: Landing
     <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Connect Your Workflow in Seconds</h2>
     <p class="text-sm md:text-base text-muted mb-8">Zero setup overhead. Works with every MCP-compatible client.</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button Variant="primary" Size="lg" Href="https://docs.krewire.com/getting-started">Get Started</Button>
-      <Button Variant="secondary" Size="lg" Href="https://open.krewire.com">Open Source</Button>
+      <Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button>
+      <Button Variant="secondary" Size="lg" Href={url('open')}>Open Source</Button>
     </div>
   </div>
 </section>
