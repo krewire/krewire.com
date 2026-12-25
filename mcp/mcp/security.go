@@ -91,12 +91,16 @@ func SecurityConfigFromEnv() *SecurityConfig {
 	enforcePolicy := os.Getenv("MCP_ENFORCE_POLICY") == "1"
 	oidcIssuer := strings.TrimSpace(os.Getenv("MCP_OIDC_ISSUER"))
 	samlEntityID := strings.TrimSpace(os.Getenv("MCP_SAML_ENTITY_ID"))
+	authURL := strings.TrimSpace(os.Getenv("AUTH_URL"))
 
-	if jwtSecret == "" && !requireAuth && !enforcePolicy && oidcIssuer == "" && samlEntityID == "" {
+	if authURL == "" && jwtSecret == "" && !requireAuth && !enforcePolicy && oidcIssuer == "" && samlEntityID == "" {
 		return nil
 	}
 
 	var authenticators []mcpauth.Authenticator
+	if authURL != "" {
+		authenticators = append(authenticators, mcpauth.NewKrewireAuthenticator(authURL))
+	}
 	if jwtSecret != "" {
 		authenticators = append(authenticators, &mcpauth.JWTAuthenticator{
 			Secret:   []byte(jwtSecret),
