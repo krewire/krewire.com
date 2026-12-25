@@ -170,7 +170,7 @@ layout: Landing
       <a href="https://dash.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">CONTROL PANEL</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Unified Control Panel after sign-in — User &amp; Admin panels, live service status, workspaces, media, and logs.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Unified Control Panel for user &amp; admin management, live service status, workspaces, media, and logs.</p>
       </a>
       <a href="https://note.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">COLLABORATION <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
