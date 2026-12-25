@@ -85,6 +85,7 @@
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
         <a href={url('course')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
         <a href={url('dash')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
+        <a href="https://note.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Note</a>
         <a href={url('cloud')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
         <a href={url('auth')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
       </div>
@@ -105,7 +106,11 @@
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
       <span>© 2026 Krewire Contributors · MIT License</span>
-      <span>Built with Krewire Ecosystem</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy" class="text-muted hover:text-primary no-underline">Privacy Policy</a>
+        <a href="/terms" class="text-muted hover:text-primary no-underline">Terms &amp; Conditions</a>
+        <span>Built with Krewire Ecosystem</span>
+      </div>
     </div>
   </Footer>
 </body>

@@ -1,0 +1,68 @@
+---
+title: "Terms & Conditions — Krewire"
+description: "Terms and conditions governing use of Krewire products, services, and open-source software."
+layout: Landing
+---
+
+<section class="w-full py-16 md:py-24">
+  <div class="container max-w-3xl mx-auto">
+    <div class="mb-8 pb-6 border-b border-border-subtle">
+      <div class="mb-3"><Badge Variant="primary">LEGAL</Badge></div>
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-fg m-0 mb-2">Terms &amp; Conditions</h1>
+      <p class="text-sm text-muted m-0">Effective date: December 25, 2026</p>
+    </div>
+
+    <div class="flex flex-col gap-6 text-sm md:text-base text-muted leading-relaxed">
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">1. Acceptance of Terms</h2>
+        <p class="m-0">By accessing or using any Krewire website, hosted platform service, CLI, or API, you agree to be bound by these Terms &amp; Conditions. If you do not agree, do not use our services.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">2. Accounts &amp; Access Control</h2>
+        <p class="m-0">You are responsible for maintaining the confidentiality of your account credentials and API keys, and for all activity performed under your account. Notify us immediately if you suspect unauthorized access.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">3. Acceptable Use</h2>
+        <p class="m-0 mb-2">You agree not to use Krewire services to:</p>
+        <ul class="m-0 pl-5 flex flex-col gap-1">
+          <li>Violate any applicable law, regulation, or third-party rights.</li>
+          <li>Distribute malware, launch denial-of-service attacks, or probe unauthorized systems.</li>
+          <li>Bypass authentication, rate limits, tenant isolation, or security controls.</li>
+          <li>Abuse shared infrastructure resources in ways that degrade service for other users.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">4. Open-Source Licensing</h2>
+        <p class="m-0">Krewire core libraries, CLI tooling, and UI components are distributed under the MIT License as stated in each repository. Hosted platform services (including Krewire Dash, Krewire Note, Krewire Auth, Krewire Cloud, and Krewire Course) are governed by these Terms.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">5. Beta Services</h2>
+        <p class="m-0">Certain products and features marked as <strong class="text-fg">Beta</strong> (including Krewire Note, Krewire Cloud, and Krewire Course) are actively evolving. Beta services are provided on an &ldquo;as is&rdquo; basis and may change, experience interruptions, or require updates without prior notice.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">6. User Content &amp; Intellectual Property</h2>
+        <p class="m-0">You retain ownership of all content, code, notes, and deployments you upload or create. You grant Krewire a limited license to host, process, and transmit your content solely as necessary to provide the services you request.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">7. Availability &amp; Limitation of Liability</h2>
+        <p class="m-0">We strive to keep Krewire services reliable, but they are provided without warranties of any kind. To the maximum extent permitted by law, Krewire contributors and operators are not liable for indirect, incidental, or consequential damages arising from use of the services.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">8. Termination &amp; Changes</h2>
+        <p class="m-0">We may suspend or terminate access that violates these Terms or poses a security risk. We may update these Terms from time to time; continued use after updates take effect constitutes acceptance of the revised Terms.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">9. Contact</h2>
+        <p class="m-0">Questions about these Terms can be sent to <a href="mailto:support@krewire.com" class="text-primary no-underline">support@krewire.com</a>.</p>
+      </section>
+    </div>
+  </div>
+</section>
