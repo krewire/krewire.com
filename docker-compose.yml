@@ -9,6 +9,8 @@ services:
     container_name: krewire-web-api
     restart: unless-stopped
     command: ["/usr/local/bin/krewire-mcp-server", "--port", "8088", "--host", "0.0.0.0", "--docs", "/usr/share/nginx/html/content"]
+    ports:
+      - "127.0.0.1:${WEB_API_PORT:-18090}:8088"
     environment:
       KREWIRE_LOG_DIR: /app/storage/logs
       AUTH_URL: "${AUTH_URL:-http://krewire-auth:8088}"
