@@ -1,0 +1,227 @@
+---
+title: "Agencies & Web Development Services — Krewire"
+description: "Work with verified Krewire agency partners including Carven Labs and HamzTech, request web development services, or apply to become an agency partner."
+layout: Landing
+---
+
+<section class="w-full py-16 md:py-24 border-b border-border-subtle">
+  <div class="container max-w-6xl mx-auto">
+    <div class="max-w-3xl">
+      <div class="mb-4"><Badge Variant="primary">AGENCY PARTNERS</Badge></div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-fg m-0 mb-4" data-agency-hero-title>
+        Build with Verified Krewire Agency Partners
+      </h1>
+      <p class="text-base md:text-lg text-muted leading-relaxed m-0 mb-8" data-agency-hero-subtitle>
+        Work with experienced engineering studios to plan, design, build, and ship reliable web applications and digital platforms.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#request-service" class="btn btn-primary btn-md">Request Web Development</a>
+        <a href="#become-partner" class="btn btn-outline btn-md">Become an Agency Partner</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners" class="w-full py-16 md:py-20">
+  <div class="container max-w-6xl mx-auto">
+    <div class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg m-0 mb-2">Verified Agency Partners</h2>
+      <p class="text-sm md:text-base text-muted m-0">Trusted engineering teams delivering custom web apps, digital products, and scalable platforms.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-agency-partners>
+      <article class="card p-6 md:p-8 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-fg m-0">Carven Labs</h3>
+            <p class="text-xs text-muted m-0 mt-1">Indonesia (Remote &amp; On-site)</p>
+          </div>
+          <Badge Variant="primary">Featured</Badge>
+        </div>
+        <p class="text-sm font-semibold text-fg m-0">We engineer purposeful digital solutions.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Software engineering and digital product studio helping growing organizations turn complex workflows and product ideas into reliable digital platforms — from technical planning and architecture to polished product delivery.</p>
+        <div class="flex flex-wrap gap-2">
+          <Badge Variant="muted">Web Applications</Badge>
+          <Badge Variant="muted">Digital Products</Badge>
+          <Badge Variant="muted">Software Architecture</Badge>
+          <Badge Variant="muted">UI/UX Engineering</Badge>
+        </div>
+        <p class="text-xs text-muted m-0">40+ founding team projects delivered across businesses and institutions</p>
+        <div class="flex flex-wrap items-center gap-2 pt-2 mt-auto">
+          <a href="https://carvenlabs.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Visit Website</a>
+          <a href="#request-service" class="btn btn-primary btn-sm" data-select-partner="Carven Labs">Request Project</a>
+        </div>
+      </article>
+
+      <article class="card p-6 md:p-8 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-fg m-0">HamzTech</h3>
+            <p class="text-xs text-muted m-0 mt-1">Solo, Klaten, Jakarta &amp; Remote</p>
+          </div>
+          <Badge Variant="primary">Featured</Badge>
+        </div>
+        <p class="text-sm font-semibold text-fg m-0">Building Reliable Software for Real-World Problems.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Full-cycle software house led by Marfino Hamzah delivering scalable web applications, mobile apps, UI/UX design, AI automation, and government-grade digital platforms.</p>
+        <div class="flex flex-wrap gap-2">
+          <Badge Variant="muted">Web Development</Badge>
+          <Badge Variant="muted">Mobile Apps</Badge>
+          <Badge Variant="muted">UI/UX Design</Badge>
+          <Badge Variant="muted">AI &amp; Automation</Badge>
+          <Badge Variant="muted">Government Solutions</Badge>
+        </div>
+        <p class="text-xs text-muted m-0">7+ years experience, 47+ delivered projects, 10+ government &amp; ministry systems</p>
+        <div class="flex flex-wrap items-center gap-2 pt-2 mt-auto">
+          <a href="https://hamztech.my.id" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Visit Website</a>
+          <a href="#request-service" class="btn btn-primary btn-sm" data-select-partner="HamzTech">Request Project</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="request-service" class="w-full py-16 md:py-20 border-t border-border-subtle">
+  <div class="container max-w-4xl mx-auto">
+    <div class="mb-8">
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg m-0 mb-2" data-agency-service-title>
+        Request Web Development Service
+      </h2>
+      <p class="text-sm md:text-base text-muted m-0" data-agency-service-subtitle>
+        Share your goals, timeline, and preferred partner. Our team will review your brief and connect you quickly.
+      </p>
+    </div>
+
+    <div class="card p-6 md:p-8">
+      <form class="flex flex-col gap-4" data-service-request-form>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Full Name
+            <input name="name" class="input" placeholder="Your name" required>
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Work Email
+            <input name="email" type="email" class="input" placeholder="you@company.com" required>
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Company / Organization
+            <input name="company" class="input" placeholder="Optional">
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Service Type
+            <select name="service_type" class="input">
+              <option value="Web Application">Web Application</option>
+              <option value="Company Website & Landing Page">Company Website &amp; Landing Page</option>
+              <option value="Admin Dashboard & Internal Tools">Admin Dashboard &amp; Internal Tools</option>
+              <option value="Mobile App & API">Mobile App &amp; API</option>
+              <option value="UI/UX Design & Prototyping">UI/UX Design &amp; Prototyping</option>
+              <option value="AI & Automation">AI &amp; Automation</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Estimated Budget
+            <select name="budget" class="input">
+              <option value="Under $5k">Under $5k</option>
+              <option value="$5k - $15k">$5k - $15k</option>
+              <option value="$15k - $50k">$15k - $50k</option>
+              <option value="$50k+">$50k+</option>
+              <option value="To be discussed">To be discussed</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Target Timeline
+            <select name="timeline" class="input">
+              <option value="ASAP (Under 1 month)">ASAP (Under 1 month)</option>
+              <option value="1 - 2 months">1 - 2 months</option>
+              <option value="3 - 6 months">3 - 6 months</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+          Preferred Agency Partner
+          <select name="partner_preference" class="input" data-partner-select>
+            <option value="">Any Verified Partner</option>
+            <option value="Carven Labs">Carven Labs</option>
+            <option value="HamzTech">HamzTech</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+          Project Brief
+          <textarea name="project_brief" rows="4" class="input" placeholder="Describe what you want to build, key features, and any constraints." required></textarea>
+        </label>
+
+        <div class="hidden rounded-md p-3 text-sm font-semibold" data-service-feedback role="status" aria-live="polite"></div>
+
+        <div>
+          <button type="submit" class="btn btn-primary btn-md">Submit Service Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="become-partner" class="w-full py-16 md:py-24 border-t border-border-subtle">
+  <div class="container max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div class="flex flex-col gap-4">
+        <div><Badge Variant="primary">PARTNER PROGRAM</Badge></div>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg m-0" data-partner-program-title>
+          Become an Agency Partner
+        </h2>
+        <p class="text-sm md:text-base text-muted leading-relaxed m-0" data-partner-program-description>
+          Join the Krewire Agency Partner network to showcase your studio, receive qualified project briefs, and collaborate with growing organizations.
+        </p>
+        <ul class="m-0 pl-5 flex flex-col gap-2 text-sm text-muted" data-partner-program-benefits>
+          <li>Featured listing on the Krewire Agencies directory</li>
+          <li>Qualified inbound web development project requests</li>
+          <li>Direct coordination through the Krewire Dash partner workflow</li>
+        </ul>
+      </div>
+
+      <div class="card p-6 md:p-8">
+        <form class="flex flex-col gap-4" data-partner-apply-form>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+              Agency Name
+              <input name="name" class="input" placeholder="Your studio name" required>
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+              Website URL
+              <input name="website_url" class="input" placeholder="https://yourstudio.com" required>
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+              Location
+              <input name="location" class="input" placeholder="City / Country / Remote">
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+              Tagline
+              <input name="tagline" class="input" placeholder="One-line summary" required>
+            </label>
+          </div>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Specialties (comma-separated)
+            <input name="specialties" class="input" placeholder="Web Development, Mobile Apps, UI/UX">
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            Highlights / Track Record
+            <input name="highlights" class="input" placeholder="e.g. 30+ projects delivered, 5+ years experience">
+          </label>
+          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
+            About Your Agency
+            <textarea name="description" rows="3" class="input" placeholder="Tell us about your team, focus areas, and notable work." required></textarea>
+          </label>
+
+          <div class="hidden rounded-md p-3 text-sm font-semibold" data-partner-feedback role="status" aria-live="polite"></div>
+
+          <div>
+            <button type="submit" class="btn btn-primary btn-md" data-partner-program-cta>Apply as a Partner</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/agencies.js" defer></script>
