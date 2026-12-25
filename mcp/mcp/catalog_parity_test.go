@@ -30,8 +30,8 @@ func TestCatalogParity_PinnedLockMatchesUISource(t *testing.T) {
 
 func TestCatalogParity_EverySourceFileIsRepresented(t *testing.T) {
 	files, _ := fs.Glob(components.FS, "*.kiw")
-	if len(files) != 102 {
-		t.Errorf("krewire/go ui/components ships %d .kiw files; the catalog contract documents 102 — update this test and the docs together", len(files))
+	if len(files) != 105 {
+		t.Errorf("krewire/go ui/components ships %d .kiw files; the catalog contract documents 105 — update this test and the docs together", len(files))
 	}
 	cat := NewComponentCatalog()
 	if cat.Count() != len(files) {
@@ -121,7 +121,7 @@ func TestCatalog_CategoryFilterKeepsGlobalCatalog(t *testing.T) {
 
 func TestCatalog_DescriptionClaimsCompletenessOnlyWhenVerified(t *testing.T) {
 	srv := NewServer(createTestIndexer())
-	if !strings.HasPrefix(componentsSummary(srv), "Lists all 102 ") {
+	if !strings.HasPrefix(componentsSummary(srv), "Lists all 105 ") {
 		t.Fatalf("verified catalog summary = %q", componentsSummary(srv))
 	}
 	srv.components.info.ParityVerified = false
