@@ -105,7 +105,7 @@
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
       <span>© 2026 Krewire Contributors · MIT License</span>
-      <span>Built with Go-First &amp; Krewire UI</span>
+      <span>Built with Krewire Ecosystem</span>
     </div>
   </Footer>
 </body>
