@@ -7,10 +7,11 @@ use (
 	../go/ai
 	../go/app
 	../go/async
-	../go/infra
+	../go/cache
 	../go/config
 	../go/core
 	../go/data
+	../go/infra
 	../go/mcp
 	../go/messaging
 	../go/observability
@@ -19,11 +20,9 @@ use (
 	../go/testing
 	../go/tui
 	../go/ui
+	../go/util
 	../go/web
-	../krew/cli
-	../krew/conformance
-	../krew/core
-	../krew/version
+	../krew
 	./mcp
 	./web
 )

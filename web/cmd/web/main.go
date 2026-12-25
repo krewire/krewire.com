@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"pkg.krewire.com/go/app"
+	kapp "pkg.krewire.com/go/app"
 	"pkg.krewire.com/go/app.com/web/app"
 )
 
@@ -25,7 +25,7 @@ func main() {
 
 	if *buildOnly {
 		outDir := filepath.Join(absRoot, ".krewire", "build")
-		written, err := krewire.BuildSite(absRoot, outDir)
+		written, err := kapp.BuildSite(absRoot, outDir)
 		if err != nil {
 			log.Fatalf("build site: %v", err)
 		}

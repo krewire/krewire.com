@@ -3,14 +3,17 @@ go 1.27.3
 use (
 	.
 	../../go/app
-	../../go/devtools
-	../../go/cloud
+	../../go/async
+	../../go/cache
+	../../go/config
 	../../go/core
 	../../go/data
+	../../go/infra
 	../../go/observability
 	../../go/runtime
 	../../go/security
 	../../go/tui
 	../../go/ui
+	../../go/util
 	../../go/web
 )
