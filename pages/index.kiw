@@ -37,7 +37,7 @@ layout: Landing
 )
 
 <span class="k">func</span> <span class="f">main</span>() {
-    app := krewire.New(krewire.Config{Name: <span class="s">"app"</span>, Addr: <span class="s">":8080"</span>})
+    app := app.New(app.Config{Name: <span class="s">"app"</span>, Addr: <span class="s">":8080"</span>})
     app.Route(<span class="k">func</span>(r *router.Router) {
         r.Get(<span class="s">"/api/health"</span>, krewire.JSONStatus)
     })
