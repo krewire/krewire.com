@@ -172,6 +172,8 @@
     });
   }
 
+  var AGENCIES_API = "https://api.krewire.com/dash/agencies";
+
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-select-partner]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -179,9 +181,9 @@
       });
     });
 
-    fetch("/api/agencies/public", {
+    fetch(AGENCIES_API + "/public", {
       headers: { Accept: "application/json" },
-      credentials: "same-origin"
+      credentials: "omit"
     })
       .then(function (res) {
         var hdr = res.headers.get("X-CSRF-Token");
@@ -227,10 +229,10 @@
         var reqHeaders = { "Content-Type": "application/json" };
         var reqTok = getCSRFToken();
         if (reqTok) reqHeaders["X-CSRF-Token"] = reqTok;
-        fetch("/api/agencies/requests", {
+        fetch(AGENCIES_API + "/requests", {
           method: "POST",
           headers: reqHeaders,
-          credentials: "same-origin",
+          credentials: "omit",
           body: JSON.stringify(payload)
         })
           .then(function (res) {
@@ -267,10 +269,10 @@
         var applyHeaders = { "Content-Type": "application/json" };
         var applyTok = getCSRFToken();
         if (applyTok) applyHeaders["X-CSRF-Token"] = applyTok;
-        fetch("/api/agencies/partners/apply", {
+        fetch(AGENCIES_API + "/partners/apply", {
           method: "POST",
           headers: applyHeaders,
-          credentials: "same-origin",
+          credentials: "omit",
           body: JSON.stringify(payload)
         })
           .then(function (res) {
