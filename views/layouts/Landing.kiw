@@ -40,7 +40,7 @@
         <span class="item-label font-semibold">Krewire Dash</span>
         <span class="badge badge-muted item-badge">Workspace</span>
       </a>
-      <a href="https://note.krewire.com" class="dropdown-item">
+      <a href={url('note')} class="dropdown-item">
         <span class="item-label font-semibold">Krewire Note</span>
         <span class="badge badge-muted item-badge">Notes</span>
       </a>
@@ -67,7 +67,7 @@
         <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
         <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Products</span>
         <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
-        <a href="https://note.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Note</a>
+        <a href={url('note')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Note</a>
         <a href={url('cloud')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Cloud</a>
         <a href={url('auth')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Auth</a>
         <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Course</a>
@@ -94,7 +94,7 @@
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
         <a href={url('course')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
         <a href={url('dash')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
-        <a href="https://note.krewire.com" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Note</a>
+        <a href={url('note')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Note</a>
         <a href={url('cloud')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
         <a href={url('auth')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
       </div>

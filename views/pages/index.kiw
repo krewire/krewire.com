@@ -168,12 +168,12 @@ layout: Landing
       <p class="text-sm md:text-base text-muted m-0">Use the tools you need individually or together across your team.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <a href="https://dash.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+      <a href={url('dash')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">WORKSPACE</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Manage users, services, workspaces, media, and logs from one dashboard.</p>
       </a>
-      <a href="https://note.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+      <a href={url('note')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">COLLABORATION <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Note</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Shared team documents with block editing and Markdown export.</p>
@@ -183,7 +183,7 @@ layout: Landing
         <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Single sign-on, MFA, and role-based access control for your apps.</p>
       </a>
-      <a href="https://cloud.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+      <a href={url('cloud')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">HOSTING <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Deploy containers, scheduled jobs, and custom-domain services easily.</p>
@@ -203,7 +203,7 @@ layout: Landing
         <h3 class="text-base font-bold text-fg m-0">Libraries &amp; ORM</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Reusable modules for Go, TypeScript, Rust, PHP, and Python.</p>
       </a>
-      <a href="https://pkg.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+      <a href={url('pkg')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">REGISTRY</span>
         <h3 class="text-base font-bold text-fg m-0">Package Registry</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Discover and install packages and UI components for your projects.</p>
