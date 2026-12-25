@@ -62,8 +62,8 @@ layout: Landing
         <div class="text-xs md:text-sm text-muted mt-1">Go · TS · Rust · PHP · Python</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">1 CLI &amp; Key</div>
-        <div class="text-xs md:text-sm text-muted mt-1">Unified krew CLI &amp; KREWIRE_API_KEY</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">1 Unified CLI</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Build, test, bundle, and deploy</div>
       </div>
     </div>
   </div>
@@ -180,7 +180,7 @@ layout: Landing
       <a href={url('auth')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">IDENTITY &amp; SSO</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Multi-tenant SSO (OIDC/SAML2), MFA, RBAC, and unified <Code>KREWIRE_API_KEY</Code> access control.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Multi-tenant SSO (OIDC/SAML2), MFA, RBAC, and unified API access control.</p>
       </a>
       <a href="https://cloud.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">HOSTING <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
