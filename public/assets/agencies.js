@@ -1,4 +1,22 @@
 (function () {
+  var cachedCSRFToken = "";
+
+  function readCookie(name) {
+    var prefix = name + "=";
+    var parts = document.cookie ? document.cookie.split(";") : [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (part.indexOf(prefix) === 0) {
+        return decodeURIComponent(part.slice(prefix.length));
+      }
+    }
+    return "";
+  }
+
+  function getCSRFToken() {
+    return cachedCSRFToken || readCookie("XSRF-TOKEN");
+  }
+
   function setText(selector, value) {
     if (!value) return;
     var el = document.querySelector(selector);
@@ -148,8 +166,13 @@
       });
     });
 
-    fetch("/api/agencies/public", { headers: { Accept: "application/json" } })
+    fetch("/api/agencies/public", {
+      headers: { Accept: "application/json" },
+      credentials: "same-origin"
+    })
       .then(function (res) {
+        var hdr = res.headers.get("X-CSRF-Token");
+        if (hdr) cachedCSRFToken = hdr;
         if (!res.ok) throw new Error("failed to load agencies");
         return res.json();
       })
@@ -188,9 +211,13 @@
           partner_preference: fd.get("partner_preference") || "",
           project_brief: fd.get("project_brief") || ""
         };
+        var reqHeaders = { "Content-Type": "application/json" };
+        var reqTok = getCSRFToken();
+        if (reqTok) reqHeaders["X-CSRF-Token"] = reqTok;
         fetch("/api/agencies/requests", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: reqHeaders,
+          credentials: "same-origin",
           body: JSON.stringify(payload)
         })
           .then(function (res) {
@@ -224,9 +251,13 @@
           highlights: fd.get("highlights") || "",
           description: fd.get("description") || ""
         };
+        var applyHeaders = { "Content-Type": "application/json" };
+        var applyTok = getCSRFToken();
+        if (applyTok) applyHeaders["X-CSRF-Token"] = applyTok;
         fetch("/api/agencies/partners/apply", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: applyHeaders,
+          credentials: "same-origin",
           body: JSON.stringify(payload)
         })
           .then(function (res) {
