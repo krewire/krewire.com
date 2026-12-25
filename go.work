@@ -7,11 +7,10 @@ use (
 	../go/ai
 	../go/app
 	../go/async
-	../go/cloud
+	../go/infra
 	../go/config
 	../go/core
 	../go/data
-	../go/devtools
 	../go/mcp
 	../go/messaging
 	../go/observability

@@ -12,13 +12,11 @@ replace pkg.krewire.com/go/app => ../../go/app
 
 replace pkg.krewire.com/go/async => ../../go/async
 
-replace pkg.krewire.com/go/cloud => ../../go/cloud
 
 replace pkg.krewire.com/go/core => ../../go/core
 
 replace pkg.krewire.com/go/data => ../../go/data
 
-replace pkg.krewire.com/go/devtools => ../../go/devtools
 
 replace pkg.krewire.com/go/mcp => ../../go/mcp
 
