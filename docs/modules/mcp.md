@@ -18,6 +18,7 @@ The public contract (tools, arguments, results, error categories, endpoints, lim
   - `components.go`, `catalog_lock.go`, `components.lock.json` — UI catalog compiled from `pkg.krewire.com/go/ui/components` (`ui/components` of `krewire/go`, formerly `krewire/ui`) and pinned to a `krewire/go` revision (`go generate ./mcp/...`).
   - `ecosystem.go`, `ecosystem.json` — versioned ecosystem manifest, disclosure policy, inventory drift checks, manifest-driven layering rules.
   - `http.go`, `stdio.go` — transports (bounded sessions, queues, bodies; `/mcp/health` liveness, `/mcp/ready` readiness).
+  - `security.go` — optional authentication (JWT, PAT, OIDC), SSO handlers (`/mcp/sso/oidc/*`, `/mcp/sso/saml/*`), license tiering, RBAC tool gating, per-tier rate limiting, and audit logging (`SecurityConfig`, `SecurityConfigFromEnv()`).
   - `testdata/contract/` — protocol conformance fixture (run over direct, stdio, HTTP, and SSE) and golden contract snapshot.
 - `mcp/krewire-mcp-server/` — daemon (`run()`), documentation fail-fast policy (`-allow-degraded` to opt out), transport limit flags.
 
@@ -49,9 +50,10 @@ The public contract (tools, arguments, results, error categories, endpoints, lim
 - **`CheckLayering(from, to string) LayeringEvaluation`**: Validates downward-only imports (`Layer N -> Layer < N`) and lateral peer independence at Layers 4 and 5.
 - **`GenerateMigrationTemplate`**, **`ScaffoldKrewireYAML`**, **`GetCLICommands`**: Code-generation and CLI reference helpers.
 
-### Transports (`http.go`, `stdio.go`)
+### Transports (`http.go`, `stdio.go`) & Security (`security.go`)
 
 - **`HTTPTransport`** & **`NewHTTPTransport(srv *Server)`**: `Mount(mux, "/mcp")` attaches one unified endpoint at `/mcp` — POST carries JSON-RPC (asynchronous SSE dispatch when `sessionId` is present, synchronous JSON-RPC response otherwise) and GET with `Accept: text/event-stream` opens the SSE stream (15s keepalive pings plus `event: endpoint`). Plain GET returns endpoint metadata and `/mcp/health` reports readiness. The legacy `/mcp/sse` and `/mcp/message` routes stay mounted as backward-compatible aliases.
+- **`SecurityConfig`** & **`SecurityConfigFromEnv()`**: Optional governance layer powered by `pkg.krewire.com/go/mcp/auth` and `pkg.krewire.com/go/mcp/server`. Supports Bearer JWT (`MCP_JWT_SECRET`), PAT (`MCP_ALLOW_PAT=1`), OIDC SSO (`MCP_OIDC_*`), SAML 2.0 SSO (`MCP_SAML_*`), strict auth (`MCP_REQUIRE_AUTH=1`), policy enforcement (`MCP_ENFORCE_POLICY=1`), per-tier rate limiting, RBAC tool gating, and audit logging.
 - **`StdioTransport`** & **`NewStdioTransport(srv, in, out)`**: Line-delimited JSON-RPC over `stdin`/`stdout` supporting payloads up to 4 MB.
 
 ---

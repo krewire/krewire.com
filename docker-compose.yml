@@ -12,6 +12,12 @@ services:
       KREWIRE_LOG_DIR: /app/storage/logs
       AUTH_URL: "${AUTH_URL:-http://krewire-auth:8088}"
       AUTH_PUBLIC_URL: "${AUTH_PUBLIC_URL:-https://auth.krewire.com}"
+      MCP_ENFORCE_POLICY: "${MCP_ENFORCE_POLICY:-1}"
+      MCP_ALLOW_PAT: "${MCP_ALLOW_PAT:-1}"
+      MCP_REQUIRE_AUTH: "${MCP_REQUIRE_AUTH:-0}"
+      MCP_JWT_SECRET: "${MCP_JWT_SECRET:-}"
+      MCP_JWT_ISSUER: "${MCP_JWT_ISSUER:-https://auth.krewire.com}"
+      MCP_JWT_AUDIENCE: "${MCP_JWT_AUDIENCE:-krewire-mcp}"
     volumes:
       - krewire-logs:/app/storage/logs
     networks:

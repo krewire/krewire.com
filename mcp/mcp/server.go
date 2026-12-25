@@ -6,6 +6,10 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	mcpauth "pkg.krewire.com/go/mcp/auth"
+	mcpserver "pkg.krewire.com/go/mcp/server"
+	"pkg.krewire.com/go/security/auth/rbac"
 )
 
 // Request represents a JSON-RPC 2.0 request or notification.
@@ -68,6 +72,7 @@ type Server struct {
 	docs       *DocIndexer
 	components *ComponentCatalog
 	startTime  time.Time
+	security   *SecurityConfig
 }
 
 // NewServer initializes the Krewire public MCP Server.
@@ -81,6 +86,12 @@ func NewServer(docs *DocIndexer) *Server {
 		components: NewComponentCatalog(),
 		startTime:  time.Now(),
 	}
+}
+
+// SetSecurity attaches an optional SecurityConfig for authentication, SSO,
+// license tiering, RBAC, and audit logging.
+func (s *Server) SetSecurity(cfg *SecurityConfig) {
+	s.security = cfg.withDefaults()
 }
 
 // Status returns the liveness and readiness state of the server.
@@ -121,6 +132,30 @@ func (s *Server) HandleRequest(ctx context.Context, req Request) *Response {
 	}
 	if req.JSONRPC != "2.0" || req.Method == "" {
 		return &Response{JSONRPC: "2.0", ID: req.ID, Error: &Error{Code: CodeInvalidRequest, Message: "invalid request: jsonrpc must be \"2.0\" and method is required"}}
+	}
+
+	if s.security != nil && s.security.EnforcePolicy && req.Method != "initialize" && req.Method != "ping" {
+		p := mcpauth.PrincipalFromContext(ctx)
+		if p == nil && !s.security.AllowAnonymous {
+			return &Response{JSONRPC: "2.0", ID: req.ID, Error: &Error{Code: CodeUnauthenticated, Message: "authentication required"}}
+		}
+		if p != nil && s.security.TierLimiter != nil {
+			key := "user:" + p.UserID
+			if p.TenantID != "" {
+				key = "tenant:" + p.TenantID
+			}
+			if ok, retryAfter, _ := s.security.TierLimiter.Allow(key, p.EffectiveTier()); !ok {
+				s.security.recordAudit(ctx, p, "mcp.quota.exceeded", "mcp", req.Method, "denied", map[string]any{
+					"tier":        p.EffectiveTier(),
+					"retry_after": retryAfter.Seconds(),
+				})
+				return &Response{JSONRPC: "2.0", ID: req.ID, Error: &Error{
+					Code:    CodeRateLimited,
+					Message: mcpserver.ErrRateLimited.Error(),
+					Data:    map[string]any{"retry_after_seconds": int(retryAfter.Seconds()), "tier": p.EffectiveTier()},
+				}}
+			}
+		}
 	}
 
 	res, err := s.dispatch(ctx, req.Method, req.Params)
@@ -204,15 +239,29 @@ func (s *Server) dispatch(ctx context.Context, method string, paramsRaw json.Raw
 		return s.getPrompt(p.Name)
 
 	case "tools/list":
-		return s.listTools(), nil
+		return s.listToolsForContext(ctx), nil
 
 	case "tools/call":
 		var p struct {
 			Name      string          `json:"name"`
 			Arguments json.RawMessage `json:"arguments"`
+			TenantID  string          `json:"tenant_id,omitempty"`
 		}
 		if err := json.Unmarshal(paramsRaw, &p); err != nil || strings.TrimSpace(p.Name) == "" {
 			return nil, &Error{Code: CodeInvalidParams, Message: "invalid tool call parameters: 'name' is required"}
+		}
+		if s.security != nil && s.security.EnforcePolicy {
+			principal := mcpauth.PrincipalFromContext(ctx)
+			pol, hasPol := s.security.ToolPolicies[p.Name]
+			if !hasPol {
+				pol = mcpserver.Policy{AllowAnonymous: s.security.AllowAnonymous}
+			}
+			defaultPerm := rbac.Permission{Resource: "tools", Action: p.Name}
+			if err := mcpserver.Authorize(s.security.RBAC, principal, p.TenantID, pol, defaultPerm); err != nil {
+				s.security.recordAudit(ctx, principal, "mcp.tool.denied", "tools", p.Name, "denied", map[string]any{"reason": err.Error()})
+				return nil, mapPolicyError(err)
+			}
+			s.security.recordAudit(ctx, principal, "mcp.tool.call", "tools", p.Name, "success", nil)
 		}
 		res, rpcErr := s.callTool(ctx, p.Name, p.Arguments)
 		if rpcErr != nil {

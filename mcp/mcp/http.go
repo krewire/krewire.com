@@ -162,6 +162,17 @@ func (h *HTTPTransport) Mount(mux *http.ServeMux, prefix string) {
 	mux.HandleFunc(prefix+"/message", h.handleMessage)
 	mux.HandleFunc(prefix+"/health", h.handleHealth)
 	mux.HandleFunc(prefix+"/ready", h.handleReady)
+
+	if sec := h.srv.security; sec != nil {
+		if sec.OIDCSSO != nil {
+			mux.HandleFunc(prefix+"/sso/oidc/login", sec.OIDCSSO.HandleLogin)
+			mux.HandleFunc(prefix+"/sso/oidc/callback", sec.OIDCSSO.HandleCallback)
+		}
+		if sec.SAMLSSO != nil {
+			mux.HandleFunc(prefix+"/sso/saml/metadata", sec.SAMLSSO.HandleMetadata)
+			mux.HandleFunc(prefix+"/sso/saml/acs", sec.SAMLSSO.HandleACS)
+		}
+	}
 }
 
 func (h *HTTPTransport) prefixPath() string {
@@ -256,7 +267,7 @@ func (h *HTTPTransport) lookupSession(id string) (*session, bool) {
 func setCORS(w http.ResponseWriter, methods string) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Methods", methods)
-	w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key")
 }
 
 func (h *HTTPTransport) methodNotAllowed(w http.ResponseWriter, allow string) {
@@ -294,6 +305,14 @@ func (h *HTTPTransport) handleSSE(w http.ResponseWriter, r *http.Request) {
 		h.counters.badRequests.Add(1)
 		http.Error(w, "not acceptable: SSE endpoint produces text/event-stream", http.StatusNotAcceptable)
 		return
+	}
+	if sec := h.srv.security; sec != nil {
+		ctx, _, code, err := sec.authenticateRequest(r)
+		if err != nil {
+			http.Error(w, "unauthorized: "+err.Error(), code)
+			return
+		}
+		r = r.WithContext(ctx)
 	}
 	h.serveSSE(w, r, h.prefixPath()+"/message")
 }
@@ -412,6 +431,17 @@ func (h *HTTPTransport) handleMessage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	ctx := r.Context()
+	if sec := h.srv.security; sec != nil {
+		var code int
+		var err error
+		ctx, _, code, err = sec.authenticateRequest(r)
+		if err != nil {
+			writeRPCError(w, code, nil, CodeUnauthenticated, err.Error())
+			return
+		}
+	}
+
 	var req Request
 	if err := json.Unmarshal(body, &req); err != nil {
 		h.counters.badRequests.Add(1)
@@ -419,7 +449,6 @@ func (h *HTTPTransport) handleMessage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ctx := r.Context()
 	resp := h.srv.HandleRequest(ctx, req)
 
 	if s == nil {
@@ -428,7 +457,25 @@ func (h *HTTPTransport) handleMessage(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(http.StatusAccepted)
 			return
 		}
-		writeJSON(w, http.StatusOK, resp)
+		status := http.StatusOK
+		if resp.Error != nil {
+			switch resp.Error.Code {
+			case CodeUnauthenticated:
+				status = http.StatusUnauthorized
+			case CodeTierRequired:
+				status = http.StatusPaymentRequired
+			case CodeForbidden:
+				status = http.StatusForbidden
+			case CodeRateLimited:
+				status = http.StatusTooManyRequests
+				if data, ok := resp.Error.Data.(map[string]any); ok {
+					if secVal, ok := data["retry_after_seconds"].(int); ok && secVal > 0 {
+						w.Header().Set("Retry-After", strconv.Itoa(secVal))
+					}
+				}
+			}
+		}
+		writeJSON(w, status, resp)
 		return
 	}
 
@@ -513,6 +560,14 @@ func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if wantsEventStream(r) {
+			if sec := h.srv.security; sec != nil {
+				ctx, _, code, err := sec.authenticateRequest(r)
+				if err != nil {
+					http.Error(w, "unauthorized: "+err.Error(), code)
+					return
+				}
+				r = r.WithContext(ctx)
+			}
 			h.serveSSE(w, r, base)
 			return
 		}

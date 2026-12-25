@@ -2,7 +2,11 @@ module pkg.krewire.com/go/app.com/mcp
 
 go 1.27.3
 
-require pkg.krewire.com/go/ui v0.1.0
+require (
+	pkg.krewire.com/go/mcp v0.1.0
+	pkg.krewire.com/go/security v0.1.0
+	pkg.krewire.com/go/ui v0.1.0
+)
 
 replace pkg.krewire.com/go/app => ../../go/app
 
@@ -15,6 +19,8 @@ replace pkg.krewire.com/go/core => ../../go/core
 replace pkg.krewire.com/go/data => ../../go/data
 
 replace pkg.krewire.com/go/devtools => ../../go/devtools
+
+replace pkg.krewire.com/go/mcp => ../../go/mcp
 
 replace pkg.krewire.com/go/messaging => ../../go/messaging
 

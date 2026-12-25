@@ -90,6 +90,9 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		return err
 	}
 	srv := mcp.NewServer(docs)
+	if secCfg := mcp.SecurityConfigFromEnv(); secCfg != nil {
+		srv.SetSecurity(secCfg)
+	}
 
 	if cfg.stdio {
 		return mcp.NewStdioTransport(srv, stdin, stdout).Serve(ctx)

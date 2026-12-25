@@ -2,10 +2,10 @@
 FROM golang:1.27-alpine AS builder
 
 WORKDIR /src
-COPY go/ui/ ./go/ui/
+COPY go/ ./go/
 COPY krewire.com/mcp/ ./krewire.com/mcp/
 
-RUN go work init ./krewire.com/mcp ./go/ui
+RUN go work init ./krewire.com/mcp ./go/ai ./go/api ./go/app ./go/async ./go/cloud ./go/core ./go/data ./go/devtools ./go/mcp ./go/messaging ./go/observability ./go/runtime ./go/security ./go/testing ./go/tui ./go/ui ./go/web
 WORKDIR /src/krewire.com/mcp
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./krewire-mcp-server
 
