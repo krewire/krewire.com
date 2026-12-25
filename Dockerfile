@@ -36,8 +36,8 @@ ARG BUILD_ENV=production
 COPY krewire.com/.krewire/build/${BUILD_ENV} /usr/share/nginx/html
 COPY krewire/content /usr/share/nginx/html/content
 
-RUN mkdir -p /app/storage/logs
-ENV KREWIRE_LOG_DIR=/app/storage/logs
+RUN mkdir -p /app/data/logs
+ENV KREWIRE_LOG_DIR=/app/data/logs
 
 EXPOSE 80
 

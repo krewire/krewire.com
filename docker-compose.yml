@@ -12,7 +12,7 @@ services:
     ports:
       - "127.0.0.1:${WEB_API_PORT:-18090}:8088"
     environment:
-      KREWIRE_LOG_DIR: /app/storage/logs
+      KREWIRE_LOG_DIR: /app/data/logs
       AUTH_URL: "${AUTH_URL:-http://krewire-auth:8088}"
       AUTH_PUBLIC_URL: "${AUTH_PUBLIC_URL:-https://auth.krewire.com}"
       MCP_ENFORCE_POLICY: "${MCP_ENFORCE_POLICY:-1}"
@@ -22,7 +22,7 @@ services:
       MCP_JWT_ISSUER: "${MCP_JWT_ISSUER:-https://auth.krewire.com}"
       MCP_JWT_AUDIENCE: "${MCP_JWT_AUDIENCE:-krewire-mcp}"
     volumes:
-      - krewire-logs:/app/storage/logs
+      - krewire-logs:/app/data/logs
     networks:
       - krewire-net
     healthcheck:
@@ -46,7 +46,7 @@ services:
     ports:
       - "127.0.0.1:8090:80"
     volumes:
-      - krewire-logs:/app/storage/logs
+      - krewire-logs:/app/data/logs
     networks:
       - krewire-net
     healthcheck:
