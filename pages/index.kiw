@@ -54,16 +54,16 @@ layout: Landing
         <div class="text-xs md:text-sm text-muted mt-1">Static binaries · CGO_ENABLED=0</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">102+</div>
-        <div class="text-xs md:text-sm text-muted mt-1">Composable .kiw UI components</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">8 Products</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Dash · Note · Auth · Cloud · Course</div>
       </div>
       <div>
         <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">5 Languages</div>
         <div class="text-xs md:text-sm text-muted mt-1">Go · TS · Rust · PHP · Python</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">1 Unified CLI</div>
-        <div class="text-xs md:text-sm text-muted mt-1">Build, test, bundle, and deploy</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">1 CLI &amp; Key</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Unified krew CLI &amp; KREWIRE_API_KEY</div>
       </div>
     </div>
   </div>
@@ -167,25 +167,45 @@ layout: Landing
       <p class="text-sm md:text-base text-muted m-0">Production-grade products built strictly on Krewire — zero third-party glue required.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <a href={url('docs')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">LIBRARIES</span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Libs</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Zero-dependency app runtime (`go/app`, `ts/app`), ORM, router, UI/TUI, security, and messaging across 5 languages.</p>
-      </a>
-      <a href="/cloud" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">HOSTING</span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Self-hosted cloud console, deployments, and custom-domain email hosting.</p>
-      </a>
-      <a href="/dash" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">WORKSPACE</span>
+      <a href="https://dash.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">CONTROL PANEL</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Unified workspace, media library, and operations console for your team.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Unified Control Panel after sign-in — User &amp; Admin panels, live service status, workspaces, media, and logs.</p>
+      </a>
+      <a href="https://note.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">COLLABORATION</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Note</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Collaborative workspaces, inline block-based documents, markdown export, and authenticated MCP tools.</p>
       </a>
       <a href={url('auth')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">IDENTITY</span>
+        <span class="text-xs font-mono font-bold text-primary">IDENTITY &amp; SSO</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Centralized SSO, OIDC provider, RBAC, and account lifecycle management.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Multi-tenant SSO (OIDC/SAML2), MFA, RBAC, and unified <Code>KREWIRE_API_KEY</Code> access control.</p>
+      </a>
+      <a href="https://cloud.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">HOSTING</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Self-hosted PaaS for container deployments, cron jobs, edge routing, and custom-domain email hosting.</p>
+      </a>
+      <a href={url('course')} class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">LEARNING</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Course</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Bilingual (EN/ID) hands-on learning platform with structured courses, quizzes, and certificates.</p>
+      </a>
+      <a href="/mcp" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">CLI &amp; MCP</span>
+        <h3 class="text-base font-bold text-fg m-0">Krew CLI &amp; MCP</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">One CLI (<Code>krew</Code>) to scaffold, build, test, migrate, seed, and connect AI agents via authenticated MCP.</p>
+      </a>
+      <a href={url('docs')} class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">LIBRARIES &amp; ORM</span>
+        <h3 class="text-base font-bold text-fg m-0">Polyglot Libraries &amp; ORM</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Zero-CGO runtime (<Code>go/app</Code>, <Code>ts/app</Code>), Krewire ORM (SQLite/PostgreSQL), UI/TUI, and security across 5 languages.</p>
+      </a>
+      <a href="https://pkg.krewire.com" class="card p-6 flex flex-col gap-2 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">REGISTRY</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Registry</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Native package and <Code>.kiw</Code> UI component registry for discovering and publishing ecosystem modules.</p>
       </a>
     </div>
   </div>

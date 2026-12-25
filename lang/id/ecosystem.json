@@ -19,5 +19,11 @@
   "community_badge": "Komunitas",
   "community_desc": "Portal komunitas untuk kontributor, rilis, panduan, dan sponsorship.",
   "ui_badge": "Pustaka UI",
-  "ui_desc": "Pustaka komponen .kiw zero-dependency dan sistem styling (model shadcn untuk Go)."
+  "ui_desc": "Pustaka komponen .kiw zero-dependency dan sistem styling untuk aplikasi web Go-first.",
+  "note_badge": "Kolaborasi",
+  "note_desc": "Ruang kerja kolaboratif, dokumen berbasis blok inline, ekspor markdown, dan tool MCP.",
+  "course_badge": "Pembelajaran",
+  "course_desc": "Platform belajar dwibahasa (EN/ID) dengan kursus terstruktur, kuis, dan sertifikat.",
+  "registry_badge": "Registri",
+  "registry_desc": "Registri paket native dan komponen UI .kiw untuk Go, TypeScript, Rust, PHP, dan Python."
 }

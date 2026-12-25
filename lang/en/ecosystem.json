@@ -19,5 +19,11 @@
   "community_badge": "Community",
   "community_desc": "Community portal for contributors, releases, guides, and sponsorships.",
   "ui_badge": "UI Library",
-  "ui_desc": "Composable, zero-dependency .kiw component library and styling system (shadcn model for Go)."
+  "ui_desc": "Composable, zero-dependency .kiw component library and styling system for Go-first web applications.",
+  "note_badge": "Collaboration",
+  "note_desc": "Collaborative workspaces, inline block-based documents, markdown export, and MCP tools.",
+  "course_badge": "Learning",
+  "course_desc": "Bilingual (EN/ID) hands-on learning platform with structured courses, quizzes, and certificates.",
+  "registry_badge": "Registry",
+  "registry_desc": "Native package and .kiw UI component registry across Go, TypeScript, Rust, PHP, and Python."
 }
