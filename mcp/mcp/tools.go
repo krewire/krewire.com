@@ -196,7 +196,7 @@ var toolRegistry = []toolDef{
 	{
 		name:        "generate_migration",
 		title:       "Generate migration",
-		description: staticDesc("Generate a code-first Go database migration template for pkg.krewire.com/go/data/orm/migrate."),
+		description: staticDesc("Generate a code-first Go database migration template for pkg.krewire.com/go/data/migrate."),
 		input: objSchema(map[string]any{
 			"table_name":     strProp("Target table name (letters, digits, underscore; e.g. 'users', 'api_tokens')"),
 			"migration_name": strProp("Migration name slug (default 'create_<table>_table')"),

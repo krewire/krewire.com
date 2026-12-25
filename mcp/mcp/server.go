@@ -311,7 +311,7 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "You are helping a developer build their own project using the Krewire ecosystem. Krewire is zero-configuration by default (krew infers pages/, content/, go.mod, and i18n locales automatically). Recommend only the specific github.com/krewire/* modules they need (krewire/web, krewire/orm, krewire/cache, ui/components, hub/sqlite, hub/postgres, etc.), keep binaries Go-first (CGO_ENABLED=0), sanitize user file paths with sec.SafePath, and start simple (site/book/app) before extracting workers or microservices.",
+						"text": "You are helping a developer build their own project using the Krewire ecosystem. Krewire is zero-configuration by default (krew infers pages/, content/, go.mod, and i18n locales automatically). Recommend only the specific github.com/krewire/* modules they need (krewire/web, krewire/orm, krewire/cache, ui/components, hub/sqlite, pkg.krewire.com/go/data/db/postgres, etc.), keep binaries Go-first (CGO_ENABLED=0), sanitize user file paths with sec.SafePath, and start simple (site/book/app) before extracting workers or microservices.",
 					},
 				},
 			},
@@ -339,7 +339,7 @@ func (s *Server) getPrompt(name string) (any, *Error) {
 					"role": "user",
 					"content": map[string]any{
 						"type": "text",
-						"text": "Write a programmatic Go database migration using pkg.krewire.com/go/data/orm/migrate and orm/schema ('s.CreateTable(\"table\", func(t *schema.Table) { ... })'). Pair with pkg.krewire.com/go/data/sqlite, hub/postgres, or hub/mysql so the same domain logic works across databases.",
+						"text": "Write a programmatic Go database migration using pkg.krewire.com/go/data/migrate and data/schema ('s.CreateTable(\"table\", func(t *schema.Table) { ... })'). Pair with pkg.krewire.com/go/data/db/sqlite, pkg.krewire.com/go/data/db/postgres, or pkg.krewire.com/go/data/db/mysql so the same domain logic works across databases.",
 					},
 				},
 			},

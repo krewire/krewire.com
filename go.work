@@ -5,10 +5,10 @@ use (
 	../cloud
 	../dash
 	../go/ai
-	../go/api
 	../go/app
 	../go/async
 	../go/cloud
+	../go/config
 	../go/core
 	../go/data
 	../go/devtools

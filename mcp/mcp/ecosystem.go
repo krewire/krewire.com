@@ -444,7 +444,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 			"pkg.krewire.com/go/core/lifecycle",
 			"pkg.krewire.com/go/async/resilience",
 			"pkg.krewire.com/go/core/log",
-			"pkg.krewire.com/go/data/redis",
+			"pkg.krewire.com/go/data/db/redis",
 		}
 		rec.DirectoryTip = "Use lifecycle for graceful SIGINT/SIGTERM draining and resilience for exponential backoff and retries."
 
@@ -482,22 +482,22 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.GoModules = []string{
 			"pkg.krewire.com/go/app/kernel",
 			"pkg.krewire.com/go/web/server",
-			"pkg.krewire.com/go/data/orm",
+			"pkg.krewire.com/go/data",
 			"pkg.krewire.com/go/security/http",
 			"pkg.krewire.com/go/ui/components",
-			"pkg.krewire.com/go/data/sqlite",
+			"pkg.krewire.com/go/data/db/sqlite",
 		}
 		rec.DirectoryTip = "Put Go entrypoints in cmd/ or main.go, .kiw views in pages/ and components/, and domain code in internal/."
 	}
 
 	if strings.Contains(g, "postgres") || strings.Contains(g, "pg") {
-		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/data/postgres")
+		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/data/db/postgres")
 	}
 	if strings.Contains(g, "mysql") {
-		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/data/mysql")
+		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/data/db/mysql")
 	}
 	if strings.Contains(g, "redis") || strings.Contains(g, "cache") {
-		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/data/cache", "pkg.krewire.com/go/data/redis")
+		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/data/cache", "pkg.krewire.com/go/data/db/redis")
 	}
 	if strings.Contains(g, "tailwind") {
 		rec.GoModules = append(rec.GoModules, "pkg.krewire.com/go/web/tailwind")
@@ -514,8 +514,8 @@ func GenerateMigrationTemplate(tableName, migrationName string) string {
 
 import (
 	"context"
-	"pkg.krewire.com/go/data/orm/migrate"
-	"pkg.krewire.com/go/data/orm/schema"
+	"pkg.krewire.com/go/data/migrate"
+	"pkg.krewire.com/go/data/schema"
 )
 
 func init() {
