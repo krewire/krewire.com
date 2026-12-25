@@ -5,7 +5,7 @@ WORKDIR /src
 COPY go/ ./go/
 COPY krewire.com/mcp/ ./krewire.com/mcp/
 
-RUN go work init ./krewire.com/mcp ./go/ai ./go/api ./go/app ./go/async ./go/cloud ./go/core ./go/data ./go/devtools ./go/mcp ./go/messaging ./go/observability ./go/runtime ./go/security ./go/testing ./go/tui ./go/ui ./go/web
+RUN go work init ./krewire.com/mcp ./go/ai ./go/app ./go/async ./go/cache ./go/config ./go/core ./go/data ./go/infra ./go/mcp ./go/messaging ./go/observability ./go/runtime ./go/security ./go/testing ./go/tui ./go/ui ./go/util ./go/web
 WORKDIR /src/krewire.com/mcp
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./krewire-mcp-server
 
