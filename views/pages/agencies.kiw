@@ -166,6 +166,7 @@ layout: Landing
         <form class="flex flex-col gap-2" data-partner-apply-form>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
             <Input id="apply-name" name="name" label="Agency Name" placeholder="Your studio name" required=true />
+            <Input id="apply-email" name="contact_email" type="email" label="Contact Email" placeholder="hello@yourstudio.com" required=true />
             <Input id="apply-website" name="website_url" label="Website URL" placeholder="https://yourstudio.com" required=true />
             <Input id="apply-location" name="location" label="Location" placeholder="City / Country / Remote" />
             <Input id="apply-tagline" name="tagline" label="Tagline" placeholder="One-line summary" required=true />
