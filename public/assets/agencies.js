@@ -172,8 +172,6 @@
     });
   }
 
-  var AGENCIES_API = "https://api.krewire.com/dash/agencies";
-
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-select-partner]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -181,73 +179,12 @@
       });
     });
 
-    fetch(AGENCIES_API + "/public", {
-      headers: { Accept: "application/json" },
-      credentials: "omit"
-    })
-      .then(function (res) {
-        var hdr = res.headers.get("X-CSRF-Token");
-        if (hdr) cachedCSRFToken = hdr;
-        if (!res.ok) throw new Error("failed to load agencies");
-        return res.json();
-      })
-      .then(function (data) {
-        if (data.settings) {
-          setText("[data-agency-hero-title]", data.settings.hero_title);
-          setText("[data-agency-hero-subtitle]", data.settings.hero_subtitle);
-          setText("[data-agency-service-title]", data.settings.service_title);
-          setText("[data-agency-service-subtitle]", data.settings.service_subtitle);
-          setText("[data-partner-program-title]", data.settings.partner_program_title);
-          setText("[data-partner-program-description]", data.settings.partner_program_description);
-          setText("[data-partner-program-cta]", data.settings.partner_program_cta);
-          renderBenefits(data.settings.partner_program_benefits);
-        }
-        if (Array.isArray(data.partners)) {
-          renderPartners(data.partners);
-        }
-      })
-      .catch(function () {
-        // Keep pre-rendered fallback cards if API is unreachable.
-      });
-
     var reqForm = document.querySelector("[data-service-request-form]");
     var reqFeedback = document.querySelector("[data-service-feedback]");
     if (reqForm) {
       reqForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        var fd = new FormData(reqForm);
-        var payload = {
-          name: fd.get("name") || "",
-          email: fd.get("email") || "",
-          company: fd.get("company") || "",
-          service_type: fd.get("service_type") || "",
-          budget: fd.get("budget") || "",
-          timeline: fd.get("timeline") || "",
-          partner_preference: fd.get("partner_preference") || "",
-          project_brief: fd.get("project_brief") || ""
-        };
-        var reqHeaders = { "Content-Type": "application/json" };
-        var reqTok = getCSRFToken();
-        if (reqTok) reqHeaders["X-CSRF-Token"] = reqTok;
-        fetch(AGENCIES_API + "/requests", {
-          method: "POST",
-          headers: reqHeaders,
-          credentials: "omit",
-          body: JSON.stringify(payload)
-        })
-          .then(function (res) {
-            return res.json().then(function (body) {
-              if (!res.ok) throw new Error(body.error || "Unable to submit request");
-              return body;
-            });
-          })
-          .then(function () {
-            reqForm.reset();
-            showFeedback(reqFeedback, "Thank you! Your web development service request has been submitted.", false);
-          })
-          .catch(function (err) {
-            showFeedback(reqFeedback, err.message || "Unable to submit request. Please try again.", true);
-          });
+        showFeedback(reqFeedback, "Please contact us via dash.krewire.com to submit a service request.", true);
       });
     }
 
@@ -256,38 +193,7 @@
     if (applyForm) {
       applyForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        var fd = new FormData(applyForm);
-        var payload = {
-          name: fd.get("name") || "",
-          website_url: fd.get("website_url") || "",
-          location: fd.get("location") || "",
-          tagline: fd.get("tagline") || "",
-          specialties: fd.get("specialties") || "",
-          highlights: fd.get("highlights") || "",
-          description: fd.get("description") || ""
-        };
-        var applyHeaders = { "Content-Type": "application/json" };
-        var applyTok = getCSRFToken();
-        if (applyTok) applyHeaders["X-CSRF-Token"] = applyTok;
-        fetch(AGENCIES_API + "/partners/apply", {
-          method: "POST",
-          headers: applyHeaders,
-          credentials: "omit",
-          body: JSON.stringify(payload)
-        })
-          .then(function (res) {
-            return res.json().then(function (body) {
-              if (!res.ok) throw new Error(body.error || "Unable to submit application");
-              return body;
-            });
-          })
-          .then(function () {
-            applyForm.reset();
-            showFeedback(applyFeedback, "Application received! Our team will review your agency profile shortly.", false);
-          })
-          .catch(function (err) {
-            showFeedback(applyFeedback, err.message || "Unable to submit application. Please try again.", true);
-          });
+        showFeedback(applyFeedback, "Please contact us via dash.krewire.com to apply as an agency partner.", true);
       });
     }
   });

@@ -33,7 +33,7 @@ layout: Landing
       <article class="card p-6 md:p-8 flex flex-col gap-4">
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
-            <img src="https://carvenlabs.com/logo-light.png" alt="Carven Labs logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
+            <img src="https://dash.krewire.com/media/1798213167436-44f037-logo-light.png" alt="Carven Labs logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
             <div>
               <h3 class="text-xl font-bold text-fg m-0">Carven Labs</h3>
               <p class="text-xs text-muted m-0 mt-0.5">Indonesia (Remote &amp; On-site)</p>
@@ -59,7 +59,7 @@ layout: Landing
       <article class="card p-6 md:p-8 flex flex-col gap-4">
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
-            <img src="https://hamztech.my.id/images/logo-mark.png" alt="HamzTech logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
+            <img src="https://dash.krewire.com/media/1798213167478-5c4db8-logo-mark.png" alt="HamzTech logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
             <div>
               <h3 class="text-xl font-bold text-fg m-0">HamzTech</h3>
               <p class="text-xs text-muted m-0 mt-0.5">Solo, Klaten, Jakarta &amp; Remote</p>
