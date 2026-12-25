@@ -15,6 +15,8 @@ services:
       KREWIRE_LOG_DIR: /app/data/logs
       AUTH_URL: "${AUTH_URL:-http://krewire-auth:8088}"
       AUTH_PUBLIC_URL: "${AUTH_PUBLIC_URL:-https://auth.krewire.com}"
+      DASH_API_URL: "${DASH_API_URL:-http://krewire-dash-api:19000}"
+      KREWIRE_API_KEY: "${KREWIRE_API_KEY:-}"
       MCP_ENFORCE_POLICY: "${MCP_ENFORCE_POLICY:-1}"
       MCP_ALLOW_PAT: "${MCP_ALLOW_PAT:-1}"
       MCP_REQUIRE_AUTH: "${MCP_REQUIRE_AUTH:-0}"

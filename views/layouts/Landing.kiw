@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{title}</title>
-  <meta name="description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go-First — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
+  <meta name="description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
   <link rel="canonical" href={url('web')}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -17,7 +17,7 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
-  <meta property="og:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go-First — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
+  <meta property="og:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
   <meta property="og:image" content={url('web', '/assets/images/krewire-with-mark-h-dark.png')}>
   <meta property="og:url" content={url('web')}>
   <meta property="og:site_name" content="Krewire">
@@ -25,13 +25,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="One Ecosystem. Every Workload. End-to-end digital SDLC platform and application ecosystem in Go-First — secure, sustainable, scalable. One CLI krew, one config zero-configuration conventions.">
+  <meta name="twitter:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
 
 </head>
 <body class="relative w-full min-w-0 flex flex-col min-h-screen">
 
   <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
   <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>
+    <a href="/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Home</a>
     <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
 
     <Dropdown label="Products" variant="ghost">
@@ -58,6 +59,7 @@
 
     <template slot="drawerBody">
       <div class="flex flex-col gap-2">
+        <a href="/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Home</a>
         <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
         <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Products</span>
         <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
@@ -81,7 +83,7 @@
         <div class="mb-2.5">
           <Brand name="Krewire" href="/" hide-badge=true />
         </div>
-        <p class="text-sm text-muted leading-relaxed m-0">The Sovereign, Go-First Digital SDLC Ecosystem. Secure, sustainable, and scalable.</p>
+        <p class="text-sm text-muted leading-relaxed m-0">Secure, sustainable, and scalable web platform and developer tools.</p>
       </div>
       <div class="flex flex-col gap-2">
         <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>

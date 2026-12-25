@@ -37,7 +37,10 @@ Docker Container: krewire-web (127.0.0.1:8090:80)
    - Stage 1 (`golang:1.24-alpine`) compiles `krewire-mcp-server` with `CGO_ENABLED=0` and `-ldflags="-s -w"`.
    - Stage 2 (`nginx:alpine` pinned by digest) copies `.krewire/build` to `/usr/share/nginx/html` and `content/` to `/usr/share/nginx/html/content`.
    - `entrypoint.sh` starts `krewire-mcp-server --port 8088 --host 127.0.0.1 --docs /usr/share/nginx/html/content` in the background, then `exec`s `nginx -g "daemon off;"` as PID 1.
-   - Inside the container, `docker/nginx.conf` sets security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`), disables caching on HTML and `.sh` installer scripts, and proxies `^/mcp(/.*)?$` to `http://127.0.0.1:8088` with `proxy_buffering off` for SSE.
+   - Inside the container, `docker/nginx.conf` sets security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`), disables caching on HTML and `.sh` installer scripts, proxies `^/mcp(/.*)?$` to `http://krewire-web-api:8088` with `proxy_buffering off` for SSE, and proxies public form submissions `POST /api/agencies/requests` and `POST /api/agencies/partners/apply` to `krewire-web-api`.
+4. **Public `/agencies` Form Relay**:
+   - `krewire-web-api` exposes `POST /api/agencies/requests` and `POST /api/agencies/partners/apply` as same-origin server-side relays to `DASH_API_URL` (`http://krewire-dash-api:19000` by default on `krewire-net`).
+   - Required environment variables on `web-api`: `DASH_API_URL` and `KREWIRE_API_KEY` (injected via `.env` / Compose, never exposed in browser JS).
 
 ---
 
