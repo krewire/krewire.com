@@ -32,7 +32,7 @@
   }
 
   function selectPartner(name) {
-    var select = document.querySelector("[data-partner-select]");
+    var select = document.querySelector('select[name="partner_preference"]');
     if (select && name) {
       select.value = name;
     }
@@ -40,7 +40,7 @@
 
   function renderPartners(partners) {
     var container = document.querySelector("[data-agency-partners]");
-    var select = document.querySelector("[data-partner-select]");
+    var select = document.querySelector('select[name="partner_preference"]');
     if (!container || !Array.isArray(partners) || partners.length === 0) return;
 
     container.textContent = "";
@@ -66,6 +66,18 @@
 
       var header = document.createElement("div");
       header.className = "flex items-start justify-between gap-3";
+      var brandRow = document.createElement("div");
+      brandRow.className = "flex items-center gap-3";
+      if (p.logo_url) {
+        var logo = document.createElement("img");
+        logo.src = p.logo_url;
+        logo.alt = (p.name || "Agency") + " logo";
+        logo.width = 44;
+        logo.height = 44;
+        logo.loading = "lazy";
+        logo.className = "h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0";
+        brandRow.appendChild(logo);
+      }
       var titleWrap = document.createElement("div");
       var h3 = document.createElement("h3");
       h3.className = "text-xl font-bold text-fg m-0";
@@ -73,11 +85,12 @@
       titleWrap.appendChild(h3);
       if (p.location) {
         var loc = document.createElement("p");
-        loc.className = "text-xs text-muted m-0 mt-1";
+        loc.className = "text-xs text-muted m-0 mt-0.5";
         loc.textContent = p.location;
         titleWrap.appendChild(loc);
       }
-      header.appendChild(titleWrap);
+      brandRow.appendChild(titleWrap);
+      header.appendChild(brandRow);
       if (p.featured) {
         var feat = document.createElement("span");
         feat.className = "badge badge-primary";

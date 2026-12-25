@@ -32,9 +32,12 @@ layout: Landing
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-agency-partners>
       <article class="card p-6 md:p-8 flex flex-col gap-4">
         <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-bold text-fg m-0">Carven Labs</h3>
-            <p class="text-xs text-muted m-0 mt-1">Indonesia (Remote &amp; On-site)</p>
+          <div class="flex items-center gap-3">
+            <img src="https://carvenlabs.com/logo-light.png" alt="Carven Labs logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
+            <div>
+              <h3 class="text-xl font-bold text-fg m-0">Carven Labs</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Indonesia (Remote &amp; On-site)</p>
+            </div>
           </div>
           <Badge Variant="primary">Featured</Badge>
         </div>
@@ -55,9 +58,12 @@ layout: Landing
 
       <article class="card p-6 md:p-8 flex flex-col gap-4">
         <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-bold text-fg m-0">HamzTech</h3>
-            <p class="text-xs text-muted m-0 mt-1">Solo, Klaten, Jakarta &amp; Remote</p>
+          <div class="flex items-center gap-3">
+            <img src="https://hamztech.my.id/images/logo-mark.png" alt="HamzTech logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
+            <div>
+              <h3 class="text-xl font-bold text-fg m-0">HamzTech</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Solo, Klaten, Jakarta &amp; Remote</p>
+            </div>
           </div>
           <Badge Variant="primary">Featured</Badge>
         </div>
@@ -92,69 +98,45 @@ layout: Landing
     </div>
 
     <div class="card p-6 md:p-8">
-      <form class="flex flex-col gap-4" data-service-request-form>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Full Name
-            <input name="name" class="input" placeholder="Your name" required>
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Work Email
-            <input name="email" type="email" class="input" placeholder="you@company.com" required>
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Company / Organization
-            <input name="company" class="input" placeholder="Optional">
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Service Type
-            <select name="service_type" class="input">
-              <option value="Web Application">Web Application</option>
-              <option value="Company Website & Landing Page">Company Website &amp; Landing Page</option>
-              <option value="Admin Dashboard & Internal Tools">Admin Dashboard &amp; Internal Tools</option>
-              <option value="Mobile App & API">Mobile App &amp; API</option>
-              <option value="UI/UX Design & Prototyping">UI/UX Design &amp; Prototyping</option>
-              <option value="AI & Automation">AI &amp; Automation</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Estimated Budget
-            <select name="budget" class="input">
-              <option value="Under $5k">Under $5k</option>
-              <option value="$5k - $15k">$5k - $15k</option>
-              <option value="$15k - $50k">$15k - $50k</option>
-              <option value="$50k+">$50k+</option>
-              <option value="To be discussed">To be discussed</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Target Timeline
-            <select name="timeline" class="input">
-              <option value="ASAP (Under 1 month)">ASAP (Under 1 month)</option>
-              <option value="1 - 2 months">1 - 2 months</option>
-              <option value="3 - 6 months">3 - 6 months</option>
-              <option value="Flexible">Flexible</option>
-            </select>
-          </label>
+      <form class="flex flex-col gap-2" data-service-request-form>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+          <Input id="req-name" name="name" label="Full Name" placeholder="Your name" required=true />
+          <Input id="req-email" name="email" type="email" label="Work Email" placeholder="you@company.com" required=true />
+          <Input id="req-company" name="company" label="Company / Organization" placeholder="Optional" />
+          <Select id="req-service-type" name="service_type" label="Service Type">
+            <option value="Web Application">Web Application</option>
+            <option value="Company Website & Landing Page">Company Website &amp; Landing Page</option>
+            <option value="Admin Dashboard & Internal Tools">Admin Dashboard &amp; Internal Tools</option>
+            <option value="Mobile App & API">Mobile App &amp; API</option>
+            <option value="UI/UX Design & Prototyping">UI/UX Design &amp; Prototyping</option>
+            <option value="AI & Automation">AI &amp; Automation</option>
+          </Select>
+          <Select id="req-budget" name="budget" label="Estimated Budget">
+            <option value="Under $5k">Under $5k</option>
+            <option value="$5k - $15k">$5k - $15k</option>
+            <option value="$15k - $50k">$15k - $50k</option>
+            <option value="$50k+">$50k+</option>
+            <option value="To be discussed">To be discussed</option>
+          </Select>
+          <Select id="req-timeline" name="timeline" label="Target Timeline">
+            <option value="ASAP (Under 1 month)">ASAP (Under 1 month)</option>
+            <option value="1 - 2 months">1 - 2 months</option>
+            <option value="3 - 6 months">3 - 6 months</option>
+            <option value="Flexible">Flexible</option>
+          </Select>
         </div>
 
-        <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-          Preferred Agency Partner
-          <select name="partner_preference" class="input" data-partner-select>
-            <option value="">Any Verified Partner</option>
-            <option value="Carven Labs">Carven Labs</option>
-            <option value="HamzTech">HamzTech</option>
-          </select>
-        </label>
+        <Select id="req-partner" name="partner_preference" label="Preferred Agency Partner">
+          <option value="">Any Verified Partner</option>
+          <option value="Carven Labs">Carven Labs</option>
+          <option value="HamzTech">HamzTech</option>
+        </Select>
 
-        <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-          Project Brief
-          <textarea name="project_brief" rows="4" class="input" placeholder="Describe what you want to build, key features, and any constraints." required></textarea>
-        </label>
+        <Textarea id="req-brief" name="project_brief" label="Project Brief" rows="4" placeholder="Describe what you want to build, key features, and any constraints." required=true />
 
         <div class="hidden rounded-md p-3 text-sm font-semibold" data-service-feedback role="status" aria-live="polite"></div>
 
-        <div>
+        <div class="pt-2">
           <button type="submit" class="btn btn-primary btn-md">Submit Service Request</button>
         </div>
       </form>
@@ -181,41 +163,20 @@ layout: Landing
       </div>
 
       <div class="card p-6 md:p-8">
-        <form class="flex flex-col gap-4" data-partner-apply-form>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-              Agency Name
-              <input name="name" class="input" placeholder="Your studio name" required>
-            </label>
-            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-              Website URL
-              <input name="website_url" class="input" placeholder="https://yourstudio.com" required>
-            </label>
-            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-              Location
-              <input name="location" class="input" placeholder="City / Country / Remote">
-            </label>
-            <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-              Tagline
-              <input name="tagline" class="input" placeholder="One-line summary" required>
-            </label>
+        <form class="flex flex-col gap-2" data-partner-apply-form>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+            <Input id="apply-name" name="name" label="Agency Name" placeholder="Your studio name" required=true />
+            <Input id="apply-website" name="website_url" label="Website URL" placeholder="https://yourstudio.com" required=true />
+            <Input id="apply-location" name="location" label="Location" placeholder="City / Country / Remote" />
+            <Input id="apply-tagline" name="tagline" label="Tagline" placeholder="One-line summary" required=true />
           </div>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Specialties (comma-separated)
-            <input name="specialties" class="input" placeholder="Web Development, Mobile Apps, UI/UX">
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            Highlights / Track Record
-            <input name="highlights" class="input" placeholder="e.g. 30+ projects delivered, 5+ years experience">
-          </label>
-          <label class="flex flex-col gap-1.5 text-sm font-semibold text-fg">
-            About Your Agency
-            <textarea name="description" rows="3" class="input" placeholder="Tell us about your team, focus areas, and notable work." required></textarea>
-          </label>
+          <Input id="apply-specialties" name="specialties" label="Specialties (comma-separated)" placeholder="Web Development, Mobile Apps, UI/UX" />
+          <Input id="apply-highlights" name="highlights" label="Highlights / Track Record" placeholder="e.g. 30+ projects delivered, 5+ years experience" />
+          <Textarea id="apply-description" name="description" label="About Your Agency" rows="3" placeholder="Tell us about your team, focus areas, and notable work." required=true />
 
           <div class="hidden rounded-md p-3 text-sm font-semibold" data-partner-feedback role="status" aria-live="polite"></div>
 
-          <div>
+          <div class="pt-2">
             <button type="submit" class="btn btn-primary btn-md" data-partner-program-cta>Apply as a Partner</button>
           </div>
         </form>
