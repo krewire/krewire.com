@@ -1,13 +1,14 @@
+name: krewire-web
+
 services:
-  app:
+  web-api:
     build:
       context: ..
       dockerfile: krewire.com/Dockerfile
     image: krewire-web:latest
-    container_name: krewire-web
+    container_name: krewire-web-api
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8090:80"
+    command: ["/usr/local/bin/krewire-mcp-server", "--port", "8088", "--host", "0.0.0.0", "--docs", "/usr/share/nginx/html/content"]
     environment:
       KREWIRE_LOG_DIR: /app/storage/logs
       AUTH_URL: "${AUTH_URL:-http://krewire-auth:8088}"
@@ -23,11 +24,35 @@ services:
     networks:
       - krewire-net
     healthcheck:
-      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1/ && wget --quiet --tries=1 --spider http://127.0.0.1/mcp/ready"]
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:8088/mcp/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  web:
+    build:
+      context: ..
+      dockerfile: krewire.com/Dockerfile
+    image: krewire-web:latest
+    container_name: krewire-web
+    restart: unless-stopped
+    command: ["nginx", "-g", "daemon off;"]
+    depends_on:
+      web-api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8090:80"
+    volumes:
+      - krewire-logs:/app/storage/logs
+    networks:
+      - krewire-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1/"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 5s
 
 networks:
   krewire-net:
