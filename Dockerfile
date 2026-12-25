@@ -34,7 +34,7 @@ COPY --from=builder /bin/krewire-mcp-server /usr/local/bin/krewire-mcp-server
 # Copy compiled static site artifacts and docs content from canonical krewire/ repo
 ARG BUILD_ENV=production
 COPY krewire.com/.krewire/build/${BUILD_ENV} /usr/share/nginx/html
-COPY krewire/content /usr/share/nginx/html/content
+COPY krewire/apps/docs/content /usr/share/nginx/html/content
 
 RUN mkdir -p /app/data/logs
 ENV KREWIRE_LOG_DIR=/app/data/logs
