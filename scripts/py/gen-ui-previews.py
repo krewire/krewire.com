@@ -29,7 +29,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAGES = os.path.join(ROOT, "pages", "ui", "preview")
+PAGES = os.path.join(ROOT, "views", "pages", "ui", "preview")
 SOURCES = os.path.join(ROOT, "public", "ui", "registry")
 
 # Each entry: slug, component name, axes (ordered), default selection, and a
