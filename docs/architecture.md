@@ -63,9 +63,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
   - Cache-busting queries (`?v=<version>`) are automatically appended based on `project.version`.
 
 ### 4. Client Search Subsystem
-- Documentation topics are indexed during build into search JSON manifests.
-- Handled at runtime by `components/SearchModal.kiw` and client scripts in `public/assets/krewire.js`.
-- Fast, client-side modal search with keyboard shortcuts (`Cmd/Ctrl + K`) supporting both English and Indonesian documents.
+- Documentation search lives alongside the documentation portal at `docs.krewire.com` (`krewire/apps/docs`).
 
 ### 5. UI Component Previews & Playground
 - Contains 102 single-file `.kiw` components in the Krewire UI design system (`ui/components` of `krewire/go`, module `pkg.krewire.com/go/ui`).

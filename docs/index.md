@@ -31,10 +31,9 @@ krewire.com/
 ├── lang/                  # i18n translation dictionaries (en.json, id.json)
 ├── public/                # Static assets (images, logos, fonts, CSS, client JS)
 ├── scripts/               # Quality assurance and automation scripts
-│   ├── check-i18n-parity.py   # Validates 1:1 file parity between en and id docs
-│   ├── sync-i18n.py           # Validates and syncs translation dictionaries
-│   ├── gen-ui-previews.py     # Generates interactive UI previews for components
-│   └── archive-docs-version.sh# Historical version archiving utility
+│   ├── py/sync-i18n.py           # Validates and syncs translation dictionaries
+│   ├── py/gen-ui-previews.py     # Generates interactive UI previews for components
+│   └── py/mcp-smoke.py           # Smoke checks for the public MCP server
 ├── examples/              # Companion tutorial projects
 │   └── todo-app/          # Fullstack app tutorial companion code
 ├── ui/                    # UI component playground and variant previews
