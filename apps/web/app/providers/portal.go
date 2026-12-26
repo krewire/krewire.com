@@ -6,14 +6,14 @@ import (
 
 	portalcfg "github.com/krewire/krewire.com/apps/web/app/config"
 	"github.com/krewire/krewire.com/apps/web/routes"
-	kapp "pkg.krewire.com/go/app"
+	"pkg.krewire.com/go/app"
 	"pkg.krewire.com/go/web/router"
 )
 
 // NewApp constructs the krewire.com portal application on pkg.krewire.com/go/app
 // using TargetService, AppProvider, Container bindings, and DefaultHTTPRunner
 // so the read-only portal serves without requiring session APP_KEY secrets.
-func NewApp(cfg portalcfg.PortalConfig, siteRoot string) (*kapp.Application, error) {
+func NewApp(cfg portalcfg.PortalConfig, siteRoot string) (*app.Application, error) {
 	if siteRoot == "" {
 		wd, err := os.Getwd()
 		if err != nil {
@@ -22,9 +22,9 @@ func NewApp(cfg portalcfg.PortalConfig, siteRoot string) (*kapp.Application, err
 		siteRoot = wd
 	}
 
-	app := kapp.New(kapp.Config{
+	a := app.New(app.Config{
 		Name:              "krewire.com",
-		Target:            string(kapp.TargetService),
+		Target:            string(app.TargetService),
 		Environment:       cfg.Environment,
 		Addr:              cfg.Addr,
 		HealthPath:        "/healthz",
@@ -32,22 +32,22 @@ func NewApp(cfg portalcfg.PortalConfig, siteRoot string) (*kapp.Application, err
 		DisableErrorFiles: true,
 	})
 
-	app.Use(kapp.AppProvider{
+	a.Use(app.AppProvider{
 		ProviderName: "web-portal",
-		OnRegister: func(app *kapp.Application) error {
-			app.Bind("portal_name", "krewire.com")
-			app.Bind("portal_config", cfg)
-			app.Bind("site_root", siteRoot)
+		OnRegister: func(a *app.Application) error {
+			a.Bind("portal_name", "krewire.com")
+			a.Bind("portal_config", cfg)
+			a.Bind("site_root", siteRoot)
 			return nil
 		},
-		Hooks: []kapp.Hook{
+		Hooks: []app.Hook{
 			{
 				OnStart: func(_ context.Context) error {
-					app.Logger().Info("starting krewire.com portal", "addr", cfg.Addr, "env", cfg.Environment, "site_root", siteRoot)
+					a.Logger().Info("starting krewire.com portal", "addr", cfg.Addr, "env", cfg.Environment, "site_root", siteRoot)
 					return nil
 				},
 				OnStop: func(_ context.Context) error {
-					app.Logger().Info("stopping krewire.com portal")
+					a.Logger().Info("stopping krewire.com portal")
 					return nil
 				},
 			},
@@ -55,10 +55,10 @@ func NewApp(cfg portalcfg.PortalConfig, siteRoot string) (*kapp.Application, err
 		Routes: []func(r *router.Router){routes.RegisterAPI},
 	})
 
-	if _, err := app.MountSite(siteRoot); err != nil {
+	if _, err := a.MountSite(siteRoot); err != nil {
 		return nil, err
 	}
 
-	app.UseRunner(app.DefaultHTTPRunner())
-	return app, nil
+	a.UseRunner(a.DefaultHTTPRunner())
+	return a, nil
 }
