@@ -1,7 +1,7 @@
 {
-  "source": "pkg.krewire.com/go/ui/components",
+  "source": "github.com/krewire/ui/web/components",
   "ui_version": "0.2.0",
-  "ui_revision": "c8055285bf833081e1088fa06c733c03b25cd723",
+  "ui_revision": "6a7f16e08e6cf64be690aed1bc4bf8d2acf9edd2",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -58,7 +58,7 @@
       "name": "Badge",
       "category": "Atoms",
       "file": "Badge.kiw",
-      "sha256": "1d15bddf9f699c8798374dc21d9f3b8dff185ab3be03809ea2729920d0eaff23",
+      "sha256": "695c53b9d71a3e95dd590e15dafae676477baceb633423d60211b1e96bc8f3cf",
       "metadata": true
     },
     {
@@ -450,7 +450,7 @@
       "name": "SectionButtons",
       "category": "Sections",
       "file": "SectionButtons.kiw",
-      "sha256": "66968393aa490818667c592eb58b212872f6515130dbc90362fad13a094fb4ae",
+      "sha256": "45d449868eb047235bcdd3399d25378e5bbc3278e3204858e049af0af210db5b",
       "metadata": true
     },
     {

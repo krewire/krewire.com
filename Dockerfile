@@ -3,6 +3,7 @@ FROM golang:1.27-alpine AS builder
 
 WORKDIR /src
 COPY go/ ./go/
+COPY ui/ ./ui/
 COPY krew/ ./krew/
 COPY krewire.com/ ./krewire.com/
 

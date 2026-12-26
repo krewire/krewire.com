@@ -10,18 +10,17 @@ import (
 	"sort"
 	"strings"
 
-	"pkg.krewire.com/go/ui/components"
+	"github.com/krewire/ui/web/components"
 )
 
-//go:generate go run ./internal/gencatalog -out components.lock.json -go-dir ../../../../go
+//go:generate go run ./internal/gencatalog -out components.lock.json -ui-dir ../../../../ui
 
 //go:embed components.lock.json
 var componentLockData []byte
 
-// ComponentLock pins the UI component catalog (ui/components of krewire/go,
-// formerly krewire/ui) this server was reviewed against. It is generated from
-// the authoritative UI source by `go generate ./mcp/...` and checked in CI by
-// the catalog parity tests.
+// ComponentLock pins the UI component catalog (github.com/krewire/ui/web/components)
+// this server was reviewed against. It is generated from the authoritative UI
+// source by `go generate ./mcp/...` and checked in CI by the catalog parity tests.
 type ComponentLock struct {
 	Source          string            `json:"source"`
 	UIVersion       string            `json:"ui_version"`
@@ -40,13 +39,13 @@ type LockedComponent struct {
 	Metadata bool   `json:"metadata"`
 }
 
-const componentSource = "pkg.krewire.com/go/ui/components"
+const componentSource = "github.com/krewire/ui/web/components"
 
 // sourceOnlyCategory is assigned to .kiw files that have no authored metadata.
 // They are listed with metadata_status "source_only" instead of being omitted.
 const sourceOnlyCategory = "Uncategorized"
 
-// BuildComponentLock derives the lock from the linked pkg.krewire.com/go/ui module: every
+// BuildComponentLock derives the lock from the linked github.com/krewire/ui/web/components module: every
 // embedded .kiw file, whether or not it has catalog metadata.
 func BuildComponentLock(uiRevision string) (ComponentLock, error) {
 	m, err := components.LoadManifest()
@@ -130,7 +129,7 @@ func DiffComponentLock(pinned, live ComponentLock) []string {
 			drift = append(drift, fmt.Sprintf("unknown: %q exists in the source but not in the lock", lc.Name))
 		}
 		if !lc.Metadata {
-			drift = append(drift, fmt.Sprintf("source_only: %q has no authored metadata in pkg.krewire.com/go/ui", lc.Name))
+			drift = append(drift, fmt.Sprintf("source_only: %q has no authored metadata in github.com/krewire/ui/web/components", lc.Name))
 		}
 	}
 	if pinned.Count != len(pinned.Components) {

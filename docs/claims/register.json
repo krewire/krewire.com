@@ -76,7 +76,7 @@
         "content/en/docs/00-index.md",
         "pages/mcp.kiw"
       ],
-      "scope": "ui/components of krewire/go (module pkg.krewire.com/go/ui, formerly krewire/ui) at the revision pinned in apps/mcp/mcp/components.lock.json.",
+      "scope": "web/components of krewire/ui (module github.com/krewire/ui/web/components) at the revision pinned in apps/mcp/mcp/components.lock.json.",
       "verification": "TestCatalogParity_* (CI) and the nightly drift job against krewire/go main",
       "evidence": [
         "apps/mcp/mcp/catalog_parity_test.go",
