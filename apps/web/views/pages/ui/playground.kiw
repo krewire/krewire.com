@@ -45,6 +45,13 @@ layout: Landing
           <button
             type="button"
             class="btn btn-sm btn-outline"
+            :class="{ 'btn-primary': filter === 'css', 'btn-outline': filter !== 'css' }"
+            @click="filter = 'css'"
+            data-i18n="playground.filter_css"
+          >KrewireCSS</button>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline"
             :class="{ 'btn-primary': filter === 'components', 'btn-outline': filter !== 'components' }"
             @click="filter = 'components'"
             data-i18n="playground.filter_components"
@@ -54,6 +61,7 @@ layout: Landing
         <nav class="flex flex-wrap gap-2 text-xs font-semibold" aria-label="Jump to section">
           <a class="badge badge-neutral no-underline" href="#interactive-lab" data-i18n="playground.nav_lab">Interactive Lab</a>
           <a class="badge badge-neutral no-underline" href="#animation-lab" data-i18n="playground.nav_anim">Animations</a>
+          <a class="badge badge-neutral no-underline" href="#css-lab" data-i18n="playground.nav_css">KrewireCSS</a>
           <a class="badge badge-neutral no-underline" href="#dsl-lab" data-i18n="playground.nav_dsl">DSL Syntax</a>
           <a class="badge badge-neutral no-underline" href="#button">Button</a>
           <a class="badge badge-neutral no-underline" href="#badge">Badge</a>
@@ -220,6 +228,81 @@ layout: Landing
           <Badge Variant="success" Class="mb-2">slide-right</Badge>
           <h3 class="text-base font-bold m-0">Slide Right</h3>
           <p class="text-xs text-muted m-0 mt-1">animate:onscroll="slide-right" · 240ms delay</p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="css-lab"
+    class="w-full bg-bg-2 dark:bg-bg-dark py-10 border-b border-border"
+    show="filter === 'all' || filter === 'css'"
+  >
+    <div class="container">
+      <div class="mb-6">
+        <Badge Variant="secondary" Class="mb-2">KrewireCSS</Badge>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight m-0" data-i18n="playground.css_title">Tokens, Utilities &amp; Surface System</h2>
+        <p class="text-sm text-muted m-0 mt-1" data-i18n="playground.css_desc">Prefix-free CSS tokens, typography scale, spacing grid, responsive layout, and automatic light/dark polarity.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <Card Class="p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold m-0">Semantic Color Tokens</h3>
+            <Badge Variant="primary">Light &amp; Dark</Badge>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
+            <div class="p-3 rounded-lg border border-border bg-primary text-primary-content font-bold">--primary</div>
+            <div class="p-3 rounded-lg border border-border bg-secondary font-bold">--secondary</div>
+            <div class="p-3 rounded-lg border border-border bg-bg text-fg font-bold">--bg / --fg</div>
+            <div class="p-3 rounded-lg border border-border bg-bg-2 text-fg font-bold">--bg-2</div>
+            <div class="p-3 rounded-lg border border-border bg-subtle text-muted font-bold">--subtle</div>
+            <div class="p-3 rounded-lg border border-border bg-surface text-fg font-bold">--surface</div>
+          </div>
+        </Card>
+
+        <Card Class="p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold m-0">Typography Scale</h3>
+            <Badge Variant="neutral">tokens.css</Badge>
+          </div>
+          <div class="text-4xl font-black tracking-tight leading-none">text-4xl Display</div>
+          <div class="text-2xl font-bold leading-tight">text-2xl Section Heading</div>
+          <div class="text-base text-muted leading-relaxed">text-base body copy with --ui-leading-relaxed rhythm.</div>
+          <div class="text-xs font-mono text-muted">font-mono · --ui-font-mono · tabular-nums 0123456789</div>
+        </Card>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <Card Class="p-5 flex flex-col gap-3">
+          <h3 class="text-base font-bold m-0">Spacing &amp; Grid</h3>
+          <div class="grid grid-cols-4 gap-2 text-center text-xs font-mono">
+            <div class="p-2 rounded bg-primary text-primary-content font-bold">1</div>
+            <div class="p-2 rounded bg-primary text-primary-content font-bold">2</div>
+            <div class="p-2 rounded bg-primary text-primary-content font-bold">3</div>
+            <div class="p-2 rounded bg-primary text-primary-content font-bold">4</div>
+          </div>
+          <p class="text-xs text-muted m-0">4px/8px grid (<code class="code-inline">--ui-space-1..24</code>) + responsive <code class="code-inline">grid-cols-*</code> utilities.</p>
+        </Card>
+
+        <Card Class="p-5 flex flex-col gap-3">
+          <h3 class="text-base font-bold m-0">Proportional Radius</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <Button Variant="primary" Size="xs">xs</Button>
+            <Button Variant="primary" Size="sm">sm</Button>
+            <Button Variant="primary" Size="md">md</Button>
+          </div>
+          <p class="text-xs text-muted m-0"><code class="code-inline">clamp(6px, (padY*2 + font*lh) * 0.24, 12px)</code> keeps button corners proportional at every size.</p>
+        </Card>
+
+        <Card Class="p-5 flex flex-col gap-3">
+          <h3 class="text-base font-bold m-0">Elevation &amp; Utilities</h3>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1.5 rounded-lg border border-border bg-bg shadow-sm">shadow-sm</span>
+            <span class="px-2.5 py-1.5 rounded-lg border border-border bg-bg shadow-md">shadow-md</span>
+            <span class="px-2.5 py-1.5 rounded-lg border border-border bg-bg backdrop-blur-sm">backdrop-blur</span>
+          </div>
+          <p class="text-xs text-muted m-0">Zero external CSS build step — compiled and hashed automatically by <code class="code-inline">krew bundle</code>.</p>
         </Card>
       </div>
     </div>
