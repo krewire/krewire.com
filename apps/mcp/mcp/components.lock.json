@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "0bdc5e02b1ed1ae07335bd04f652ad0400152ae5",
+  "ui_revision": "ec29d9508973e35415ed73b133f44d3b6a37dc1e",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -100,7 +100,7 @@
       "name": "Button",
       "category": "Atoms",
       "file": "Button.kiw",
-      "sha256": "c832c7b9d7bfa312255ead078961f6057d685d1ff36295ef047ba8a19f0a4a5c",
+      "sha256": "31beed40268c0b78936bfa67a9fa7892a18280082e0dfb729749ea7e5ca04660",
       "metadata": true
     },
     {
