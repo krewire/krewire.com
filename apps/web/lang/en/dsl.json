@@ -4,7 +4,7 @@
   "lead": "Single-file components brought natively to Go. Frontmatter + HTML + scoped CSS in one intuitive file.",
   "f1_html": "<b>Scoped by Default:</b> Styles remain strictly isolated to the component.",
   "f2_html": "<b>Global CSS via <code class=\"code-inline\">:root</code>:</b> Theme tokens cascade cleanly across layouts.",
-  "f3_html": "<b>Built into Krewire:</b> Compiled natively via <code class=\"code-inline\">github.com/krewire/ui/kiw</code> with standard Go tooling.",
+  "f3_html": "<b>Built into Krewire:</b> Compiled natively via <code class=\"code-inline\">pkg.krewire.com/go/kiw</code> with standard Go tooling.",
   "f4_html": "<b>Light & Dark Mode:</b> Native token switching via <code class=\"code-inline\">data-theme</code>.",
   "scoping_badge": "Scoping",
   "scoping_title": "Why Scoped CSS in Go?",

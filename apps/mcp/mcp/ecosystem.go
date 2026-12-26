@@ -416,7 +416,7 @@ func RecommendPackages(goal string) PackageRecommendation {
 		rec.BuildCmd = "krew build --target site"
 		rec.GoModules = []string{
 			"github.com/krewire/ui/web/components",
-			"github.com/krewire/ui/kiw",
+			"pkg.krewire.com/go/kiw",
 			"github.com/krewire/ui/css",
 			"github.com/krewire/ui/ts",
 			"pkg.krewire.com/go/web/server",
