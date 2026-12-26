@@ -21,9 +21,10 @@ This repository is **100% built with Krewire**, dogfooding the native `site` wor
 
 ```text
 krewire.com/
-├── pages/                 # File-based routes (index.kiw → /)
-├── layouts/               # SSG layouts (Landing.kiw, Docs.kiw)
-├── components/            # Reusable .kiw components (Navbar, Footer, SearchModal, etc.)
+├── views/
+│   ├── layouts/           # SSG layouts (Landing.kiw, Preview.kiw, Redirect.kiw)
+│   ├── pages/             # File-based routes (index.kiw, mcp.kiw, ui/preview/*.kiw)
+│   └── components/        # Reusable .kiw components (Navbar, Footer, etc.)
 ├── content/               # Markdown documentation collections
 │   ├── en/docs/           # English documentation manuscripts (134 documents)
 │   └── id/docs/           # Indonesian documentation manuscripts (134 documents)

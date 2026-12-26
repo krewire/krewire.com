@@ -52,12 +52,9 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
   - `.Version`: Propagated from directory conventions (SSOT: `v0.2.3`).
   - `.Nav`: Navigation links configured via directory conventions or CLI flags.
 
-### 2. Documentation Book Subsystem (`book`)
-- Configured via `book:` block via directory conventions or CLI flags (`mount: "/docs"`, `toc: true`).
-- Parses markdown manuscripts from `content/en/docs/` and `content/id/docs/`.
-- Automatically extracts headings to generate hierarchical tables of contents with independent subchapter toggle states.
-- Generates HTML pages rendered through `layouts/Docs.kiw`.
-- Mounts default English documentation under `/docs/` and localized Indonesian documentation under `/id/docs/`.
+### 2. Documentation Portal (`docs.krewire.com`)
+- Long-form documentation lives in the dedicated `krewire/apps/docs` app and is served at `https://docs.krewire.com` (English at `/` and Indonesian at `/id/`).
+- `krewire.com` focuses on the public landing page, MCP overview, and interactive UI component previews, linking outward to `docs.krewire.com`.
 
 ### 3. Asset Injection & Bundling
 - Controlled by `auto_assets.bundle: true` via directory conventions or CLI flags.
