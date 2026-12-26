@@ -45,4 +45,4 @@
 }
 </style>
 
-<script src="/assets/tabbed-code.js" defer></script>
+<script src={asset('tabbed-code.js')} defer></script>

@@ -49,7 +49,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Parses YAML frontmatter, scoped `<style>` blocks, inline `<markdown>`, and custom tags.
 - Injects standard page context into layouts and templates:
   - `.Title`, `.Description`: Page metadata.
-  - `.Version`: Propagated from directory conventions (SSOT: `v0.2.3`).
+  - `.Version`: Propagated from directory conventions (SSOT: `v0.3.0`).
   - `.Nav`: Navigation links configured via directory conventions or CLI flags.
 
 ### 2. Documentation Portal (`docs.krewire.com`)

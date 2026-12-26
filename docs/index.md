@@ -9,7 +9,7 @@ This repository is **100% built with Krewire**, dogfooding the native `site` wor
 ## Repository Overview
 
 - **Workload Kind:** `site` (declared via directory conventions or CLI flags).
-- **Current Version:** `v0.2.3` (single source of truth via directory conventions or CLI flags).
+- **Current Version:** `v0.3.0` (single source of truth via directory conventions or CLI flags).
 - **Build Engine:** `krew build` driven by `ui/kiw`, `book`, and `web/ssg`.
 - **Runtime Model:** Pure static assets emitted into `.krewire/build/`, served locally via `krew serve` or in production via lightweight hardened Nginx containers.
 - **Go Module Requirement:** None (`go.mod` is not needed for `site` workloads).
