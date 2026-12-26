@@ -69,7 +69,7 @@
     },
     {
       "id": "C-UI-66",
-      "claim": "Krewire UI ships 102 .kiw components.",
+      "claim": "Krewire UI ships 105 .kiw components.",
       "category": "compatibility",
       "status": "implemented-verified",
       "pages": [
