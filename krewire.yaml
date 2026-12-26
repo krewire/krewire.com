@@ -1,0 +1,7 @@
+name: krewire-web
+title: Krewire
+base: /
+app_url: https://krewire.com
+base_domain: krewire.com
+asset_url: /assets
+output: .krewire/build
