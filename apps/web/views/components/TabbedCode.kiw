@@ -1,48 +1,13 @@
-<div class="code-tabs-wrapper" data-code-tabs>
-  <div class="code-tabs-nav" role="tablist">
-    <button class="code-tab-btn active" type="button" role="tab" aria-selected="true">{tab1Title || "krew run"}</button>
-    <button class="code-tab-btn" type="button" role="tab" aria-selected="false">{tab2Title || "go run"}</button>
-  </div>
-  <div class="code-tabs-panels">
-    <div class="code-tab-panel active" role="tabpanel">{tab1Content || ""}</div>
-    <div class="code-tab-panel" role="tabpanel" style="display:none">{tab2Content || ""}</div>
-  </div>
+<div class="card p-0 overflow-hidden my-6" data-code-tabs>
+  <Tabs label="Code example">
+    <div slot="tabs" class="flex">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-code-tab>{tab1Title || "krew run"}</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-code-tab>{tab2Title || "go run"}</button>
+    </div>
+    <div slot="panels" class="p-4">
+      <div class="code-tab-panel" role="tabpanel">{tab1Content || ""}</div>
+      <div class="code-tab-panel hidden" role="tabpanel">{tab2Content || ""}</div>
+    </div>
+  </Tabs>
 </div>
-
-<style>
-.code-tabs-wrapper {
-  margin: 1.5rem 0;
-  border: 1px solid var(--border-subtle, rgba(255,255,255,0.15));
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--bg-2, #112646);
-}
-.code-tabs-nav {
-  display: flex;
-  background: rgba(0, 0, 0, 0.2);
-  border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.1));
-}
-.code-tab-btn {
-  padding: 0.6rem 1.2rem;
-  background: transparent;
-  border: none;
-  color: var(--muted, #9ab0ce);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: all 0.15s ease;
-}
-.code-tab-btn:hover {
-  color: var(--fg, #FAF8F4);
-}
-.code-tab-btn.active {
-  color: var(--primary, #39D353);
-  border-bottom-color: var(--primary, #39D353);
-}
-.code-tab-panel {
-  padding: 1rem;
-}
-</style>
-
 <script src={asset('tabbed-code.js')} defer></script>

@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "7616741388618ed220d945d69fc8f607d039afb3",
+  "ui_revision": "d4daaacec755df95cb48b128dc50e03eae201352",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -58,7 +58,7 @@
       "name": "Badge",
       "category": "Atoms",
       "file": "Badge.kiw",
-      "sha256": "0f72fc7292181252d7245aaace8369ded5af1800c65a5557d742ae6ecb0b5eac",
+      "sha256": "7e7cbf8df7231e5ad4059de6b49423ac3e6f12be0d831bf0353b12fbf1ba9da7",
       "metadata": true
     },
     {
@@ -79,7 +79,7 @@
       "name": "Brand",
       "category": "Atoms",
       "file": "Brand.kiw",
-      "sha256": "1197adf47d475b2da0493d083223ffa1504de886f6438062a64cf31b90e3901c",
+      "sha256": "978b04c644d8b9ebe0e07f1f5bf6565e2dcc39abbdf960dd99b6548c8ec6335a",
       "metadata": true
     },
     {
@@ -100,7 +100,7 @@
       "name": "Button",
       "category": "Atoms",
       "file": "Button.kiw",
-      "sha256": "31beed40268c0b78936bfa67a9fa7892a18280082e0dfb729749ea7e5ca04660",
+      "sha256": "4015a861d48deb42feab49e30c559355770552469ed2c6df8c8f530c62066e87",
       "metadata": true
     },
     {
@@ -135,7 +135,7 @@
       "name": "Checklist",
       "category": "Forms",
       "file": "Checklist.kiw",
-      "sha256": "63fca383486ac28df139f85da3d747b16d473eb366299bd6a1a26f403266dcfd",
+      "sha256": "756636feb975a394bf69ee19d82bcd45d071e5c9ea7f3ce9209d03a909a71bec",
       "metadata": true
     },
     {
@@ -331,7 +331,7 @@
       "name": "LangSwitch",
       "category": "Navigation",
       "file": "LangSwitch.kiw",
-      "sha256": "a574ff181d811eef150fac080ccccd6e0d8b68cdc3858da5f5b89eccce9946eb",
+      "sha256": "07c3933764d4aff3da01c0e144c6c43c7445b8ddf23275d2bcf46bb41bd991d2",
       "metadata": true
     },
     {
@@ -639,7 +639,7 @@
       "name": "Stat",
       "category": "Data Display",
       "file": "Stat.kiw",
-      "sha256": "2668ffaa131f9993525b2a9076fadbd67460ffeadc4ff7da39ecc371f28fe317",
+      "sha256": "61b0e8b079fde583a5d46f337124eaa225cdb1f0a06869fe515b4ebc688aba98",
       "metadata": true
     },
     {
