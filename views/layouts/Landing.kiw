@@ -69,6 +69,7 @@
       </Dropdown>
 
       <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
+      <a href="/ui/playground" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">UI Playground</a>
       <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Agencies</a>
 
       <template slot="drawerBody">
@@ -82,6 +83,7 @@
           <a href={url('auth')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Auth</a>
           <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Course</a>
           <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
+          <a href="/ui/playground" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">UI Playground</a>
           <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Agencies</a>
           <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">GitHub</a>
         </div>
