@@ -53,8 +53,8 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
   - `.Nav`: Navigation links configured via directory conventions or CLI flags.
 
 ### 2. Documentation Portal (`docs.krewire.com`)
-- Long-form documentation lives in the dedicated `krewire/apps/docs` app and is served at `https://docs.krewire.com` (English at `/` and Indonesian at `/id/`).
-- `krewire.com` focuses on the public landing page, MCP overview, and interactive UI component previews, linking outward to `docs.krewire.com`.
+- Long-form documentation is served at [https://docs.krewire.com](https://docs.krewire.com) (source: [github.com/krewire/krewire](https://github.com/krewire/krewire/tree/main/apps/docs)), with English at `/` and Indonesian at `/id/`.
+- `krewire.com` focuses on the public landing page, MCP overview, and interactive UI component previews, linking outward to [https://docs.krewire.com](https://docs.krewire.com).
 
 ### 3. Asset Injection & Bundling
 - Controlled by `auto_assets.bundle: true` via directory conventions or CLI flags.
@@ -63,7 +63,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
   - Cache-busting queries (`?v=<version>`) are automatically appended based on `project.version`.
 
 ### 4. Client Search Subsystem
-- Documentation search lives alongside the documentation portal at `docs.krewire.com` (`krewire/apps/docs`).
+- Documentation search is hosted alongside the documentation portal at [https://docs.krewire.com](https://docs.krewire.com).
 
 ### 5. UI Component Previews & Playground
 - Contains 102 single-file `.kiw` components in the Krewire UI design system (`ui/components` of `krewire/go`, module `pkg.krewire.com/go/ui`).
