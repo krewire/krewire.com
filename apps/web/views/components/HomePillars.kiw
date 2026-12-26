@@ -7,20 +7,26 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-      <Card Class="p-6 md:p-8 flex flex-col gap-4">
-        <span class="text-xs font-mono font-bold text-primary">01 · SECURE</span>
-        <h3 class="text-lg font-bold text-fg m-0">Safe Defaults</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Built-in SSO, role-based access control, and protected API defaults help you launch without assembling security from scratch.</p>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-4 h-full">
+          <span class="text-xs font-mono font-bold text-primary">01 · SECURE</span>
+          <h3 class="text-lg font-bold text-fg m-0">Safe Defaults</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Built-in SSO, role-based access control, and protected API defaults help you launch without assembling security from scratch.</p>
+        </div>
       </Card>
-      <Card Class="p-6 md:p-8 flex flex-col gap-4">
-        <span class="text-xs font-mono font-bold text-primary">02 · SUSTAINABLE</span>
-        <h3 class="text-lg font-bold text-fg m-0">Fewer Moving Parts</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Manage projects, tests, and deployments with a single CLI and consistent conventions so small teams stay productive long term.</p>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-4 h-full">
+          <span class="text-xs font-mono font-bold text-primary">02 · SUSTAINABLE</span>
+          <h3 class="text-lg font-bold text-fg m-0">Fewer Moving Parts</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Manage projects, tests, and deployments with a single CLI and consistent conventions so small teams stay productive long term.</p>
+        </div>
       </Card>
-      <Card Class="p-6 md:p-8 flex flex-col gap-4">
-        <span class="text-xs font-mono font-bold text-primary">03 · SCALABLE</span>
-        <h3 class="text-lg font-bold text-fg m-0">No Vendor Lock-in</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Deploy APIs, web apps, and workers on your own VPS, Kubernetes cluster, or Krewire Cloud while keeping full ownership of your data.</p>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-4 h-full">
+          <span class="text-xs font-mono font-bold text-primary">03 · SCALABLE</span>
+          <h3 class="text-lg font-bold text-fg m-0">No Vendor Lock-in</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Deploy APIs, web apps, and workers on your own VPS, Kubernetes cluster, or Krewire Cloud while keeping full ownership of your data.</p>
+        </div>
       </Card>
     </div>
   </div>

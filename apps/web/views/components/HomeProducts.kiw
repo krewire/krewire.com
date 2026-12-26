@@ -6,46 +6,62 @@
       <p class="text-sm md:text-base text-muted m-0">Use the tools you need individually or together across your team.</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <a href={url('dash')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">WORKSPACE</span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Access connected Krewire apps, check service status, and organize quick workspace notes.</p>
-      </a>
-      <a href={url('note')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">COLLABORATION <Badge Variant="neutral">BETA</Badge></span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Note</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Shared team documents with block editing and Markdown export.</p>
-      </a>
-      <a href={url('auth')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">IDENTITY</span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Single sign-on, MFA, and role-based access control for your apps.</p>
-      </a>
-      <a href={url('cloud')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">HOSTING <Badge Variant="neutral">BETA</Badge></span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Deploy containers, scheduled jobs, and custom-domain services easily.</p>
-      </a>
-      <a href={url('course')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">LEARNING <Badge Variant="neutral">BETA</Badge></span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Course</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Guided courses, quizzes, and certificates in English and Indonesian.</p>
-      </a>
-      <a href="/mcp" class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">CLI &amp; MCP</span>
-        <h3 class="text-base font-bold text-fg m-0">Krew CLI &amp; MCP</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Command-line workflow and MCP access for AI coding assistants.</p>
-      </a>
-      <a href={url('docs')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">LIBRARIES</span>
-        <h3 class="text-base font-bold text-fg m-0">Libraries &amp; ORM</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Reusable modules for Go, TypeScript, Rust, PHP, and Python.</p>
-      </a>
-      <a href={url('pkg')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">REGISTRY</span>
-        <h3 class="text-base font-bold text-fg m-0">Package Registry</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Discover and install packages and UI components for your projects.</p>
-      </a>
+      <Card Href={url('dash')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary">WORKSPACE</span>
+          <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Access connected Krewire apps, check service status, and organize quick workspace notes.</p>
+        </div>
+      </Card>
+      <Card Href={url('note')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">COLLABORATION <Badge Variant="neutral">BETA</Badge></span>
+          <h3 class="text-base font-bold text-fg m-0">Krewire Note</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Shared team documents with block editing and Markdown export.</p>
+        </div>
+      </Card>
+      <Card Href={url('auth')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary">IDENTITY</span>
+          <h3 class="text-base font-bold text-fg m-0">Krewire Auth</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Single sign-on, MFA, and role-based access control for your apps.</p>
+        </div>
+      </Card>
+      <Card Href={url('cloud')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">HOSTING <Badge Variant="neutral">BETA</Badge></span>
+          <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Deploy containers, scheduled jobs, and custom-domain services easily.</p>
+        </div>
+      </Card>
+      <Card Href={url('course')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">LEARNING <Badge Variant="neutral">BETA</Badge></span>
+          <h3 class="text-base font-bold text-fg m-0">Krewire Course</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Guided courses, quizzes, and certificates in English and Indonesian.</p>
+        </div>
+      </Card>
+      <Card Href="/mcp" Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary">CLI &amp; MCP</span>
+          <h3 class="text-base font-bold text-fg m-0">Krew CLI &amp; MCP</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Command-line workflow and MCP access for AI coding assistants.</p>
+        </div>
+      </Card>
+      <Card Href={url('docs')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary">LIBRARIES</span>
+          <h3 class="text-base font-bold text-fg m-0">Libraries &amp; ORM</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Reusable modules for Go, TypeScript, Rust, PHP, and Python.</p>
+        </div>
+      </Card>
+      <Card Href={url('pkg')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-mono font-bold text-primary">REGISTRY</span>
+          <h3 class="text-base font-bold text-fg m-0">Package Registry</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Discover and install packages and UI components for your projects.</p>
+        </div>
+      </Card>
     </div>
   </div>
 </section>

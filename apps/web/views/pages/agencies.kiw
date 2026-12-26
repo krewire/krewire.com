@@ -15,8 +15,8 @@ layout: Landing
         Work with experienced engineering studios to plan, design, build, and ship reliable web applications and digital platforms.
       </p>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="#request-service" class="btn btn-primary btn-md">Request Web Development</a>
-        <a href="#become-partner" class="btn btn-outline btn-md">Become an Agency Partner</a>
+        <Button Variant="primary" Size="md" Href="#request-service">Request Web Development</Button>
+        <Button Variant="outline" Size="md" Href="#become-partner">Become an Agency Partner</Button>
       </div>
     </div>
   </div>
@@ -30,58 +30,62 @@ layout: Landing
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-agency-partners>
-      <article class="card p-6 md:p-8 flex flex-col gap-4">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <img src="https://dash.krewire.com/media/1798229618711-carven-logo.png" alt="Carven Labs logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
-            <div>
-              <h3 class="text-xl font-bold text-fg m-0">Carven Labs</h3>
-              <p class="text-xs text-muted m-0 mt-0.5">Indonesia (Remote &amp; On-site)</p>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-4 h-full">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="https://dash.krewire.com/media/1798229618711-carven-logo.png" alt="Carven Labs logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
+              <div>
+                <h3 class="text-xl font-bold text-fg m-0">Carven Labs</h3>
+                <p class="text-xs text-muted m-0 mt-0.5">Indonesia (Remote &amp; On-site)</p>
+              </div>
             </div>
+            <Badge Variant="primary">Featured</Badge>
           </div>
-          <Badge Variant="primary">Featured</Badge>
+          <p class="text-sm font-semibold text-fg m-0">We engineer purposeful digital solutions.</p>
+          <p class="text-sm text-muted leading-relaxed m-0">Software engineering and digital product studio helping growing organizations turn complex workflows and product ideas into reliable digital platforms — from technical planning and architecture to polished product delivery.</p>
+          <div class="flex flex-wrap gap-2">
+            <Badge Variant="muted">Web Applications</Badge>
+            <Badge Variant="muted">Digital Products</Badge>
+            <Badge Variant="muted">Software Architecture</Badge>
+            <Badge Variant="muted">UI/UX Engineering</Badge>
+          </div>
+          <p class="text-xs text-muted m-0">40+ founding team projects delivered across businesses and institutions</p>
+          <div class="flex flex-wrap items-center gap-2 pt-2 mt-auto">
+            <Button Variant="outline" Size="sm" Href="https://carvenlabs.com" Target="_blank">Visit Website</Button>
+            <span data-select-partner="Carven Labs"><Button Variant="primary" Size="sm" Href="#request-service">Request Project</Button></span>
+          </div>
         </div>
-        <p class="text-sm font-semibold text-fg m-0">We engineer purposeful digital solutions.</p>
-        <p class="text-sm text-muted leading-relaxed m-0">Software engineering and digital product studio helping growing organizations turn complex workflows and product ideas into reliable digital platforms — from technical planning and architecture to polished product delivery.</p>
-        <div class="flex flex-wrap gap-2">
-          <Badge Variant="muted">Web Applications</Badge>
-          <Badge Variant="muted">Digital Products</Badge>
-          <Badge Variant="muted">Software Architecture</Badge>
-          <Badge Variant="muted">UI/UX Engineering</Badge>
-        </div>
-        <p class="text-xs text-muted m-0">40+ founding team projects delivered across businesses and institutions</p>
-        <div class="flex flex-wrap items-center gap-2 pt-2 mt-auto">
-          <a href="https://carvenlabs.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Visit Website</a>
-          <a href="#request-service" class="btn btn-primary btn-sm" data-select-partner="Carven Labs">Request Project</a>
-        </div>
-      </article>
+      </Card>
 
-      <article class="card p-6 md:p-8 flex flex-col gap-4">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <img src="https://dash.krewire.com/media/1798213167478-5c4db8-logo-mark.png" alt="HamzTech logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
-            <div>
-              <h3 class="text-xl font-bold text-fg m-0">HamzTech</h3>
-              <p class="text-xs text-muted m-0 mt-0.5">Solo, Klaten, Jakarta &amp; Remote</p>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-4 h-full">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="https://dash.krewire.com/media/1798213167478-5c4db8-logo-mark.png" alt="HamzTech logo" width="44" height="44" class="h-11 w-11 rounded-lg object-contain bg-subtle p-1.5 border border-border-subtle shrink-0" loading="lazy">
+              <div>
+                <h3 class="text-xl font-bold text-fg m-0">HamzTech</h3>
+                <p class="text-xs text-muted m-0 mt-0.5">Solo, Klaten, Jakarta &amp; Remote</p>
+              </div>
             </div>
+            <Badge Variant="primary">Featured</Badge>
           </div>
-          <Badge Variant="primary">Featured</Badge>
+          <p class="text-sm font-semibold text-fg m-0">Building Reliable Software for Real-World Problems.</p>
+          <p class="text-sm text-muted leading-relaxed m-0">Full-cycle software house led by Marfino Hamzah delivering scalable web applications, mobile apps, UI/UX design, AI automation, and government-grade digital platforms.</p>
+          <div class="flex flex-wrap gap-2">
+            <Badge Variant="muted">Web Development</Badge>
+            <Badge Variant="muted">Mobile Apps</Badge>
+            <Badge Variant="muted">UI/UX Design</Badge>
+            <Badge Variant="muted">AI &amp; Automation</Badge>
+            <Badge Variant="muted">Government Solutions</Badge>
+          </div>
+          <p class="text-xs text-muted m-0">7+ years experience, 47+ delivered projects, 10+ government &amp; ministry systems</p>
+          <div class="flex flex-wrap items-center gap-2 pt-2 mt-auto">
+            <Button Variant="outline" Size="sm" Href="https://hamztech.my.id" Target="_blank">Visit Website</Button>
+            <span data-select-partner="HamzTech"><Button Variant="primary" Size="sm" Href="#request-service">Request Project</Button></span>
+          </div>
         </div>
-        <p class="text-sm font-semibold text-fg m-0">Building Reliable Software for Real-World Problems.</p>
-        <p class="text-sm text-muted leading-relaxed m-0">Full-cycle software house led by Marfino Hamzah delivering scalable web applications, mobile apps, UI/UX design, AI automation, and government-grade digital platforms.</p>
-        <div class="flex flex-wrap gap-2">
-          <Badge Variant="muted">Web Development</Badge>
-          <Badge Variant="muted">Mobile Apps</Badge>
-          <Badge Variant="muted">UI/UX Design</Badge>
-          <Badge Variant="muted">AI &amp; Automation</Badge>
-          <Badge Variant="muted">Government Solutions</Badge>
-        </div>
-        <p class="text-xs text-muted m-0">7+ years experience, 47+ delivered projects, 10+ government &amp; ministry systems</p>
-        <div class="flex flex-wrap items-center gap-2 pt-2 mt-auto">
-          <a href="https://hamztech.my.id" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Visit Website</a>
-          <a href="#request-service" class="btn btn-primary btn-sm" data-select-partner="HamzTech">Request Project</a>
-        </div>
-      </article>
+      </Card>
     </div>
   </div>
 </section>
@@ -97,7 +101,7 @@ layout: Landing
       </p>
     </div>
 
-    <div class="card p-6 md:p-8">
+    <Card Class="p-6 md:p-8">
       <form class="flex flex-col gap-2" data-service-request-form>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
           <Input id="req-name" name="name" label="Full Name" placeholder="Your name" required=true />
@@ -137,10 +141,10 @@ layout: Landing
         <div class="hidden rounded-md p-3 text-sm font-semibold" data-service-feedback role="status" aria-live="polite"></div>
 
         <div class="pt-2">
-          <button type="submit" class="btn btn-primary btn-md">Submit Service Request</button>
+          <Button Type="submit" Variant="primary" Size="md">Submit Service Request</Button>
         </div>
       </form>
-    </div>
+    </Card>
   </div>
 </section>
 
@@ -162,7 +166,7 @@ layout: Landing
         </ul>
       </div>
 
-      <div class="card p-6 md:p-8">
+      <Card Class="p-6 md:p-8">
         <form class="flex flex-col gap-2" data-partner-apply-form>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
             <Input id="apply-name" name="name" label="Agency Name" placeholder="Your studio name" required=true />
@@ -178,10 +182,10 @@ layout: Landing
           <div class="hidden rounded-md p-3 text-sm font-semibold" data-partner-feedback role="status" aria-live="polite"></div>
 
           <div class="pt-2">
-            <button type="submit" class="btn btn-primary btn-md" data-partner-program-cta>Apply as a Partner</button>
+            <span data-partner-program-cta><Button Type="submit" Variant="primary" Size="md">Apply as a Partner</Button></span>
           </div>
         </form>
-      </div>
+      </Card>
     </div>
   </div>
 </section>

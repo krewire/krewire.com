@@ -67,27 +67,33 @@ layout: Landing
       <p class="text-sm md:text-base text-muted m-0">Your AI assistant reads real Krewire conventions instead of guessing.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-      <div class="card p-6 md:p-8 flex flex-col gap-3">
-        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-3">
+          <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-fg m-0">Architecture Rules</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Query the 6-layer dependency invariant, naming rules, and module boundaries before generating code.</p>
         </div>
-        <h3 class="text-lg font-bold text-fg m-0">Architecture Rules</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Query the 6-layer dependency invariant, naming rules, and module boundaries before generating code.</p>
-      </div>
-      <div class="card p-6 md:p-8 flex flex-col gap-3">
-        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </Card>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-3">
+          <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-fg m-0">Live Docs Search</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Full-text search across guides, API references, and configuration schemas in real time.</p>
         </div>
-        <h3 class="text-lg font-bold text-fg m-0">Live Docs Search</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Full-text search across guides, API references, and configuration schemas in real time.</p>
-      </div>
-      <div class="card p-6 md:p-8 flex flex-col gap-3">
-        <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </Card>
+      <Card Class="p-6 md:p-8">
+        <div class="flex flex-col gap-3">
+          <div class="w-10 h-10 rounded-lg inline-flex items-center justify-center text-primary" style="background:rgba(57,211,83,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-fg m-0">UI &amp; CLI Scaffolding</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Inspect exact `.kiw` component props and generate canonical Krewire templates in one step.</p>
         </div>
-        <h3 class="text-lg font-bold text-fg m-0">UI &amp; CLI Scaffolding</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Inspect exact `.kiw` component props and generate canonical Krewire templates in one step.</p>
-      </div>
+      </Card>
     </div>
   </div>
 </section>

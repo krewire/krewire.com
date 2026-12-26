@@ -6,21 +6,27 @@
       <p class="text-sm md:text-base text-muted m-0">Follow practical courses in English and Bahasa Indonesia to go from setup to production.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-      <a href={url('course', '/courses/krewire-fundamentals')} class="card p-6 flex flex-col gap-3 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">BEGINNER · 9 LESSONS</span>
-        <h3 class="text-base font-bold text-fg m-0">Krewire Fundamentals</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Set up your workspace, build routes, run tests, and package your first app.</p>
-      </a>
-      <a href={url('course', '/courses/go-clean-architecture')} class="card p-6 flex flex-col gap-3 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">INTERMEDIATE</span>
-        <h3 class="text-base font-bold text-fg m-0">Go Clean Architecture</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Structure reliable Go services that stay easy to test and maintain.</p>
-      </a>
-      <a href={url('course', '/search')} class="card p-6 flex flex-col gap-3 no-underline">
-        <span class="text-xs font-mono font-bold text-primary">EN &amp; ID</span>
-        <h3 class="text-base font-bold text-fg m-0">Quizzes &amp; Progress</h3>
-        <p class="text-sm text-muted leading-relaxed m-0">Search guides quickly, track completed lessons, and check what you learned.</p>
-      </a>
+      <Card Href={url('course', '/courses/krewire-fundamentals')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-mono font-bold text-primary">BEGINNER · 9 LESSONS</span>
+          <h3 class="text-base font-bold text-fg m-0">Krewire Fundamentals</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Set up your workspace, build routes, run tests, and package your first app.</p>
+        </div>
+      </Card>
+      <Card Href={url('course', '/courses/go-clean-architecture')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-mono font-bold text-primary">INTERMEDIATE</span>
+          <h3 class="text-base font-bold text-fg m-0">Go Clean Architecture</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Structure reliable Go services that stay easy to test and maintain.</p>
+        </div>
+      </Card>
+      <Card Href={url('course', '/search')} Class="p-6 no-underline">
+        <div class="flex flex-col gap-3">
+          <span class="text-xs font-mono font-bold text-primary">EN &amp; ID</span>
+          <h3 class="text-base font-bold text-fg m-0">Quizzes &amp; Progress</h3>
+          <p class="text-sm text-muted leading-relaxed m-0">Search guides quickly, track completed lessons, and check what you learned.</p>
+        </div>
+      </Card>
     </div>
     <div class="flex flex-wrap items-center justify-center gap-3">
       <Button Variant="primary" Size="lg" Href={url('course')}>Explore Courses</Button>

@@ -61,6 +61,7 @@ func TestKrewireComApp(t *testing.T) {
 			client.AssertContains(home, `badge-primary`)
 			client.AssertContains(home, `badge-text`)
 			client.AssertContains(home, `data-component="Button"`)
+			client.AssertContains(home, `data-component="Card"`)
 			client.AssertContains(home, `Spec to production · Zero lock-in`)
 			client.AssertContains(home, `Zero Lock-In`)
 			client.AssertContains(home, `<code class="code-window-code"><span class="k">package</span> main`)
@@ -69,6 +70,17 @@ func TestKrewireComApp(t *testing.T) {
 			if strings.Contains(home.Body.String(), "site-config.js") {
 				t.Fatal("home page must not load legacy site-config.js DOM override script")
 			}
+
+			for _, route := range []string{"/mcp", "/agencies"} {
+				resp := client.Get(route)
+				client.AssertStatus(resp, http.StatusOK)
+				client.AssertContains(resp, `data-component="Card"`)
+				client.AssertContains(resp, `data-component="Button"`)
+			}
+			agencies := client.Get("/agencies")
+			client.AssertContains(agencies, `data-select-partner="Carven Labs"`)
+			client.AssertContains(agencies, `data-partner-program-cta`)
+			client.AssertContains(agencies, `type="submit"`)
 		})
 	})
 }
