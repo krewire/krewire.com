@@ -594,7 +594,7 @@ func (h *HTTPTransport) handleRoot(w http.ResponseWriter, r *http.Request) {
 			"legacy_message": base + "/message",
 		},
 		"documentation": "https://krewire.com/docs/getting-started/mcp-server",
-		"repository":    "https://pkg.krewire.com/go/app.com",
+		"repository":    "https://github.com/krewire/krewire.com",
 	})
 }
 

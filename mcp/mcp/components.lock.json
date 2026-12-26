@@ -1,9 +1,9 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "a75525c55bce651e7f3dfd1839928a53d508fdb4",
+  "ui_revision": "0bdc5e02b1ed1ae07335bd04f652ad0400152ae5",
   "manifest_version": 1,
-  "count": 105,
+  "count": 107,
   "components": [
     {
       "name": "Accordion",
@@ -23,14 +23,14 @@
       "name": "Alert",
       "category": "Feedback",
       "file": "Alert.kiw",
-      "sha256": "a075fec6e71a4d0f6eb085e8e14075a1912c9ffefba88c1e93d5b260d0577e76",
+      "sha256": "156f8da30221982c50e6f74e0ca28c0f445a60dfa4dcc75679b65652a6085ff0",
       "metadata": true
     },
     {
       "name": "AppShell",
       "category": "Layout",
       "file": "AppShell.kiw",
-      "sha256": "713073df303a5285e21b49f96d80784c502daf4162c624b543fdd2b9cf6f5846",
+      "sha256": "1598fbb589a99b0dfc9ca4b696978cee1ed820b1eae9e489a113bc833d9b7b4e",
       "metadata": true
     },
     {
@@ -51,7 +51,7 @@
       "name": "Avatar",
       "category": "Atoms",
       "file": "Avatar.kiw",
-      "sha256": "fb871226d46c7d1961d58a4273c75b624de9ae358802846b579d1d68fa6b2a51",
+      "sha256": "1c1d1c49e6c73d56cc42c0a366bd0fc8f8bc6b2840166d635ec15bae15f94873",
       "metadata": true
     },
     {
@@ -65,42 +65,42 @@
       "name": "Banner",
       "category": "Feedback",
       "file": "Banner.kiw",
-      "sha256": "68b40e2be1bdfe9b2b0ed4224462552b2d3d43382415559afc67534070057f8a",
+      "sha256": "80679c5e61b566bc799ae7d85726363a038e21d97af5f4617a7d056b0e609aeb",
       "metadata": true
     },
     {
       "name": "Box",
       "category": "Layout",
       "file": "Box.kiw",
-      "sha256": "3bf355ade8eb2cb5b7650ef0a1353a8f28204c23f12c26b6731ac96fb6b96b11",
+      "sha256": "3123268ad12f9989bd6027028e3675fa1f065cdd1a9af6859afb6db58bb1e79a",
       "metadata": true
     },
     {
       "name": "Brand",
       "category": "Atoms",
       "file": "Brand.kiw",
-      "sha256": "cbc1f35b591caae43c83f92fe068e56f2ea24d2f8364930d87e4737ac6a2c452",
+      "sha256": "1197adf47d475b2da0493d083223ffa1504de886f6438062a64cf31b90e3901c",
       "metadata": true
     },
     {
       "name": "Breadcrumb",
       "category": "Navigation",
       "file": "Breadcrumb.kiw",
-      "sha256": "639850703618eb3a9888abf486ba79f7cb00e284aacbabcabc87d2e7ddd338f1",
+      "sha256": "64976dcd73fdd0fc8c15e7e68c47d0c204e7ce74eef55b207adcb7007c658416",
       "metadata": true
     },
     {
       "name": "BreadcrumbItem",
       "category": "Navigation",
       "file": "BreadcrumbItem.kiw",
-      "sha256": "7c55541a2872e86b6163cfd7e538379845a8e29b59e82bccfa7800e2c55c9b63",
+      "sha256": "8c528d37ca852176b25ba7b5c584f3956f636225886a78d80c3341f71520d298",
       "metadata": true
     },
     {
       "name": "Button",
       "category": "Atoms",
       "file": "Button.kiw",
-      "sha256": "6025b1386879536238d63d1599189d6bc6b0bcc964a31739460b3bac9a5cbec7",
+      "sha256": "c832c7b9d7bfa312255ead078961f6057d685d1ff36295ef047ba8a19f0a4a5c",
       "metadata": true
     },
     {
@@ -114,49 +114,49 @@
       "name": "Callout",
       "category": "Feedback",
       "file": "Callout.kiw",
-      "sha256": "6899a3e57fbef5bbae29cb06dded2223fd7bacfd21d5a991acaf30175ccaa313",
+      "sha256": "1b04e65a7463b3f1002ba865d4b578462eb47a54de0e0de534cf749b50a9380c",
       "metadata": true
     },
     {
       "name": "Card",
       "category": "Data Display",
       "file": "Card.kiw",
-      "sha256": "637fafcff78121fab9bd13e5e2689f9321cf7a2f3b8765c6ba14bdbcbebde8b6",
+      "sha256": "247137e7bac5150bad01362d6a5eb390f2c7cdd7951489bd578bc3683a8b278d",
       "metadata": true
     },
     {
       "name": "Checkbox",
       "category": "Forms",
       "file": "Checkbox.kiw",
-      "sha256": "5778e0bbfad467a8aa1030d24a817ecbd7bbb7c77b7479514183b12dc36a5681",
+      "sha256": "e900d7da92cf71359f4a11196cb310a2b971d1d3e2ff353b2633678c717688d7",
       "metadata": true
     },
     {
       "name": "Checklist",
       "category": "Forms",
       "file": "Checklist.kiw",
-      "sha256": "295e66a7958a1521e2c66efe4bf59dbb0917949214ff2b9b5df83df89aff6c74",
+      "sha256": "63fca383486ac28df139f85da3d747b16d473eb366299bd6a1a26f403266dcfd",
       "metadata": true
     },
     {
       "name": "Code",
       "category": "Atoms",
       "file": "Code.kiw",
-      "sha256": "3c1fd6bf193a9f904828c172a67f34940d5da461e523902a3c7d75c5c1a9b5c0",
+      "sha256": "b00739fad8d188ad24a30d6c9970f8274638b1fc180bdda11aeb5270ded5e209",
       "metadata": true
     },
     {
       "name": "CodeWindow",
       "category": "Data Display",
       "file": "CodeWindow.kiw",
-      "sha256": "1bf771d38de3ce6abe1c9680e2b26522de26339b63b0a27d7b92e760e5b2c41a",
+      "sha256": "3caccd7b22c96c0f0c94b01469c116a44da10b65d11a0c8ab8447bb4ed3c5d3a",
       "metadata": true
     },
     {
       "name": "Collapse",
       "category": "Overlays",
       "file": "Collapse.kiw",
-      "sha256": "3e76e89088c7b00027a8bc1173216dd5f1d064bbb3989eaf2ec41d040d883b01",
+      "sha256": "18d0ea8b2753f35de8e970e1eb85e33b2b9d0cac3767dcffadf17c0f7f3f9e88",
       "metadata": true
     },
     {
@@ -170,14 +170,14 @@
       "name": "Confirm",
       "category": "Overlays",
       "file": "Confirm.kiw",
-      "sha256": "574b79ce3d2b131331c0e1d4ce7ff0d01f4a642efd6b508293ae28c74d076fbd",
+      "sha256": "6f9d38037bd15fe60bae375bd050508a5cb19af03c2d55332e50a569aaf14b01",
       "metadata": true
     },
     {
       "name": "Container",
       "category": "Layout",
       "file": "Container.kiw",
-      "sha256": "b6c883d87000e674d39696c1b07252d09f405e27563c928ba043c77f9719a1a2",
+      "sha256": "415080b4a8705d64c4c0878e6588c9c7309fd13d49c2f30da00cb94908d1bc86",
       "metadata": true
     },
     {
@@ -205,21 +205,21 @@
       "name": "Dialog",
       "category": "Overlays",
       "file": "Dialog.kiw",
-      "sha256": "0f7bcb5c1f0ad53210d156dfe33353fb4a392c27353cbcef18b72e39524edd93",
+      "sha256": "ebd3576f15e487c1935e99cb5184964a471fcd772fe2c3d6ec81a53600fe6cd1",
       "metadata": true
     },
     {
       "name": "Divider",
       "category": "Atoms",
       "file": "Divider.kiw",
-      "sha256": "e7376f1ee48114345ec30113a18d01febde9e5aaf5ede483e070aee795d88bdf",
+      "sha256": "c91b8aa869173ebcc9c7aadf54093c89b5cfe446b403e83dd6932fc11c7b5aaa",
       "metadata": true
     },
     {
       "name": "Drawer",
       "category": "Overlays",
       "file": "Drawer.kiw",
-      "sha256": "4118303ecb395e07335616a83b7b93aace24ac3973130eb756a48966cec547e5",
+      "sha256": "08afcad5ab82ef5e38953a88cd6c15c95a66f9567365971c94fc616d3d4082bb",
       "metadata": true
     },
     {
@@ -240,14 +240,14 @@
       "name": "Ecosystem",
       "category": "Data Display",
       "file": "Ecosystem.kiw",
-      "sha256": "a93971e0e60a9e3404b843f100c3ee772bf5d4e9c88c2128e10d824ae94931c5",
+      "sha256": "4ac080c4d247bfe56293e23b4a5c9c2af02836999ecfc48503cfe0fe15e3dd08",
       "metadata": true
     },
     {
       "name": "Empty",
       "category": "Data Display",
       "file": "Empty.kiw",
-      "sha256": "7db1ac706611cbe07032ddd5f930b5e1fe69d84c3200a13d158bf8051802db86",
+      "sha256": "028249fc824178908897de5f5c2b58c69309cf3e8481a3ff8fb380a33c1167c0",
       "metadata": true
     },
     {
@@ -261,35 +261,35 @@
       "name": "Flex",
       "category": "Layout",
       "file": "Flex.kiw",
-      "sha256": "4085ce646478d40788da71c1840d2aedd0a995538bf7a76d52a6565aa8608c65",
+      "sha256": "0a13c217a5179e8a394e2e29afa8cfc860033afb643b3f53adeaf884471c350b",
       "metadata": true
     },
     {
       "name": "Footer",
       "category": "Data Display",
       "file": "Footer.kiw",
-      "sha256": "3b001edc43688c32a1580243e730559824e62eb92570defe0c11bd6f84205130",
+      "sha256": "1a9c8816f4ebf4e9ca105599db16a64498e96f063e4b976c292ef0bc22d2f3e0",
       "metadata": true
     },
     {
       "name": "Form",
       "category": "Forms",
       "file": "Form.kiw",
-      "sha256": "ebc6c89e2591cf58fbf8335acfd862c53e1f1a0255b2882d470dcad32840b278",
+      "sha256": "365dcdf726e0100c5fbb18682b38623b4a89890e10e9d2200890b426d9d825b1",
       "metadata": true
     },
     {
       "name": "Grid",
       "category": "Layout",
       "file": "Grid.kiw",
-      "sha256": "66330b69bc2ae06a884502d3e157beae310082efdb27fcf04da2d8c574140ddc",
+      "sha256": "d8acb0261883b04926e5db81a45c63d78bfdc4cae3d921a01363924c31f8f628",
       "metadata": true
     },
     {
       "name": "HStack",
       "category": "Layout",
       "file": "HStack.kiw",
-      "sha256": "bc62f0a160089d3e71b27b4c06ac8209582ab8ae2623a292c25c3a1280983333",
+      "sha256": "a8fb0ae37cc958ea56f87d6a73008e90888437d5810b9335d4f004dd0d0b1e16",
       "metadata": true
     },
     {
@@ -303,49 +303,49 @@
       "name": "Head",
       "category": "Document",
       "file": "Head.kiw",
-      "sha256": "45fb5debaf67ed4773788559222b49b387f1a610e28c99e7e2c89a9d8ec90a8c",
+      "sha256": "24aa01285c9f398b488aee0f9ae062809a34eab269342b400e449ef63c5fbeb4",
       "metadata": true
     },
     {
       "name": "Heading",
       "category": "Atoms",
       "file": "Heading.kiw",
-      "sha256": "5c6b75aa3f773054792409081ed1e0cbcbbe97519ba6144c7ae1cbac21e11e6a",
+      "sha256": "157941f9dfbdc7744f36b89239a3e0a85db091abee803f3db6228826044ad04e",
       "metadata": true
     },
     {
       "name": "Input",
       "category": "Forms",
       "file": "Input.kiw",
-      "sha256": "22fe74e7e0b4170bbd40872c032f620cf0af72634371e829f52eaed867cf751b",
+      "sha256": "36f50a65a2b629efcf4eb34a76b6158bc20d13e89cb6679bdb2c176d64ff2633",
       "metadata": true
     },
     {
       "name": "Kbd",
       "category": "Atoms",
       "file": "Kbd.kiw",
-      "sha256": "59484e0a55c482d21542ce3d38c3a3cbab9d8dfa441f684790f6fe56b49ea5cd",
+      "sha256": "7f869b48dadb2cac7bc5d805d9a80c0f3cf22103749873c030f9999892376a81",
       "metadata": true
     },
     {
       "name": "LangSwitch",
       "category": "Navigation",
       "file": "LangSwitch.kiw",
-      "sha256": "3828eeac1fd283254ad84f3fa22b1808e3b77063a3c343d00a77962ed2df52ba",
+      "sha256": "a574ff181d811eef150fac080ccccd6e0d8b68cdc3858da5f5b89eccce9946eb",
       "metadata": true
     },
     {
       "name": "Link",
       "category": "Atoms",
       "file": "Link.kiw",
-      "sha256": "b7093f115f016dbd8ffd6ab86aca4478313cfd9b72f5354d0a24a150af55f4b5",
+      "sha256": "e8425b9cf9549dd65c2cf44c9617fc90700be81195fa95332553440822d54462",
       "metadata": true
     },
     {
       "name": "List",
       "category": "Data Display",
       "file": "List.kiw",
-      "sha256": "f576b5b1052889932bfa91f7f1712435c304f941c6fdc600ccb036414f8b7d4e",
+      "sha256": "b65584ab5601659d379088b9fd2a931310315dcb338a5eed4a5e1930b244ed8c",
       "metadata": true
     },
     {
@@ -359,7 +359,7 @@
       "name": "Modal",
       "category": "Overlays",
       "file": "Modal.kiw",
-      "sha256": "03732f77dba286bdcb6b924345216c9b27b723b75b7902973fddf66e93289f46",
+      "sha256": "e4bd8d095dd770deb4b8d4c7d4e1c0be6fd317e90a7f3ea0dd7459e96ea7efcf",
       "metadata": true
     },
     {
@@ -373,7 +373,7 @@
       "name": "Navbar",
       "category": "Navigation",
       "file": "Navbar.kiw",
-      "sha256": "a478f07698ac1dfdd7a106d839a6d4118e2fe616d65340a4013f1e2dd8c7339e",
+      "sha256": "b135cfde9ccf26a7e8e293f545028d8ed6d6b54717d5c28c31e066d039626771",
       "metadata": true
     },
     {
@@ -387,7 +387,7 @@
       "name": "PageHeader",
       "category": "Layout",
       "file": "PageHeader.kiw",
-      "sha256": "6ab7a5ff9b4594eb6f02d9f13cabac8b92d92ddd40c291a056d9b18688f52811",
+      "sha256": "fc4afd377928f6afddb432d08509b495c327dc71b48b67cf122fb9d882a64acb",
       "metadata": true
     },
     {
@@ -415,35 +415,35 @@
       "name": "Preloader",
       "category": "Atoms",
       "file": "Preloader.kiw",
-      "sha256": "979aa4f41264d1e6be0157d23070f81dddd778ec63d0c4b15f80433344aae2f4",
+      "sha256": "481a7a568808fe6e8e44ec664eb92a0b47f3c2fc69cdbf41c98997d01b6b1d3c",
       "metadata": true
     },
     {
       "name": "Progress",
       "category": "Atoms",
       "file": "Progress.kiw",
-      "sha256": "537274af488fd9f8783506e0294ca5aa5778cd139ada683818241ac7a1370f42",
+      "sha256": "03642aa86b584d80ea35260383ea4c7266c6980669d4566214ff2493f524704b",
       "metadata": true
     },
     {
       "name": "Radio",
       "category": "Forms",
       "file": "Radio.kiw",
-      "sha256": "eaaa366fe04cc41c0f3a87fc884f0ca75bab4170cd50cb19c99636282893bb21",
+      "sha256": "21d0f8f5acf4cfa6c76a6548b85b7723905400e3a72ea45f030d9ff42ea2d342",
       "metadata": true
     },
     {
       "name": "SearchInput",
       "category": "Forms",
       "file": "SearchInput.kiw",
-      "sha256": "20ff63315f05cdf7769a079f953a5e5fd141f16dd43541661324c91c99cb579c",
+      "sha256": "7d61747a0b267828ff18d70ca294a03ef1bc93a494bcc52726ddc78f6183dc81",
       "metadata": true
     },
     {
       "name": "Section",
       "category": "Layout",
       "file": "Section.kiw",
-      "sha256": "f3925c59f8293d34e25211032ff37d4676d4730c91cfeac5dd4ffd22420748be",
+      "sha256": "df021999c6bf2b812653a9332dd45a5cb509fc91b68369378456e282823f8596",
       "metadata": true
     },
     {
@@ -583,42 +583,42 @@
       "name": "Select",
       "category": "Forms",
       "file": "Select.kiw",
-      "sha256": "c766d9286f0f79bc34adbe6acca75dceeec5f0a184d8c5c5a209baa6ed31a65b",
+      "sha256": "ddbee3279e9c4c68a60ae106ef63cfd5dfa893d715224e52423602c6b8d3b47f",
       "metadata": true
     },
     {
       "name": "SideMenu",
       "category": "Navigation",
       "file": "SideMenu.kiw",
-      "sha256": "b65a4914c05bb49289a9579b43e61db54970e262feb67ac570b1b081f2a54cba",
+      "sha256": "befed4d681a274875a78cdaee62b4a6d0c881346a8e966fcc41c191526c73279",
       "metadata": true
     },
     {
       "name": "Sidebar",
       "category": "Navigation",
       "file": "Sidebar.kiw",
-      "sha256": "97e8eac0247d164c6cd215e29355d784dd82fe7e735e46f2ba3feb599e01237d",
+      "sha256": "29bdbedd1a9857f3a180c0d84ed9e15b47bf0e2eca6a8b5e5c89c658179a0201",
       "metadata": true
     },
     {
       "name": "Skeleton",
       "category": "Data Display",
       "file": "Skeleton.kiw",
-      "sha256": "7c466810e4763d161cd0fe22b49b109fcb06531f70ed1733c956394f1d8f2ae9",
+      "sha256": "7d14c92abc185788d58e1b593e4798928724a5e8d6a1332ccc5ae0eadbfc64bf",
       "metadata": true
     },
     {
       "name": "Slider",
       "category": "Forms",
       "file": "Slider.kiw",
-      "sha256": "564a532d96d30ce626ed67c104f5b6bf6cf39bb7b5d0f57b926d17c620028ff4",
+      "sha256": "f449323bc5b1287bed91c430491b120f92e9b17d590b7ae7805706f553f702db",
       "metadata": true
     },
     {
       "name": "Spinner",
       "category": "Atoms",
       "file": "Spinner.kiw",
-      "sha256": "fac6333f76c6b70b611f107edffb70ed22bd058f220b3ae9d348dcd329369b36",
+      "sha256": "e3324db030d897381f2e057fbbdb6fee1ff2edf0de0b1883401cd96bc97609ef",
       "metadata": true
     },
     {
@@ -632,14 +632,14 @@
       "name": "Stack",
       "category": "Layout",
       "file": "Stack.kiw",
-      "sha256": "1aab8b71ee853209eece3f74aeca877a8084bc0fb7d979e4c04cc6767cacd664",
+      "sha256": "8413e4ee08e978fcc0f00b95cc4b7223fa57ef3aab06487f9a33167a78b88167",
       "metadata": true
     },
     {
       "name": "Stat",
       "category": "Data Display",
       "file": "Stat.kiw",
-      "sha256": "a4e0528f768cd70e32d4aca7079f5398d5870264ee0cc126f047a6fbb275f029",
+      "sha256": "2668ffaa131f9993525b2a9076fadbd67460ffeadc4ff7da39ecc371f28fe317",
       "metadata": true
     },
     {
@@ -660,42 +660,42 @@
       "name": "Tabs",
       "category": "Navigation",
       "file": "Tabs.kiw",
-      "sha256": "5ebedde44ac31ae3106a2e42d19174c3f4d517ccde5c4653e12013ea8da78cb7",
+      "sha256": "c450f932c495b216f0466954df90f4c78ca5e7984e793d4527c10da6db7ef5b7",
       "metadata": true
     },
     {
       "name": "Tag",
       "category": "Data Display",
       "file": "Tag.kiw",
-      "sha256": "a09a58ecce6f245720639806411781dadc6df03910d535e20455a4071887b868",
+      "sha256": "9da54afa33e4e59e5a2c2faf59120ed8233438298ea46ac994b89347ceec3c82",
       "metadata": true
     },
     {
       "name": "Terminal",
       "category": "Data Display",
       "file": "Terminal.kiw",
-      "sha256": "7bc9956539b6ac87707f3931077dbfefabf3e18ef3ffc1aed2788ec3894211ab",
+      "sha256": "46b058773007f2180c329d9a78153ab9e999c4407a4ee0d900276591a590805d",
       "metadata": true
     },
     {
       "name": "Text",
       "category": "Atoms",
       "file": "Text.kiw",
-      "sha256": "72cb201994c3eba5c9fe86f361537d4bf75453bbe46797d1701e00015213c5d6",
+      "sha256": "05efbece255be76fa9fc1f9bfb1210b87ae5accf205e0ad51a8f956d9ef9fb1d",
       "metadata": true
     },
     {
       "name": "Textarea",
       "category": "Forms",
       "file": "Textarea.kiw",
-      "sha256": "1477d9dd1e2eacc40a991140e9753624ead04b54e33c4db6f10f4dd098876e1f",
+      "sha256": "cae0aa94ba0b4fd571d7d2de6e5df18f25d91e4d174eef672454e31d37e52cc3",
       "metadata": true
     },
     {
       "name": "ThemeSwitch",
       "category": "Navigation",
       "file": "ThemeSwitch.kiw",
-      "sha256": "7147fec8814fd1ad06c807a0c1cab83a349f7b40afa1ed56445c9535a9b52b39",
+      "sha256": "d00e9d6d84dc577deb52a5f43405fdd7cb90eb902daaa5c97ab73e188ebede3a",
       "metadata": true
     },
     {
@@ -709,7 +709,7 @@
       "name": "Toast",
       "category": "Feedback",
       "file": "Toast.kiw",
-      "sha256": "2abd186d050c5472b621ae9294b8f2ad6e768bdb0a5ca8a44242dd7e643d0f74",
+      "sha256": "cf805b6d1be23827cd2f55ba1382d5c34603da3570595e56c77bac9ecf618cd0",
       "metadata": true
     },
     {
@@ -723,21 +723,35 @@
       "name": "Toggle",
       "category": "Forms",
       "file": "Toggle.kiw",
-      "sha256": "c56e98293c56dd8e2d7017ce7c42e856dcda05772c13f2cf50f1cf9e6a29a06a",
+      "sha256": "e1b0e5bf782e12b6df583e4a097a6f04f6130da0832483c1fb92c0c7affb3dd5",
       "metadata": true
     },
     {
       "name": "Tooltip",
       "category": "Overlays",
       "file": "Tooltip.kiw",
-      "sha256": "85d6df1ee6e99f332c7eac8ed2e6c5aa15841898112eaf902309767a941ed376",
+      "sha256": "75dfb07e65434aacffff0a57cf20473c78829e0d9dd5dfeeba324081be54b12f",
       "metadata": true
     },
     {
       "name": "VStack",
       "category": "Layout",
       "file": "VStack.kiw",
-      "sha256": "1b5a2e2eb9bfd0901756cc51fdfce5778ccfb41e72fa3ff162cf36d1fa8e51b5",
+      "sha256": "a06ffbac54c4c68992cb08c6e8416a0d854b570dde65942e1571e169416c76c0",
+      "metadata": true
+    },
+    {
+      "name": "Wizard",
+      "category": "Navigation",
+      "file": "Wizard.kiw",
+      "sha256": "c227a10298896e698aa9a9ecb08a253653229b14ba4e7625dd353d0f949db7a1",
+      "metadata": true
+    },
+    {
+      "name": "WizardStep",
+      "category": "Navigation",
+      "file": "WizardStep.kiw",
+      "sha256": "cc825e6787405626a956f4b7f91ad606431e19d1120ba13d95d8728edfefcfb8",
       "metadata": true
     }
   ]

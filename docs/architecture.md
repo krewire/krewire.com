@@ -66,7 +66,7 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Documentation search is hosted alongside the documentation portal at [https://docs.krewire.com](https://docs.krewire.com).
 
 ### 5. UI Component Previews & Playground
-- Contains 105 single-file `.kiw` components in the Krewire UI design system (`ui/components` of `krewire/go`, module `pkg.krewire.com/go/ui`).
+- Contains 107 single-file `.kiw` components in the Krewire UI design system (`ui/components` of `krewire/go`, module `pkg.krewire.com/go/ui`).
 - Interactive live previews for core components (`Button`, `Badge`, `Input`, `Card`, `Modal`, `Tabs`, `Alert`) are statically generated via `scripts/py/gen-ui-previews.py`.
 - Previews feature live light/dark theme toggles and one-click copyable `.kiw` component and usage snippets.
 - Accessible at `/ui/playground` and embedded directly in component documentation pages.

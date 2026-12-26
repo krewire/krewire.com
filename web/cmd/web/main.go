@@ -9,8 +9,9 @@ import (
 	"path/filepath"
 	"syscall"
 
+	"github.com/krewire/krewire.com/web/app"
 	kapp "pkg.krewire.com/go/app"
-	"pkg.krewire.com/go/app.com/web/app"
+	"pkg.krewire.com/go/core/service"
 )
 
 func main() {
@@ -23,17 +24,30 @@ func main() {
 		log.Fatal(err)
 	}
 
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+
 	if *buildOnly {
 		outDir := filepath.Join(absRoot, ".krewire", "build")
-		written, err := kapp.BuildSite(absRoot, outDir)
-		if err != nil {
+		cliApp := kapp.New(kapp.Config{
+			Name:              "krewire.com-build",
+			Target:            string(kapp.TargetCLI),
+			DisableCSRF:       true,
+			DisableErrorFiles: true,
+			LogLevel:          "error",
+		})
+		cliApp.UseRunner(kapp.RunnerFor(kapp.TargetCLI, "build-site", func(_ context.Context, _ service.Registry) error {
+			written, err := kapp.BuildSite(absRoot, outDir)
+			if err != nil {
+				return err
+			}
+			cliApp.Banner(os.Stdout, "Built krewire.com static portal")
+			log.Printf("krewire.com: built %d files into %s", len(written), outDir)
+			return nil
+		}))
+		if err := cliApp.Run(ctx); err != nil {
 			log.Fatalf("build site: %v", err)
 		}
-		application, err := app.New(absRoot)
-		if err == nil {
-			application.Banner(os.Stdout, "Built static portal via pkg.krewire.com/go/app")
-		}
-		log.Printf("krewire.com: built %d files into %s", len(written), outDir)
 		return
 	}
 
@@ -41,10 +55,8 @@ func main() {
 	if err != nil {
 		log.Fatalf("init krewire.com: %v", err)
 	}
-	application.Banner(os.Stdout, "Serving krewire.com on pkg.krewire.com/go/app (Libraries + TUI + UI + Test)")
+	application.Banner(os.Stdout, "Serving krewire.com portal")
 
-	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
-	defer stop()
 	if err := application.Run(ctx); err != nil {
 		log.Fatalf("run krewire.com: %v", err)
 	}

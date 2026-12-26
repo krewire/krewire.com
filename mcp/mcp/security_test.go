@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"pkg.krewire.com/go/app.com/mcp/mcp"
+	"github.com/krewire/krewire.com/mcp/mcp"
 	mcpauth "pkg.krewire.com/go/mcp/auth"
 	mcpserver "pkg.krewire.com/go/mcp/server"
 	secauth "pkg.krewire.com/go/security/auth"

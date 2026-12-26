@@ -12,13 +12,13 @@ import (
 func TestComponents_102CatalogParity(t *testing.T) {
 	cat := NewComponentCatalog()
 	count := cat.Count()
-	if count != 105 {
-		t.Fatalf("expected 105 components in authoritative catalog, got %d", count)
+	if count != 107 {
+		t.Fatalf("expected 107 components in authoritative catalog, got %d", count)
 	}
 
 	allComps := cat.List("")
-	if len(allComps) != 105 {
-		t.Fatalf("expected List(\"\") to return 105 components, got %d", len(allComps))
+	if len(allComps) != 107 {
+		t.Fatalf("expected List(\"\") to return 107 components, got %d", len(allComps))
 	}
 
 	// Verify key components exist

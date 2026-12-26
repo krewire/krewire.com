@@ -1,4 +1,4 @@
-module pkg.krewire.com/go/app.com/web
+module github.com/krewire/krewire.com/web
 
 go 1.27.3
 

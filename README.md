@@ -13,13 +13,9 @@ The repository operates as a **Pure Multi-Module Monorepo** comprising **2 indep
 ```text
 krewire.com/
 ├── go.work            # Go workspace linking web, mcp, and sibling checkouts
-├── pages/             # .kiw page templates
-├── components/        # Site-specific .kiw components
-├── layouts/           # Shared page layouts
-├── content/
-├── pages/             # Portal pages (.kiw)
-├── components/        # Reusable UI components (.kiw)
-├── layouts/           # Page layouts (.kiw)
+├── views/             # .kiw layouts, pages, and components
+├── public/            # Static assets
+├── lang/              # Localization bundles
 ├── web/               # Portal runtime and HTTP server (web/cmd/web)
 └── mcp/               # Public MCP server module (github.com/krewire/krewire.com/mcp)
 ```
