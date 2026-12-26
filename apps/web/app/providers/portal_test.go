@@ -62,6 +62,9 @@ func TestKrewireComApp(t *testing.T) {
 			client.AssertContains(home, `data-site-hero-badge`)
 			client.AssertContains(home, `badge-primary`)
 			client.AssertContains(home, `badge-text`)
+			client.AssertContains(home, `<code class="code-window-code"><span class="k">package</span> main`)
+			client.AssertContains(home, "a.RegisterRoutes(")
+			client.AssertContains(home, "\t\tr.Get(")
 
 			js, err := os.ReadFile(filepath.Join(siteRoot, "public", "assets", "site-config.js"))
 			if err != nil {
