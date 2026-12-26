@@ -169,9 +169,9 @@ layout: Landing
             >Styling</button>
           </div>
           <div class="p-3 rounded-lg bg-bg-2 border border-border text-sm min-h-16">
-            <div show="tab === 0" animate:enter="enter" animate:enter.duration="220">Reactive scope declared with <code class="code-inline">data="{ ... }"</code>.</div>
+            <div show="tab === 0" animate:enter="enter" animate:enter.duration="220">Reactive scope declared with <code class="code-inline">data="&#123; ... &#125;"</code>.</div>
             <div show="tab === 1" style="display:none" animate:enter="enter" animate:enter.duration="220">Handlers support <code class="code-inline">@click</code>, <code class="code-inline">.outside</code>, <code class="code-inline">.escape</code>, and <code class="code-inline">.ctrl</code>.</div>
-            <div show="tab === 2" style="display:none" animate:enter="enter" animate:enter.duration="220">Toggle classes cleanly with <code class="code-inline">:class="{ 'is-active': tab === 2 }"</code>.</div>
+            <div show="tab === 2" style="display:none" animate:enter="enter" animate:enter.duration="220">Toggle classes cleanly with <code class="code-inline">:class="&#123; 'is-active': tab === 2 &#125;"</code>.</div>
           </div>
         </Card>
       </div>
@@ -326,11 +326,13 @@ layout: Landing
             <h3 class="text-base font-bold m-0">DSL Expressions</h3>
             <Badge Variant="primary">Zero runtime overhead</Badge>
           </div>
-          <Terminal command='class("{class(&quot;btn&quot;, variant: &quot;primary&quot;, size: &quot;md&quot;, class)}")' />
+          <div class="p-3 rounded-lg bg-bg-2 border border-border font-mono text-xs overflow-x-auto">
+            class="&#123;class(&quot;btn&quot;, variant: &quot;primary&quot;, size: &quot;md&quot;, class)&#125;"
+          </div>
           <div class="mt-3 grid gap-2 text-xs font-mono text-muted">
-            <div><code class="code-inline">{title ?? "Untitled"}</code> → fallback coalescing</div>
-            <div><code class="code-inline">{course.Lessons[0].Slug}</code> → bracket indexing</div>
-            <div><code class="code-inline">rel?={rel ? rel : target ? 'noopener' : ''}</code> → chained ternary</div>
+            <div><code class="code-inline">&#123;title ?? "Untitled"&#125;</code> → fallback coalescing</div>
+            <div><code class="code-inline">&#123;course.Lessons[0].Slug&#125;</code> → bracket indexing</div>
+            <div><code class="code-inline">rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;</code> → chained ternary</div>
           </div>
         </Card>
 
