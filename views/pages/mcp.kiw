@@ -28,13 +28,13 @@ layout: Landing
 
       <div class="min-w-0 w-full">
         <CodeWindow title="mcp.json">
-{
-  <span class="s">"mcpServers"</span>: {
-    <span class="s">"krewire"</span>: {
-      <span class="s">"url"</span>: <span class="s">"https://krewire.com/mcp"</span>
-    }
-  }
-}
+          {
+          <span class="s">"mcpServers"</span>: {
+          <span class="s">"krewire"</span>: {
+          <span class="s">"url"</span>: <span class="s">"https://krewire.com/mcp"</span>
+          }
+          }
+          }
         </CodeWindow>
       </div>
     </div>

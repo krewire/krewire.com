@@ -28,25 +28,25 @@ layout: Landing
 
       <div class="min-w-0 w-full">
         <CodeWindow title="main.go">
-<span class="k">package</span> main
+          <span class="k">package</span> main
 
-<span class="k">import</span> (
-    <span class="s">"context"</span>
-    <span class="s">"net/http"</span>
+          <span class="k">import</span> (
+          <span class="s">"context"</span>
+          <span class="s">"net/http"</span>
 
-    <span class="s">"pkg.krewire.com/go/app"</span>
-    <span class="s">"pkg.krewire.com/go/web/router"</span>
-)
+          <span class="s">"pkg.krewire.com/go/app"</span>
+          <span class="s">"pkg.krewire.com/go/web/router"</span>
+          )
 
-<span class="k">func</span> <span class="f">main</span>() {
-    a := app.New(app.Config{Name: <span class="s">"my-app"</span>, Addr: <span class="s">":8080"</span>})
-    a.Route(<span class="k">func</span>(r *router.Router) {
-        r.Get(<span class="s">"/api/hello"</span>, <span class="k">func</span>(w http.ResponseWriter, _ *http.Request, _ router.Params) {
-            _, _ = w.Write([]<span class="k">byte</span>(<span class="s">"hello from krewire"</span>))
-        })
-    })
-    _ = a.Run(context.Background())
-}
+          <span class="k">func</span> <span class="f">main</span>() {
+          a := app.New(app.Config{Name: <span class="s">"my-app"</span>, Addr: <span class="s">":8080"</span>})
+          a.Route(<span class="k">func</span>(r *router.Router) {
+          r.Get(<span class="s">"/api/hello"</span>, <span class="k">func</span>(w http.ResponseWriter, _ *http.Request, _ router.Params) {
+          _, _ = w.Write([]<span class="k">byte</span>(<span class="s">"hello from krewire"</span>))
+          })
+          })
+          _ = a.Run(context.Background())
+          }
         </CodeWindow>
       </div>
     </div>

@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex">
-  <title>{title}</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-</head>
-<body class="relative pv-body">
-  <main class="pv-main">{content}</main>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  </head>
+  <body class="relative pv-body">
+    <main class="pv-main">{content}</main>
+  </body>
 </html>
 
 <!-- Frame behaviour (forced theme, variant switching, clickable tabs) lives in

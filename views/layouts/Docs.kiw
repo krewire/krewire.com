@@ -1,330 +1,329 @@
 <!doctype html>
 <html lang="{lang || 'en'}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>{title ? title + " — Krewire Docs" : "Krewire Documentation"}</title>
-  <link rel="canonical" href={url('web', '/docs')}>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/krewire.css">
-  <script src="/assets/krewire.js" defer></script>
-</head>
-<body class="relative">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{title ? title + " — Krewire Docs" : "Krewire Documentation"}</title>
+    <link rel="canonical" href={url('web', '/docs')}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/krewire.css">
+    <script src="/assets/krewire.js" defer></script>
+  </head>
+  <body class="relative">
 
-  <!-- NAVBAR (Krewire UI) -->
-  <Navbar BrandName="Krewire" BrandBadge="Docs" showSidebarToggle=true showLangToggle=true gitHubURL="https://github.com/krewire/krewire">
-    <div class="version-picker" id="versionPicker">
-      <select id="docVersionSelect" aria-label="Documentation Version">
-        <option value="v0.2.0" selected>v0.2.0 (latest)</option>
-      </select>
-    </div>
-
-    <button class="topbar-search-btn" onclick="openSearchModal()" aria-label="Search Documentation">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-      <span>Search docs...</span>
-      <kbd>⌘K</kbd>
-    </button>
-
-    <!-- Products Full-Width Mega Dropdown -->
-    <details class="dropdown-container">
-      <summary class="dropdown-trigger flex items-center gap-1.5 text-sm font-bold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-all duration-150 cursor-pointer list-none select-none" aria-haspopup="true">
-        <svg class="dropdown-icon text-primary shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M1.5 2.5A1 1 0 0 1 2.5 1.5h3A1 1 0 0 1 6.5 2.5v3A1 1 0 0 1 5.5 6.5h-3A1 1 0 0 1 1.5 5.5v-3zm0 8A1 1 0 0 1 2.5 9.5h3A1 1 0 0 1 6.5 10.5v3A1 1 0 0 1 5.5 14.5h-3A1 1 0 0 1 1.5 13.5v-3zm8-8A1 1 0 0 1 10.5 1.5h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-3zm0 8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-3z"/>
-        </svg>
-        <span data-i18n="nav.products">Products</span>
-        <svg class="dropdown-chevron transition-transform duration-150 shrink-0" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
-      </summary>
-      <div class="dropdown-menu-fullwidth">
-        <div class="container py-6">
-          <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-subtle">
-            <div class="flex items-center gap-2">
-              <span class="badge badge-primary text-2xs font-extrabold uppercase tracking-wider" data-i18n="nav.products_badge">Core Platforms</span>
-              <span class="text-xs text-muted dark:text-muted-dark font-semibold hidden sm:inline" data-i18n="nav.products_tagline">One Ecosystem. Every Workload.</span>
-            </div>
-            <a href="/#ecosystem" class="text-xs font-bold text-fg dark:text-fg-dark hover:text-primary transition-colors flex items-center gap-1" data-i18n="nav.view_ecosystem_map">
-              <span>Architecture Map</span>
-              <span>→</span>
-            </a>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-            <a href={url('docs', '/security-platforms/virtual-workspace')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-black">⚡</span>
-                <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_ai">AI</span>
-              </div>
-              <div class="text-sm font-black text-fg dark:text-fg-dark group-hover:text-primary transition-colors flex items-center gap-1.5" data-i18n="products.workspace_title">
-                Krewire Dash
-              </div>
-              <p class="text-xs text-muted dark:text-muted-dark leading-relaxed mt-1 mb-3" data-i18n="nav.workspace_desc">
-                Virtual workspaces &amp; autonomous agents. Web terminal &amp; sandboxed runtimes.
-              </p>
-              <span class="text-[11px] font-bold text-primary flex items-center gap-1">dash.krewire.com ↗</span>
-            </a>
-
-            <a href={url('docs', '/security-platforms/cloud-paas')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-black">◈</span>
-                <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_paas">PaaS</span>
-              </div>
-              <div class="text-sm font-black text-fg dark:text-fg-dark group-hover:text-primary transition-colors flex items-center gap-1.5" data-i18n="products.cloud_title">
-                Krewire Cloud
-              </div>
-              <p class="text-xs text-muted dark:text-muted-dark leading-relaxed mt-1 mb-3" data-i18n="nav.cloud_desc">
-                Hybrid PaaS control plane &amp; zero-downtime blue-green deployments.
-              </p>
-              <span class="text-[11px] font-bold text-primary flex items-center gap-1">cloud.krewire.com ↗</span>
-            </a>
-
-            <a href={url('docs', '/security-platforms/identity-and-auth')} class="card p-4 flex flex-col h-full no-underline group">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-bold">🛡</span>
-                <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_id">ID</span>
-              </div>
-              <div class="text-sm font-black text-fg dark:text-fg-dark group-hover:text-primary transition-colors flex items-center gap-1.5" data-i18n="products.auth_title">
-                Krewire Auth
-              </div>
-              <p class="text-xs text-muted dark:text-muted-dark leading-relaxed mt-1 mb-3" data-i18n="nav.auth_desc">
-                Multi-tenant SSO, MFA &amp; OIDC identity platform with SAML 2.0 &amp; RBAC.
-              </p>
-              <span class="text-[11px] font-bold text-primary flex items-center gap-1">auth.krewire.com ↗</span>
-            </a>
-
-
-          </div>
-
-          <div class="pt-3.5 mt-2 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-xs text-left">
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-muted dark:text-muted-dark font-medium">
-              <span class="font-bold text-fg dark:text-fg-dark">Core Drivers:</span>
-              <a href={url('docs', '/getting-started')} class="hover:text-primary transition-colors">CLI (<code class="code-inline">kiw</code>)</a>
-              <span>·</span>
-              <a href={url('docs', '/getting-started/dsl')} class="hover:text-primary transition-colors">Component DSL (<code class="code-inline">.kiw</code>)</a>
-              <span>·</span>
-              <a href="/#workloads" class="hover:text-primary transition-colors">8 Workloads</a>
-              <span>·</span>
-              <a href="https://github.com/krewire/krew" target="_blank" rel="noopener" class="hover:text-primary transition-colors">Krew AI Agent ↗</a>
-            </div>
-            <a href="/#products" class="font-extrabold text-primary hover:underline flex items-center gap-1" data-i18n="nav.view_all_products">
-              View all Core Products →
-            </a>
-          </div>
-        </div>
+    <!-- NAVBAR (Krewire UI) -->
+    <Navbar BrandName="Krewire" BrandBadge="Docs" showSidebarToggle=true showLangToggle=true gitHubURL="https://github.com/krewire/krewire">
+      <div class="version-picker" id="versionPicker">
+        <select id="docVersionSelect" aria-label="Documentation Version">
+          <option value="v0.2.0" selected>v0.2.0 (latest)</option>
+        </select>
       </div>
-    </details>
 
-    <a class="nav-link font-bold text-primary" href={url('docs')}>Docs</a>
-    <a class="nav-link font-bold" href={url('open')} data-i18n="nav.contribute">Contribute</a>
-
-    <div slot="drawer">
-      <button class="topbar-search-btn w-full mb-3" onclick="openSearchModal()" aria-label="Search Documentation">
+      <button type="button" class="topbar-search-btn" onclick="openSearchModal()" aria-label="Search Documentation">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
         <span>Search docs...</span>
         <kbd>⌘K</kbd>
       </button>
-      <div class="px-3 py-1.5 text-2xs font-black uppercase tracking-wider text-muted dark:text-muted-dark flex items-center justify-between border-b border-border-subtle mb-1">
-        <span data-i18n="nav.products">Core Products</span>
-        <span class="text-primary font-mono text-[10px]">4 Platforms</span>
-      </div>
-      <div class="flex flex-col gap-1.5 mb-2">
-        <a href={url('docs', '/security-platforms/virtual-workspace')} class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">⚡</span>
-            <div class="min-w-0">
-              <div class="text-xs font-black text-fg dark:text-fg-dark truncate" data-i18n="products.workspace_title">Krewire Dash</div>
-              <div class="text-[10px] text-muted dark:text-muted-dark leading-tight truncate" data-i18n="nav.workspace_desc">Virtual workspaces &amp; AI agents</div>
-            </div>
-          </div>
-          <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_ai">AI</span>
-        </a>
-        <a href={url('docs', '/security-platforms/cloud-paas')} class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">◈</span>
-            <div class="min-w-0">
-              <div class="text-xs font-black text-fg dark:text-fg-dark truncate" data-i18n="products.cloud_title">Krewire Cloud</div>
-              <div class="text-[10px] text-muted dark:text-muted-dark leading-tight truncate" data-i18n="nav.cloud_desc">Hybrid PaaS control plane</div>
-            </div>
-          </div>
-          <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_paas">PaaS</span>
-        </a>
-        <a href={url('docs', '/security-platforms/identity-and-auth')} class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">🛡</span>
-            <div class="min-w-0">
-              <div class="text-xs font-black text-fg dark:text-fg-dark truncate" data-i18n="products.auth_title">Krewire Auth</div>
-              <div class="text-[10px] text-muted dark:text-muted-dark leading-tight truncate" data-i18n="nav.auth_desc">SSO, MFA &amp; OIDC identity</div>
-            </div>
-          </div>
-          <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_id">ID</span>
-        </a>
 
+      <!-- Products Full-Width Mega Dropdown -->
+      <details class="dropdown-container">
+        <summary class="dropdown-trigger flex items-center gap-1.5 text-sm font-bold text-fg dark:text-fg-dark px-3 py-1.5 rounded-md hover:bg-bg-2 dark:hover:bg-bg-dark-2 hover:text-primary transition-all duration-150 cursor-pointer list-none select-none" aria-haspopup="true">
+          <svg class="dropdown-icon text-primary shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M1.5 2.5A1 1 0 0 1 2.5 1.5h3A1 1 0 0 1 6.5 2.5v3A1 1 0 0 1 5.5 6.5h-3A1 1 0 0 1 1.5 5.5v-3zm0 8A1 1 0 0 1 2.5 9.5h3A1 1 0 0 1 6.5 10.5v3A1 1 0 0 1 5.5 14.5h-3A1 1 0 0 1 1.5 13.5v-3zm8-8A1 1 0 0 1 10.5 1.5h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-3zm0 8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-3z"/>
+          </svg>
+          <span data-i18n="nav.products">Products</span>
+          <svg class="dropdown-chevron transition-transform duration-150 shrink-0" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+        </summary>
+        <div class="dropdown-menu-fullwidth">
+          <div class="container py-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-border-subtle">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-primary text-2xs font-extrabold uppercase tracking-wider" data-i18n="nav.products_badge">Core Platforms</span>
+                <span class="text-xs text-muted dark:text-muted-dark font-semibold hidden sm:inline" data-i18n="nav.products_tagline">One Ecosystem. Every Workload.</span>
+              </div>
+              <a href="/#ecosystem" class="text-xs font-bold text-fg dark:text-fg-dark hover:text-primary transition-colors flex items-center gap-1" data-i18n="nav.view_ecosystem_map">
+                <span>Architecture Map</span>
+                <span>→</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+              <a href={url('docs', '/security-platforms/virtual-workspace')} class="card p-4 flex flex-col h-full no-underline group">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-black">⚡</span>
+                  <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_ai">AI</span>
+                </div>
+                <div class="text-sm font-black text-fg dark:text-fg-dark group-hover:text-primary transition-colors flex items-center gap-1.5" data-i18n="products.workspace_title">
+                  Krewire Dash
+                </div>
+                <p class="text-xs text-muted dark:text-muted-dark leading-relaxed mt-1 mb-3" data-i18n="nav.workspace_desc">
+                  Virtual workspaces &amp; autonomous agents. Web terminal &amp; sandboxed runtimes.
+                </p>
+                <span class="text-[11px] font-bold text-primary flex items-center gap-1">dash.krewire.com ↗</span>
+              </a>
+
+              <a href={url('docs', '/security-platforms/cloud-paas')} class="card p-4 flex flex-col h-full no-underline group">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-black">◈</span>
+                  <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_paas">PaaS</span>
+                </div>
+                <div class="text-sm font-black text-fg dark:text-fg-dark group-hover:text-primary transition-colors flex items-center gap-1.5" data-i18n="products.cloud_title">
+                  Krewire Cloud
+                </div>
+                <p class="text-xs text-muted dark:text-muted-dark leading-relaxed mt-1 mb-3" data-i18n="nav.cloud_desc">
+                  Hybrid PaaS control plane &amp; zero-downtime blue-green deployments.
+                </p>
+                <span class="text-[11px] font-bold text-primary flex items-center gap-1">cloud.krewire.com ↗</span>
+              </a>
+
+              <a href={url('docs', '/security-platforms/identity-and-auth')} class="card p-4 flex flex-col h-full no-underline group">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="icon-box bg-primary text-primary-content text-base shrink-0 w-8 h-8 flex items-center justify-center font-bold">🛡</span>
+                  <span class="text-[10px] badge badge-primary py-0.5 px-1.5 font-mono" data-i18n="nav.badge_id">ID</span>
+                </div>
+                <div class="text-sm font-black text-fg dark:text-fg-dark group-hover:text-primary transition-colors flex items-center gap-1.5" data-i18n="products.auth_title">
+                  Krewire Auth
+                </div>
+                <p class="text-xs text-muted dark:text-muted-dark leading-relaxed mt-1 mb-3" data-i18n="nav.auth_desc">
+                  Multi-tenant SSO, MFA &amp; OIDC identity platform with SAML 2.0 &amp; RBAC.
+                </p>
+                <span class="text-[11px] font-bold text-primary flex items-center gap-1">auth.krewire.com ↗</span>
+              </a>
+
+            </div>
+
+            <div class="pt-3.5 mt-2 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3 text-xs text-left">
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-muted dark:text-muted-dark font-medium">
+                <span class="font-bold text-fg dark:text-fg-dark">Core Drivers:</span>
+                <a href={url('docs', '/getting-started')} class="hover:text-primary transition-colors">CLI (<code class="code-inline">krew</code>)</a>
+                <span>·</span>
+                <a href={url('docs', '/getting-started/dsl')} class="hover:text-primary transition-colors">Component DSL (<code class="code-inline">.kiw</code>)</a>
+                <span>·</span>
+                <a href="/#workloads" class="hover:text-primary transition-colors">8 Workloads</a>
+                <span>·</span>
+                <a href="https://github.com/krewire/krew" target="_blank" rel="noopener" class="hover:text-primary transition-colors">Krew AI Agent ↗</a>
+              </div>
+              <a href="/#products" class="font-extrabold text-primary hover:underline flex items-center gap-1" data-i18n="nav.view_all_products">
+                View all Core Products →
+              </a>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <a class="nav-link font-bold text-primary" href={url('docs')}>Docs</a>
+      <a class="nav-link font-bold" href={url('open')} data-i18n="nav.contribute">Contribute</a>
+
+      <div slot="drawer">
+        <button type="button" class="topbar-search-btn w-full mb-3" onclick="openSearchModal()" aria-label="Search Documentation">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <span>Search docs...</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <div class="px-3 py-1.5 text-2xs font-black uppercase tracking-wider text-muted dark:text-muted-dark flex items-center justify-between border-b border-border-subtle mb-1">
+          <span data-i18n="nav.products">Core Products</span>
+          <span class="text-primary font-mono text-[10px]">4 Platforms</span>
+        </div>
+        <div class="flex flex-col gap-1.5 mb-2">
+          <a href={url('docs', '/security-platforms/virtual-workspace')} class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">⚡</span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-fg dark:text-fg-dark truncate" data-i18n="products.workspace_title">Krewire Dash</div>
+                <div class="text-[10px] text-muted dark:text-muted-dark leading-tight truncate" data-i18n="nav.workspace_desc">Virtual workspaces &amp; AI agents</div>
+              </div>
+            </div>
+            <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_ai">AI</span>
+          </a>
+          <a href={url('docs', '/security-platforms/cloud-paas')} class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">◈</span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-fg dark:text-fg-dark truncate" data-i18n="products.cloud_title">Krewire Cloud</div>
+                <div class="text-[10px] text-muted dark:text-muted-dark leading-tight truncate" data-i18n="nav.cloud_desc">Hybrid PaaS control plane</div>
+              </div>
+            </div>
+            <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_paas">PaaS</span>
+          </a>
+          <a href={url('docs', '/security-platforms/identity-and-auth')} class="mobile-link flex items-center justify-between p-2.5 rounded-lg border border-border-subtle bg-bg-2 dark:bg-bg-dark-2 hover:border-primary transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="icon-box bg-primary text-primary-content text-xs w-7 h-7 shrink-0 flex items-center justify-center font-bold">🛡</span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-fg dark:text-fg-dark truncate" data-i18n="products.auth_title">Krewire Auth</div>
+                <div class="text-[10px] text-muted dark:text-muted-dark leading-tight truncate" data-i18n="nav.auth_desc">SSO, MFA &amp; OIDC identity</div>
+              </div>
+            </div>
+            <span class="text-2xs badge badge-primary py-0 px-1 font-mono shrink-0 ml-2" data-i18n="nav.badge_id">ID</span>
+          </a>
+
+        </div>
+        <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all text-primary" href={url('docs')}>Documentation</a>
+        <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all" href={url('open')} data-i18n="nav.contribute">Contribute</a>
+        <hr class="my-2" style="border-color:var(--border); border-width:1px">
+        <a class="mobile-link gh-mobile flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all" href="https://github.com/krewire/krewire" target="_blank" rel="noopener">
+          <span>GitHub ↗</span>
+        </a>
       </div>
-      <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all text-primary" href={url('docs')}>Documentation</a>
-      <a class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all" href={url('open')} data-i18n="nav.contribute">Contribute</a>
-      <hr class="my-2" style="border-color:var(--border); border-width:1px">
-      <a class="mobile-link gh-mobile flex items-center gap-2 px-3 py-2.5 rounded-lg font-bold text-sm text-fg dark:text-fg-dark min-h-[44px] hover:bg-bg-2 dark:hover:bg-bg-dark-2 transition-all" href="https://github.com/krewire/krewire" target="_blank" rel="noopener">
-        <span>GitHub ↗</span>
-      </a>
+    </Navbar>
+
+    <div class="container layout">
+      <!-- LEFT SIDEBAR: HIERARCHICAL NAVIGATION -->
+      <aside class="sidebar" id="sidebar" aria-label="Documentation Sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-title">Documentation</span>
+          <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation" onclick="document.documentElement.classList.remove('sidebar-open')">✕</button>
+        </div>
+        <nav class="toc" id="sidebar-toc">
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/overview')} class="toc-link">Overview</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/overview/why-krewire')} class="toc-sub">Why Krewire</a>
+              <a href={url('docs', '/overview/philosophy')} class="toc-sub">Philosophy</a>
+              <a href={url('docs', '/overview/krewire-workloads')} class="toc-sub">8 Workloads</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/getting-started')} class="toc-link">Getting Started</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/getting-started/installation')} class="toc-sub">Installation</a>
+              <a href={url('docs', '/getting-started/configuration')} class="toc-sub">Configuration</a>
+              <a href={url('docs', '/getting-started/directory-structure')} class="toc-sub">Directory Structure</a>
+              <a href={url('docs', '/getting-started/dsl')} class="toc-sub">.kiw DSL</a>
+              <a href={url('docs', '/getting-started/agentic-development')} class="toc-sub">Agentic Development</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/workloads')} class="toc-link">Workloads</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/workloads/app')} class="toc-sub">App</a>
+              <a href={url('docs', '/workloads/cli')} class="toc-sub">CLI</a>
+              <a href={url('docs', '/workloads/site')} class="toc-sub">Site</a>
+              <a href={url('docs', '/workloads/book')} class="toc-sub">Book</a>
+              <a href={url('docs', '/workloads/worker')} class="toc-sub">Worker</a>
+              <a href={url('docs', '/workloads/service')} class="toc-sub">Service</a>
+              <a href={url('docs', '/workloads/gateway')} class="toc-sub">Gateway</a>
+              <a href={url('docs', '/workloads/infra')} class="toc-sub">Infra</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/core-libraries')} class="toc-link">Core & Foundations</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/core-libraries/model')} class="toc-sub">Model & Primitives</a>
+              <a href={url('docs', '/core-libraries/lifecycle')} class="toc-sub">Lifecycle Kernel</a>
+              <a href={url('docs', '/core-libraries/config')} class="toc-sub">Configuration</a>
+              <a href={url('docs', '/core-libraries/validation')} class="toc-sub">Validation</a>
+              <a href={url('docs', '/core-libraries/resilience')} class="toc-sub">Resilience</a>
+              <a href={url('docs', '/core-libraries/testing')} class="toc-sub">Testing Harness</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/web-ui')} class="toc-link">Web & UI Framework</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/web-ui/web')} class="toc-sub">Web Engine</a>
+              <a href={url('docs', '/web-ui/app')} class="toc-sub">Application Monolith</a>
+              <a href={url('docs', '/web-ui/web-runtime')} class="toc-sub">Web Runtime & WASM</a>
+              <a href={url('docs', '/web-ui/ui')} class="toc-sub">UI Components</a>
+              <a href={url('docs', '/web-ui/tui')} class="toc-sub">Terminal UI</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/data-services')} class="toc-link">Data & Services</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/data-services/database-and-orm')} class="toc-sub">Database & ORM</a>
+              <a href={url('docs', '/data-services/storage')} class="toc-sub">Object Storage</a>
+              <a href={url('docs', '/data-services/filesystem')} class="toc-sub">Virtual Filesystem</a>
+              <a href={url('docs', '/data-services/caching')} class="toc-sub">Caching</a>
+              <a href={url('docs', '/data-services/mail')} class="toc-sub">Transactional Mail</a>
+              <a href={url('docs', '/data-services/commerce-and-payments')} class="toc-sub">Commerce & Payments</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/security-platforms')} class="toc-link">Security & Platforms</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/security-platforms/security')} class="toc-sub">Security Controls</a>
+              <a href={url('docs', '/security-platforms/auth')} class="toc-sub">Authentication</a>
+              <a href={url('docs', '/security-platforms/identity-and-auth')} class="toc-sub">Identity & SSO</a>
+              <a href={url('docs', '/security-platforms/cloud-distributed')} class="toc-sub">Distributed Systems</a>
+              <a href={url('docs', '/security-platforms/cloud-paas')} class="toc-sub">Hybrid PaaS</a>
+              <a href={url('docs', '/security-platforms/ai-and-agents')} class="toc-sub">AI Orchestration</a>
+              <a href={url('docs', '/security-platforms/autonomous-agent')} class="toc-sub">Autonomous Agents</a>
+              <a href={url('docs', '/security-platforms/virtual-workspace')} class="toc-sub">Virtual Workspace</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/cli-reference')} class="toc-link">CLI Reference</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/cli-reference/commands')} class="toc-sub">Commands</a>
+              <a href={url('docs', '/cli-reference/configuration')} class="toc-sub">Configuration</a>
+              <a href={url('docs', '/cli-reference/scripting')} class="toc-sub">Scripting & CI/CD</a>
+            </div>
+          </div>
+
+          <div class="toc-group open" data-group>
+            <div class="toc-parent-row">
+              <a href={url('docs', '/guides')} class="toc-link">Guides & Architecture</a>
+            </div>
+            <div class="toc-subs">
+              <a href={url('docs', '/architecture')} class="toc-sub">Architecture Deep-Dive</a>
+              <a href={url('docs', '/guides/agentic-development')} class="toc-sub">Agentic Development</a>
+              <a href={url('docs', '/guides/deployment-and-operations')} class="toc-sub">Deployment & Operations</a>
+              <a href={url('docs', '/guides/hybrid-paas-and-cloud')} class="toc-sub">Hybrid PaaS & Cloud</a>
+              <a href={url('docs', '/guides/open-core-and-licensing')} class="toc-sub">Open Core & Licensing</a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true" onclick="document.documentElement.classList.remove('sidebar-open')"></div>
+
+      <!-- MAIN ARTICLE CONTENT -->
+      <main>
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span class="sep">/</span> <a href={url('docs')}>Docs</a> <span class="sep">/</span> <span class="current">{title || "Documentation"}</span>
+        </nav>
+
+        <article class="chapter" id="docContent">
+          {content}
+        </article>
+
+        <nav class="pager">
+          <a class="prev" id="pagerPrev" href={url('docs')} style="display:none">&larr; Previous</a>
+          <a class="next" id="pagerNext" href={url('docs', '/getting-started')} style="display:none">Next &rarr;</a>
+        </nav>
+      </main>
+
+      <!-- RIGHT RAIL: ON THIS PAGE (SCROLLSPY TOC) -->
+      <aside class="right-rail" aria-label="Table of contents">
+        <div class="right-rail-title">On This Page</div>
+        <nav class="right-rail-toc" id="rightRailTOC"></nav>
+      </aside>
     </div>
-  </Navbar>
 
-  <div class="container layout">
-    <!-- LEFT SIDEBAR: HIERARCHICAL NAVIGATION -->
-    <aside class="sidebar" id="sidebar" aria-label="Documentation Sidebar">
-      <div class="sidebar-head">
-        <span class="sidebar-title">Documentation</span>
-        <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation" onclick="document.documentElement.classList.remove('sidebar-open')">✕</button>
-      </div>
-      <nav class="toc" id="sidebar-toc">
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/overview')} class="toc-link">Overview</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/overview/why-krewire')} class="toc-sub">Why Krewire</a>
-            <a href={url('docs', '/overview/philosophy')} class="toc-sub">Philosophy</a>
-            <a href={url('docs', '/overview/krewire-workloads')} class="toc-sub">8 Workloads</a>
-          </div>
-        </div>
+    <!-- SEARCH MODAL COMPONENT -->
+    <SearchModal />
 
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/getting-started')} class="toc-link">Getting Started</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/getting-started/installation')} class="toc-sub">Installation</a>
-            <a href={url('docs', '/getting-started/configuration')} class="toc-sub">Configuration</a>
-            <a href={url('docs', '/getting-started/directory-structure')} class="toc-sub">Directory Structure</a>
-            <a href={url('docs', '/getting-started/dsl')} class="toc-sub">.kiw DSL</a>
-            <a href={url('docs', '/getting-started/agentic-development')} class="toc-sub">Agentic Development</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/workloads')} class="toc-link">Workloads</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/workloads/app')} class="toc-sub">App</a>
-            <a href={url('docs', '/workloads/cli')} class="toc-sub">CLI</a>
-            <a href={url('docs', '/workloads/site')} class="toc-sub">Site</a>
-            <a href={url('docs', '/workloads/book')} class="toc-sub">Book</a>
-            <a href={url('docs', '/workloads/worker')} class="toc-sub">Worker</a>
-            <a href={url('docs', '/workloads/service')} class="toc-sub">Service</a>
-            <a href={url('docs', '/workloads/gateway')} class="toc-sub">Gateway</a>
-            <a href={url('docs', '/workloads/infra')} class="toc-sub">Infra</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/core-libraries')} class="toc-link">Core & Foundations</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/core-libraries/model')} class="toc-sub">Model & Primitives</a>
-            <a href={url('docs', '/core-libraries/lifecycle')} class="toc-sub">Lifecycle Kernel</a>
-            <a href={url('docs', '/core-libraries/config')} class="toc-sub">Configuration</a>
-            <a href={url('docs', '/core-libraries/validation')} class="toc-sub">Validation</a>
-            <a href={url('docs', '/core-libraries/resilience')} class="toc-sub">Resilience</a>
-            <a href={url('docs', '/core-libraries/testing')} class="toc-sub">Testing Harness</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/web-ui')} class="toc-link">Web & UI Framework</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/web-ui/web')} class="toc-sub">Web Engine</a>
-            <a href={url('docs', '/web-ui/app')} class="toc-sub">Application Monolith</a>
-            <a href={url('docs', '/web-ui/web-runtime')} class="toc-sub">Web Runtime & WASM</a>
-            <a href={url('docs', '/web-ui/ui')} class="toc-sub">UI Components</a>
-            <a href={url('docs', '/web-ui/tui')} class="toc-sub">Terminal UI</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/data-services')} class="toc-link">Data & Services</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/data-services/database-and-orm')} class="toc-sub">Database & ORM</a>
-            <a href={url('docs', '/data-services/storage')} class="toc-sub">Object Storage</a>
-            <a href={url('docs', '/data-services/filesystem')} class="toc-sub">Virtual Filesystem</a>
-            <a href={url('docs', '/data-services/caching')} class="toc-sub">Caching</a>
-            <a href={url('docs', '/data-services/mail')} class="toc-sub">Transactional Mail</a>
-            <a href={url('docs', '/data-services/commerce-and-payments')} class="toc-sub">Commerce & Payments</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/security-platforms')} class="toc-link">Security & Platforms</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/security-platforms/security')} class="toc-sub">Security Controls</a>
-            <a href={url('docs', '/security-platforms/auth')} class="toc-sub">Authentication</a>
-            <a href={url('docs', '/security-platforms/identity-and-auth')} class="toc-sub">Identity & SSO</a>
-            <a href={url('docs', '/security-platforms/cloud-distributed')} class="toc-sub">Distributed Systems</a>
-            <a href={url('docs', '/security-platforms/cloud-paas')} class="toc-sub">Hybrid PaaS</a>
-            <a href={url('docs', '/security-platforms/ai-and-agents')} class="toc-sub">AI Orchestration</a>
-            <a href={url('docs', '/security-platforms/autonomous-agent')} class="toc-sub">Autonomous Agents</a>
-            <a href={url('docs', '/security-platforms/virtual-workspace')} class="toc-sub">Virtual Workspace</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/cli-reference')} class="toc-link">CLI Reference</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/cli-reference/commands')} class="toc-sub">Commands</a>
-            <a href={url('docs', '/cli-reference/configuration')} class="toc-sub">Configuration</a>
-            <a href={url('docs', '/cli-reference/scripting')} class="toc-sub">Scripting & CI/CD</a>
-          </div>
-        </div>
-
-        <div class="toc-group open" data-group>
-          <div class="toc-parent-row">
-            <a href={url('docs', '/guides')} class="toc-link">Guides & Architecture</a>
-          </div>
-          <div class="toc-subs">
-            <a href={url('docs', '/architecture')} class="toc-sub">Architecture Deep-Dive</a>
-            <a href={url('docs', '/guides/agentic-development')} class="toc-sub">Agentic Development</a>
-            <a href={url('docs', '/guides/deployment-and-operations')} class="toc-sub">Deployment & Operations</a>
-            <a href={url('docs', '/guides/hybrid-paas-and-cloud')} class="toc-sub">Hybrid PaaS & Cloud</a>
-            <a href={url('docs', '/guides/open-core-and-licensing')} class="toc-sub">Open Core & Licensing</a>
-          </div>
-        </div>
-      </nav>
-    </aside>
-    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true" onclick="document.documentElement.classList.remove('sidebar-open')"></div>
-
-    <!-- MAIN ARTICLE CONTENT -->
-    <main>
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span class="sep">/</span> <a href={url('docs')}>Docs</a> <span class="sep">/</span> <span class="current">{title || "Documentation"}</span>
-      </nav>
-
-      <article class="chapter" id="docContent">
-        {content}
-      </article>
-
-      <nav class="pager">
-        <a class="prev" id="pagerPrev" href={url('docs')} style="display:none">&larr; Previous</a>
-        <a class="next" id="pagerNext" href={url('docs', '/getting-started')} style="display:none">Next &rarr;</a>
-      </nav>
-    </main>
-
-    <!-- RIGHT RAIL: ON THIS PAGE (SCROLLSPY TOC) -->
-    <aside class="right-rail" aria-label="Table of contents">
-      <div class="right-rail-title">On This Page</div>
-      <nav class="right-rail-toc" id="rightRailTOC"></nav>
-    </aside>
-  </div>
-
-  <!-- SEARCH MODAL COMPONENT -->
-  <SearchModal />
-
-</body>
+  </body>
 </html>

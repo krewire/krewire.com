@@ -1,127 +1,127 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>{title}</title>
-  <meta name="description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
-  <link rel="canonical" href={url('web')}>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#090C0A">
-  <!-- OpenGraph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{title}">
-  <meta property="og:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
-  <meta property="og:image" content={url('web', '/assets/images/krewire-with-mark-h-dark.png')}>
-  <meta property="og:url" content={url('web')}>
-  <meta property="og:site_name" content="Krewire">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{title}</title>
+    <meta name="description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
+    <link rel="canonical" href={url('web')}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#090C0A">
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
+    <meta property="og:image" content={url('web', '/assets/images/krewire-with-mark-h-dark.png')}>
+    <meta property="og:url" content={url('web')}>
+    <meta property="og:site_name" content="Krewire">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{title}">
+    <meta name="twitter:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
 
-</head>
-<body class="relative w-full min-w-0 flex flex-col min-h-screen">
+  </head>
+  <body class="relative w-full min-w-0 flex flex-col min-h-screen">
 
-  <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
-  <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>
-    <a href="/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Home</a>
-    <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
+    <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
+    <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>
+      <a href="/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Home</a>
+      <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Docs</a>
 
-    <Dropdown label="Products" variant="ghost">
-      <a href={url('dash')} class="dropdown-item">
-        <span class="item-label font-semibold">Krewire Dash</span>
-        <span class="badge badge-muted item-badge">Workspace</span>
-      </a>
-      <a href={url('note')} class="dropdown-item">
-        <span class="item-label font-semibold">Krewire Note</span>
-        <span class="badge badge-muted item-badge">Notes</span>
-      </a>
-      <a href={url('cloud')} class="dropdown-item">
-        <span class="item-label font-semibold">Krewire Cloud</span>
-        <span class="badge badge-muted item-badge">PaaS</span>
-      </a>
-      <a href={url('auth')} class="dropdown-item">
-        <span class="item-label font-semibold">Krewire Auth</span>
-        <span class="badge badge-muted item-badge">IAM</span>
-      </a>
-      <a href={url('course')} class="dropdown-item">
-        <span class="item-label font-semibold">Krewire Course</span>
-        <span class="badge badge-muted item-badge">Learn</span>
-      </a>
-    </Dropdown>
+      <Dropdown label="Products" variant="ghost">
+        <a href={url('dash')} class="dropdown-item">
+          <span class="item-label font-semibold">Krewire Dash</span>
+          <span class="badge badge-muted item-badge">Workspace</span>
+        </a>
+        <a href={url('note')} class="dropdown-item">
+          <span class="item-label font-semibold">Krewire Note</span>
+          <span class="badge badge-muted item-badge">Notes</span>
+        </a>
+        <a href={url('cloud')} class="dropdown-item">
+          <span class="item-label font-semibold">Krewire Cloud</span>
+          <span class="badge badge-muted item-badge">PaaS</span>
+        </a>
+        <a href={url('auth')} class="dropdown-item">
+          <span class="item-label font-semibold">Krewire Auth</span>
+          <span class="badge badge-muted item-badge">IAM</span>
+        </a>
+        <a href={url('course')} class="dropdown-item">
+          <span class="item-label font-semibold">Krewire Course</span>
+          <span class="badge badge-muted item-badge">Learn</span>
+        </a>
+      </Dropdown>
 
-    <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
-    <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Agencies</a>
+      <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
+      <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Agencies</a>
 
-    <template slot="drawerBody">
-      <div class="flex flex-col gap-2">
-        <a href="/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Home</a>
-        <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
-        <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Products</span>
-        <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
-        <a href={url('note')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Note</a>
-        <a href={url('cloud')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Cloud</a>
-        <a href={url('auth')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Auth</a>
-        <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Course</a>
-        <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
-        <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Agencies</a>
-        <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">GitHub</a>
-      </div>
-    </template>
-  </Navbar>
-
-  <!-- PAGE CONTENT -->
-  <main id="main" class="w-full min-w-0 flex-1 max-w-none">{content}</main>
-
-  <!-- FOOTER (Krewire UI component with site-specific slot content) -->
-  <Footer>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8" style="border-bottom:1px solid var(--border-subtle)">
-      <div>
-        <div class="mb-2.5">
-          <Brand name="Krewire" href="/" hide-badge=true />
+      <template slot="drawerBody">
+        <div class="flex flex-col gap-2">
+          <a href="/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Home</a>
+          <a href={url('docs')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Docs</a>
+          <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Products</span>
+          <a href={url('dash')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Dash</a>
+          <a href={url('note')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Note</a>
+          <a href={url('cloud')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Cloud</a>
+          <a href={url('auth')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Auth</a>
+          <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Course</a>
+          <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
+          <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Agencies</a>
+          <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">GitHub</a>
         </div>
-        <p class="text-sm text-muted leading-relaxed m-0">Secure, sustainable, and scalable web platform and developer tools.</p>
+      </template>
+    </Navbar>
+
+    <!-- PAGE CONTENT -->
+    <main id="main" class="w-full min-w-0 flex-1 max-w-none">{content}</main>
+
+    <!-- FOOTER (Krewire UI component with site-specific slot content) -->
+    <Footer>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8" style="border-bottom:1px solid var(--border-subtle)">
+        <div>
+          <div class="mb-2.5">
+            <Brand name="Krewire" href="/" hide-badge=true />
+          </div>
+          <p class="text-sm text-muted leading-relaxed m-0">Secure, sustainable, and scalable web platform and developer tools.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
+          <a href={url('course')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
+          <a href={url('dash')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
+          <a href={url('note')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Note</a>
+          <a href={url('cloud')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
+          <a href={url('auth')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Open Source</strong>
+          <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Libs</a>
+          <a href="https://github.com/krewire/hub" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Hub</a>
+          <a href="https://github.com/krewire/ui" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire UI</a>
+          <a href="https://github.com/krewire/krew" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Krew</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Resources</strong>
+          <a href={url('docs')} class="text-sm text-muted hover:text-primary">Documentation</a>
+          <a href="/mcp" class="text-sm text-muted hover:text-primary">Public MCP</a>
+          <a href="/agencies" class="text-sm text-muted hover:text-primary">Agencies</a>
+          <a href="/ui/playground" class="text-sm text-muted hover:text-primary">UI Playground</a>
+          <a href={url('open')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Community Portal</a>
+        </div>
       </div>
-      <div class="flex flex-col gap-2">
-        <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Platform</strong>
-        <a href={url('course')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Course</a>
-        <a href={url('dash')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Dash</a>
-        <a href={url('note')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Note</a>
-        <a href={url('cloud')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Cloud</a>
-        <a href={url('auth')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Auth</a>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
+        <span>© 2026 Krewire Contributors · MIT License</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/privacy" class="text-muted hover:text-primary no-underline">Privacy Policy</a>
+          <a href="/terms" class="text-muted hover:text-primary no-underline">Terms &amp; Conditions</a>
+          <span>Built with Krewire Ecosystem</span>
+        </div>
       </div>
-      <div class="flex flex-col gap-2">
-        <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Open Source</strong>
-        <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Libs</a>
-        <a href="https://github.com/krewire/hub" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Hub</a>
-        <a href="https://github.com/krewire/ui" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire UI</a>
-        <a href="https://github.com/krewire/krew" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Krewire Krew</a>
-      </div>
-      <div class="flex flex-col gap-2">
-        <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Resources</strong>
-        <a href={url('docs')} class="text-sm text-muted hover:text-primary">Documentation</a>
-        <a href="/mcp" class="text-sm text-muted hover:text-primary">Public MCP</a>
-        <a href="/agencies" class="text-sm text-muted hover:text-primary">Agencies</a>
-        <a href="/ui/playground" class="text-sm text-muted hover:text-primary">UI Playground</a>
-        <a href={url('open')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Community Portal</a>
-      </div>
-    </div>
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
-      <span>© 2026 Krewire Contributors · MIT License</span>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="/privacy" class="text-muted hover:text-primary no-underline">Privacy Policy</a>
-        <a href="/terms" class="text-muted hover:text-primary no-underline">Terms &amp; Conditions</a>
-        <span>Built with Krewire Ecosystem</span>
-      </div>
-    </div>
-  </Footer>
-</body>
+    </Footer>
+  </body>
 </html>
