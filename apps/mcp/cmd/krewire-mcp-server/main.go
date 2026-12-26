@@ -22,6 +22,7 @@ import (
 	"syscall"
 	"time"
 
+	mcpcfg "github.com/krewire/krewire.com/apps/mcp/app/config"
 	"github.com/krewire/krewire.com/apps/mcp/mcp"
 )
 
@@ -36,28 +37,38 @@ func main() {
 
 // config holds the parsed command-line configuration.
 type config struct {
-	port          string
-	host          string
-	docsDir       string
-	stdio         bool
-	version       bool
-	allowDegraded bool
-	minDocs       int
-	limits        mcp.HTTPLimits
+	port              string
+	host              string
+	docsDir           string
+	stdio             bool
+	version           bool
+	allowDegraded     bool
+	minDocs           int
+	dashAPIURL        string
+	apiKey            string
+	readHeaderTimeout time.Duration
+	shutdownTimeout   time.Duration
+	limits            mcp.HTTPLimits
 }
 
 func parseFlags(args []string, stderr io.Writer) (config, error) {
-	var c config
+	envCfg := mcpcfg.FromEnv()
+	c := config{
+		dashAPIURL:        envCfg.DashAPIURL,
+		apiKey:            envCfg.APIKey,
+		readHeaderTimeout: envCfg.ReadHeaderTimeout,
+		shutdownTimeout:   envCfg.ShutdownTimeout,
+	}
 	fs := flag.NewFlagSet("krewire-mcp-server", flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	fs.StringVar(&c.port, "port", "8088", "HTTP port for SSE and JSON-RPC endpoints")
-	fs.StringVar(&c.host, "host", "0.0.0.0", "Host address to bind HTTP server")
-	fs.StringVar(&c.docsDir, "docs", "", "Path to content directory (default: auto-detected 'content')")
+	fs.StringVar(&c.port, "port", envCfg.Port, "HTTP port for SSE and JSON-RPC endpoints")
+	fs.StringVar(&c.host, "host", envCfg.Host, "Host address to bind HTTP server")
+	fs.StringVar(&c.docsDir, "docs", envCfg.DocsDir, "Path to content directory (default: auto-detected 'content')")
 	fs.BoolVar(&c.stdio, "stdio", false, "Run in stdio mode for local IDEs (Cursor, Claude, Antigravity)")
 	fs.BoolVar(&c.version, "version", false, "Print version and exit")
-	fs.BoolVar(&c.allowDegraded, "allow-degraded", os.Getenv("KREWIRE_MCP_ALLOW_DEGRADED") == "1",
+	fs.BoolVar(&c.allowDegraded, "allow-degraded", envCfg.AllowDegraded,
 		"Start even when the documentation index is missing, empty, or partial (reported as degraded)")
-	fs.IntVar(&c.minDocs, "min-docs", 1, "Minimum number of indexed documents required for readiness at startup")
+	fs.IntVar(&c.minDocs, "min-docs", envCfg.MinDocs, "Minimum number of indexed documents required for readiness at startup")
 	def := mcp.DefaultHTTPLimits()
 	fs.IntVar(&c.limits.MaxSessions, "max-sessions", def.MaxSessions, "Maximum concurrent SSE sessions")
 	fs.IntVar(&c.limits.SessionQueue, "session-queue", def.SessionQueue, "Maximum queued responses per SSE session")
@@ -102,10 +113,10 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	httpTransport := mcp.NewHTTPTransportWithLimits(srv, cfg.limits)
 	httpTransport.Mount(mux, "/mcp")
 	newAgenciesRelay(agenciesRelayConfig{
-		dashAPIURL: os.Getenv("DASH_API_URL"),
-		apiKey:     os.Getenv("KREWIRE_API_KEY"),
+		dashAPIURL: cfg.dashAPIURL,
+		apiKey:     cfg.apiKey,
 	}).Mount(mux)
-	newSiteConfigRelay(os.Getenv("DASH_API_URL"), os.Getenv("KREWIRE_API_KEY")).Mount(mux)
+	newSiteConfigRelay(cfg.dashAPIURL, cfg.apiKey).Mount(mux)
 
 	ln, err := net.Listen("tcp", net.JoinHostPort(cfg.host, cfg.port))
 	if err != nil {
@@ -114,7 +125,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	addr := ln.Addr().String()
 	httpServer := &http.Server{
 		Handler:           mux,
-		ReadHeaderTimeout: 10 * time.Second,
+		ReadHeaderTimeout: cfg.readHeaderTimeout,
 	}
 	// Close SSE sessions first so Shutdown does not wait on long-lived streams.
 	httpServer.RegisterOnShutdown(httpTransport.Close)
@@ -139,7 +150,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		return nil
 	case <-ctx.Done():
 	}
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), cfg.shutdownTimeout)
 	defer cancel()
 	if err := httpServer.Shutdown(shutdownCtx); err != nil {
 		return fmt.Errorf("shutdown: %w", err)

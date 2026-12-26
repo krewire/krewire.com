@@ -33,7 +33,6 @@ COPY krewire.com/apps/web/public/assets/*.js /usr/share/nginx/html/assets/
 COPY krewire/apps/docs/content /usr/share/nginx/html/content
 
 RUN mkdir -p /app/data/logs
-ENV KREWIRE_LOG_DIR=/app/data/logs
 
 EXPOSE 80
 
