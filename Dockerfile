@@ -10,8 +10,7 @@ RUN cd /src/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w 
 RUN rm -f /src/krewire.com/go.work /src/krewire.com/go.work.sum
 RUN go work init ./krewire.com/mcp ./go/ai ./go/app ./go/async ./go/cache ./go/config ./go/core ./go/data ./go/infra ./go/mcp ./go/messaging ./go/observability ./go/runtime ./go/security ./go/testing ./go/tui ./go/ui ./go/util ./go/web
 RUN cd /src/krewire.com/mcp && CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./krewire-mcp-server
-ARG BUILD_ENV=production
-RUN cd /src/krewire.com && /bin/krew build --env ${BUILD_ENV}
+RUN cd /src/krewire.com && /bin/krew build --env production
 
 # ── Stage 2: Serve Nginx + MCP ───────────────────────────────────────────────
 FROM nginx:alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2
@@ -30,8 +29,7 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 COPY --from=builder /bin/krewire-mcp-server /usr/local/bin/krewire-mcp-server
 
-ARG BUILD_ENV=production
-COPY --from=builder /src/krewire.com/.krewire/build/${BUILD_ENV} /usr/share/nginx/html
+COPY --from=builder /src/krewire.com/.krewire/build/prod /usr/share/nginx/html
 COPY krewire.com/public/assets/*.js /usr/share/nginx/html/assets/
 COPY krewire/apps/docs/content /usr/share/nginx/html/content
 
