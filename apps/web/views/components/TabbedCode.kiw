@@ -1,13 +1,28 @@
-<div class="card p-0 overflow-hidden my-6" data-code-tabs>
+<div class="card p-0 overflow-hidden my-6" data="{ tab: 0 }">
   <Tabs label="Code example">
     <div slot="tabs" class="flex">
-      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-code-tab>{tab1Title || "krew run"}</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-code-tab>{tab2Title || "go run"}</button>
+      <button
+        class="tab is-active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        :class="{ 'is-active': tab === 0 }"
+        :aria-selected="tab === 0 ? 'true' : 'false'"
+        @click="tab = 0"
+      >{tab1Title || "krew run"}</button>
+      <button
+        class="tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        :class="{ 'is-active': tab === 1 }"
+        :aria-selected="tab === 1 ? 'true' : 'false'"
+        @click="tab = 1"
+      >{tab2Title || "go run"}</button>
     </div>
     <div slot="panels" class="p-4">
-      <div class="code-tab-panel" role="tabpanel">{tab1Content || ""}</div>
-      <div class="code-tab-panel hidden" role="tabpanel">{tab2Content || ""}</div>
+      <div class="code-tab-panel" role="tabpanel" show="tab === 0">{tab1Content || ""}</div>
+      <div class="code-tab-panel" role="tabpanel" show="tab === 1" style="display:none">{tab2Content || ""}</div>
     </div>
   </Tabs>
 </div>
-<script src={asset('tabbed-code.js')} defer></script>

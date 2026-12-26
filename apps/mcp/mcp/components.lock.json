@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "b4aee8b9187a7fe10c11f8046a41f9521d672b64",
+  "ui_revision": "cec45de794d96f7cffd593c70b529e9a6abdf97f",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -51,7 +51,7 @@
       "name": "Avatar",
       "category": "Atoms",
       "file": "Avatar.kiw",
-      "sha256": "1c1d1c49e6c73d56cc42c0a366bd0fc8f8bc6b2840166d635ec15bae15f94873",
+      "sha256": "ed50f0be45ebafcf03967152ec13a945a0ad4e964890a8cdf8b3b4f894b16a7e",
       "metadata": true
     },
     {
@@ -128,7 +128,7 @@
       "name": "Checkbox",
       "category": "Forms",
       "file": "Checkbox.kiw",
-      "sha256": "e900d7da92cf71359f4a11196cb310a2b971d1d3e2ff353b2633678c717688d7",
+      "sha256": "2b7b72a672aace852a2d8d434d64b68176da98d3ef755eddcd4b303a2033ba92",
       "metadata": true
     },
     {
@@ -317,7 +317,7 @@
       "name": "Input",
       "category": "Forms",
       "file": "Input.kiw",
-      "sha256": "36f50a65a2b629efcf4eb34a76b6158bc20d13e89cb6679bdb2c176d64ff2633",
+      "sha256": "60108a54a90b5209fbf0a4a3f593a6a709e8c8a67ffe0004cea119dd25ae7a5f",
       "metadata": true
     },
     {
@@ -338,7 +338,7 @@
       "name": "Link",
       "category": "Atoms",
       "file": "Link.kiw",
-      "sha256": "e7593eac9abd518f27cc6cdd395865ba02d4601d00781c6d607acd2156e0cce0",
+      "sha256": "11bc9c597b46e74b3558a607101c6dec4168210243985301a29b2a9b626027b0",
       "metadata": true
     },
     {
@@ -373,7 +373,7 @@
       "name": "Navbar",
       "category": "Navigation",
       "file": "Navbar.kiw",
-      "sha256": "b135cfde9ccf26a7e8e293f545028d8ed6d6b54717d5c28c31e066d039626771",
+      "sha256": "d6ec68f098440aa2ce7b1c59a87a46b20d6ad138cbcc18b21249677e70fc557c",
       "metadata": true
     },
     {
@@ -429,7 +429,7 @@
       "name": "Radio",
       "category": "Forms",
       "file": "Radio.kiw",
-      "sha256": "21d0f8f5acf4cfa6c76a6548b85b7723905400e3a72ea45f030d9ff42ea2d342",
+      "sha256": "387fda2a91c03a2260ed83d7637988fe21c937c31e9f21bc7a62f254e7943574",
       "metadata": true
     },
     {
@@ -450,14 +450,14 @@
       "name": "SectionButtons",
       "category": "Sections",
       "file": "SectionButtons.kiw",
-      "sha256": "feb0299cd910233492236c4a6da6905fadace4ae7068669dab710576489ab8e4",
+      "sha256": "66968393aa490818667c592eb58b212872f6515130dbc90362fad13a094fb4ae",
       "metadata": true
     },
     {
       "name": "SectionCarousel",
       "category": "Sections",
       "file": "SectionCarousel.kiw",
-      "sha256": "98669806217aac63b02ecc2a4f0f014c021d35d90c0722782978c5e7e1097bb8",
+      "sha256": "f2d45b146b6470edfbcd691ff798bb205a0820f48f91dd1434548720f18098d6",
       "metadata": true
     },
     {
@@ -485,7 +485,7 @@
       "name": "SectionFAQ",
       "category": "Sections",
       "file": "SectionFAQ.kiw",
-      "sha256": "9159fc61f1b440285a834b43c61206f75fe528e0a51dcb89b766fb6ad6873b45",
+      "sha256": "fb92c9a932c63eb66217ef0a8e3f06545fe64c4d18f7da08def93cb338bba5ad",
       "metadata": true
     },
     {
@@ -520,14 +520,14 @@
       "name": "SectionNav",
       "category": "Sections",
       "file": "SectionNav.kiw",
-      "sha256": "5c145d8667f3d88a1232ede464547c5cdff5b3543173988aa0a29dc5fb4b68d5",
+      "sha256": "0991ecd802c77ca0e752bb0d24d74732022a6fa3443fe435c0bc1e2cb7f4859f",
       "metadata": true
     },
     {
       "name": "SectionOrderForm",
       "category": "Sections",
       "file": "SectionOrderForm.kiw",
-      "sha256": "57fb16314fa1438037059f7a2591e4c75ade46f3a544d40e24ce9719287b927e",
+      "sha256": "e1ff9772b00c823d809900426fe9b99c1cd09da9efbf5391943fb8a4fad321db",
       "metadata": true
     },
     {
@@ -548,7 +548,7 @@
       "name": "SectionTabs",
       "category": "Sections",
       "file": "SectionTabs.kiw",
-      "sha256": "7c61e6a72acd6762741023e5727fce81a259791fcce8c1e9cd3107d481890ef1",
+      "sha256": "2560ee8aab0fcec95ef823431155be44b54de80748917f0f1f4d2798fbca19ab",
       "metadata": true
     },
     {
@@ -583,7 +583,7 @@
       "name": "Select",
       "category": "Forms",
       "file": "Select.kiw",
-      "sha256": "ddbee3279e9c4c68a60ae106ef63cfd5dfa893d715224e52423602c6b8d3b47f",
+      "sha256": "c013d547a63bb7d61fedcc2273258f094b6fef7d22ff2df7864c575b6189be3c",
       "metadata": true
     },
     {
@@ -611,14 +611,14 @@
       "name": "Slider",
       "category": "Forms",
       "file": "Slider.kiw",
-      "sha256": "f449323bc5b1287bed91c430491b120f92e9b17d590b7ae7805706f553f702db",
+      "sha256": "f0c4b2b76302c4eded53230d14f56b303b45b53e1df207358a6429fc8856eedf",
       "metadata": true
     },
     {
       "name": "Spinner",
       "category": "Atoms",
       "file": "Spinner.kiw",
-      "sha256": "e3324db030d897381f2e057fbbdb6fee1ff2edf0de0b1883401cd96bc97609ef",
+      "sha256": "160cdf25fd39828ac808f4ef2da307462291defe96a5e9742dac404e175411af",
       "metadata": true
     },
     {
@@ -660,7 +660,7 @@
       "name": "Tabs",
       "category": "Navigation",
       "file": "Tabs.kiw",
-      "sha256": "c450f932c495b216f0466954df90f4c78ca5e7984e793d4527c10da6db7ef5b7",
+      "sha256": "e2efa7d9a7ea125d953510feeed8e37d0464cf8f1b1ae86592d85e8024743202",
       "metadata": true
     },
     {
@@ -688,7 +688,7 @@
       "name": "Textarea",
       "category": "Forms",
       "file": "Textarea.kiw",
-      "sha256": "cae0aa94ba0b4fd571d7d2de6e5df18f25d91e4d174eef672454e31d37e52cc3",
+      "sha256": "7ac15b5917cc3681eada82f7d49ccd3188c13513d890968ab8049eacefe2087a",
       "metadata": true
     },
     {
@@ -723,7 +723,7 @@
       "name": "Toggle",
       "category": "Forms",
       "file": "Toggle.kiw",
-      "sha256": "e1b0e5bf782e12b6df583e4a097a6f04f6130da0832483c1fb92c0c7affb3dd5",
+      "sha256": "70a4f9fb1f574e2446da6bdfee68c65afe881958209b99f5ee19e92c6bbeee2d",
       "metadata": true
     },
     {
