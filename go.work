@@ -12,17 +12,20 @@ use (
 	../go/core
 	../go/data
 	../go/infra
+	../go/kiw
 	../go/mcp
 	../go/messaging
 	../go/observability
 	../go/runtime
 	../go/security
 	../go/testing
-	../go/tui
-	../go/ui
 	../go/util
 	../go/web
 	../krew
+	../ui/css
+	../ui/ts
+	../ui/tui
+	../ui/web
 	./apps/mcp
 	./apps/web
 )
