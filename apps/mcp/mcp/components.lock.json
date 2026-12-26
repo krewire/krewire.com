@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "d4daaacec755df95cb48b128dc50e03eae201352",
+  "ui_revision": "8c9de9a9ffa4c62ef24e2ea2c2a418c5bd162608",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -23,7 +23,7 @@
       "name": "Alert",
       "category": "Feedback",
       "file": "Alert.kiw",
-      "sha256": "156f8da30221982c50e6f74e0ca28c0f445a60dfa4dcc75679b65652a6085ff0",
+      "sha256": "d35374c9efb86de095e34d7f85ef5e336088fa7c301022f47444c40fc72a12c9",
       "metadata": true
     },
     {
@@ -58,14 +58,14 @@
       "name": "Badge",
       "category": "Atoms",
       "file": "Badge.kiw",
-      "sha256": "7e7cbf8df7231e5ad4059de6b49423ac3e6f12be0d831bf0353b12fbf1ba9da7",
+      "sha256": "62db2c37a220b17c5b61857e73eaf69deca833674df453e17028ea31c5d8ad7f",
       "metadata": true
     },
     {
       "name": "Banner",
       "category": "Feedback",
       "file": "Banner.kiw",
-      "sha256": "80679c5e61b566bc799ae7d85726363a038e21d97af5f4617a7d056b0e609aeb",
+      "sha256": "4689aeaecb984e23092c2c5fb74ffd746b00b1876094f2840e31036a52d8e93e",
       "metadata": true
     },
     {
@@ -100,7 +100,7 @@
       "name": "Button",
       "category": "Atoms",
       "file": "Button.kiw",
-      "sha256": "4015a861d48deb42feab49e30c559355770552469ed2c6df8c8f530c62066e87",
+      "sha256": "3c80d72b31dc2be630594d470e29d3e7efba1a459e18da5196aeaf481180c313",
       "metadata": true
     },
     {
@@ -114,14 +114,14 @@
       "name": "Callout",
       "category": "Feedback",
       "file": "Callout.kiw",
-      "sha256": "1b04e65a7463b3f1002ba865d4b578462eb47a54de0e0de534cf749b50a9380c",
+      "sha256": "7d3d9c88d1b66bfa6199c583759dae92b9f6898d08576908e5ea82c78f6fb26a",
       "metadata": true
     },
     {
       "name": "Card",
       "category": "Data Display",
       "file": "Card.kiw",
-      "sha256": "247137e7bac5150bad01362d6a5eb390f2c7cdd7951489bd578bc3683a8b278d",
+      "sha256": "c11211e1ec80e622bfeb9ffaa9fef12b112ad3e764fb4622cb9d85e108061373",
       "metadata": true
     },
     {
@@ -338,7 +338,7 @@
       "name": "Link",
       "category": "Atoms",
       "file": "Link.kiw",
-      "sha256": "e8425b9cf9549dd65c2cf44c9617fc90700be81195fa95332553440822d54462",
+      "sha256": "36afaf4fd47ee88738a7b3457db557a0aa9b6461c947d04ac0157f66870125d8",
       "metadata": true
     },
     {
@@ -422,7 +422,7 @@
       "name": "Progress",
       "category": "Atoms",
       "file": "Progress.kiw",
-      "sha256": "03642aa86b584d80ea35260383ea4c7266c6980669d4566214ff2493f524704b",
+      "sha256": "b54246200f69555d0e5c94aa3a965230e13fc1b6f889dde797ee65a01907f35a",
       "metadata": true
     },
     {
@@ -604,7 +604,7 @@
       "name": "Skeleton",
       "category": "Data Display",
       "file": "Skeleton.kiw",
-      "sha256": "7d14c92abc185788d58e1b593e4798928724a5e8d6a1332ccc5ae0eadbfc64bf",
+      "sha256": "d905b2a0ab869c3cfefed9d30aa4f07ff9cb8b15b074f9c34e6731e48f2a4fe4",
       "metadata": true
     },
     {
@@ -667,7 +667,7 @@
       "name": "Tag",
       "category": "Data Display",
       "file": "Tag.kiw",
-      "sha256": "9da54afa33e4e59e5a2c2faf59120ed8233438298ea46ac994b89347ceec3c82",
+      "sha256": "a921d0658cc09deb4e0a9603f6bd3a0b257b177d7ab69d3a533223dce03aaf30",
       "metadata": true
     },
     {
@@ -709,7 +709,7 @@
       "name": "Toast",
       "category": "Feedback",
       "file": "Toast.kiw",
-      "sha256": "cf805b6d1be23827cd2f55ba1382d5c34603da3570595e56c77bac9ecf618cd0",
+      "sha256": "00c13cbfd14124656d7df316b76c10b3c7fd98e9dd4976c2d8ad9f939f59ac28",
       "metadata": true
     },
     {
