@@ -59,7 +59,7 @@
       </Dropdown>
 
       <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Packages</a>
-      <a href={url('/ui/playground')} class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">UI Playground</a>
+      <a href="https://ui.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Krewire UI</a>
       <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary">Agencies</a>
 
       <template slot="drawerBody">
@@ -73,7 +73,7 @@
           <a href={url('auth')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Auth</a>
           <a href={url('course')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire Course</a>
           <a href={url('pkg')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Packages</a>
-          <a href={url('/ui/playground')} class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">UI Playground</a>
+          <a href="https://ui.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Krewire UI</a>
           <a href="/agencies" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">Agencies</a>
           <a href="https://github.com/krewire/krewire" target="_blank" rel="noopener" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle">GitHub</a>
         </div>
@@ -112,7 +112,7 @@
           <a href={url('docs')} class="text-sm text-muted hover:text-primary">Documentation</a>
           <a href="/mcp" class="text-sm text-muted hover:text-primary">Public MCP</a>
           <a href="/agencies" class="text-sm text-muted hover:text-primary">Agencies</a>
-          <a href="/ui/playground" class="text-sm text-muted hover:text-primary">UI Playground</a>
+          <a href="https://ui.krewire.com" class="text-sm text-muted hover:text-primary">Krewire UI</a>
           <a href={url('open')} target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary">Community Portal</a>
         </div>
       </div>
