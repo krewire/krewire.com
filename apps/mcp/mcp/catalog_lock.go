@@ -13,7 +13,7 @@ import (
 	"pkg.krewire.com/go/ui/components"
 )
 
-//go:generate go run ./internal/gencatalog -out components.lock.json -go-dir ../../../go
+//go:generate go run ./internal/gencatalog -out components.lock.json -go-dir ../../../../go
 
 //go:embed components.lock.json
 var componentLockData []byte

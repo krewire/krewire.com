@@ -126,7 +126,7 @@ The container health check verifies that Nginx serves the site and the MCP docum
 
 ## Nginx Production Runtime
 
-The container build defined in `Dockerfile` and `docker/nginx.conf` features:
+The container build defined in `Dockerfile` and `deploy/docker/nginx.conf` features:
 
 - Multi-stage build based on pinned `nginx:alpine` image.
 - Removal of default Nginx configuration to prevent configuration leaks.

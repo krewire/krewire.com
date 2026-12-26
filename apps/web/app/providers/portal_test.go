@@ -1,4 +1,4 @@
-package app_test
+package providers_test
 
 import (
 	"context"
@@ -6,7 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/krewire/krewire.com/web/app"
+	portalcfg "github.com/krewire/krewire.com/apps/web/app/config"
+	"github.com/krewire/krewire.com/apps/web/app/providers"
 	kapp "pkg.krewire.com/go/app"
 	"pkg.krewire.com/go/app/testkit"
 	test "pkg.krewire.com/go/testing"
@@ -18,9 +19,9 @@ func TestKrewireComApp(t *testing.T) {
 	testkit.Describe(t, "krewire.com on pkg.krewire.com/go/app", func(s *test.Suite) {
 		s.It("serves the .kiw portal, healthz, and framework metadata", func(t *testing.T) {
 			siteRoot := filepath.Clean(filepath.Join("..", ".."))
-			application, err := app.New(siteRoot)
+			application, err := providers.NewApp(portalcfg.Defaults(), siteRoot)
 			if err != nil {
-				t.Fatalf("app.New(%q): %v", siteRoot, err)
+				t.Fatalf("providers.NewApp(%q): %v", siteRoot, err)
 			}
 			if application.Target() != kapp.TargetService {
 				t.Fatalf("Target() = %q, want service", application.Target())
@@ -34,6 +35,9 @@ func TestKrewireComApp(t *testing.T) {
 
 			if name, ok := application.Resolve("portal_name"); !ok || name != "krewire.com" {
 				t.Fatalf("portal_name = (%v, %v), want (krewire.com, true)", name, ok)
+			}
+			if _, ok := application.Resolve("portal_config"); !ok {
+				t.Fatal("expected portal_config bound in container")
 			}
 			if root, ok := application.Resolve("site_root"); !ok || root != siteRoot {
 				t.Fatalf("site_root = (%v, %v), want (%q, true)", root, ok, siteRoot)

@@ -15,7 +15,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-LOCK="$ROOT/mcp/mcp/components.lock.json"
+LOCK="$ROOT/apps/mcp/mcp/components.lock.json"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -52,19 +52,19 @@ else
 fi
 echo "▶ documentation tree at ${DOCS}"
 
-GOVER="$(sed -n 's/^go \(.*\)/\1/p' "$ROOT/mcp/go.mod")"
+GOVER="$(sed -n 's/^go \(.*\)/\1/p' "$ROOT/apps/mcp/go.mod")"
 cat > "$WORK/go.work" <<EOF
 go ${GOVER}
 
 use (
-	${ROOT}/mcp
+	${ROOT}/apps/mcp
 	${UI_MOD}
 )
 EOF
 export GOWORK="$WORK/go.work"
 export KREWIRE_CONTENT_DIR="$DOCS"
 
-cd "$ROOT/mcp"
+cd "$ROOT/apps/mcp"
 unformatted="$(gofmt -l .)"
 if [ -n "$unformatted" ]; then
   echo "✗ gofmt needed:"; echo "$unformatted"; exit 1
@@ -72,7 +72,7 @@ fi
 go vet ./...
 go test -race -count=1 ./...
 CGO_ENABLED=0 go build ./...
-CGO_ENABLED=0 go build -o "$WORK/krewire-mcp-server" ./krewire-mcp-server
+CGO_ENABLED=0 go build -o "$WORK/krewire-mcp-server" ./cmd/krewire-mcp-server
 
 # End-to-end smoke test against a locally launched server and the real content tree.
 python3 "$ROOT/scripts/py/mcp-smoke.py" --binary "$WORK/krewire-mcp-server" --docs "$DOCS"

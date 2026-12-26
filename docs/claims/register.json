@@ -36,12 +36,12 @@
         "content/en/docs/02-getting-started/08-mcp-server.md",
         "content/id/docs/02-getting-started/08-mcp-server.md"
       ],
-      "scope": "Remote MCP server in mcp/.",
-      "verification": "go test ./mcp/... (guide_test.go, fixture_test.go, golden_test.go) via scripts/sh/mcp-gates.sh",
+      "scope": "Remote MCP server in apps/mcp/.",
+      "verification": "go test ./apps/mcp/... (guide_test.go, fixture_test.go, golden_test.go) via scripts/sh/mcp-gates.sh",
       "evidence": [
-        "mcp/mcp/guide_test.go",
-        "mcp/mcp/testdata/contract/conformance.json",
-        "mcp/mcp/testdata/contract/catalog.json"
+        "apps/mcp/mcp/guide_test.go",
+        "apps/mcp/mcp/testdata/contract/conformance.json",
+        "apps/mcp/mcp/testdata/contract/catalog.json"
       ],
       "limitations": "The deployed endpoint matches only after a release; scripts/py/mcp-smoke.py checks it post-deploy.",
       "last_verified": "2026-12-11",
@@ -56,12 +56,12 @@
         "content/en/docs/02-getting-started/08-mcp-server.md",
         "content/id/docs/02-getting-started/08-mcp-server.md"
       ],
-      "scope": "mcp/mcp/search.go",
+      "scope": "apps/mcp/mcp/search.go",
       "verification": "TestRelevanceBenchmark (Recall@5 1.000, MRR 0.982 on corpus v1) and TestSearchResponse_StaysWithinBudget",
       "evidence": [
-        "mcp/mcp/relevance_test.go",
-        "mcp/mcp/testdata/relevance.json",
-        "mcp/mcp/search_test.go"
+        "apps/mcp/mcp/relevance_test.go",
+        "apps/mcp/mcp/testdata/relevance.json",
+        "apps/mcp/mcp/search_test.go"
       ],
       "limitations": "No semantic or embedding retrieval.",
       "last_verified": "2026-12-11",
@@ -76,11 +76,11 @@
         "content/en/docs/00-index.md",
         "pages/mcp.kiw"
       ],
-      "scope": "ui/components of krewire/go (module pkg.krewire.com/go/ui, formerly krewire/ui) at the revision pinned in mcp/mcp/components.lock.json.",
+      "scope": "ui/components of krewire/go (module pkg.krewire.com/go/ui, formerly krewire/ui) at the revision pinned in apps/mcp/mcp/components.lock.json.",
       "verification": "TestCatalogParity_* (CI) and the nightly drift job against krewire/go main",
       "evidence": [
-        "mcp/mcp/catalog_parity_test.go",
-        "mcp/mcp/components.lock.json"
+        "apps/mcp/mcp/catalog_parity_test.go",
+        "apps/mcp/mcp/components.lock.json"
       ],
       "limitations": "Counts the pinned revision; krewire/go main may move ahead until the lock is regenerated.",
       "last_verified": "2026-12-11",
@@ -95,10 +95,10 @@
         "pages/mcp.kiw"
       ],
       "scope": "GitHub organization krewire (public and private repositories).",
-      "verification": "TestEcosystemInventory against mcp/mcp/testdata/ecosystem-inventory.json; nightly live check with KREWIRE_INVENTORY_TOKEN",
+      "verification": "TestEcosystemInventory against apps/mcp/mcp/testdata/ecosystem-inventory.json; nightly live check with KREWIRE_INVENTORY_TOKEN",
       "evidence": [
-        "mcp/mcp/ecosystem.json",
-        "mcp/mcp/ecosystem_test.go"
+        "apps/mcp/mcp/ecosystem.json",
+        "apps/mcp/mcp/ecosystem_test.go"
       ],
       "limitations": "Live inventory comparison needs an organization read token.",
       "last_verified": "2026-12-11",

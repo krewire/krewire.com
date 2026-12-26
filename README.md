@@ -2,29 +2,24 @@
 
 Official public website and documentation portal for the Krewire digital SDLC ecosystem (published at **https://krewire.com**).
 
-Demonstrates real-world Static Site Generation (SSG), multi-language book compilation, scoped styling, and client-side search, built and served without Node.js/npm (the optional browser smoke test runs on Node).
-
-The repository operates as a **Pure Multi-Module Monorepo** comprising **2 independent Go modules** linked via `go.work`:
-- **`web` (`github.com/krewire/krewire.com/web`)**: Production portal runtime and HTTP server (`web/cmd/web`) built on `pkg.krewire.com/go/app`.
-- **`mcp` (`github.com/krewire/krewire.com/mcp`)**: Public Model Context Protocol server exposing Krewire documentation, component catalog, and ecosystem rules.
+The repository operates as a **monorepo** coordinating **2 independent Go applications** via root [`go.work`](go.work):
+- **`apps/web` (`github.com/krewire/krewire.com/apps/web`)**: Production portal runtime, `.kiw` views, i18n bundles, public assets, and HTTP server (`apps/web/cmd/web`) built on `pkg.krewire.com/go/app` (`TargetService` & `TargetCLI`).
+- **`apps/mcp` (`github.com/krewire/krewire.com/apps/mcp`)**: Public Model Context Protocol server (`apps/mcp/cmd/krewire-mcp-server`) exposing Krewire documentation, component catalog, and ecosystem rules.
 
 ## Repository Layout
 
 ```text
 krewire.com/
-├── go.work            # Go workspace linking web, mcp, and sibling checkouts
-├── views/             # .kiw layouts, pages, and components
-├── public/            # Static assets
-├── lang/              # Localization bundles
-├── web/               # Portal runtime and HTTP server (web/cmd/web)
-└── mcp/               # Public MCP server module (github.com/krewire/krewire.com/mcp)
+├── go.work                        # Coordinates apps/web, apps/mcp, and sibling ../go/*
+├── Dockerfile                     # Builds apps/mcp and apps/web SSG
+├── docker-compose.yml             # Service topology & secret injection
+├── apps/
+│   ├── web/                       # Portal app (go.mod, krewire.yaml, cmd/web, app/{config,providers}, routes, views, lang, public)
+│   └── mcp/                       # Public MCP server (go.mod, cmd/krewire-mcp-server, mcp/)
+├── deploy/docker/                 # nginx.conf & entrypoint.sh
+├── scripts/                       # Verification, i18n sync, MCP gates, replace guard
+└── docs/                          # Architecture, deployment, claim register
 ```
-
-## Features
-
-- **Unified Build Engine:** Built via `krew build`, powered by `.kiw` template engine and static site generator.
-- **Public Claim Register:** measurable or assurance-related statements are tracked with evidence and status in [`docs/claims/register.json`](docs/claims/register.json).
-- **MCP Public Server:** Built-in SSE and stdio MCP server for IDEs.
 
 ## Prerequisites
 
@@ -33,16 +28,15 @@ krewire.com/
 
 ## Quality Gates
 
-Before submitting changes (target local Go modules explicitly since `go.work` also links sibling `../` repositories):
 ```bash
+bash scripts/sh/check-go-replaces.sh
 python3 scripts/py/sync-i18n.py --check
 python3 -m unittest discover -s scripts/py -p 'test_*.py'
-./scripts/sh/mcp-gates.sh                    # remote MCP server gates
-node --experimental-websocket scripts/js/browser-smoke.mjs   # optional, needs Chromium
-gofmt -l .
-go vet ./web/... ./mcp/...
-go test ./web/... ./mcp/...
-CGO_ENABLED=0 go build ./web/... ./mcp/...
+./scripts/sh/mcp-gates.sh
+gofmt -l apps/
+go vet ./apps/web/... ./apps/mcp/...
+go test ./apps/web/... ./apps/mcp/...
+CGO_ENABLED=0 go build ./apps/web/... ./apps/mcp/...
 ```
 
 ## License

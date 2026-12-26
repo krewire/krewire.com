@@ -5,7 +5,7 @@
 //
 // No npm dependencies: a Chromium-based browser is driven over the Chrome
 // DevTools Protocol using Node's built-in WebSocket and http modules. The build
-// is served with the same clean-URL rules as docker/nginx.conf.
+// is served with the same clean-URL rules as deploy/docker/nginx.conf.
 //
 // Browser lookup: $CHROME_BIN, Playwright's chrome-headless-shell/chromium cache,
 // then common system installs. When none is found the suite prints SKIP and exits 0,
@@ -17,7 +17,7 @@ import os from "node:os";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
-const BUILD = path.resolve(process.argv[2] || path.join(ROOT, ".krewire", "build"));
+const BUILD = path.resolve(process.argv[2] || path.join(ROOT, "apps", "web", ".krewire", "build"));
 const LOCALE_FALLBACKS = { "/id/mcp": "/mcp", "/id/ui/playground": "/ui/playground" };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };

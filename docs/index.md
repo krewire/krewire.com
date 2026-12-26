@@ -37,7 +37,7 @@ krewire.com/
 ├── examples/              # Companion tutorial projects
 │   └── todo-app/          # Fullstack app tutorial companion code
 ├── ui/                    # UI component playground and variant previews
-├── docker/                # Production web server configs (nginx.conf)
+├── deploy/docker/         # Production web server configs (nginx.conf, entrypoint.sh)
 ├── Dockerfile             # Multi-stage production container build
 ├── docs/                  # Contributor and developer guides (this folder)
 ├── CONTRIBUTING.md        # Public contribution guide

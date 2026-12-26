@@ -9,7 +9,7 @@ default branch, or null when the tree is not readable with the current token
 GH_TOKEN set.
 
 Usage: scripts/py/ecosystem-inventory.py [-o inventory.json] [--org krewire]
-Then:  KREWIRE_INVENTORY=inventory.json go test ./mcp/... -run TestEcosystemInventory
+Then:  KREWIRE_INVENTORY=inventory.json go test ./apps/mcp/... -run TestEcosystemInventory
 """
 import argparse
 import datetime

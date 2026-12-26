@@ -11,7 +11,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/krewire/krewire.com/mcp/mcp"
+	"github.com/krewire/krewire.com/apps/mcp/mcp"
 )
 
 func main() {

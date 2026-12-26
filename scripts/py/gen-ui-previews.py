@@ -29,8 +29,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAGES = os.path.join(ROOT, "views", "pages", "ui", "preview")
-SOURCES = os.path.join(ROOT, "public", "ui", "registry")
+PAGES = os.path.join(ROOT, "apps", "web", "views", "pages", "ui", "preview")
+SOURCES = os.path.join(ROOT, "apps", "web", "public", "ui", "registry")
 
 # Each entry: slug, component name, axes (ordered), default selection, and a
 # function returning the .kiw usage snippet for one combination. Axis names are

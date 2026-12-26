@@ -23,6 +23,6 @@ use (
 	../go/util
 	../go/web
 	../krew
-	./mcp
-	./web
+	./apps/mcp
+	./apps/web
 )

@@ -10,7 +10,7 @@ import threading
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-INSTALL_SH = os.path.join(ROOT, "public", "scripts", "install.sh")
+INSTALL_SH = os.path.join(ROOT, "apps", "web", "public", "scripts", "install.sh")
 
 
 def current_platform():
