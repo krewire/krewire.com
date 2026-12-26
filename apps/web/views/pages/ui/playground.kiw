@@ -327,18 +327,19 @@ layout: Landing
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card Class="p-6 flex flex-col gap-3">
+        <Card Class="p-6 flex flex-col gap-4">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-base font-bold m-0">DSL Expressions</h3>
             <Badge Variant="primary" Size="sm">Zero runtime overhead</Badge>
           </div>
-          <div class="p-3 rounded-lg bg-bg-2 border border-border font-mono text-xs overflow-x-auto">
-            class="&#123;class(&quot;btn&quot;, variant: &quot;primary&quot;, size: &quot;md&quot;, class)&#125;"
-          </div>
-          <div class="grid gap-2 text-xs font-mono text-muted">
-            <div><code class="code-inline">&#123;title ?? "Untitled"&#125;</code> → fallback coalescing</div>
-            <div><code class="code-inline">&#123;course.Lessons[0].Slug&#125;</code> → bracket indexing</div>
-            <div><code class="code-inline">rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;</code> → chained ternary</div>
+          <CodeWindow title="example.kiw">class="&#123;class(&quot;btn&quot;, variant: &quot;primary&quot;, size: &quot;md&quot;, class)&#125;"
+&#123;title ?? "Untitled"&#125;
+&#123;course.Lessons[0].Slug&#125;
+rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;</CodeWindow>
+          <div class="grid gap-2 text-xs text-muted">
+            <div><Code>&#123;title ?? "Untitled"&#125;</Code> — fallback coalescing</div>
+            <div><Code>&#123;course.Lessons[0].Slug&#125;</Code> — bracket indexing</div>
+            <div><Code>rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;</Code> — chained ternary</div>
           </div>
         </Card>
 
