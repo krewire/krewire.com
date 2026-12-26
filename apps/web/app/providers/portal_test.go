@@ -3,7 +3,9 @@ package providers_test
 import (
 	"context"
 	"net/http"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	portalcfg "github.com/krewire/krewire.com/apps/web/app/config"
@@ -57,6 +59,17 @@ func TestKrewireComApp(t *testing.T) {
 			home := client.Get("/")
 			client.AssertStatus(home, http.StatusOK)
 			client.AssertContains(home, "Krewire")
+			client.AssertContains(home, `data-site-hero-badge`)
+			client.AssertContains(home, `badge-primary`)
+			client.AssertContains(home, `badge-text`)
+
+			js, err := os.ReadFile(filepath.Join(siteRoot, "public", "assets", "site-config.js"))
+			if err != nil {
+				t.Fatalf("read site-config.js: %v", err)
+			}
+			if !strings.Contains(string(js), `setBadgeText("[data-site-hero-badge]"`) {
+				t.Fatalf("site-config.js must update hero badge via setBadgeText to preserve <Badge> markup")
+			}
 		})
 	})
 }

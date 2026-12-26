@@ -14,6 +14,18 @@
     if (el) el.textContent = value;
   }
 
+  function setBadgeText(selector, value) {
+    if (typeof value !== "string" || !value.trim()) return;
+    var el = document.querySelector(selector);
+    if (!el) return;
+    var inner = el.querySelector(".badge-text");
+    if (inner) {
+      inner.textContent = value;
+    } else {
+      el.textContent = value;
+    }
+  }
+
   function setLink(selector, label, url) {
     var el = document.querySelector(selector);
     if (!el) return;
@@ -29,7 +41,7 @@
       return;
     }
     bar.hidden = false;
-    setText("[data-site-announcement-badge]", ann.badge || "NEW");
+    setBadgeText("[data-site-announcement-badge]", ann.badge || "NEW");
     setText("[data-site-announcement-message]", ann.message);
     var link = bar.querySelector("[data-site-announcement-link]");
     var href = safeURL(ann.link_url);
@@ -123,7 +135,7 @@
     if (!cfg || typeof cfg !== "object") return;
     renderAnnouncement(cfg.announcement);
     if (cfg.hero) {
-      setText("[data-site-hero-badge]", cfg.hero.badge);
+      setBadgeText("[data-site-hero-badge]", cfg.hero.badge);
       setText("[data-site-hero-prefix]", cfg.hero.title_prefix);
       setText("[data-site-hero-highlight]", cfg.hero.title_highlight);
       setText("[data-site-hero-subtitle]", cfg.hero.subtitle);
