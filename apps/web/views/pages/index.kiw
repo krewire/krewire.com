@@ -1,6 +1,6 @@
 ---
 title: "Krewire — One Ecosystem. Every Workload."
-description: "Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable."
+description: "Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, modular libraries, zero lock-in."
 layout: Landing
 ---
 

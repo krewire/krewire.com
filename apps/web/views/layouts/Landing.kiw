@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>{title}</title>
-    <meta name="description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
+    <meta name="description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, modular libraries, zero lock-in.">
     <link rel="canonical" href={url('web')}>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -17,7 +17,7 @@
     <!-- OpenGraph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="{title}">
-    <meta property="og:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
+    <meta property="og:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, modular libraries, zero lock-in.">
     <meta property="og:image" content={url('web', '/assets/images/krewire-with-mark-h-dark.png')}>
     <meta property="og:url" content={url('web')}>
     <meta property="og:site_name" content="Krewire">
@@ -25,7 +25,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{title}">
-    <meta name="twitter:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, open source, and self-hostable.">
+    <meta name="twitter:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, modular libraries, zero lock-in.">
     <script src={asset('site-config.js')} defer></script>
 
   </head>

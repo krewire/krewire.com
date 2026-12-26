@@ -13,6 +13,6 @@
   "team_uc1": "Move slow work out of the request path → worker",
   "team_uc2": "Add a headless service next to an existing app → service",
   "team_uc3": "Deploy to a VPS with systemd → krew deploy",
-  "secondary": "Also relevant to learners and educators, open-source maintainers, and organizations evaluating self-hostable tooling.",
+  "secondary": "Also relevant to learners and educators, open-source maintainers, and organizations evaluating portable, zero-lock-in tooling.",
   "cta": "All audiences & use cases →"
 }

@@ -52,8 +52,8 @@
         <div class="text-xs md:text-sm text-muted mt-1">Fast, single-binary deployments</div>
       </div>
       <div>
-        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">Full Ownership</div>
-        <div class="text-xs md:text-sm text-muted mt-1">Deploy on any server or cloud</div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">Zero Lock-In</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Modular, portable across stacks</div>
       </div>
       <div>
         <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">1 CLI</div>
