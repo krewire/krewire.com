@@ -10,19 +10,19 @@ layout: Landing
   <div class="container relative">
     <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-12 lg:gap-16">
       <div class="min-w-0 flex flex-col items-start gap-6">
-        <Badge Variant="primary" dot=true>OPEN SOURCE · SELF-HOSTABLE</Badge>
+        <span data-site-hero-badge><Badge Variant="primary" dot=true>OPEN SOURCE · SELF-HOSTABLE</Badge></span>
         <h1 class="font-extrabold tracking-tight leading-tight text-fg m-0" style="font-size:clamp(34px, 5.2vw, 56px); letter-spacing:-0.035em;">
-          One Ecosystem.<br><span class="text-primary">Every Workload.</span>
+          <span data-site-hero-prefix>One Ecosystem.</span><br><span class="text-primary" data-site-hero-highlight>Every Workload.</span>
         </h1>
-        <p class="text-base md:text-lg text-muted leading-relaxed m-0 max-w-xl">
+        <p class="text-base md:text-lg text-muted leading-relaxed m-0 max-w-xl" data-site-hero-subtitle>
           Build, deploy, and manage web apps, APIs, and team tools from one cohesive platform. Install once and ship with <Code>krew</Code>.
         </p>
-        <div class="w-full max-w-lg">
+        <div class="w-full max-w-lg" data-site-hero-install>
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button>
-          <Button Variant="secondary" Size="lg" Href={url('docs')}>Documentation</Button>
+          <a data-site-hero-primary href={url('docs', '/getting-started')} class="btn btn-primary btn-lg">Get Started</a>
+          <a data-site-hero-secondary href={url('docs')} class="btn btn-secondary btn-lg">Documentation</a>
         </div>
       </div>
 
@@ -52,7 +52,7 @@ layout: Landing
     </div>
 
     <!-- Proof Strip -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-14 pt-10 border-t border-border-subtle">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-14 pt-10 border-t border-border-subtle" data-site-stats>
       <div>
         <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">5 Core Apps</div>
         <div class="text-xs md:text-sm text-muted mt-1">Dash · Note · Auth · Cloud · Course</div>
@@ -167,14 +167,14 @@ layout: Landing
       <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Ready to Use Out of the Box</h2>
       <p class="text-sm md:text-base text-muted m-0">Use the tools you need individually or together across your team.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-site-products>
       <a href={url('dash')} class="card p-6 flex flex-col gap-2 no-underline">
         <span class="text-xs font-mono font-bold text-primary">WORKSPACE</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Dash</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Access connected Krewire apps, check service status, and organize quick workspace notes.</p>
       </a>
       <a href={url('note')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">COLLABORATION <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
+        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">COLLABORATION <span class="badge badge-neutral">BETA</span></span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Note</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Shared team documents with block editing and Markdown export.</p>
       </a>
@@ -184,12 +184,12 @@ layout: Landing
         <p class="text-sm text-muted leading-relaxed m-0">Single sign-on, MFA, and role-based access control for your apps.</p>
       </a>
       <a href={url('cloud')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">HOSTING <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
+        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">HOSTING <span class="badge badge-neutral">BETA</span></span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Cloud</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Deploy containers, scheduled jobs, and custom-domain services easily.</p>
       </a>
       <a href={url('course')} class="card p-6 flex flex-col gap-2 no-underline">
-        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">LEARNING <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider" style="background:#0f172a;color:#f8fafc;border:1px solid #1e3a8a;">BETA</span></span>
+        <span class="text-xs font-mono font-bold text-primary flex items-center gap-2">LEARNING <span class="badge badge-neutral">BETA</span></span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Course</h3>
         <p class="text-sm text-muted leading-relaxed m-0">Guided courses, quizzes, and certificates in English and Indonesian.</p>
       </a>
@@ -220,7 +220,7 @@ layout: Landing
       <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Learn by Building</h2>
       <p class="text-sm md:text-base text-muted m-0">Follow practical courses in English and Bahasa Indonesia to go from setup to production.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10" data-site-courses>
       <a href={url('course', '/courses/krewire-fundamentals')} class="card p-6 flex flex-col gap-3 no-underline">
         <span class="text-xs font-mono font-bold text-primary">BEGINNER · 9 LESSONS</span>
         <h3 class="text-base font-bold text-fg m-0">Krewire Fundamentals</h3>
@@ -247,11 +247,11 @@ layout: Landing
 <!-- 6. FINAL CTA -->
 <section class="w-full py-16 md:py-24">
   <div class="container text-center max-w-2xl mx-auto">
-    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4">Start Building with Krewire</h2>
-    <p class="text-sm md:text-base text-muted mb-8">MIT licensed, open source, and ready to run on your own infrastructure.</p>
+    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4" data-site-cta-title>Start Building with Krewire</h2>
+    <p class="text-sm md:text-base text-muted mb-8" data-site-cta-subtitle>MIT licensed, open source, and ready to run on your own infrastructure.</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button>
-      <Button Variant="secondary" Size="lg" Href={url('open')}>Open Source</Button>
+      <a data-site-cta-primary href={url('docs', '/getting-started')} class="btn btn-primary btn-lg">Get Started</a>
+      <a data-site-cta-secondary href={url('open')} class="btn btn-secondary btn-lg">Open Source</a>
     </div>
   </div>
 </section>

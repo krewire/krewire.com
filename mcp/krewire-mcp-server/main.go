@@ -105,6 +105,7 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 		dashAPIURL: os.Getenv("DASH_API_URL"),
 		apiKey:     os.Getenv("KREWIRE_API_KEY"),
 	}).Mount(mux)
+	newSiteConfigRelay(os.Getenv("DASH_API_URL"), os.Getenv("KREWIRE_API_KEY")).Mount(mux)
 
 	ln, err := net.Listen("tcp", net.JoinHostPort(cfg.host, cfg.port))
 	if err != nil {
