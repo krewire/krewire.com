@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "cec45de794d96f7cffd593c70b529e9a6abdf97f",
+  "ui_revision": "c8055285bf833081e1088fa06c733c03b25cd723",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -23,7 +23,7 @@
       "name": "Alert",
       "category": "Feedback",
       "file": "Alert.kiw",
-      "sha256": "f6cfec4f9c3e24dba22463b84d84d44210424fe076a7b577d611c8a0cd9a6862",
+      "sha256": "53bc0471b67036fc26bc16db09928724b98b52a0ce371b85984995067641dc61",
       "metadata": true
     },
     {
@@ -58,7 +58,7 @@
       "name": "Badge",
       "category": "Atoms",
       "file": "Badge.kiw",
-      "sha256": "391a297147b6e2e6d28988564e9be609a0d0a689ef19aa55c8e9615616f475a6",
+      "sha256": "1d15bddf9f699c8798374dc21d9f3b8dff185ab3be03809ea2729920d0eaff23",
       "metadata": true
     },
     {
@@ -100,7 +100,7 @@
       "name": "Button",
       "category": "Atoms",
       "file": "Button.kiw",
-      "sha256": "f28985201ad39e7cf3fa99008951a4e43efa1a8c18151cd2e3b0caed7cca7f85",
+      "sha256": "433279896c30ccf3e5fbc2bcd08ce84b59cebe13a1b319dcaeafe76ba93dc2fd",
       "metadata": true
     },
     {

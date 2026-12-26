@@ -351,6 +351,7 @@ layout: Landing
             <Badge Variant="primary">Primary</Badge>
             <Badge Variant="secondary">Secondary</Badge>
             <Badge Variant="success">Success</Badge>
+            <Badge Variant="info">Info</Badge>
             <Badge Variant="warning">Warning</Badge>
             <Badge Variant="error">Error</Badge>
             <Badge Variant="neutral">Neutral</Badge>
