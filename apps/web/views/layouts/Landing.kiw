@@ -121,7 +121,7 @@
         <div class="flex flex-wrap items-center gap-4">
           <a href="/privacy" class="text-muted hover:text-primary no-underline">Privacy Policy</a>
           <a href="/terms" class="text-muted hover:text-primary no-underline">Terms &amp; Conditions</a>
-          <span>Built with Krewire Ecosystem</span>
+          <span>Built with Krewire</span>
         </div>
       </div>
     </Footer>
