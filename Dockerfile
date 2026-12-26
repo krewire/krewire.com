@@ -7,10 +7,10 @@ COPY ui/ ./ui/
 COPY krew/ ./krew/
 COPY krewire.com/ ./krewire.com/
 
-RUN cd /src/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build cd /src/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew
 RUN rm -f /src/krewire.com/go.work /src/krewire.com/go.work.sum
-RUN cd /src/krewire.com/apps/mcp && GOWORK=off CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./cmd/krewire-mcp-server
-RUN cd /src/krewire.com/apps/web && /bin/krew build --env production
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build cd /src/krewire.com/apps/mcp && GOWORK=off CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./cmd/krewire-mcp-server
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build cd /src/krewire.com/apps/web && /bin/krew build --env production
 
 # ── Stage 2: Serve Nginx + MCP ───────────────────────────────────────────────
 FROM nginx:alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2
