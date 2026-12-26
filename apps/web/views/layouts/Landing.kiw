@@ -26,19 +26,9 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="Build, deploy, and manage web apps, APIs, and services in one Go-first ecosystem. One CLI, modular libraries, zero lock-in.">
-    <script src={asset('site-config.js')} defer></script>
 
   </head>
   <body class="relative w-full min-w-0 flex flex-col min-h-screen">
-
-    <!-- OPTIONAL DYNAMIC ANNOUNCEMENT BAR (managed via Dash /admin/site) -->
-    <div data-site-announcement hidden class="w-full bg-subtle border-b border-border-subtle">
-      <div class="container py-2 flex flex-wrap items-center justify-center gap-2 text-xs md:text-sm">
-        <span data-site-announcement-badge><Badge Variant="primary" Size="sm">NEW</Badge></span>
-        <span data-site-announcement-message class="text-fg font-medium"></span>
-        <a data-site-announcement-link href="/" hidden class="text-primary font-semibold no-underline">Learn more →</a>
-      </div>
-    </div>
 
     <!-- NAVBAR (Krewire UI component with site-specific slot content) -->
     <Navbar BrandName="Krewire" showSidebarToggle=false showLangToggle=true gitHubURL="https://github.com/krewire/krewire" actionHref={url('auth', '/login')} actionLabel="Sign In" version={version}>

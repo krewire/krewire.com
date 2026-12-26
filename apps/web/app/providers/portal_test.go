@@ -3,7 +3,6 @@ package providers_test
 import (
 	"context"
 	"net/http"
-	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -59,21 +58,16 @@ func TestKrewireComApp(t *testing.T) {
 			home := client.Get("/")
 			client.AssertStatus(home, http.StatusOK)
 			client.AssertContains(home, "Krewire")
-			client.AssertContains(home, `data-site-hero-badge`)
 			client.AssertContains(home, `badge-primary`)
 			client.AssertContains(home, `badge-text`)
 			client.AssertContains(home, `data-component="Button"`)
-			client.AssertContains(home, `Spec to production`)
+			client.AssertContains(home, `Spec to production · Zero lock-in`)
+			client.AssertContains(home, `Zero Lock-In`)
 			client.AssertContains(home, `<code class="code-window-code"><span class="k">package</span> main`)
 			client.AssertContains(home, "a.RegisterRoutes(")
 			client.AssertContains(home, "\t\tr.Get(")
-
-			js, err := os.ReadFile(filepath.Join(siteRoot, "public", "assets", "site-config.js"))
-			if err != nil {
-				t.Fatalf("read site-config.js: %v", err)
-			}
-			if !strings.Contains(string(js), `setBadgeText("[data-site-hero-badge]"`) {
-				t.Fatalf("site-config.js must update hero badge via setBadgeText to preserve <Badge> markup")
+			if strings.Contains(home.Body.String(), "site-config.js") {
+				t.Fatal("home page must not load legacy site-config.js DOM override script")
 			}
 		})
 	})
