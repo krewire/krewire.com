@@ -7,6 +7,7 @@ COPY krew/ ./krew/
 COPY krewire.com/ ./krewire.com/
 
 RUN cd /src/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew
+RUN rm -f /src/krewire.com/go.work /src/krewire.com/go.work.sum
 RUN go work init ./krewire.com/mcp ./go/ai ./go/app ./go/async ./go/cache ./go/config ./go/core ./go/data ./go/infra ./go/mcp ./go/messaging ./go/observability ./go/runtime ./go/security ./go/testing ./go/tui ./go/ui ./go/util ./go/web
 RUN cd /src/krewire.com/mcp && CGO_ENABLED=0 go build -ldflags="-s -w" -o /bin/krewire-mcp-server ./krewire-mcp-server
 ARG BUILD_ENV=production

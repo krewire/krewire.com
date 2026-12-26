@@ -1,0 +1,30 @@
+<section id="course" class="w-full py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="mb-3"><Badge Variant="primary">LEARN</Badge></div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Learn by Building</h2>
+      <p class="text-sm md:text-base text-muted m-0">Follow practical courses in English and Bahasa Indonesia to go from setup to production.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10" data-site-courses>
+      <a href={url('course', '/courses/krewire-fundamentals')} class="card p-6 flex flex-col gap-3 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">BEGINNER · 9 LESSONS</span>
+        <h3 class="text-base font-bold text-fg m-0">Krewire Fundamentals</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Set up your workspace, build routes, run tests, and package your first app.</p>
+      </a>
+      <a href={url('course', '/courses/go-clean-architecture')} class="card p-6 flex flex-col gap-3 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">INTERMEDIATE</span>
+        <h3 class="text-base font-bold text-fg m-0">Go Clean Architecture</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Structure reliable Go services that stay easy to test and maintain.</p>
+      </a>
+      <a href={url('course', '/search')} class="card p-6 flex flex-col gap-3 no-underline">
+        <span class="text-xs font-mono font-bold text-primary">EN &amp; ID</span>
+        <h3 class="text-base font-bold text-fg m-0">Quizzes &amp; Progress</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Search guides quickly, track completed lessons, and check what you learned.</p>
+      </a>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <Button Variant="primary" Size="lg" Href={url('course')}>Explore Courses</Button>
+      <Button Variant="secondary" Size="lg" Href={url('course', '/id')}>Mulai dalam Bahasa Indonesia</Button>
+    </div>
+  </div>
+</section>

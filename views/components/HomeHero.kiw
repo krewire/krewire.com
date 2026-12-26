@@ -1,0 +1,66 @@
+<section class="relative overflow-hidden w-full py-16 md:py-24 border-b border-border-subtle">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse 60% 50% at 20% 0%, rgba(57, 211, 83, 0.08), transparent 70%);"></div>
+  <div class="container relative">
+    <div class="flex flex-col lg:grid lg:grid-cols-2 lg:items-center gap-12 lg:gap-16">
+      <div class="min-w-0 flex flex-col items-start gap-6">
+        <span data-site-hero-badge><Badge Variant="primary" dot=true>OPEN SOURCE · SELF-HOSTABLE</Badge></span>
+        <h1 class="font-extrabold tracking-tight leading-tight text-fg m-0" style="font-size:clamp(34px, 5.2vw, 56px); letter-spacing:-0.035em;">
+          <span data-site-hero-prefix>One Ecosystem.</span><br><span class="text-primary" data-site-hero-highlight>Every Workload.</span>
+        </h1>
+        <p class="text-base md:text-lg text-muted leading-relaxed m-0 max-w-xl" data-site-hero-subtitle>
+          Build, deploy, and manage web apps, APIs, and team tools from one cohesive platform. Install once and ship with <Code>krew</Code>.
+        </p>
+        <div class="w-full max-w-lg" data-site-hero-install>
+          <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a data-site-hero-primary href={url('docs', '/getting-started')} class="btn btn-primary btn-lg">Get Started</a>
+          <a data-site-hero-secondary href={url('docs')} class="btn btn-secondary btn-lg">Documentation</a>
+        </div>
+      </div>
+
+      <div class="min-w-0 w-full">
+        <CodeWindow title="main.go">
+          <span class="k">package</span> main
+
+          <span class="k">import</span> (
+          <span class="s">"context"</span>
+          <span class="s">"net/http"</span>
+
+          <span class="s">"pkg.krewire.com/go/app"</span>
+          <span class="s">"pkg.krewire.com/go/web/router"</span>
+          )
+
+          <span class="k">func</span> <span class="f">main</span>() {
+          a := app.New(app.Config{Name: <span class="s">"my-app"</span>, Addr: <span class="s">":8080"</span>})
+          a.Route(<span class="k">func</span>(r *router.Router) {
+          r.Get(<span class="s">"/api/hello"</span>, <span class="k">func</span>(w http.ResponseWriter, _ *http.Request, _ router.Params) {
+          _, _ = w.Write([]<span class="k">byte</span>(<span class="s">"hello from krewire"</span>))
+          })
+          })
+          _ = a.Run(context.Background())
+          }
+        </CodeWindow>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-14 pt-10 border-t border-border-subtle" data-site-stats>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">5 Core Apps</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Dash · Note · Auth · Cloud · Course</div>
+      </div>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">Go-First</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Fast, single-binary deployments</div>
+      </div>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-fg tracking-tight">Self-Hostable</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Run on any server or cloud</div>
+      </div>
+      <div>
+        <div class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">1 CLI</div>
+        <div class="text-xs md:text-sm text-muted mt-1">Create, build, test, and deploy</div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section id="workflow" class="w-full py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="mb-3"><Badge Variant="primary">HOW IT WORKS</Badge></div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Ship in Three Steps</h2>
+      <p class="text-sm md:text-base text-muted m-0">One workflow takes you from a new project to production.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <Card Class="p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">01 · CREATE</span>
+        <h3 class="text-lg font-bold text-fg m-0">Start a Project</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Generate an API, web app, or worker with sensible defaults ready to run.</p>
+        <div class="mt-auto pt-3 border-t border-border-subtle"><Code>krew new my-app</Code></div>
+      </Card>
+      <Card Class="p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">02 · BUILD &amp; TEST</span>
+        <h3 class="text-lg font-bold text-fg m-0">Verify Locally</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Compile your app, bundle assets, and run checks in one place.</p>
+        <div class="mt-auto pt-3 border-t border-border-subtle"><Code>krew build &amp;&amp; krew test</Code></div>
+      </Card>
+      <Card Class="p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">03 · DEPLOY</span>
+        <h3 class="text-lg font-bold text-fg m-0">Go Live Anywhere</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Launch on your own infrastructure or Krewire Cloud when you are ready.</p>
+        <div class="mt-auto pt-3 border-t border-border-subtle"><Code>krew deploy --env prod</Code></div>
+      </Card>
+    </div>
+  </div>
+</section>

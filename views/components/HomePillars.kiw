@@ -1,0 +1,27 @@
+<section id="pillars" class="w-full bg-subtle py-16 md:py-24 border-b border-border-subtle">
+  <div class="container">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="mb-3"><Badge Variant="primary">WHY KREWIRE</Badge></div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-3">Secure, Sustainable, and Scalable</h2>
+      <p class="text-sm md:text-base text-muted m-0">Everything is designed to help your team ship safely and keep systems simple to run as you grow.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <Card Class="p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">01 · SECURE</span>
+        <h3 class="text-lg font-bold text-fg m-0">Safe Defaults</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Built-in SSO, role-based access control, and protected API defaults help you launch without assembling security from scratch.</p>
+      </Card>
+      <Card Class="p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">02 · SUSTAINABLE</span>
+        <h3 class="text-lg font-bold text-fg m-0">Fewer Moving Parts</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Manage projects, tests, and deployments with a single CLI and consistent conventions so small teams stay productive long term.</p>
+      </Card>
+      <Card Class="p-6 md:p-8 flex flex-col gap-4">
+        <span class="text-xs font-mono font-bold text-primary">03 · SCALABLE</span>
+        <h3 class="text-lg font-bold text-fg m-0">No Vendor Lock-in</h3>
+        <p class="text-sm text-muted leading-relaxed m-0">Deploy APIs, web apps, and workers on your own VPS, Kubernetes cluster, or Krewire Cloud while keeping full ownership of your data.</p>
+      </Card>
+    </div>
+  </div>
+</section>
