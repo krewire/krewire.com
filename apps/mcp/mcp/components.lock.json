@@ -1,9 +1,9 @@
 {
   "source": "github.com/krewire/ui/web/components",
   "ui_version": "0.2.0",
-  "ui_revision": "6a7f16e08e6cf64be690aed1bc4bf8d2acf9edd2",
+  "ui_revision": "fc77a4c675d46312f4d95e2b9cdce95ea1e120e2",
   "manifest_version": 1,
-  "count": 107,
+  "count": 108,
   "components": [
     {
       "name": "Accordion",
@@ -416,6 +416,13 @@
       "category": "Atoms",
       "file": "Preloader.kiw",
       "sha256": "481a7a568808fe6e8e44ec664eb92a0b47f3c2fc69cdbf41c98997d01b6b1d3c",
+      "metadata": true
+    },
+    {
+      "name": "Preview",
+      "category": "Data Display",
+      "file": "Preview.kiw",
+      "sha256": "83d80eb4c3a8dbee39ccf9f62b93e4bc5352f42e2e7f0685f4bea667d9508e15",
       "metadata": true
     },
     {
