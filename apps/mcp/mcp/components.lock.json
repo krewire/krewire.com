@@ -1,7 +1,7 @@
 {
   "source": "pkg.krewire.com/go/ui/components",
   "ui_version": "0.2.0",
-  "ui_revision": "ec29d9508973e35415ed73b133f44d3b6a37dc1e",
+  "ui_revision": "7616741388618ed220d945d69fc8f607d039afb3",
   "manifest_version": 1,
   "count": 107,
   "components": [
@@ -149,7 +149,7 @@
       "name": "CodeWindow",
       "category": "Data Display",
       "file": "CodeWindow.kiw",
-      "sha256": "3caccd7b22c96c0f0c94b01469c116a44da10b65d11a0c8ab8447bb4ed3c5d3a",
+      "sha256": "ca6112f49e2127b2cc4dad9f99f088daa035d1815c3ac49a39c1c7895b202dab",
       "metadata": true
     },
     {
