@@ -14,8 +14,8 @@
           <Terminal Command="curl -fsSL https://krewire.com/scripts/install.sh | sh" Class="w-full" />
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a data-site-hero-primary href={url('docs', '/getting-started')} class="btn btn-primary btn-lg">Get Started</a>
-          <a data-site-hero-secondary href={url('docs')} class="btn btn-secondary btn-lg">Documentation</a>
+          <span data-site-hero-primary><Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button></span>
+          <span data-site-hero-secondary><Button Variant="secondary" Size="lg" Href={url('docs')}>Documentation</Button></span>
         </div>
       </div>
 

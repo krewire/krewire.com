@@ -34,7 +34,7 @@
     <!-- OPTIONAL DYNAMIC ANNOUNCEMENT BAR (managed via Dash /admin/site) -->
     <div data-site-announcement hidden class="w-full bg-subtle border-b border-border-subtle">
       <div class="container py-2 flex flex-wrap items-center justify-center gap-2 text-xs md:text-sm">
-        <span data-site-announcement-badge class="badge badge-primary">NEW</span>
+        <span data-site-announcement-badge><Badge Variant="primary" Size="sm">NEW</Badge></span>
         <span data-site-announcement-message class="text-fg font-medium"></span>
         <a data-site-announcement-link href="/" hidden class="text-primary font-semibold no-underline">Learn more →</a>
       </div>
@@ -48,23 +48,23 @@
       <Dropdown label="Products" variant="ghost">
         <a href={url('dash')} class="dropdown-item">
           <span class="item-label font-semibold">Krewire Dash</span>
-          <span class="badge badge-muted item-badge">Workspace</span>
+          <Badge Variant="neutral" Size="sm" Class="item-badge">Workspace</Badge>
         </a>
         <a href={url('note')} class="dropdown-item">
           <span class="item-label font-semibold">Krewire Note</span>
-          <span class="badge badge-muted item-badge">Notes</span>
+          <Badge Variant="neutral" Size="sm" Class="item-badge">Notes</Badge>
         </a>
         <a href={url('cloud')} class="dropdown-item">
           <span class="item-label font-semibold">Krewire Cloud</span>
-          <span class="badge badge-muted item-badge">PaaS</span>
+          <Badge Variant="neutral" Size="sm" Class="item-badge">PaaS</Badge>
         </a>
         <a href={url('auth')} class="dropdown-item">
           <span class="item-label font-semibold">Krewire Auth</span>
-          <span class="badge badge-muted item-badge">IAM</span>
+          <Badge Variant="neutral" Size="sm" Class="item-badge">IAM</Badge>
         </a>
         <a href={url('course')} class="dropdown-item">
           <span class="item-label font-semibold">Krewire Course</span>
-          <span class="badge badge-muted item-badge">Learn</span>
+          <Badge Variant="neutral" Size="sm" Class="item-badge">Learn</Badge>
         </a>
       </Dropdown>
 

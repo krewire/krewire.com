@@ -27,9 +27,18 @@
   }
 
   function setLink(selector, label, url) {
-    var el = document.querySelector(selector);
+    var root = document.querySelector(selector);
+    if (!root) return;
+    var el = root.tagName === "A" ? root : root.querySelector("a");
     if (!el) return;
-    if (typeof label === "string" && label.trim()) el.textContent = label;
+    if (typeof label === "string" && label.trim()) {
+      var text = el.querySelector(".btn-text");
+      if (text) {
+        text.textContent = label;
+      } else {
+        el.textContent = label;
+      }
+    }
     var href = safeURL(url);
     if (href) el.setAttribute("href", href);
   }

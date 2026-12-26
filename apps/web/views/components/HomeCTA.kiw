@@ -3,8 +3,8 @@
     <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-fg mb-4" data-site-cta-title>Start Building with Krewire</h2>
     <p class="text-sm md:text-base text-muted mb-8" data-site-cta-subtitle>MIT licensed, open source, and ready to run on your own infrastructure.</p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <a data-site-cta-primary href={url('docs', '/getting-started')} class="btn btn-primary btn-lg">Get Started</a>
-      <a data-site-cta-secondary href={url('open')} class="btn btn-secondary btn-lg">Open Source</a>
+      <span data-site-cta-primary><Button Variant="primary" Size="lg" Href={url('docs', '/getting-started')}>Get Started</Button></span>
+      <span data-site-cta-secondary><Button Variant="secondary" Size="lg" Href={url('open')}>Open Source</Button></span>
     </div>
   </div>
 </section>
