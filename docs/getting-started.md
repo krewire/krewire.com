@@ -12,12 +12,26 @@ This guide walks you through setting up, running, and contributing to **`krewire
      curl -fsSL https://krewire.com/scripts/install.sh | sh
      ```
 
-   - Or build locally from the `krew` and `go` repositories (via `go.work`):
+   - Or build the canonical CLI from source. Krew builds with `GOWORK=off`
+     against the sibling checkouts named by the `replace ... => ../<repo>/...`
+     directives in its own `go.mod` (today `krewire/go` and `krewire/ui`; no
+     other repository is needed). `scripts/sh/install-krew.sh` reads those
+     directives, clones `krew` plus exactly those siblings, and builds
+     `./cmd/krew` (with a `kiw` alias). Pointing the workspace at the parent of
+     this checkout also provides the `../../../go` and `../../../ui` siblings
+     that `apps/web` and `apps/mcp` replace against:
      ```bash
+     KREW_WORKSPACE=.. scripts/sh/install-krew.sh
+     export PATH="$(cd .. && pwd)/bin:$PATH"
+     ```
+
+     The manual equivalent is:
+     ```bash
+     cd ..
      git clone https://github.com/krewire/go.git
+     git clone https://github.com/krewire/ui.git
      git clone https://github.com/krewire/krew.git
-     cd krew
-     CGO_ENABLED=0 go build -o ../bin/krew ./cmd/krew
+     (cd krew && GOWORK=off CGO_ENABLED=0 go build -o ../bin/krew ./cmd/krew)
      ```
 
    - Verify installation:
@@ -34,10 +48,13 @@ This guide walks you through setting up, running, and contributing to **`krewire
 
 ### 1. Build Static Output
 
-Generate the complete static website into `.krewire/build/`:
+Generate the complete static website into `apps/web/.krewire/build/`. The root
+`go.work` also lists private sibling repositories, so build with `GOWORK=off`
+(as the `Dockerfile` does) when they are not checked out:
 
 ```bash
-krew build
+cd apps/web
+GOWORK=off krew build --env production
 ```
 
 The build pipeline performs:
