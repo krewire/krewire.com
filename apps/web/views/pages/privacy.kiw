@@ -1,0 +1,67 @@
+---
+title: "Privacy Policy — Krewire"
+description: "How Krewire collects, uses, and protects your data across the Krewire ecosystem."
+layout: Landing
+---
+
+<section class="w-full py-16 md:py-24">
+  <div class="container max-w-3xl mx-auto">
+    <div class="mb-8 pb-6 border-b border-border-subtle">
+      <div class="mb-3"><Badge Variant="primary">LEGAL</Badge></div>
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-fg m-0 mb-2">Privacy Policy</h1>
+      <p class="text-sm text-muted m-0">Effective date: December 25, 2026</p>
+    </div>
+
+    <div class="flex flex-col gap-6 text-sm md:text-base text-muted leading-relaxed">
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">1. Scope</h2>
+        <p class="m-0">This Privacy Policy explains how Krewire collects, uses, stores, and protects information when you use Krewire websites and hosted services, including Krewire Dash, Krewire Note, Krewire Auth, Krewire Cloud, Krewire Course, Krewire Registry, and Krewire MCP endpoints.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">2. Information We Collect</h2>
+        <p class="m-0 mb-2">We collect only the information needed to operate, secure, and improve the services you use:</p>
+        <ul class="m-0 pl-5 flex flex-col gap-1">
+          <li><strong class="text-fg">Account &amp; Identity Data:</strong> Name, email address, authentication credentials, multi-factor settings, roles, and API key metadata managed in Krewire Auth.</li>
+          <li><strong class="text-fg">Workspace &amp; Content Data:</strong> Workspaces, notes, pages, deployments, course progress, and uploaded media that you choose to create or store.</li>
+          <li><strong class="text-fg">Security &amp; Diagnostic Logs:</strong> IP address, user agent, request timestamps, audit events, and service health telemetry used to protect accounts and keep services reliable.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">3. How We Use Information</h2>
+        <ul class="m-0 pl-5 flex flex-col gap-1">
+          <li>Authenticate you across Krewire services and enforce role-based access control.</li>
+          <li>Deliver, maintain, and improve workspaces, deployments, learning tools, and APIs.</li>
+          <li>Detect, prevent, and respond to security incidents, abuse, or unauthorized access.</li>
+          <li>Communicate important service updates, security notices, or account alerts.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">4. Cookies &amp; SSO Sessions</h2>
+        <p class="m-0">Krewire uses essential HTTP-only session cookies (such as <Code>krewire_session</Code>) and CSRF tokens strictly to keep you signed in securely across <Code>*.krewire.com</Code> subdomains and protect form submissions. We do not sell personal data or use third-party advertising trackers.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">5. Data Retention &amp; Deletion</h2>
+        <p class="m-0">We retain account and workspace data for as long as your account remains active or as required to provide the service and comply with legal obligations. You may revoke API keys, end active sessions, export your content, or request account deletion at any time.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">6. Security Practices</h2>
+        <p class="m-0">We protect data using encrypted transport (HTTPS/TLS), hashed credentials and API tokens, strict tenant isolation, and tamper-evident audit logging. No online system can guarantee absolute security, so we encourage enabling multi-factor authentication and safeguarding your API keys.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">7. Your Rights</h2>
+        <p class="m-0">Depending on your jurisdiction, you may request access to, correction of, export of, or deletion of your personal information, as well as object to or restrict certain processing activities.</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-fg m-0 mb-2">8. Contact</h2>
+        <p class="m-0">For privacy inquiries or data requests, contact us at <a href="mailto:support@krewire.com" class="text-primary no-underline">support@krewire.com</a>.</p>
+      </section>
+    </div>
+  </div>
+</section>

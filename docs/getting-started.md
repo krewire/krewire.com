@@ -9,18 +9,15 @@ This guide walks you through setting up, running, and contributing to **`krewire
 1. **`krew` CLI**: The unified developer toolchain and CLI driver.
    - Install using the official installer:
      ```bash
-     curl -fsSL https://krewire.com/install.sh | bash
+     curl -fsSL https://krewire.com/scripts/install.sh | sh
      ```
 
-   - Or install via Go:
+   - Or build locally from the `krew` and `go` repositories (via `go.work`):
      ```bash
-     go install github.com/krewire/krew/cmd/krew@latest
-     ```
-
-   - Or build locally from the `krew` repository:
-     ```bash
-     cd https://github.com/krewire/krew
-     go build -o ../bin/krew ./cmd/krew
+     git clone https://github.com/krewire/go.git
+     git clone https://github.com/krewire/krew.git
+     cd krew
+     CGO_ENABLED=0 go build -o ../bin/krew ./cmd/krew
      ```
 
    - Verify installation:
@@ -45,11 +42,9 @@ krew build
 
 The build pipeline performs:
 
-- Route generation from `pages/*.kiw` using layouts in `layouts/`.
-- Markdown compilation of `content/en/docs/**/*.md` into `/docs/...` via `book`.
-- Markdown compilation of `content/id/docs/**/*.md` into `/id/docs/...` via `book`.
+- Route generation from `views/pages/*.kiw` using layouts in `views/layouts/`.
 - Scoped CSS compilation for all `.kiw` component styles.
-- Automatic asset copying and bundling from `public/` into `.krewire/build/assets/`.
+- Automatic asset copying and bundling from `public/` into `.krewire/build/local/assets/`.
 
 ### 2. Live Preview Server
 
@@ -70,8 +65,8 @@ By default, the server listens at `http://localhost:8080`. You can configure the
 Pages and layouts use Krewire's `.kiw` single-file component format:
 
 - **YAML Frontmatter**: Metadata declared at the top between `---` delimiters.
-- **Scoped Styling**: `<style>` tags are automatically scoped with unique `data-kiw-*` attributes.
-- **Components**: Reusable components in `components/` can be invoked using custom tags (e.g. `<SearchModal />`, `<Navbar />`, `<Footer />`).
+- **Scoped Styling**: `<style>` tags are automatically scoped with unique `data-kui-*` attributes.
+- **Components**: Reusable components in `views/components/` can be invoked using custom tags (e.g. `<Navbar />`, `<Footer />`, `<TabbedCode />`).
 - **Markdown Blocks**: Embed markdown directly inside template files using `<markdown>...</markdown>`.
 
 Example page template (`pages/example.kiw`):
@@ -99,25 +94,7 @@ layout: "Landing"
 
 ## Editing Documentation Content
 
-The official documentation lives under `content/`:
-
-- **English**: `content/en/docs/`
-- **Indonesian**: `content/id/docs/`
-
-Files are organized with numbered prefixes for hierarchical ordering (e.g., `01-overview`, `02-getting-started`, `06-ui`).
-
-When adding or updating docs:
-
-1. **Maintain 1:1 Parity**: Ensure every document in `content/en/docs/` has an identical counterpart in `content/id/docs/`.
-2. **Preserve Frontmatter**: Maintain frontmatter metadata (`title`, `description`).
-3. **Verify Parity**:
-   ```bash
-   python3 scripts/py/check-i18n-parity.py
-   ```
-4. **Rebuild & Verify**:
-   ```bash
-   krew build
-   ```
+The official documentation is hosted at [https://docs.krewire.com](https://docs.krewire.com) and maintained in the [krewire docs repository](https://github.com/krewire/krewire/tree/main/apps/docs) with 1:1 bilingual parity between English and Indonesian.
 
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end smoke test for the remote Krewire MCP server (stdlib only).
+"""End-to-end smoke test for the remote Krewire MCP server (minimal dependency).
 
 Local (CI):    scripts/py/mcp-smoke.py --binary ./krewire-mcp-server --docs content
 Deployed:      scripts/py/mcp-smoke.py --url https://krewire.com/mcp

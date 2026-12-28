@@ -49,32 +49,24 @@ It is built as an end-to-end reference implementation for the **`site`** workloa
 - Parses YAML frontmatter, scoped `<style>` blocks, inline `<markdown>`, and custom tags.
 - Injects standard page context into layouts and templates:
   - `.Title`, `.Description`: Page metadata.
-  - `.Version`: Propagated from directory conventions (SSOT: `v0.2.3`).
+  - `.Version`: Propagated from directory conventions (SSOT: `v0.3.0`).
   - `.Nav`: Navigation links configured via directory conventions or CLI flags.
 
-### 2. Documentation Book Subsystem (`book`)
-- Configured via `book:` block via directory conventions or CLI flags (`mount: "/docs"`, `toc: true`).
-- Parses markdown manuscripts from `content/en/docs/` and `content/id/docs/`.
-- Automatically extracts headings to generate hierarchical tables of contents with independent subchapter toggle states.
-- Generates HTML pages rendered through `layouts/Docs.kiw`.
-- Mounts default English documentation under `/docs/` and localized Indonesian documentation under `/id/docs/`.
+### 2. Documentation Portal (`docs.krewire.com`)
+- Long-form documentation is served at [https://docs.krewire.com](https://docs.krewire.com) (source: [github.com/krewire/krewire](https://github.com/krewire/krewire/tree/main/apps/docs)), with English at `/` and Indonesian at `/id/`.
+- `krewire.com` focuses on the public landing page, MCP overview, and interactive UI component previews, linking outward to [https://docs.krewire.com](https://docs.krewire.com).
 
 ### 3. Asset Injection & Bundling
 - Controlled by `auto_assets.bundle: true` via directory conventions or CLI flags.
 - All CSS and JS files in `public/assets/` are automatically bundled and injected into `<head>`:
-  - Scoped CSS rules prevent style leaks across components (`data-kiw-*`).
+  - Scoped CSS rules prevent style leaks across components (`data-kui-*`).
   - Cache-busting queries (`?v=<version>`) are automatically appended based on `project.version`.
 
 ### 4. Client Search Subsystem
-- Documentation topics are indexed during build into search JSON manifests.
-- Handled at runtime by `components/SearchModal.kiw` and client scripts in `public/assets/krewire.js`.
-- Fast, client-side modal search with keyboard shortcuts (`Cmd/Ctrl + K`) supporting both English and Indonesian documents.
+- Documentation search is hosted alongside the documentation portal at [https://docs.krewire.com](https://docs.krewire.com).
 
 ### 5. UI Component Previews & Playground
-- Contains 102 single-file `.kiw` components in the Krewire UI design system (`ui/components` of `krewire/go`, module `pkg.krewire.com/go/ui`).
-- Interactive live previews for core components (`Button`, `Badge`, `Input`, `Card`, `Modal`, `Tabs`, `Alert`) are statically generated via `scripts/py/gen-ui-previews.py`.
-- Previews feature live light/dark theme toggles and one-click copyable `.kiw` component and usage snippets.
-- Accessible at `/ui/playground` and embedded directly in component documentation pages.
+- Component documentation, live previews, and playground have moved to [https://ui.krewire.com](https://ui.krewire.com), backed by the standalone [`github.com/krewire/ui`](https://github.com/krewire/ui) repository (`web/components`, `css`, `kiw`, `ts`, `tui`).
 
 ### 6. Internationalization (i18n) & Parity Pipeline
 - Configured via directory conventions or CLI flags (`locales: ["en", "id"]`, `default_locale: "en"`).
@@ -117,26 +109,21 @@ The official portal balances static site generation with production runtime daem
 
 ---
 
-## Dual Production Deployment Pathways
+## Production Deployment
 
-The repository employs two distinct deployment pathways:
+Build the static site with `krew build`, then rebuild the `krewire-web` container from the workspace root:
 
-1. **Standard Production Release (SemVer)**:
-   - Triggered exclusively by pushing stable SemVer Git tags (`vX.Y.Z` or `vX.Y.Z-lts*`) on `main`.
-   - Workflow: [`.github/workflows/deploy.yaml`](../.github/workflows/deploy.yaml).
-   - Generates production static build, verifies health checks, and deploys container.
+```bash
+docker compose up -d --build --quiet-pull
+```
 
-2. **Emergency Hotfix Deployment (Fast-Track Bypass)**:
-   - Bypasses tag requirements and standard multi-stage approval.
-   - Pushed directly to the dedicated `hotfix` branch (`git checkout hotfix && git merge main --ff-only && git push origin hotfix`).
-   - Workflow: [`.github/workflows/hotfix.yaml`](../.github/workflows/hotfix.yaml).
-   - **Automated Rollback Guarantee**: If container health checks or live smoke tests fail, the workflow immediately rolls back to the last known stable production image (`krewire-web:stable`).
+The container health check verifies that Nginx serves the site and the MCP documentation index is ready before the deployment is considered healthy.
 
 ---
 
 ## Nginx Production Runtime
 
-The container build defined in `Dockerfile` and `docker/nginx.conf` features:
+The container build defined in `Dockerfile` and `deploy/docker/nginx.conf` features:
 
 - Multi-stage build based on pinned `nginx:alpine` image.
 - Removal of default Nginx configuration to prevent configuration leaks.

@@ -9,7 +9,7 @@ This repository is **100% built with Krewire**, dogfooding the native `site` wor
 ## Repository Overview
 
 - **Workload Kind:** `site` (declared via directory conventions or CLI flags).
-- **Current Version:** `v0.2.3` (single source of truth via directory conventions or CLI flags).
+- **Current Version:** `v0.3.0` (single source of truth via directory conventions or CLI flags).
 - **Build Engine:** `krew build` driven by `ui/kiw`, `book`, and `web/ssg`.
 - **Runtime Model:** Pure static assets emitted into `.krewire/build/`, served locally via `krew serve` or in production via lightweight hardened Nginx containers.
 - **Go Module Requirement:** None (`go.mod` is not needed for `site` workloads).
@@ -21,23 +21,23 @@ This repository is **100% built with Krewire**, dogfooding the native `site` wor
 
 ```text
 krewire.com/
-├── pages/                 # File-based routes (index.kiw → /)
-├── layouts/               # SSG layouts (Landing.kiw, Docs.kiw)
-├── components/            # Reusable .kiw components (Navbar, Footer, SearchModal, etc.)
+├── views/
+│   ├── layouts/           # SSG layouts (Landing.kiw, Preview.kiw, Redirect.kiw)
+│   ├── pages/             # File-based routes (index.kiw, mcp.kiw, ui/preview/*.kiw)
+│   └── components/        # Reusable .kiw components (Navbar, Footer, etc.)
 ├── content/               # Markdown documentation collections
 │   ├── en/docs/           # English documentation manuscripts (134 documents)
 │   └── id/docs/           # Indonesian documentation manuscripts (134 documents)
 ├── lang/                  # i18n translation dictionaries (en.json, id.json)
 ├── public/                # Static assets (images, logos, fonts, CSS, client JS)
 ├── scripts/               # Quality assurance and automation scripts
-│   ├── check-i18n-parity.py   # Validates 1:1 file parity between en and id docs
-│   ├── sync-i18n.py           # Validates and syncs translation dictionaries
-│   ├── gen-ui-previews.py     # Generates interactive UI previews for components
-│   └── archive-docs-version.sh# Historical version archiving utility
+│   ├── py/sync-i18n.py           # Validates and syncs translation dictionaries
+│   ├── py/gen-ui-previews.py     # Generates interactive UI previews for components
+│   └── py/mcp-smoke.py           # Smoke checks for the public MCP server
 ├── examples/              # Companion tutorial projects
 │   └── todo-app/          # Fullstack app tutorial companion code
 ├── ui/                    # UI component playground and variant previews
-├── docker/                # Production web server configs (nginx.conf)
+├── deploy/docker/         # Production web server configs (nginx.conf, entrypoint.sh)
 ├── Dockerfile             # Multi-stage production container build
 ├── docs/                  # Contributor and developer guides (this folder)
 ├── CONTRIBUTING.md        # Public contribution guide

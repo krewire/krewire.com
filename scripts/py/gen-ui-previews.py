@@ -12,7 +12,8 @@ template engine.
 
 With `--kui <path to ui/ of a krewire/go checkout>` (krewire/go absorbed the
 former krewire/ui repository) the script also copies the raw component sources
-to `public/ui/source/<Name>.kiw.txt`, which back the "Copy .kiw Component"
+to `public/ui/registry/<slug>.json` (plus `index.json`), following the
+per-component static JSON registry standard used by the "Copy .kiw Component"
 button. Use the same revision that the `krew` binary building the site was
 compiled against (CI builds krew with krewire/go@main).
 
@@ -23,13 +24,13 @@ Usage:
 """
 
 import html
+import json
 import os
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAGES = os.path.join(ROOT, "pages", "ui", "preview")
-SOURCES = os.path.join(ROOT, "public", "ui", "source")
+PAGES = os.path.join(ROOT, "apps", "web", "views", "pages", "ui", "preview")
+SOURCES = os.path.join(ROOT, "apps", "web", "public", "ui", "registry")
 
 # Each entry: slug, component name, axes (ordered), default selection, and a
 # function returning the .kiw usage snippet for one combination. Axis names are
@@ -109,10 +110,10 @@ SPEC = [
         "default": {"items": "three-tabs"},
         "usage": lambda c: (
             '<Tabs label="Project sections">\n'
-            + '  <button type="button" class="kiw-tab is-active" role="tab" aria-selected="true">Overview</button>\n'
-            + '  <button type="button" class="kiw-tab" role="tab" aria-selected="false">Deployments</button>\n'
+            + '  <button type="button" class="tab is-active" role="tab" aria-selected="true">Overview</button>\n'
+            + '  <button type="button" class="tab" role="tab" aria-selected="false">Deployments</button>\n'
             + (
-                '  <button type="button" class="kiw-tab" role="tab" aria-selected="false">Settings</button>\n'
+                '  <button type="button" class="tab" role="tab" aria-selected="false">Settings</button>\n'
                 if c["items"] == "three-tabs"
                 else ""
             )
@@ -187,9 +188,45 @@ def main():
 
     if kui:
         os.makedirs(SOURCES, exist_ok=True)
+        index_items = []
         for spec in SPEC:
             src = os.path.join(kui, "components", spec["name"] + ".kiw")
-            shutil.copyfile(src, os.path.join(SOURCES, spec["name"] + ".kiw.txt"))
+            with open(src, encoding="utf-8") as sf:
+                content = sf.read()
+            item = {
+                "name": spec["slug"],
+                "type": "krewire:ui",
+                "title": spec["name"],
+                "files": [
+                    {
+                        "path": f"components/{spec['name']}.kiw",
+                        "type": "krewire:component",
+                        "content": content,
+                    }
+                ],
+            }
+            item_path = os.path.join(SOURCES, spec["slug"] + ".json")
+            item_body = json.dumps(item, indent=2, ensure_ascii=False) + "\n"
+            cur_item = open(item_path, encoding="utf-8").read() if os.path.exists(item_path) else None
+            if cur_item != item_body:
+                stale.append(os.path.relpath(item_path, ROOT))
+                if not check:
+                    with open(item_path, "w", encoding="utf-8") as out:
+                        out.write(item_body)
+            index_items.append({
+                "name": spec["slug"],
+                "type": "krewire:ui",
+                "title": spec["name"],
+                "href": f"/ui/registry/{spec['slug']}.json",
+            })
+        index_path = os.path.join(SOURCES, "index.json")
+        index_body = json.dumps({"items": index_items}, indent=2, ensure_ascii=False) + "\n"
+        cur_index = open(index_path, encoding="utf-8").read() if os.path.exists(index_path) else None
+        if cur_index != index_body:
+            stale.append(os.path.relpath(index_path, ROOT))
+            if not check:
+                with open(index_path, "w", encoding="utf-8") as out:
+                    out.write(index_body)
 
     if check and stale:
         for p in stale:

@@ -1,16 +1,68 @@
+name: krewire-web
+
 services:
-  app:
+  web-api:
+    build:
+      context: ..
+      dockerfile: krewire.com/Dockerfile
+    image: krewire-web:latest
+    container_name: krewire-web-api
+    restart: unless-stopped
+    command: ["/usr/local/bin/krewire-mcp-server", "--port", "8088", "--host", "0.0.0.0", "--docs", "/usr/share/nginx/html/content"]
+    ports:
+      - "127.0.0.1:${WEB_API_PORT:-18090}:8088"
+    environment:
+      KREWIRE_LOG_DIR: /app/data/logs
+      AUTH_URL: "${AUTH_URL:-http://krewire-auth:8088}"
+      AUTH_PUBLIC_URL: "${AUTH_PUBLIC_URL:-https://auth.krewire.com}"
+      DASH_API_URL: "${DASH_API_URL:-http://krewire-dash-api:19000}"
+      KREWIRE_API_KEY: "${KREWIRE_API_KEY:-}"
+      MCP_ENFORCE_POLICY: "${MCP_ENFORCE_POLICY:-1}"
+      MCP_ALLOW_PAT: "${MCP_ALLOW_PAT:-1}"
+      MCP_REQUIRE_AUTH: "${MCP_REQUIRE_AUTH:-0}"
+      MCP_JWT_SECRET: "${MCP_JWT_SECRET:-}"
+      MCP_JWT_ISSUER: "${MCP_JWT_ISSUER:-https://auth.krewire.com}"
+      MCP_JWT_AUDIENCE: "${MCP_JWT_AUDIENCE:-krewire-mcp}"
+    volumes:
+      - krewire-logs:/app/data/logs
+    networks:
+      - krewire-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:8088/mcp/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  web:
     build:
       context: ..
       dockerfile: krewire.com/Dockerfile
     image: krewire-web:latest
     container_name: krewire-web
     restart: unless-stopped
+    command: ["nginx", "-g", "daemon off;"]
+    depends_on:
+      web-api:
+        condition: service_healthy
     ports:
       - "127.0.0.1:8090:80"
+    volumes:
+      - krewire-logs:/app/data/logs
+    networks:
+      - krewire-net
     healthcheck:
-      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1/ && wget --quiet --tries=1 --spider http://127.0.0.1/mcp/ready"]
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1/"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 5s
+
+networks:
+  krewire-net:
+    external: true
+    name: krewire-net
+
+volumes:
+  krewire-logs:
+    name: krewire-logs

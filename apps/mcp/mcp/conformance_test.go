@@ -1,0 +1,207 @@
+package mcp
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"testing/fstest"
+)
+
+func TestComponents_102CatalogParity(t *testing.T) {
+	cat := NewComponentCatalog()
+	count := cat.Count()
+	if count != 108 {
+		t.Fatalf("expected 108 components in authoritative catalog, got %d", count)
+	}
+
+	allComps := cat.List("")
+	if len(allComps) != 108 {
+		t.Fatalf("expected List(\"\") to return 108 components, got %d", len(allComps))
+	}
+
+	// Verify key components exist
+	for _, name := range []string{"Button", "Card", "Badge", "Alert", "Input", "Modal", "Table", "Tabs", "Navbar", "Footer"} {
+		comp, err := cat.Get(name)
+		if err != nil {
+			t.Fatalf("failed to get component %q: %v", name, err)
+		}
+		if comp.Name != name {
+			t.Errorf("expected component name %q, got %q", name, comp.Name)
+		}
+		if comp.Category == "" {
+			t.Errorf("expected non-empty category for %q", name)
+		}
+		if comp.Description == "" {
+			t.Errorf("expected non-empty description for %q", name)
+		}
+		if comp.Template == "" {
+			t.Errorf("expected template source populated for %q", name)
+		}
+	}
+
+	// Test category filtering
+	cats := cat.Categories()
+	if len(cats) == 0 {
+		t.Fatal("expected non-empty categories")
+	}
+	for _, c := range cats {
+		filtered := cat.List(c)
+		if len(filtered) == 0 {
+			t.Errorf("category %q returned 0 components", c)
+		}
+		for _, comp := range filtered {
+			if !strings.EqualFold(comp.Category, c) {
+				t.Errorf("component %q has category %q, want %q", comp.Name, comp.Category, c)
+			}
+		}
+	}
+
+	// Non-existent component
+	_, err := cat.Get("NonExistentComponent123")
+	if err == nil {
+		t.Fatal("expected error for non-existent component")
+	}
+}
+
+func TestEcosystem_ManifestProvenance(t *testing.T) {
+	manifest := GetEcosystemManifest()
+	if manifest.ManifestVersion == "" {
+		t.Error("expected non-empty ManifestVersion")
+	}
+	if manifest.LastVerified == "" {
+		t.Error("expected non-empty LastVerified")
+	}
+	if len(manifest.Repositories) != 11 {
+		t.Fatalf("expected 11 ecosystem repositories, got %d", len(manifest.Repositories))
+	}
+
+	repoMap := make(map[string]RepoInfo)
+	for _, r := range manifest.Repositories {
+		repoMap[r.Name] = r
+		if r.CanonicalURL == "" {
+			t.Errorf("repo %q missing CanonicalURL", r.Name)
+		}
+		if r.Status != "active" {
+			t.Errorf("repo %q has unexpected status %q", r.Name, r.Status)
+		}
+	}
+
+	// Verify all 11 canonical repositories
+	expectedRepos := []string{
+		"krewire", "hub", "krew", "tui", "ui", "cloud", "auth", "dash", "internal", "krewire.com", "krewire.github.io",
+	}
+	for _, name := range expectedRepos {
+		if _, ok := repoMap[name]; !ok {
+			t.Errorf("missing expected repository %q in ecosystem manifest", name)
+		}
+	}
+
+	// Verify rules
+	rules := GetArchitectureRules()
+	if len(rules) < 6 {
+		t.Errorf("expected at least 6 architectural rules, got %d", len(rules))
+	}
+}
+
+func TestSearchDocs_TokenBounded(t *testing.T) {
+	mockFS := fstest.MapFS{
+		"content/en/docs/01-overview/01-why.md": &fstest.MapFile{
+			Data: []byte(`---
+title: "Why Krewire"
+description: "Philosophy and motivation behind the ecosystem"
+tags:
+  - philosophy
+  - foundation
+---
+# Why Krewire
+Krewire is an end-to-end digital SDLC ecosystem in Go-first. It provides seamless fullstack engineering with zero CGO dependencies.
+This document has many lines of detailed explanations and tutorials that should not be transferred during a simple search operation.
+`),
+		},
+	}
+
+	idx, err := NewDocIndexer(mockFS)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	results := idx.Search("SDLC", "en", 5)
+	if len(results) == 0 {
+		t.Fatal("expected search match for 'SDLC'")
+	}
+
+	r := results[0]
+	if r.Title != "Why Krewire" {
+		t.Errorf("expected title 'Why Krewire', got %q", r.Title)
+	}
+	if r.Excerpt == "" {
+		t.Error("expected non-empty excerpt")
+	}
+	if len([]rune(r.Excerpt)) > 205 {
+		t.Errorf("excerpt too long (%d runes), expected <= 200", len([]rune(r.Excerpt)))
+	}
+
+	// Verify JSON serialization contains no "content" field
+	b, err := json.Marshal(r)
+	if err != nil {
+		t.Fatalf("failed to marshal SearchResult: %v", err)
+	}
+	var rawMap map[string]any
+	if err := json.Unmarshal(b, &rawMap); err != nil {
+		t.Fatalf("failed to unmarshal: %v", err)
+	}
+	if _, hasContent := rawMap["content"]; hasContent {
+		t.Error("SearchResult must NOT contain 'content' field in ordinary search results")
+	}
+}
+
+func TestHTTPTransport_MethodRestrictions(t *testing.T) {
+	srv := NewServer(createTestIndexer())
+	h := NewHTTPTransport(srv)
+	mux := http.NewServeMux()
+	h.Mount(mux, "/mcp")
+
+	// 1. /sse with POST must return 405
+	reqSSE := httptest.NewRequest(http.MethodPost, "/mcp/sse", nil)
+	wSSE := httptest.NewRecorder()
+	mux.ServeHTTP(wSSE, reqSSE)
+	if wSSE.Code != http.StatusMethodNotAllowed {
+		t.Errorf("expected 405 on POST /mcp/sse, got %d", wSSE.Code)
+	}
+
+	// 2. /message with GET must return 405
+	reqMsg := httptest.NewRequest(http.MethodGet, "/mcp/message", nil)
+	wMsg := httptest.NewRecorder()
+	mux.ServeHTTP(wMsg, reqMsg)
+	if wMsg.Code != http.StatusMethodNotAllowed {
+		t.Errorf("expected 405 on GET /mcp/message, got %d", wMsg.Code)
+	}
+
+	// 3. /health with POST must return 405
+	reqHealth := httptest.NewRequest(http.MethodPost, "/mcp/health", nil)
+	wHealth := httptest.NewRecorder()
+	mux.ServeHTTP(wHealth, reqHealth)
+	if wHealth.Code != http.StatusMethodNotAllowed {
+		t.Errorf("expected 405 on POST /mcp/health, got %d", wHealth.Code)
+	}
+}
+
+func TestHTTPTransport_MaxBytes413(t *testing.T) {
+	srv := NewServer(createTestIndexer())
+	h := NewHTTPTransport(srv)
+	mux := http.NewServeMux()
+	h.Mount(mux, "/mcp")
+
+	// Payload > 1 MB
+	oversized := strings.Repeat("A", (1<<20)+100)
+	req := httptest.NewRequest(http.MethodPost, "/mcp/message", strings.NewReader(oversized))
+	req.Header.Set("Content-Type", "application/json")
+	w := httptest.NewRecorder()
+
+	mux.ServeHTTP(w, req)
+	if w.Code != http.StatusRequestEntityTooLarge {
+		t.Errorf("expected 413 on payload > 1MB, got %d", w.Code)
+	}
+}

@@ -1,51 +1,31 @@
 go 1.27.3
 
 use (
-	../auth/audit
-	../auth/conformance
-	../auth/delegation
-	../auth/identity
-	../auth/middleware
-	../auth/rbac
-	../auth/server
-	../auth/sso
-	../auth/state
-	../auth/version
-	../auth/web
-	../auth/webauth
-	../cloud/agentruntime
-	../cloud/api
-	../cloud/billing
-	../cloud/cmd/cloud
-	../cloud/compliance
-	../cloud/conformance
-	../cloud/controlplane
-	../cloud/gateway
-	../cloud/mtls
-	../cloud/runner
-	../cloud/secrets
-	../cloud/supervisor
-	../cloud/version
-	../dash/cmd/dash
+	../auth
+	../cloud
+	../dash
 	../go/ai
-	../go/api
+	../go/app
 	../go/async
-	../go/cloud
+	../go/cache
+	../go/config
 	../go/core
 	../go/data
-	../go/devtools
+	../go/infra
+	../go/kiw
 	../go/mcp
 	../go/messaging
 	../go/observability
 	../go/runtime
 	../go/security
-	../go/tui
-	../go/ui
+	../go/testing
+	../go/util
 	../go/web
-	../krew/cli
-	../krew/conformance
-	../krew/core
-	../krew/version
-	./mcp
-	./web
+	../krew
+	../ui/css
+	../ui/ts
+	../ui/tui
+	../ui/web
+	./apps/mcp
+	./apps/web
 )

@@ -5,7 +5,7 @@
 //
 // No npm dependencies: a Chromium-based browser is driven over the Chrome
 // DevTools Protocol using Node's built-in WebSocket and http modules. The build
-// is served with the same clean-URL rules as docker/nginx.conf.
+// is served with the same clean-URL rules as deploy/docker/nginx.conf.
 //
 // Browser lookup: $CHROME_BIN, Playwright's chrome-headless-shell/chromium cache,
 // then common system installs. When none is found the suite prints SKIP and exits 0,
@@ -17,12 +17,8 @@ import os from "node:os";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
-const BUILD = path.resolve(process.argv[2] || path.join(ROOT, ".krewire", "build"));
-// Keep in sync with docker/nginx.conf and LOCALE_FALLBACKS in scripts/py/site_smoke.py.
-const LOCALE_FALLBACKS = { "/id": "/", "/id/mcp": "/mcp", "/id/cloud": "/cloud", "/id/dash": "/dash", "/id/ui/playground": "/ui/playground" };
-// Portal pages; the documentation is served by docs.krewire.com (content/ of krewire/krewire).
-const PORTAL_ROUTES = ["/", "/mcp", "/cloud", "/dash", "/ui/playground"];
-const DOCS_SITE = "https://docs.krewire.com";
+const BUILD = path.resolve(process.argv[2] || path.join(ROOT, "apps", "web", ".krewire", "build"));
+const LOCALE_FALLBACKS = { "/id/mcp": "/mcp", "/id/ui/playground": "/ui/playground" };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json" };
 
@@ -186,46 +182,46 @@ async function run(cdp, base) {
     await p.goto(base + "/");
     check((await p.eval("window.krewireTheme.get()")) === after, `${vp.name}: theme choice persists across navigation`);
 
-    // Documentation lives on docs.krewire.com: the portal must not link into the retired /docs tree.
-    check(await p.eval(`[...document.querySelectorAll('a[href]')].some(a => a.getAttribute('href').startsWith('${DOCS_SITE}'))`),
-      `${vp.name}: navigation links to ${DOCS_SITE}`);
+    await p.goto(base + "/docs/getting-started/quickstart");
+    check(await p.eval("document.querySelector('h1') && /quickstart/i.test(document.querySelector('h1').textContent)"), `${vp.name}: docs page renders`);
     if (vp.mobile) {
-      await p.eval("document.getElementById('nav-toggler').click()");
-      check(await p.waitUntil("document.getElementById('nav-mobile-menu').classList.contains('drawer-open')"), "mobile: navigation drawer opens from the toggle");
+      await p.eval("document.getElementById('sidebar-toggle').click()");
+      check(await p.waitUntil("document.documentElement.classList.contains('sidebar-open')"), "mobile: sidebar drawer opens from the toggle");
       await p.eval("document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}))");
-      check(await p.waitUntil("!document.getElementById('nav-mobile-menu').classList.contains('drawer-open')"), "mobile: Escape closes the navigation drawer");
+      check(await p.waitUntil("!document.documentElement.classList.contains('sidebar-open')"), "mobile: Escape closes the sidebar drawer");
     }
+    // Chapter search (TOC filter): query, select the result, return.
+    await p.eval("(() => { const i = document.getElementById('toc-search'); i.value = 'model context'; i.dispatchEvent(new Event('input', {bubbles: true})); })()");
+    const visible = await p.eval(`[...document.querySelectorAll('#sidebar-toc a')].filter(a => a.offsetParent !== null).map(a => a.getAttribute('href'))`);
+    check(visible.includes("/docs/getting-started/mcp-server"), `${vp.name}: chapter search shows the MCP guide (${visible.length} visible)`);
+    check(!visible.includes("/docs/workloads/app"), `${vp.name}: chapter search hides unrelated chapters`);
+    await p.eval("(() => { const i = document.getElementById('toc-search'); i.value = 'zzqqxx'; i.dispatchEvent(new Event('input', {bubbles: true})); })()");
+    check((await p.eval(`[...document.querySelectorAll('#sidebar-toc a')].filter(a => a.offsetParent !== null).length`)) === 0,
+      `${vp.name}: chapter search with no match hides every chapter`);
+    await p.eval("(() => { const i = document.getElementById('toc-search'); i.value = 'model context'; i.dispatchEvent(new Event('input', {bubbles: true})); })()");
+    await p.eval("[...document.querySelectorAll('#sidebar-toc a')].find(a => a.getAttribute('href') === '/docs/getting-started/mcp-server').click()");
+    check(await p.waitUntil("location.pathname === '/docs/getting-started/mcp-server' && /MCP/.test(document.querySelector('h1').textContent)"),
+      `${vp.name}: selecting the result opens the MCP guide`);
+    await p.eval("history.back()");
+    check(await p.waitUntil("location.pathname === '/docs/getting-started/quickstart'"), `${vp.name}: back navigation returns to the previous page`);
 
-    for (const route of PORTAL_ROUTES) {
-      await p.goto(base + route);
-      check(await p.eval(`location.pathname === ${JSON.stringify(route)} && !!document.querySelector('h1') && document.title.length > 0`),
-        `${vp.name}: ${route} renders a title and h1`);
-      const stale = await p.eval("[...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => /^\\/(id\\/)?docs(\\/|$)/.test(h))");
-      check(stale.length === 0, `${vp.name}: ${route} has no links into the retired /docs tree${stale.length ? " (" + stale.slice(0, 3).join(", ") + ")" : ""}`);
+    // Locale switch to Indonesian and back.
+    await p.eval("document.querySelector('[data-lang-toggle], .lang-switch').click()");
+    check(await p.waitUntil("location.pathname.startsWith('/id/docs/getting-started/quickstart') && document.documentElement.lang === 'id'"),
+      `${vp.name}: language switch opens the Indonesian page`);
+    check(await p.waitUntil("[...document.querySelectorAll('#sidebar-toc a.toc-link, #sidebar-toc a.toc-sub')].every(a => (a.getAttribute('href') || '').startsWith('/id/docs'))"),
+      `${vp.name}: Indonesian chapter navigation stays in /id/docs`);
+    await p.waitUntil("!!document.querySelector('[data-lang-toggle], .lang-switch')");
+    await p.eval("document.querySelector('[data-lang-toggle], .lang-switch').click()");
+    check(await p.waitUntil("location.pathname === '/docs/getting-started/quickstart'"), `${vp.name}: language switch returns to English`);
 
-      // Language switch: Indonesian and back. The Krewire UI switch navigates to /id<route>,
-      // which docker/nginx.conf redirects back to the single-language page.
-      await p.eval("document.querySelector('[data-lang-toggle]').click()");
-      check(await p.waitUntil(`document.readyState === 'complete' && location.pathname === ${JSON.stringify(route)} && document.documentElement.lang === 'id' && !!document.querySelector('[data-lang-toggle]')`),
-        `${vp.name}: ${route} language switch shows the Indonesian page`);
-      await p.waitUntil("!!document.querySelector('[data-lang-toggle]')");
-      await p.eval("document.querySelector('[data-lang-toggle]').click()");
-      check(await p.waitUntil(`document.readyState === 'complete' && location.pathname === ${JSON.stringify(route)} && document.documentElement.lang === 'en'`),
-        `${vp.name}: ${route} language switch returns to English`);
-    }
-
-    for (const [from, to] of Object.entries(LOCALE_FALLBACKS)) {
-      await p.goto(base + from);
-      check(await p.waitUntil(`location.pathname === ${JSON.stringify(to)} && !!document.querySelector('h1')`), `${vp.name}: ${from} falls back to ${to}`);
-    }
+    await p.goto(base + "/id/mcp");
+    check(await p.waitUntil("location.pathname === '/mcp'"), `${vp.name}: /id/mcp falls back to the English MCP page`);
 
     await p.goto(base + "/ui/playground");
     const previews = await p.eval("document.querySelectorAll('[data-component-preview]').length");
-    const rendered = await p.eval("[...document.querySelectorAll('[data-component-preview]')].filter(el => el.querySelector('iframe, [data-kiw-component], button, input, .card, .badge, .alert') ).length");
+    const rendered = await p.eval("[...document.querySelectorAll('[data-component-preview]')].filter(el => el.querySelector('iframe, [data-component], button, input, .card, .badge, .alert') ).length");
     check(previews > 0 && rendered === previews, `${vp.name}: playground renders ${rendered}/${previews} interactive previews`);
-    const docLinks = await p.eval("[...document.querySelectorAll('.cpv-docs')].map(a => a.getAttribute('href'))");
-    check(docLinks.length === previews && docLinks.every((h) => h.startsWith(DOCS_SITE + "/ui/components/")),
-      `${vp.name}: playground component docs link to ${DOCS_SITE}/ui/components/*`);
     await p.goto(base + "/ui/preview/button");
     check(await p.eval("!!document.querySelector('button, .btn')"), `${vp.name}: standalone component preview renders`);
 
@@ -239,13 +235,12 @@ async function run(cdp, base) {
   console.log("▶ progressive enhancement");
   for (const mode of [{ js: false, label: "JavaScript disabled" }, { block: ["*krewire.js*"], label: "krewire.js fails to load" }]) {
     const p = await newPage(cdp, { width: 1280, height: 800, ...mode });
-    for (const route of PORTAL_ROUTES) {
-      await p.goto(base + route);
-      const html = await p.content();
-      check(/<h1[\s>]/.test(html) && (html.match(/<p[\s>]/g) || []).length > 1, `${mode.label}: ${route} content is present`);
-      check(html.includes(`href="${DOCS_SITE}"`) && html.includes('href="/cloud"') && html.includes('href="/dash"'),
-        `${mode.label}: ${route} navigation links are present`);
-    }
+    await p.goto(base + "/docs/getting-started/quickstart");
+    const html = await p.content();
+    check(/<h1[^>]*>[^<]*Quickstart/i.test(html) && (html.match(/<p[\s>]/g) || []).length > 3, `${mode.label}: documentation content is present`);
+    check(html.includes('href="/docs/getting-started/mcp-server"'), `${mode.label}: chapter navigation links are present`);
+    await p.goto(base + "/");
+    check(/<h1[\s>]/.test(await p.content()), `${mode.label}: landing content is present`);
     await p.close();
   }
 }
@@ -257,7 +252,7 @@ async function main() {
   }
   const bin = findBrowser();
   if (!bin) {
-    const msg = "SKIP: no Chromium-based browser found (set CHROME_BIN or install chrome-headless-shell); route and search smoke tests still run via scripts/py/site_smoke.py";
+    const msg = "SKIP: no Chromium-based browser found (set CHROME_BIN or install chrome-headless-shell)";
     if (process.env.REQUIRE_BROWSER === "1") { console.error("✗ " + msg); process.exit(1); }
     console.log(msg);
     return;

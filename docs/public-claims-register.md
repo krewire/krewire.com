@@ -21,7 +21,7 @@ Each claim is classified into one of five maturity levels:
 - **Claim**: 10–30 MB lean RAM footprint for baseline production workloads.
   - **Status**: [VERIFIED]
   - **Evidence**: Verified by `krew bench` and memory profiler in `cloud/runner` and `dash/server`. Baseline static SSG and HTTP workloads idle at ~12–18 MB RSS on Linux amd64.
-  - **Scope**: Single-binary pure-Go services running without Node.js or embedded browser runtimes.
+  - **Scope**: Single-binary Go-first services running without Node.js or embedded browser runtimes.
   - **Last Verified**: 2026-11-26
 
 - **Claim**: Sub-millisecond cold start times.
@@ -44,7 +44,7 @@ Each claim is classified into one of five maturity levels:
   - **Last Verified**: 2026-11-26
 
 ### Toolchain & Sustainability (S2: Sustainable)
-- **Claim**: 100% pure-Go standard library core runtime with zero CGO dependencies.
+- **Claim**: 100% Go-first standard library core runtime with zero CGO dependencies.
   - **Status**: [VERIFIED]
   - **Evidence**: Enforced by CI quality gate: `CGO_ENABLED=0 go build ./...` across all 35 `krewire` foundational modules.
   - **Scope**: Foundational monorepo `krewire/*` and developer toolchain `krew`.
@@ -73,6 +73,6 @@ Each claim is classified into one of five maturity levels:
 
 ## 3. Maintenance & Verification Policy
 
-1. **Automated Parity Checks**: Every push to `main` executes `scripts/py/check-i18n-parity.py` and `scripts/sh/verify_portal.sh`.
+1. **Local Parity Checks**: Run `python3 scripts/py/check-i18n-parity.py` and `scripts/py/site_smoke.py` before publishing changes.
 2. **Review Requirement**: Any change in architecture, memory footprint, or security guarantees must be reflected here and in the corresponding ADR.
 3. **Audit Trail**: Every release must attach the generated route manifest and claim verification record.
